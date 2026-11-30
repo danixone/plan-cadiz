@@ -2184,8 +2184,8 @@
     },
     {
       "semana": "2026-11-23/2026-11-29",
-      "titulo": "Gimnasio · semana 1 de 8 · adaptación",
-      "nota": "Adaptación: una serie menos por ejercicio y 3 repeticiones en reserva, para encontrar los pesos y que las agujetas no estorben a las carreras. Si el Arsenal cierra un festivo, esa sesión se cae y no se recupera.",
+      "titulo": "Gimnasio · semana 1 de 8 · en pausa desde el 27-11",
+      "nota": "Entreno en pausa desde el viernes 27-11, hasta nuevo aviso (dicho el 29-11). El martes 24 no hubo torso A.",
       "dias": [
         {
           "tipo": "carrera",
@@ -2224,497 +2224,363 @@
         {
           "fecha": "2026-11-27",
           "dia": "Vie",
-          "tipo": "fuerza",
-          "sesion": "Torso B, dominadas, hombro y brazos · gimnasio, con abdomen",
-          "sesionTipo": "torsoB",
-          "objetivo": "Semana de adaptación: una serie menos en cada ejercicio y 3 repeticiones en reserva. Busca el peso de cada ejercicio y apúntalo.",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2026-11-28",
           "dia": "Sáb",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2026-11-29",
           "dia": "Dom",
-          "tipo": "fuerza",
-          "sesion": "Pierna B, peso muerto y glúteo · gimnasio, con abdomen",
-          "sesionTipo": "piernaB",
-          "objetivo": "Semana de adaptación: una serie menos en cada ejercicio y 3 repeticiones en reserva. Busca el peso de cada ejercicio y apúntalo.",
-          "lugar": "Gimnasio del Arsenal"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         }
       ]
     },
     {
       "semana": "2026-11-30/2026-12-06",
-      "titulo": "Gimnasio · semana 2 de 8 · adaptación",
-      "nota": "Adaptación: una serie menos y 3 en reserva, con los pesos de la semana pasada. Si el Arsenal cierra un festivo, esa sesión se cae y no se recupera.",
+      "titulo": "En pausa",
+      "nota": "Entreno en pausa hasta nuevo aviso. Al volver, el plan de gimnasio se rehace desde la adaptación.",
       "dias": [
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2026-11-30",
           "dia": "Lun",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2026-12-01",
           "dia": "Mar",
-          "tipo": "fuerza",
-          "sesion": "Torso A, pecho y espalda · gimnasio, con abdomen",
-          "sesionTipo": "torsoA",
-          "objetivo": "Segunda semana de adaptación: una serie menos y 3 en reserva, con los pesos de la semana pasada; sube solo los que salieron sobrados.",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2026-12-02",
           "dia": "Mié",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2026-12-03",
           "dia": "Jue",
-          "tipo": "fuerza",
-          "sesion": "Pierna A, sentadilla y rumano · gimnasio, con abdomen",
-          "sesionTipo": "piernaA",
-          "objetivo": "Segunda semana de adaptación: una serie menos y 3 en reserva, con los pesos de la semana pasada; sube solo los que salieron sobrados.",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2026-12-04",
           "dia": "Vie",
-          "tipo": "fuerza",
-          "sesion": "Torso B, dominadas, hombro y brazos · gimnasio, con abdomen",
-          "sesionTipo": "torsoB",
-          "objetivo": "Segunda semana de adaptación: una serie menos y 3 en reserva, con los pesos de la semana pasada; sube solo los que salieron sobrados.",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2026-12-05",
           "dia": "Sáb",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2026-12-06",
           "dia": "Dom",
-          "tipo": "fuerza",
-          "sesion": "Pierna B, peso muerto y glúteo · gimnasio, con abdomen",
-          "sesionTipo": "piernaB",
-          "objetivo": "Segunda semana de adaptación: una serie menos y 3 en reserva, con los pesos de la semana pasada; sube solo los que salieron sobrados.",
-          "lugar": "Gimnasio del Arsenal"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         }
       ]
     },
     {
       "semana": "2026-12-07/2026-12-13",
-      "titulo": "Gimnasio · semana 3 de 8",
-      "nota": "Progresión: sube el peso de cada ejercicio cuando salgan todas las series con las repeticiones de arriba. Si el Arsenal cierra un festivo, esa sesión se cae y no se recupera.",
+      "titulo": "En pausa",
+      "nota": "Entreno en pausa hasta nuevo aviso. Al volver, el plan de gimnasio se rehace desde la adaptación.",
       "dias": [
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2026-12-07",
           "dia": "Lun",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2026-12-08",
           "dia": "Mar",
-          "tipo": "fuerza",
-          "sesion": "Torso A, pecho y espalda · gimnasio, con abdomen",
-          "sesionTipo": "torsoA",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2026-12-09",
           "dia": "Mié",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2026-12-10",
           "dia": "Jue",
-          "tipo": "fuerza",
-          "sesion": "Pierna A, sentadilla y rumano · gimnasio, con abdomen",
-          "sesionTipo": "piernaA",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2026-12-11",
           "dia": "Vie",
-          "tipo": "fuerza",
-          "sesion": "Torso B, dominadas, hombro y brazos · gimnasio, con abdomen",
-          "sesionTipo": "torsoB",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2026-12-12",
           "dia": "Sáb",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2026-12-13",
           "dia": "Dom",
-          "tipo": "fuerza",
-          "sesion": "Pierna B, peso muerto y glúteo · gimnasio, con abdomen",
-          "sesionTipo": "piernaB",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         }
       ]
     },
     {
       "semana": "2026-12-14/2026-12-20",
-      "titulo": "Gimnasio · semana 4 de 8",
-      "nota": "Progresión: sube el peso de cada ejercicio cuando salgan todas las series con las repeticiones de arriba. Si el Arsenal cierra un festivo, esa sesión se cae y no se recupera.",
+      "titulo": "En pausa",
+      "nota": "Entreno en pausa hasta nuevo aviso. Al volver, el plan de gimnasio se rehace desde la adaptación.",
       "dias": [
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2026-12-14",
           "dia": "Lun",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2026-12-15",
           "dia": "Mar",
-          "tipo": "fuerza",
-          "sesion": "Torso A, pecho y espalda · gimnasio, con abdomen",
-          "sesionTipo": "torsoA",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2026-12-16",
           "dia": "Mié",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2026-12-17",
           "dia": "Jue",
-          "tipo": "fuerza",
-          "sesion": "Pierna A, sentadilla y rumano · gimnasio, con abdomen",
-          "sesionTipo": "piernaA",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2026-12-18",
           "dia": "Vie",
-          "tipo": "fuerza",
-          "sesion": "Torso B, dominadas, hombro y brazos · gimnasio, con abdomen",
-          "sesionTipo": "torsoB",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2026-12-19",
           "dia": "Sáb",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2026-12-20",
           "dia": "Dom",
-          "tipo": "fuerza",
-          "sesion": "Pierna B, peso muerto y glúteo · gimnasio, con abdomen",
-          "sesionTipo": "piernaB",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         }
       ]
     },
     {
       "semana": "2026-12-21/2026-12-27",
-      "titulo": "Gimnasio · semana 5 de 8",
-      "nota": "Progresión: sube el peso de cada ejercicio cuando salgan todas las series con las repeticiones de arriba. Si el Arsenal cierra un festivo, esa sesión se cae y no se recupera.",
+      "titulo": "En pausa",
+      "nota": "Entreno en pausa hasta nuevo aviso. Al volver, el plan de gimnasio se rehace desde la adaptación.",
       "dias": [
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2026-12-21",
           "dia": "Lun",
-          "objetivo": "Su 3.º control de 1.000 m, en Arucas: le haces de liebre en los tres primeros 200 a su ritmo K y la dejas terminar sola. Para ti, un trote."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2026-12-22",
           "dia": "Mar",
-          "tipo": "fuerza",
-          "sesion": "Torso A, pecho y espalda · gimnasio, con abdomen",
-          "sesionTipo": "torsoA",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2026-12-23",
           "dia": "Mié",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2026-12-24",
           "dia": "Jue",
-          "tipo": "fuerza",
-          "sesion": "Pierna A, sentadilla y rumano · gimnasio, con abdomen",
-          "sesionTipo": "piernaA",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2026-12-25",
           "dia": "Vie",
-          "tipo": "fuerza",
-          "sesion": "Torso B, dominadas, hombro y brazos · gimnasio, con abdomen",
-          "sesionTipo": "torsoB",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2026-12-26",
           "dia": "Sáb",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2026-12-27",
           "dia": "Dom",
-          "tipo": "fuerza",
-          "sesion": "Pierna B, peso muerto y glúteo · gimnasio, con abdomen",
-          "sesionTipo": "piernaB",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         }
       ]
     },
     {
       "semana": "2026-12-28/2027-01-03",
-      "titulo": "Gimnasio · semana 6 de 8",
-      "nota": "Progresión: sube el peso de cada ejercicio cuando salgan todas las series con las repeticiones de arriba. Si el Arsenal cierra un festivo, esa sesión se cae y no se recupera.",
+      "titulo": "En pausa",
+      "nota": "Entreno en pausa hasta nuevo aviso. Al volver, el plan de gimnasio se rehace desde la adaptación.",
       "dias": [
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2026-12-28",
           "dia": "Lun",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2026-12-29",
           "dia": "Mar",
-          "tipo": "fuerza",
-          "sesion": "Torso A, pecho y espalda · gimnasio, con abdomen",
-          "sesionTipo": "torsoA",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2026-12-30",
           "dia": "Mié",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2026-12-31",
           "dia": "Jue",
-          "tipo": "fuerza",
-          "sesion": "Pierna A, sentadilla y rumano · gimnasio, con abdomen",
-          "sesionTipo": "piernaA",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2027-01-01",
           "dia": "Vie",
-          "tipo": "fuerza",
-          "sesion": "Torso B, dominadas, hombro y brazos · gimnasio, con abdomen",
-          "sesionTipo": "torsoB",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2027-01-02",
           "dia": "Sáb",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2027-01-03",
           "dia": "Dom",
-          "tipo": "fuerza",
-          "sesion": "Pierna B, peso muerto y glúteo · gimnasio, con abdomen",
-          "sesionTipo": "piernaB",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         }
       ]
     },
     {
       "semana": "2027-01-04/2027-01-10",
-      "titulo": "Gimnasio · semana 7 de 8",
-      "nota": "Progresión: sube el peso de cada ejercicio cuando salgan todas las series con las repeticiones de arriba. Si el Arsenal cierra un festivo, esa sesión se cae y no se recupera.",
+      "titulo": "En pausa",
+      "nota": "Entreno en pausa hasta nuevo aviso. Al volver, el plan de gimnasio se rehace desde la adaptación.",
       "dias": [
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2027-01-04",
           "dia": "Lun",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2027-01-05",
           "dia": "Mar",
-          "tipo": "fuerza",
-          "sesion": "Torso A, pecho y espalda · gimnasio, con abdomen",
-          "sesionTipo": "torsoA",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2027-01-06",
           "dia": "Mié",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2027-01-07",
           "dia": "Jue",
-          "tipo": "fuerza",
-          "sesion": "Pierna A, sentadilla y rumano · gimnasio, con abdomen",
-          "sesionTipo": "piernaA",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2027-01-08",
           "dia": "Vie",
-          "tipo": "fuerza",
-          "sesion": "Torso B, dominadas, hombro y brazos · gimnasio, con abdomen",
-          "sesionTipo": "torsoB",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2027-01-09",
           "dia": "Sáb",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2027-01-10",
           "dia": "Dom",
-          "tipo": "fuerza",
-          "sesion": "Pierna B, peso muerto y glúteo · gimnasio, con abdomen",
-          "sesionTipo": "piernaB",
-          "objetivo": "Cuando todas las series salgan con las repeticiones de arriba, la próxima vez sube el peso (regla «Cuándo subir el peso»).",
-          "lugar": "Gimnasio del Arsenal"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         }
       ]
     },
     {
       "semana": "2027-01-11/2027-01-17",
-      "titulo": "Gimnasio · semana 8 de 8 · descarga",
-      "nota": "Descarga: la mitad de las series con el mismo peso. Tanita con el dietista y fotos (mismo sitio, misma luz, por la mañana) para comparar. Si el Arsenal cierra un festivo, esa sesión se cae y no se recupera.",
+      "titulo": "En pausa",
+      "nota": "Entreno en pausa hasta nuevo aviso. Al volver, el plan de gimnasio se rehace desde la adaptación.",
       "dias": [
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2027-01-11",
           "dia": "Lun",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2027-01-12",
           "dia": "Mar",
-          "tipo": "fuerza",
-          "sesion": "Torso A, pecho y espalda · gimnasio, con abdomen",
-          "sesionTipo": "torsoA",
-          "objetivo": "Descarga: la mitad de las series (redondeando hacia arriba) con el mismo peso. Esta semana, Tanita con el dietista y fotos.",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2027-01-13",
           "dia": "Mié",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2027-01-14",
           "dia": "Jue",
-          "tipo": "fuerza",
-          "sesion": "Pierna A, sentadilla y rumano · gimnasio, con abdomen",
-          "sesionTipo": "piernaA",
-          "objetivo": "Descarga: la mitad de las series (redondeando hacia arriba) con el mismo peso. Esta semana, Tanita con el dietista y fotos.",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2027-01-15",
           "dia": "Vie",
-          "tipo": "fuerza",
-          "sesion": "Torso B, dominadas, hombro y brazos · gimnasio, con abdomen",
-          "sesionTipo": "torsoB",
-          "objetivo": "Descarga: la mitad de las series (redondeando hacia arriba) con el mismo peso. Esta semana, Tanita con el dietista y fotos.",
-          "lugar": "Gimnasio del Arsenal",
-          "hora": "15:00-16:15"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
-          "tipo": "carrera",
-          "sesion": "Correr con Cristina: su sesión de hoy, a su ritmo",
           "fecha": "2027-01-16",
           "dia": "Sáb",
-          "objetivo": "La sesión es la de Cristina (su página, pestaña Hoy), a su ritmo. Para ti es suave: no hace falta calentamiento ni vuelta a la calma aparte. En sus series, le haces de liebre."
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         },
         {
           "fecha": "2027-01-17",
           "dia": "Dom",
-          "tipo": "fuerza",
-          "sesion": "Pierna B, peso muerto y glúteo · gimnasio, con abdomen",
-          "sesionTipo": "piernaB",
-          "objetivo": "Descarga: la mitad de las series (redondeando hacia arriba) con el mismo peso. Esta semana, Tanita con el dietista y fotos.",
-          "lugar": "Gimnasio del Arsenal"
+          "tipo": "descanso",
+          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
         }
       ]
     }
@@ -2998,6 +2864,11 @@
     "loQueNoCambia": "La intensidad de carrera no sube. Circuito los jueves a las 21:30. Lastre solo los martes, subir solo con 2 en reserva, nunca al fallo. Habituación lunes y miércoles. Prep-hombro obligatorio. Viernes y domingo, descanso. Rodajes del sábado y elevaciones de talón. El 3:49 elimina."
   },
   "pendientes": [
+    {
+      "id": "pausa-27-11",
+      "texto": "Entreno en pausa desde el viernes 27-11, al menos hasta el 26-12 (dicho el 29-11). Antes de volver, que lo autorice quien lo lleva. Al volver, el plan de gimnasio se rehace desde la adaptación: no ha llegado a hacer ninguna sesión. Del 4 al 10-12, en Jerez.",
+      "desde": "2026-11-29"
+    },
     {
       "id": "gemelo-derecho",
       "texto": "Peroneos de las dos piernas (golpe del 22-10 en el circuito; fisio del 23-10: inflamación en la ecografía, punción con corriente en los dos peroneos y en el isquiotibial izquierdo). Cada mañana, las tres comprobaciones con las dos piernas (andar, 10 elevaciones de talón con cada pierna sola y 10 saltitos con los dos pies, todo sin dolor), y me cuentas cómo responde al rodaje del domingo 25. Si vuelve el dolor corriendo, la sesión se acaba. Urgencias si se hincha mucho, sale un moratón grande, no puedes apoyar o el dolor va a más.",
