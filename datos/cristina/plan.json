@@ -1091,10 +1091,9 @@
         {
           "fecha": "2026-11-30",
           "dia": "Lun",
-          "tipo": "calidad",
-          "titulo": "4 × 400 m a ritmo K + 4, rec. 2 min",
-          "detalle": "Calentamiento: 15 min suave + movilidad + 4 rectas. Ritmo K + 4: 4 s más lento por cada 400 que el ritmo K (ver Ritmos). El primer 200, en la mitad del tiempo del 400, y a los 100 m mira el reloj: si vas más rápida que la cuarta parte del 400, afloja. Después, 10 min muy suave. Solo si por la mañana estás bien del todo y no llegas cargada; si no, 30 min suaves. (Bajado el 28-11 de 6 a 4 × 400: esta semana no has corrido seguido, y la semana no sube más de un 30 % sobre lo último corrido.)",
-          "objetivo": "Las cuatro dentro de 3 s del objetivo, y ninguna más rápida al final."
+          "tipo": "otro",
+          "titulo": "Descanso (el 4 × 400 pasa al miércoles 2)",
+          "objetivo": "No corriste (dicho por ella el 1-12). El 4 × 400 pasa al miércoles 2, que estaba libre: es la misma semana, así que no suma carga."
         },
         {
           "fecha": "2026-12-01",
@@ -1106,9 +1105,10 @@
         {
           "fecha": "2026-12-02",
           "dia": "Mié",
-          "tipo": "otro",
-          "titulo": "Descanso (el suave del miércoles cae esta semana)",
-          "objetivo": "Sin carrera (cambiado el 28-11): con una semana sin correr seguido, el 4 × 400 del lunes y la larga de 32 del sábado (unos 75 min) ya son la subida de la semana, que no pasa de un 30 % sobre lo último corrido (unos 60 min la semana del 16-11). Las cuestas pasan al miércoles 9."
+          "tipo": "calidad",
+          "titulo": "4 × 400 m a ritmo K + 4, rec. 2 min",
+          "detalle": "Calentamiento: 15 min suave + movilidad + 4 rectas. Ritmo K + 4: 4 s más lento por cada 400 que el ritmo K (ver Ritmos). El primer 200, en la mitad del tiempo del 400, y a los 100 m mira el reloj: si vas más rápida que la cuarta parte del 400, afloja. Después, 10 min muy suave. Solo si por la mañana estás bien del todo y no llegas cargada; si no, 30 min suaves. (Bajado el 28-11 de 6 a 4 × 400: llevas dos semanas casi sin correr, y la semana no sube más de un 30 % sobre lo último corrido. Pasado del lunes 30, que no corriste, al miércoles, que estaba libre: es un cambio de orden dentro de la misma semana, como el 6 × 200 del 9-11, y la semana no suma carga. Si hoy tampoco puedes, se pierde (regla «Si no te da tiempo»).)",
+          "objetivo": "Las cuatro dentro de 3 s del objetivo, y ninguna más rápida al final."
         },
         {
           "fecha": "2026-12-03",
@@ -1202,7 +1202,7 @@
           "tipo": "suave",
           "titulo": "20 min suave + 6 cuestas de 15 s",
           "min": 20,
-          "detalle": "Suave y, al final, 6 cuestas: en una subida del 5 al 8 %, 15 s subiendo fuerte sin llegar a tope; bajas andando. Las cuestas cargan gemelos y Aquiles: solo si no te molestan; si no, 6 rectas en llano. Al acabar, 3 × 15 elevaciones de talón a una pierna. (Cambiado el 28-11 de 35 min + 6 rectas a 20 min + 6 cuestas, para que la semana no suba más de un 30 % sobre la anterior: el miércoles 2 no se corre, y estas son las cuestas que tocaban ese día. Serán tus primeras cuestas.)"
+          "detalle": "Suave y, al final, 6 cuestas: en una subida del 5 al 8 %, 15 s subiendo fuerte sin llegar a tope; bajas andando. Las cuestas cargan gemelos y Aquiles: solo si no te molestan; si no, 6 rectas en llano. Si en Jerez no corriste nada, también 6 rectas en llano: después de una semana parada, tus primeras cuestas esperan a la semana siguiente. Al acabar, 3 × 15 elevaciones de talón a una pierna. (Cambiado el 28-11 de 35 min + 6 rectas a 20 min + 6 cuestas, para que la semana no suba más de un 30 % sobre la anterior. Serán tus primeras cuestas.)"
         },
         {
           "fecha": "2026-12-10",

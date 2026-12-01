@@ -99,6 +99,13 @@
   ],
   "carrera": [
     {
+      "fecha": "2026-11-30",
+      "sesion": "4 × 400 m a ritmo K + 4, rec. 2 min",
+      "hecho": false,
+      "motivo": "No hizo nada ese día ni el domingo 29, que era descanso (dicho por ella el 1-12). La serie pasa al miércoles 2, dentro de la misma semana.",
+      "resumen": "No hecho"
+    },
+    {
       "fecha": "2026-11-28",
       "sesion": "CrossFit (en lugar de los 32 min suave)",
       "hecho": true,
