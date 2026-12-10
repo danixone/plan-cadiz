@@ -99,6 +99,41 @@
   ],
   "carrera": [
     {
+      "fecha": "2026-12-09",
+      "sesion": "20 min suave + 6 cuestas de 15 s",
+      "hecho": false,
+      "motivo": "Del 2 al 9-12 no hizo nada (dicho por ella el 9-12 y el 10-12). No se recupera (regla «Si no te da tiempo»).",
+      "resumen": "No hecho"
+    },
+    {
+      "fecha": "2026-12-07",
+      "sesion": "25 min suave + 4 rectas (en Jerez)",
+      "hecho": false,
+      "motivo": "Del 2 al 9-12 no hizo nada (dicho por ella el 9-12 y el 10-12). No se recupera (regla «Si no te da tiempo»).",
+      "resumen": "No hecho"
+    },
+    {
+      "fecha": "2026-12-05",
+      "sesion": "32 min suave (la larga, en Jerez)",
+      "hecho": false,
+      "motivo": "Del 2 al 9-12 no hizo nada (dicho por ella el 9-12 y el 10-12). No se recupera (regla «Si no te da tiempo»).",
+      "resumen": "No hecho"
+    },
+    {
+      "fecha": "2026-12-03",
+      "sesion": "Barra B (la del examen)",
+      "hecho": false,
+      "motivo": "Del 2 al 9-12 no hizo nada (dicho por ella el 9-12 y el 10-12). No se recupera (regla «Si no te da tiempo»).",
+      "resumen": "No hecha"
+    },
+    {
+      "fecha": "2026-12-02",
+      "sesion": "4 × 400 m a ritmo K + 4, rec. 2 min (el del lunes 30)",
+      "hecho": false,
+      "motivo": "Del 2 al 9-12 no hizo nada (dicho por ella el 9-12 y el 10-12). No se recupera (regla «Si no te da tiempo»).",
+      "resumen": "No hecho"
+    },
+    {
       "fecha": "2026-11-30",
       "sesion": "4 × 400 m a ritmo K + 4, rec. 2 min",
       "hecho": false,

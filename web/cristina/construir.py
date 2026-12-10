@@ -755,6 +755,14 @@ def construir(plan, hist, hoy):
                 rh = resumen_hoy(p, R, RE) or ('%s · %s' % (d['titulo'], d['objetivo']) if d.get('objetivo') else None)
                 if rh:
                     wd['variantes'] = {'verde': rh}
+                if d.get('barra'):
+                    # barra corta después de correr (la C de los sábados, desde el 19-12): sus pasos van detrás de los de carrera
+                    pb, nb = barra_dia(d['barra'], test_barra)
+                    wd['pasos'] = wd['pasos'] + pasos_web(pb)
+                    wd['numeros'] = wd['numeros'][:2] + nb[:1]      # la tarjeta pinta tres: los dos de carrera y el de la barra
+                    if d.get('objetivo') and wd.get('variantes'):
+                        wd['variantes']['verde'] += ' · ' + d['objetivo']
+                    dd['barra'] = True
                 web_dias[f] = wd
                 if K:
                     dd['K'] = {'s': K, 'txt': mmss(K), 'de': deK}
