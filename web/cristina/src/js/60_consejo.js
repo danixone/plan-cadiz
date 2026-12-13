@@ -120,7 +120,7 @@
     }
     if (!I.correr) { out.nivel = 'verde'; out.titulo = 'Hoy no corres'; return out; }
 
-    var miercoles = I.dow === 3;
+    var miercoles = I.dow === 4;   // el día del suave (jueves desde el 14-12)
     if (miercoles && cargada && (dolor || r.sueno === 'mal' || r.rigidez === 'si')) { out.nivel = 'sin'; out.regla = 'cansancio'; }
     else if (F >= 3) out.nivel = 'sin';
     else if (F === 2 || r.rigidez === 'si' || (miercoles && cargada)) out.nivel = 'suave';
@@ -130,12 +130,12 @@
     var ses = (I.d && I.d.sesion) || '', cr = I.cr || {};
     if (out.nivel === 'sin') {
       out.titulo = 'Hoy sin carrera';
-      out.que.push(out.regla === 'cansancio' ? (frase('cansancio', /Primero se toca el miércoles[^.]*\./) || 'El miércoles se quita.') : 'Con tres factores o más, la carrera se quita.');
+      out.que.push(out.regla === 'cansancio' ? (frase('cansancio', /Primero se toca el jueves[^.]*\./) || 'El jueves se quita.') : 'Con tres factores o más, la carrera se quita.');
       out.que.push('Si te apetece y no duele, 20–30 min andando. ' + (frase('cansancio', /Lo que se pierde no se recupera\./) || ''));
     } else if (out.nivel === 'suave') {
       out.titulo = 'Más suave y más corta';
       var ritmo = mitadLenta(cr.tipo === 'correrAndar' ? (plan.ritmosEstimados || {}).suaveTramos : (plan.ritmosEstimados || {}).suave);
-      if (I.calidad) out.que.push((I.dow === 1 ? (frase('cansancio', /Si hace falta, el lunes se queda en 30 min suaves\./) + ' ') : '') + 'Hoy, 30 min suaves en lugar de la calidad.');
+      if (I.calidad) out.que.push((I.dow === 2 ? (frase('cansancio', /Si hace falta, el martes se queda en 30 min suaves\./) + ' ') : '') + 'Hoy, 30 min suaves en lugar de la calidad.');
       else if (cr.tipo === 'correrAndar' && cr.n) {
         var n2 = Math.max(2, Math.round(cr.n * 2 / 3));
         out.que.push(n2 + ' × (' + cr.corre + ' + ' + cr.anda + ') en lugar de ' + cr.n + ' × (' + cr.corre + ' + ' + cr.anda + ').');

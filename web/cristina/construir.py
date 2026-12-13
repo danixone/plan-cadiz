@@ -246,7 +246,7 @@ def parsear(d, sem):
         p['talon'] = True
     if 'Semana de descarga' in det or sem.get('descarga'):
         p['descarga'] = True
-    if re.search(r'Solo si el lunes salió sin dolor y no llegas cargada; si no, (\d+) min suave', det):
+    if re.search(r'Solo si el (?:lunes|martes) salió sin dolor y no llegas cargada; si no, (\d+) min suave', det):
         p['siNo'] = int(re.search(r'si no, (\d+) min suave', det).group(1))
     return p
 
@@ -715,7 +715,7 @@ def construir(plan, hist, hoy):
         fase = fases[w['fase']]
         sem = {'semana': '%s/%s' % (a, b), 'n': w['n'], 'fase': w['fase'], 'descarga': bool(w.get('descarga')),
                'titulo': 'Semana %d · %s' % (w['n'], fase['nombre']) + (' · descarga' if w.get('descarga') else ''),
-               'nota': 'Semana de descarga: menos carrera para llegar fresca al control del lunes siguiente.' if w.get('descarga') else None, 'dias': []}
+               'nota': 'Semana de descarga: menos carrera para llegar fresca al control de la semana siguiente.' if w.get('descarga') else None, 'dias': []}
         if F(a).weekday() != 0:
             errores.append('calendario: la semana %d no empieza en lunes (%s)' % (w['n'], a))
         min_plan = 0
