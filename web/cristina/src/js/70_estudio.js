@@ -22,8 +22,8 @@
       ? ['Tema ' + t[1] + ': ' + t[5], /apoyo/.test(t[5]) ? 'Mira solo los trozos de la clase que no entendiste con el resumen.' : 'Sigue la clase donde la dejaste y toma tus apuntes.', t[4] || 50, 'video']
       : ['Tema ' + t[1] + ': ' + t[5], 'Lee el resumen, subraya y haz tu esquema. Lo que no entiendas, apúntalo para verlo en la clase.', t[4] || 50, 'editar'];
     if (c === 'l') return ['Estudia el tema ' + t[1] + (t[3] > 1 ? ', parte ' + t[2] + ' de ' + t[3] : ''), tema(t[1]) + '. Sin clase: con tu material.', t[4] || 50, 'editar'];
-    if (c === 'e') return ['Estudio activo del tema ' + t[1], 'Esquema propio, ley literal y lo que más cae.', t[2], 'editar'];
-    if (c === 't') return ['Test ' + NIV[t[2]] + ' del tema ' + t[1], 'ACRAPOL, 50 preguntas. Marca con ? las que dudes.', 45, 'examen'];
+    if (c === 'e') return ['Estudio activo del tema ' + t[1], 'Esquema con el resumen, la ley literal y lo que más cae. Al acabar, 10 preguntas en modo estudio.', t[2], 'editar'];
+    if (c === 't') return ['Test ' + NIV[t[2]] + ' del tema ' + t[1], 'ACRAPOL. Marca las que contestes arriesgando.', 45, 'examen'];
     if (c === 'r') return ['Reto de ' + t[2] + ' preguntas', (t[1] && t[1].length ? 'Temas ' + t[1].join(', ') : 'Las materias donde más puntos se van') + '.', t[2], 'temporizador'];
     if (c === 'h') return [t[1], t[2] || 'Apuntado con tu parte diario.', t[3] || 0, 'check'];
     if (c === 'o') return [t[1], t[2] || '', t[3] || 0, 'lista'];
