@@ -25,8 +25,8 @@
       ['Tema ' + t[1] + ': vídeo de dudas', 'Solo los trozos de la clase que tienes con ?, a 1,25x. Al acabar, explícalos sin mirar.', t[2], 'video'];
     /* dos plataformas distintas: la página de ACRAPOL (3 tests de 50 por tema, 2 intentos) y Desafíos (10, 20 o 30 preguntas, sin límite) */
     if (c === 'T') {
-      var ini = t[4] === 2 ? 'Segundo y último intento, en la página de ACRAPOL. Antes de ese día, relee lo que fallaste y haz un Desafío de 30 del tema. ' :
-        t[2] === 'f' && [1, 2, 3, 5, 8].indexOf(t[1]) >= 0 ? 'En la página de ACRAPOL. Si ya gastaste los dos intentos, haz un Desafío de 30 del tema. ' : 'En la página de ACRAPOL, primer intento. ';
+      if (t[4] === 'D') return ['Desafío de 30 del tema ' + t[1] + ', nivel ' + NIV[t[2]], 'En Desafíos, para cerrar el tema sin gastar tu segundo intento de la página. 5 min de hoja en blanco, 15 de test y el resto, leer la justificación de cada fallo y cada blanco. Captura las 30 corregidas para el tutor.', t[3], 'examen'];
+      var ini = t[4] === 2 ? 'En la página de ACRAPOL, segundo y último intento. Antes, relee lo que fallaste. ' : 'En la página de ACRAPOL, primer intento. ';
       return ['Test de nivel ' + NIV[t[2]] + ' del tema ' + t[1] + ', 50 preguntas', ini + (t[2] === 'f' ? '5 min de hoja en blanco, 25 de test' : '25 min de test') + ' y el resto, leer la justificación de cada fallo y cada blanco. Captura las 50 corregidas para el tutor.', t[3], 'examen'];
     }
     if (c === 'q') {
@@ -150,7 +150,7 @@
       '<li>Empieza de cero, por el tema 1. Cada tema: libro por partes, vídeo solo para las dudas (los temas del 27 al 37 no llevan vídeo) y test de nivel bajo uno o dos días después.</li>' +
       '<li><b>Página de ACRAPOL:</b> 3 tests de 50 preguntas por tema, con dos intentos cada uno. El bajo cierra el tema. El medio va unas 4 semanas después; en los últimos temas, en la segunda vuelta. El avanzado, en la segunda vuelta, empezando por los temas que más caen.</li>' +
       '<li>El segundo intento se guarda: solo para repetir un bajo con menos de 5 y para el repaso final, en septiembre.</li>' +
-      '<li><b>Desafíos:</b> sin límite, para los repasos. Elige los temas, el nivel y las preguntas que pone cada día.</li>' +
+      '<li><b>Desafíos:</b> sin límite, para los repasos. Elige los temas, el nivel y las preguntas que pone cada día. Al tutor, solo la pregunta que falles dos veces, la que no entiendas o la que creas que está mal.</li>' +
       '<li>Cada tema vuelve al día siguiente, a los 3 días, a la semana, a las 2 semanas, al mes, a los 2 meses y a los 4. Puede moverse si coinciden muchos. El test medio cuenta como uno de esos repasos.</li>' +
       '<li><b>Tus tres libros</b> se hacen con los tests de la página que pases al tutor. El de errores y blancas, cada semana; el de aciertos, una vez al mes; el de gemelas, en las semanas de ajuste.</li>' +
       '<li>El documento de ACRAPOL de cada tema sirve para buscar lo que te pregunte un test y no encuentres en el libro.</li>' +
