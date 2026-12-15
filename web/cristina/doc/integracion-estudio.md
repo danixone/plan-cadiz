@@ -5,7 +5,7 @@ Escrito el 15-11-2026 por la sesión de Claude Code que lleva la preparación f�
 **Cambio del 15-12-2026 (decisión de Cristina):** el estudio lo lleva desde ahora la sesión del usuario de Daniel que corrige los tests de la oposición, y ninguna otra. La sesión antigua del otro usuario del Mac ya no publica `datos/cristina/estudio.json`: si vuelve a abrirse, que haga `git pull` y no suba nada del estudio.
 
 - `estudio.json` conserva **todo el pasado desde el 16-11-2026**: antes cada versión lo recortaba y la página no dejaba volver a semanas anteriores. `construir.py` se para si falta un día.
-- Tareas nuevas en `70_estudio.js` (`desc`): `b` libro por apartados, `w` vídeo de dudas, `T` test por nivel, `q` y `Q` repasos, `A` ajuste, `V` segunda vuelta, `C` corrección del simulacro, `E` errores.
+- Tareas nuevas en `70_estudio.js` (`desc`): `b` libro por apartados, `w` vídeo de dudas, `T` test de 50 en la página de ACRAPOL (el quinto campo, `2`, es el segundo intento), `q` y `Q` repasos con Desafíos, `L` tests de sus libros, `A` ajuste, `V` segunda vuelta, `C` corrección del simulacro, `E` errores.
 - `peso`: preguntas de cada tema en los exámenes oficiales. Con él, la tarjeta «Mis notas» calcula la nota estimada **en el móvil**. Las notas viven en `cr-estudio-notas` y nunca se suben.
 - El generador del plan y lo privado están fuera del repositorio.
 

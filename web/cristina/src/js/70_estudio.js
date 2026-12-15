@@ -11,7 +11,7 @@
   var PC = window.PC;
   if (!PC || !PC.D || !PC.D.estudio || !PC.vista) return;
   var E = PC.D.estudio, esc = PC.esc, LETRA = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
-  var NIV = { f: 'fácil', m: 'medio', a: 'difícil' }, FASE = { '1': '1.ª vuelta', '2': '2.ª vuelta', f: 'Simulacros' };
+  var NIV = { f: 'bajo', m: 'medio', a: 'avanzado' }, FASE = { '1': '1.ª vuelta', '2': '2.ª vuelta', f: 'Simulacros' };
   var UI = { sel: null };
   var DIAS = Object.keys(E.dias || {}).sort(), PRIMERO = DIAS[0] || E.desde, ULTIMO = E.hasta;
 
@@ -23,17 +23,25 @@
     if (c === 'b') return ['Tema ' + t[1] + ', parte ' + t[2] + ' de ' + t[3] + (/[ay]/.test(t[5]) ? ': apartados ' : ': apartado ') + t[5], 'Libro de temas, desde la página ' + t[6] + '. Lee un apartado, cierra el libro y cuenta en voz alta lo que recuerdas; después compruébalo. Pon ? en lo que no entiendas.', t[4], 'editar'];
     if (c === 'w') return t[3] ? ['Tema ' + t[1] + ': lo que te falta de la clase', 'Primero los trozos que tienes con ?; después, lo que no habías visto. A 1,25x.', t[2], 'video'] :
       ['Tema ' + t[1] + ': vídeo de dudas', 'Solo los trozos de la clase que tienes con ?, a 1,25x. Al acabar, explícalos sin mirar.', t[2], 'video'];
-    if (c === 'T') return ['Test ' + NIV[t[2]] + ' del tema ' + t[1] + ', 50 preguntas', 'En Desafíos de ACRAPOL. ' + (t[2] === 'f' ? '5 min de hoja en blanco, 25 de test' : '25 min de test') + ' y el resto, leer la justificación de cada fallo y cada blanco. Apunta la nota abajo.', t[3], 'examen'];
-    if (c === 'q') {
-      var au = t[1].length ? 'un autorreto de 10 preguntas ' + delos(t[1]) : 'mira en el libro lo que te faltó';
-      if (t[4]) return ['Repaso corto: acaba de corregir el test del tema ' + t[4], 'Los fallos y blancos que te quedaron. Si ya los viste todos: ' + (t[3] ? '5 min sin mirar sobre lo último del tema ' + t[3] + ' y ' : '') + au + '.', t[2], 'temporizador'];
-      return ['Repaso corto' + (t[3] ? ' de lo último del tema ' + t[3] : '') + (t[1].length ? (t[3] ? ' y ' : ' ') + delos(t[1]) : ''), 'Primero 5 min sin mirar: escribe lo que recuerdas. Después, ' + au + '.', t[2], 'temporizador'];
+    /* dos plataformas distintas: la página de ACRAPOL (3 tests de 50 por tema, 2 intentos) y Desafíos (10, 20 o 30 preguntas, sin límite) */
+    if (c === 'T') {
+      var ini = t[4] === 2 ? 'Segundo y último intento, en la página de ACRAPOL. Antes de ese día, relee lo que fallaste y haz un Desafío de 30 del tema. ' :
+        t[2] === 'f' && [1, 2, 3, 5, 8].indexOf(t[1]) >= 0 ? 'En la página de ACRAPOL. Si ya gastaste los dos intentos, haz un Desafío de 30 del tema. ' : 'En la página de ACRAPOL, primer intento. ';
+      return ['Test de nivel ' + NIV[t[2]] + ' del tema ' + t[1] + ', 50 preguntas', ini + (t[2] === 'f' ? '5 min de hoja en blanco, 25 de test' : '25 min de test') + ' y el resto, leer la justificación de cada fallo y cada blanco. Captura las 50 corregidas para el tutor.', t[3], 'examen'];
     }
-    if (c === 'Q') return ['Repaso largo' + (t[1].length ? ' ' + delos(t[1]) : ' de la semana'), 'Hoja en blanco del tema que peor lleves, un autorreto de 20 preguntas y sus fallos.', t[2], 'lista'];
-    if (c === 'A') return ['Ajuste: ponte al día', 'Por este orden: repetir un test fácil con menos de 5, releer lo que fallaste o recuperar algo pendiente.', t[1], 'reloj'];
-    if (c === 'V') return ['Segunda vuelta del tema ' + t[1], tema(t[1]) + '. Lo marcado con placa, los trucos y tus fallos.', t[2], 'lista'];
+    if (c === 'q') {
+      var de = t[1].length ? 'un Desafío de 10 preguntas ' + delos(t[1]) + ', nivel ' + NIV[t[5] || 'f'] : '';
+      if (t[4]) return ['Repaso corto: acaba de corregir el test del tema ' + t[4], 'Primero, los fallos y blancos que te quedaron. Después, ' + (de || (t[3] ? '5 min sin mirar sobre lo último del tema ' + t[3] : 'cuéntate los que más te costaron')) + '.', t[2], 'temporizador'];
+      return ['Repaso corto' + (t[3] ? ' de lo último del tema ' + t[3] : '') + (t[1].length ? (t[3] ? ' y ' : ' ') + delos(t[1]) : ''), 'Primero 5 min sin mirar: escribe lo que recuerdas. Después, ' + (de || 'mira en el libro lo que te faltó') + '.', t[2], 'temporizador'];
+    }
+    if (c === 'Q') return ['Repaso largo ' + delos(t[1]), (t[1].length > 1 ? 'Hoja en blanco del que peor lleves' : 'Hoja en blanco') + '. Después, un Desafío de ' + (t[1].length > 2 ? 30 : 20) + ' preguntas de ' + (t[1].length > 1 ? 'esos temas' : 'ese tema') + ', nivel ' + NIV[t[5] || 'f'] + ', y sus fallos.', t[2], 'lista'];
+    if (c === 'L') return t[1] === 'a' ? ['Test de tus acertadas', '30 preguntas de tu Libro de aciertos, sin mirar el solucionario. Manda las letras al tutor: la que falles pasa al Libro de errores.', t[2], 'examen'] :
+      t[1] === 'g' ? ['Preguntas gemelas de tus fallos', 'Las del Libro de gemelas que aún no has hecho: el mismo dato con otra pregunta. Manda las letras al tutor.', t[2], 'examen'] :
+      ['Test de tus fallos y blancas', (t[2] > 15 ? 30 : 20) + ' preguntas de tu Libro de errores, las que te prepare el tutor, sin mirar el solucionario. Mándale las letras. Si aún no hay, un Desafío de 10 de tu último tema.', t[2], 'examen'];
+    if (c === 'A') return ['Ajuste: ponte al día', 'Por este orden: repetir un test bajo con menos de 5 (antes, relee lo que fallaste y haz un Desafío de 30), o recuperar algo pendiente.', t[1], 'reloj'];
+    if (c === 'V') return ['Segunda vuelta del tema ' + t[1], tema(t[1]) + '. Lo marcado con placa, los trucos y su bloque del Libro de errores.', t[2], 'lista'];
     if (c === 'C') return ['Corrección del simulacro', 'Fallos, blancos y dudas, con su justificación.', 60, 'lista'];
-    if (c === 'E') return ['Lista de errores', 'Lo que has fallado más de una vez, sin mirar la respuesta.', t[1], 'lista'];
+    if (c === 'E') return ['Libro de errores', 'Un bloque sin mirar el solucionario, empezando por lo que has fallado más de una vez.', t[1], 'lista'];
     if (c === 'c') return ['Clase del tema ' + t[1] + (t[3] > 1 ? ', parte ' + t[2] + ' de ' + t[3] : ''), tema(t[1]) + '.', t[4] || 90, 'video'];
     if (c === 'l' && t[5]) return /clase/.test(t[5])
       ? ['Tema ' + t[1] + ': ' + t[5], /apoyo/.test(t[5]) ? 'Mira solo los trozos de la clase que no entendiste con el resumen.' : 'Sigue la clase donde la dejaste y toma tus apuntes.', t[4] || 50, 'video']
@@ -46,7 +54,7 @@
     if (c === 'o') return [t[1], t[2] || '', t[3] || 0, 'lista'];
     if (c === 'p') return ['Psicotécnicos' + (t[1] ? ', semana ' + t[1] : ''), t[2] === 'v' ? 'Los 3 vídeos de la semana.' : 'Ómnibus cronometrado.', t[2] === 'v' ? 50 : (t[1] ? 45 : 60), 'reloj'];
     if (c === 'v') return ['Segunda vuelta del tema ' + t[1], tema(t[1]) + '. Resumen, ley literal y esquema.', 90, 'lista'];
-    if (c === 's') return ['Simulacro de 100 preguntas', '50 minutos, con ? en las dudas.', 60, 'examen'];
+    if (c === 's') return ['Simulacro de 100 preguntas', 'En la página de ACRAPOL, si ya están abiertos. Si no, pide al tutor un examen oficial. 50 minutos, con ? en las dudas.', 60, 'examen'];
     if (c === 'k') return ['Colchón', 'Lo que no salió esta semana. Si no queda nada, libre.', 60, 'descanso'];
     if (c === 'R') return ({ s: ['Repaso de la semana', 'Relee tus esquemas de lo visto.', 30], e: ['Repaso de esquemas', 'Los de los últimos temas.', 45],
       l: ['Libro de errores', 'El bloque más antiguo sin repasar.', 60], c: ['Corrección del simulacro', 'Fallos, blancos y dudas.', 60] })[t[1]].concat('lista');
@@ -133,21 +141,24 @@
     var semPas = cuenta(semana(PC.sumarDias(lunesDe(hoy), -7)));
     root.querySelector('#es-camino').innerHTML =
       '<div class="card-h"><div class="ic">' + PC.icon('plan') + '</div><div class="t"><h2>' + esc(faseDe(hoy) || 'Plan de estudio') + ' hasta el examen</h2><small>Examen previsto: ' + esc(E.examen || '') + '.</small></div></div>' +
-      '<div class="stats"><div class="stat"><b class="num">' + vistos + '</b><span>temas cerrados: con su test fácil marcado</span></div>' +
+      '<div class="stats"><div class="stat"><b class="num">' + vistos + '</b><span>temas cerrados: con su test de nivel bajo marcado</span></div>' +
       '<div class="stat"><b class="num">' + (semPas.m ? Math.round(100 * semPas.h / semPas.m) + ' %' : '–') + '</b><span>de lo mínimo hecho la semana pasada</span></div></div>' +
       '<ol class="es-fases">' + fases + '</ol>' +
       (sl.length ? '<details class="acc"><summary>' + PC.icon('plan', 'sm') + 'Próximas semanas' + PC.icon('chev', 'sm chev') + '</summary><div class="in"><ul class="es-prox">' +
         sl.map(function (s) { return '<li><span class="num">' + PC.fmt.dia(s[0], 'dm') + '</span>' + (s[1] === '1' ? 'Temas nuevos: ' : 'Segunda vuelta: ') + s[2].join(', ') + '</li>'; }).join('') + '</ul></div></details>' : '') +
       '<details class="acc why"><summary>' + PC.icon('info', 'sm') + 'Cómo está hecho el plan' + PC.icon('chev', 'sm chev') + '</summary><div class="in"><ul>' +
-      '<li>Cada tema: libro por partes, vídeo solo para las dudas (en los que no has visto aún en clase) y test fácil un día o dos después.</li>' +
-      '<li>Después vuelve solo, en repasos: al día siguiente, a los 3 días, a la semana, a las 2 semanas, al mes, a los 2 meses y a los 4. Los dos últimos se retrasan a veces; los cubre la segunda vuelta.</li>' +
-      '<li>Test medio, entre 3 y 6 semanas después del fácil. El difícil, en la segunda vuelta y en los temas que más caen.</li>' +
-      '<li>Si en un test fácil sacas menos de 5, avisa al tutor: se repite a los pocos días, antes de darlo por cerrado.</li>' +
+      '<li>Empieza de cero, por el tema 1. Cada tema: libro por partes, vídeo solo para las dudas (los temas del 27 al 37 no llevan vídeo) y test de nivel bajo uno o dos días después.</li>' +
+      '<li><b>Página de ACRAPOL:</b> 3 tests de 50 preguntas por tema, con dos intentos cada uno. El bajo cierra el tema. El medio va unas 4 semanas después; en los últimos temas, en la segunda vuelta. El avanzado, en la segunda vuelta, empezando por los temas que más caen.</li>' +
+      '<li>El segundo intento se guarda: solo para repetir un bajo con menos de 5 y para el repaso final, en septiembre.</li>' +
+      '<li><b>Desafíos:</b> sin límite, para los repasos. Elige los temas, el nivel y las preguntas que pone cada día.</li>' +
+      '<li>Cada tema vuelve al día siguiente, a los 3 días, a la semana, a las 2 semanas, al mes, a los 2 meses y a los 4. Puede moverse si coinciden muchos. El test medio cuenta como uno de esos repasos.</li>' +
+      '<li><b>Tus tres libros</b> se hacen con los tests de la página que pases al tutor. El de errores y blancas, cada semana; el de aciertos, una vez al mes; el de gemelas, en las semanas de ajuste.</li>' +
+      '<li>El documento de ACRAPOL de cada tema sirve para buscar lo que te pregunte un test y no encuentres en el libro.</li>' +
       '<li>Hay tres semanas sin tema nuevo, para ponerte al día.</li>' +
       '<li>En un test, contesta si puedes descartar una opción. Si no descartas ninguna, en blanco.</li>' +
       '<li>Si un día no puedes con todo, haz solo el repaso corto. Si ese día solo hay test, pásalo al colchón del domingo.</li>' +
       '<li>Para librar el domingo por la tarde: el sábado haz lo suyo más el repaso largo y los psicotécnicos del domingo. Queda el resto para el domingo por la mañana.</li>' +
-      '<li>Los exámenes de la academia de temas que aún no has visto, guárdalos para cuando llegues.</li>' +
+      '<li>Los tests que mande la academia de temas que aún no te tocan, guárdalos para cuando llegues: solo tienen dos intentos.</li>' +
       '</ul><p class="muted">Plan generado el ' + PC.fmt.dia(E.gen, 'dm') + '.</p></div></details>';
   }
 
@@ -177,30 +188,30 @@
   }
 
   /* ---------------------------------------------------------------- mis notas (solo en este móvil) */
-  var NV = { f: 'fácil', m: 'medio', a: 'difícil', s: 'simulacro' }, PESO = E.peso || {};
+  var NV = { f: 'bajo', m: 'medio', a: 'avanzado', s: 'simulacro' }, PESO = E.peso || {};
   var PTOT = Object.keys(PESO).reduce(function (a, k) { return a + PESO[k]; }, 0) || 1;
   function notas() { var v = PC.store.get('estudio-notas', null); return (Array.isArray(v) ? v : []).filter(function (n) { return n && typeof n === 'object' && Number.isInteger(n.id) && !valida(n); }).sort(function (a, b) { return a.f < b.f ? -1 : (a.f > b.f ? 1 : 0); }); }
   function nota(n) { return Math.max(0, (n.a - n.x / 2) * 10 / n.p); }
   function linea(n) { return [n.f, n.t || 'varios', n.n, n.p, n.a, n.x].join(' | ') + ' → ' + PC.fmt.num(nota(n), 2); }
   function quien(n) { return (n.t ? 'Tema ' + n.t : (n.n === 's' ? 'Simulacro' : 'Varios temas')) + (n.n === 's' ? '' : ', ' + NV[n.n]); }
   /* nota estimada: la última de cada tema por lo que ese tema pesa en los exámenes; sin test, el tema cuenta como en blanco (0) */
-  function estimada(v) { var u = {}, s = 0; v.forEach(function (n) { if (n.t) u[n.t] = nota(n); }); Object.keys(u).forEach(function (t) { s += u[t] * (PESO[t] || 0); }); return s / PTOT; }
+  function estimada(v) { var u = {}, s = 0; v.forEach(function (n) { if (n.t && n.p >= 30) u[n.t] = nota(n); }); Object.keys(u).forEach(function (t) { s += u[t] * (PESO[t] || 0); }); return s / PTOT; }
   function media(v) { return v.reduce(function (a, n) { return a + nota(n); }, 0) / (v.length || 1); }
   function consejo(n) {
     var c = n.a + n.x, t = [];
     if (c && n.a / c < 1 / 3) t.push('Arriesgar te ha restado: deja en blanco las que no puedas reducir a dos opciones.');
-    if (nota(n) < 5) t.push('Relee los apartados de tus fallos y avisa al tutor para repetirlo en unos días.');
-    else if (n.n === 'f') t.push('Fácil superado: el tema pasa a los repasos.');
+    if (n.n === 'f' && n.p >= 50) t.push(nota(n) < 5 ? 'Relee los apartados de tus fallos y avisa al tutor: se repite en unos días.' : 'Superado: el tema pasa a los repasos.');
+    else if (nota(n) < 5) t.push('Mira la justificación de cada fallo y cada blanco.');
     return t.join(' ') || 'Apuntado.';
   }
   function pintarNotas(root, hoy) {
     var v = notas(), host = root.querySelector('#es-notas'), ops = '<option value="0">Varios temas</option>';
     for (var i = 1; i <= 45; i++) ops += '<option value="' + i + '">' + i + ' · ' + esc(tema(i)) + '</option>';
-    var con = {}; v.forEach(function (n) { if (n.t) con[n.t] = 1; });
+    var con = {}; v.forEach(function (n) { if (n.t && n.p >= 30) con[n.t] = 1; });
     var ult = v.slice(-5), est = estimada(v);
     host.innerHTML = '<div class="card-h"><div class="ic">' + PC.icon('examen') + '</div><div class="t"><h2>' +
-      (v.length ? 'Nota estimada hoy: ' + PC.fmt.num(est, 2) : 'Mis notas') + '</h2><small>' +
-      (v.length ? (Object.keys(con).length < 45 ? 'Sube con cada tema: los ' + (45 - Object.keys(con).length) + ' sin test cuentan como en blanco.' : 'Con la última nota de cada tema.') : 'Apunta tu primer test y aquí saldrá tu nota estimada.') + '</small></div></div>' +
+      (Object.keys(con).length ? 'Nota estimada hoy: ' + PC.fmt.num(est, 2) : 'Mis notas') + '</h2><small>' +
+      (Object.keys(con).length ? (Object.keys(con).length < 45 ? 'Sube con cada tema: los ' + (45 - Object.keys(con).length) + ' sin test cuentan como en blanco.' : 'Con la última nota de cada tema.') : 'Apunta un test de un tema, de 30 preguntas o más, y aquí saldrá tu nota estimada.') + '</small></div></div>' +
       (v.length ? '<div class="stats"><div class="stat"><b class="num">' + PC.fmt.num(media(ult), 2) + '</b><span>' + (ult.length > 1 ? 'media de tus últimos ' + ult.length + ' tests' : 'tu único test') + '</span></div>' +
         '<div class="stat"><b class="num">' + Object.keys(con).length + ' de 45</b><span>temas con test</span></div></div>' : '') +
       '<figure class="chart es-g"' + (v.length > 1 ? '' : ' hidden') + '><figcaption>Nota estimada de examen</figcaption></figure>' +
@@ -215,7 +226,7 @@
           '<button type="button" class="btn ghost" data-es="borra" data-id="' + n.id + '" aria-label="Borrar ' + esc(quien(n) + ', ' + PC.fmt.dia(n.f)) + '">Borrar</button></li>'; }).join('') + '</ul></div></details>' : '') +
       '<details class="acc why"><summary>' + PC.icon('info', 'sm') + 'Cómo se calcula y copia de seguridad' + PC.icon('chev', 'sm chev') + '</summary><div class="in"><ul>' +
       '<li>Nota de un test: cada fallo quita medio acierto, como en el examen.</li>' +
-      '<li>Nota estimada: la última nota de cada tema por lo que pesa ese tema en unas 500 preguntas oficiales. Si solo llevas tests fáciles, sale más alta de lo real.</li>' +
+      '<li>Nota estimada: la última nota de cada tema por lo que pesa ese tema en unas 500 preguntas oficiales. Cuentan los tests de 30 preguntas o más. Si solo llevas tests de nivel bajo, sale más alta de lo real.</li>' +
       '<li>Se guarda solo en este móvil. Cópialas de vez en cuando; si cambias de móvil, pégalas aquí.</li></ul>' +
       '<div class="es-pie"><button type="button" class="btn sec" data-es="ncopia">' + PC.icon('copiar', 'sm') + 'Copiar mis notas</button></div>' +
       '<label class="es-peg">Pegar notas<textarea id="es-peg" rows="3"></textarea></label><button type="button" class="btn sec" data-es="npega">Añadir las pegadas</button></div></details>';
