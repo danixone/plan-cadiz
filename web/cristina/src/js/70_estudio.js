@@ -3,20 +3,37 @@
      solo temas, tareas y minutos. Nada de horas, trabajo, sueño, salud ni lugares.
    · Lo que marca Cristina se guarda solo en este móvil (PC.store «estudio-AAAA-MM-DD» → índices de tareas hechas).
      «Copiar para el tutor» lo convierte en el parte diario que pega en el chat del estudio.
+   · «Mis notas» (PC.store «estudio-notas») tampoco sale del móvil: la página es pública.
+   · El plan guarda todo el pasado desde el 16-11-2026: E.dias no se recorta nunca (construir.py se para si falta algún día).
    · Fechas con PC.hoyIso() (respeta ?hoy=). Clases e ids con prefijo «es-». */
 (function () {
   'use strict';
   var PC = window.PC;
   if (!PC || !PC.D || !PC.D.estudio || !PC.vista) return;
   var E = PC.D.estudio, esc = PC.esc, LETRA = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
-  var NIV = { f: 'fácil', m: 'medio', a: 'alto' }, FASE = { '1': '1.ª vuelta', '2': '2.ª vuelta', f: 'Simulacros' };
+  var NIV = { f: 'fácil', m: 'medio', a: 'difícil' }, FASE = { '1': '1.ª vuelta', '2': '2.ª vuelta', f: 'Simulacros' };
   var UI = { sel: null };
   var DIAS = Object.keys(E.dias || {}).sort(), PRIMERO = DIAS[0] || E.desde, ULTIMO = E.hasta;
 
+  function delos(v) { return (v.length > 1 ? 'de los temas ' : 'del tema ') + v.join(', ').replace(/, (\d+)$/, ' y $1'); }
   function tema(n) { return (E.temas || {})[n] || ''; }
   /* tarea → [título, detalle, minutos, icono] */
   function desc(t) {
     var c = t[0].replace('+', '');
+    if (c === 'b') return ['Tema ' + t[1] + ', parte ' + t[2] + ' de ' + t[3] + (/[ay]/.test(t[5]) ? ': apartados ' : ': apartado ') + t[5], 'Libro de temas, desde la página ' + t[6] + '. Lee un apartado, cierra el libro y cuenta en voz alta lo que recuerdas; después compruébalo. Pon ? en lo que no entiendas.', t[4], 'editar'];
+    if (c === 'w') return t[3] ? ['Tema ' + t[1] + ': lo que te falta de la clase', 'Primero los trozos que tienes con ?; después, lo que no habías visto. A 1,25x.', t[2], 'video'] :
+      ['Tema ' + t[1] + ': vídeo de dudas', 'Solo los trozos de la clase que tienes con ?, a 1,25x. Al acabar, explícalos sin mirar.', t[2], 'video'];
+    if (c === 'T') return ['Test ' + NIV[t[2]] + ' del tema ' + t[1] + ', 50 preguntas', 'En Desafíos de ACRAPOL. ' + (t[2] === 'f' ? '5 min de hoja en blanco, 25 de test' : '25 min de test') + ' y el resto, leer la justificación de cada fallo y cada blanco. Apunta la nota abajo.', t[3], 'examen'];
+    if (c === 'q') {
+      var au = t[1].length ? 'un autorreto de 10 preguntas ' + delos(t[1]) : 'mira en el libro lo que te faltó';
+      if (t[4]) return ['Repaso corto: acaba de corregir el test del tema ' + t[4], 'Los fallos y blancos que te quedaron. Si ya los viste todos: ' + (t[3] ? '5 min sin mirar sobre lo último del tema ' + t[3] + ' y ' : '') + au + '.', t[2], 'temporizador'];
+      return ['Repaso corto' + (t[3] ? ' de lo último del tema ' + t[3] : '') + (t[1].length ? (t[3] ? ' y ' : ' ') + delos(t[1]) : ''), 'Primero 5 min sin mirar: escribe lo que recuerdas. Después, ' + au + '.', t[2], 'temporizador'];
+    }
+    if (c === 'Q') return ['Repaso largo' + (t[1].length ? ' ' + delos(t[1]) : ' de la semana'), 'Hoja en blanco del tema que peor lleves, un autorreto de 20 preguntas y sus fallos.', t[2], 'lista'];
+    if (c === 'A') return ['Ajuste: ponte al día', 'Por este orden: repetir un test fácil con menos de 5, releer lo que fallaste o recuperar algo pendiente.', t[1], 'reloj'];
+    if (c === 'V') return ['Segunda vuelta del tema ' + t[1], tema(t[1]) + '. Lo marcado con placa, los trucos y tus fallos.', t[2], 'lista'];
+    if (c === 'C') return ['Corrección del simulacro', 'Fallos, blancos y dudas, con su justificación.', 60, 'lista'];
+    if (c === 'E') return ['Lista de errores', 'Lo que has fallado más de una vez, sin mirar la respuesta.', t[1], 'lista'];
     if (c === 'c') return ['Clase del tema ' + t[1] + (t[3] > 1 ? ', parte ' + t[2] + ' de ' + t[3] : ''), tema(t[1]) + '.', t[4] || 90, 'video'];
     if (c === 'l' && t[5]) return /clase/.test(t[5])
       ? ['Tema ' + t[1] + ': ' + t[5], /apoyo/.test(t[5]) ? 'Mira solo los trozos de la clase que no entendiste con el resumen.' : 'Sigue la clase donde la dejaste y toma tus apuntes.', t[4] || 50, 'video']
@@ -27,7 +44,7 @@
     if (c === 'r') return ['Reto de ' + t[2] + ' preguntas', (t[1] && t[1].length ? 'Temas ' + t[1].join(', ') : 'Las materias donde más puntos se van') + '.', t[2], 'temporizador'];
     if (c === 'h') return [t[1], t[2] || 'Apuntado con tu parte diario.', t[3] || 0, 'check'];
     if (c === 'o') return [t[1], t[2] || '', t[3] || 0, 'lista'];
-    if (c === 'p') return ['Psicotécnicos' + (t[1] ? ', semana ' + t[1] : ''), t[2] === 'v' ? 'Los 3 vídeos de la semana.' : 'Ómnibus cronometrado.', t[2] === 'v' ? 50 : 60, 'reloj'];
+    if (c === 'p') return ['Psicotécnicos' + (t[1] ? ', semana ' + t[1] : ''), t[2] === 'v' ? 'Los 3 vídeos de la semana.' : 'Ómnibus cronometrado.', t[2] === 'v' ? 50 : (t[1] ? 45 : 60), 'reloj'];
     if (c === 'v') return ['Segunda vuelta del tema ' + t[1], tema(t[1]) + '. Resumen, ley literal y esquema.', 90, 'lista'];
     if (c === 's') return ['Simulacro de 100 preguntas', '50 minutos, con ? en las dudas.', 60, 'examen'];
     if (c === 'k') return ['Colchón', 'Lo que no salió esta semana. Si no queda nada, libre.', 60, 'descanso'];
@@ -77,11 +94,11 @@
     var cuando = f === hoy ? 'Hoy' : PC.fmt.dia(f, 'larga').replace(/^./, function (x) { return x.toUpperCase(); });
     var tit, sub;
     if (bloqueado(f)) { tit = cuando + ': sin estudio'; sub = 'Día libre en el plan.'; }
-    else if (!T.length) { tit = cuando + ': descanso'; sub = 'No hay nada de estudio.'; }
+    else if (!T.length) { tit = cuando + (f < E.desde ? ': nada apuntado' : ': descanso'); sub = f < E.desde ? 'De ese día no hay datos.' : 'No hay nada de estudio.'; }
     else {
-      var pri = T.filter(function (t) { return !extra(t) && !fijo(t); })[0] || T.filter(function (t) { return !extra(t); })[0] || T[0];
+      var pri = T.filter(function (t) { return 'bwTVsE'.indexOf(t[0]) >= 0; })[0] || T.filter(function (t) { return !extra(t) && !fijo(t); })[0] || T.filter(function (t) { return !extra(t); })[0] || T[0];
       tit = cuando + ': ' + desc(pri)[0].replace(/^./, function (x) { return x.toLowerCase(); });
-      sub = minTxt(mins) + ' de mínimo' + (T.length > 1 ? ' · ' + T.length + ' tareas' : '');
+      sub = (mins ? minTxt(mins) + (f < E.desde ? '' : ' de mínimo') : (T.every(fijo) ? 'Hecho, según tu parte' : 'Solo si da tiempo')) + (T.length > 1 ? ' · ' + T.length + ' tareas' : '');
     }
     var h = ['<div class="es-dcab"><button type="button" class="icon-btn es-ant" data-es="dant" aria-label="Día anterior"' + (f <= PRIMERO ? ' disabled' : '') + '>' + PC.icon('flecha') + '</button>' +
       '<div class="card-h"><div class="t"><h2>' + esc(tit) + '</h2><small>' + esc(sub) + '</small></div></div>' +
@@ -106,7 +123,7 @@
     Object.keys(E.dias || {}).forEach(function (f) {
       if (f > hoy) return;
       var H = hechas(f);
-      tareas(f).forEach(function (t, i) { if ((t[0] === 'c' || t[0] === 'l') && t[2] === t[3] && H.indexOf(i) >= 0) vistos++; });
+      tareas(f).forEach(function (t, i) { if (t[0] === 'T' && t[2] === 'f' && H.indexOf(i) >= 0) vistos++; });
     });
     var sl = (E.sem || []).filter(function (s) { return s[0] > lunesDe(hoy) && s[2].length; }).slice(0, 6);
     var fases = (E.fases || []).map(function (x) {
@@ -116,16 +133,21 @@
     var semPas = cuenta(semana(PC.sumarDias(lunesDe(hoy), -7)));
     root.querySelector('#es-camino').innerHTML =
       '<div class="card-h"><div class="ic">' + PC.icon('plan') + '</div><div class="t"><h2>' + esc(faseDe(hoy) || 'Plan de estudio') + ' hasta el examen</h2><small>Examen previsto: ' + esc(E.examen || '') + '.</small></div></div>' +
-      '<div class="stats"><div class="stat"><b class="num">' + vistos + '</b><span>temas que has marcado como terminados en esta vuelta</span></div>' +
+      '<div class="stats"><div class="stat"><b class="num">' + vistos + '</b><span>temas cerrados: con su test fácil marcado</span></div>' +
       '<div class="stat"><b class="num">' + (semPas.m ? Math.round(100 * semPas.h / semPas.m) + ' %' : '–') + '</b><span>de lo mínimo hecho la semana pasada</span></div></div>' +
       '<ol class="es-fases">' + fases + '</ol>' +
       (sl.length ? '<details class="acc"><summary>' + PC.icon('plan', 'sm') + 'Próximas semanas' + PC.icon('chev', 'sm chev') + '</summary><div class="in"><ul class="es-prox">' +
-        sl.map(function (s) { return '<li><span class="num">' + PC.fmt.dia(s[0], 'dm') + '</span>' + (s[1] === '2' ? 'Segunda vuelta: ' : 'Temas nuevos: ') + s[2].join(', ') + '</li>'; }).join('') + '</ul></div></details>' : '') +
+        sl.map(function (s) { return '<li><span class="num">' + PC.fmt.dia(s[0], 'dm') + '</span>' + (s[1] === '1' ? 'Temas nuevos: ' : 'Segunda vuelta: ') + s[2].join(', ') + '</li>'; }).join('') + '</ul></div></details>' : '') +
       '<details class="acc why"><summary>' + PC.icon('info', 'sm') + 'Cómo está hecho el plan' + PC.icon('chev', 'sm chev') + '</summary><div class="in"><ul>' +
-      '<li>Cada tema vuelve a salir para que no se olvide: test fácil a los 5 días, medio a las 2 semanas y retos mezclados a las 3 semanas, a los 49 días y a los 90. El test alto, en la segunda vuelta.</li>' +
-      '<li>Lo mínimo no debería faltar. Lo de «si da tiempo» suma, pero no pasa nada si no sale.</li>' +
-      '<li>Lo que no salga entre semana va al colchón del domingo.</li>' +
-      '<li>Con tu parte diario, el tutor rehace el plan si una semana queda por debajo del 70 % o si cambia algo. Lo que se mueve son los temas nuevos, nunca los repasos.</li>' +
+      '<li>Cada tema: libro por partes, vídeo solo para las dudas (en los que no has visto aún en clase) y test fácil un día o dos después.</li>' +
+      '<li>Después vuelve solo, en repasos: al día siguiente, a los 3 días, a la semana, a las 2 semanas, al mes, a los 2 meses y a los 4. Los dos últimos se retrasan a veces; los cubre la segunda vuelta.</li>' +
+      '<li>Test medio, entre 3 y 6 semanas después del fácil. El difícil, en la segunda vuelta y en los temas que más caen.</li>' +
+      '<li>Si en un test fácil sacas menos de 5, avisa al tutor: se repite a los pocos días, antes de darlo por cerrado.</li>' +
+      '<li>Hay tres semanas sin tema nuevo, para ponerte al día.</li>' +
+      '<li>En un test, contesta si puedes descartar una opción. Si no descartas ninguna, en blanco.</li>' +
+      '<li>Si un día no puedes con todo, haz solo el repaso corto. Si ese día solo hay test, pásalo al colchón del domingo.</li>' +
+      '<li>Para librar el domingo por la tarde: el sábado haz lo suyo más el repaso largo y los psicotécnicos del domingo. Queda el resto para el domingo por la mañana.</li>' +
+      '<li>Los exámenes de la academia de temas que aún no has visto, guárdalos para cuando llegues.</li>' +
       '</ul><p class="muted">Plan generado el ' + PC.fmt.dia(E.gen, 'dm') + '.</p></div></details>';
   }
 
@@ -134,30 +156,121 @@
     T.forEach(function (t, i) { var d = desc(t)[0] + (extra(t) ? ' (si da tiempo)' : ''); (hecho(f, i, H) ? si : no).push(d); });
     var c = cuenta(semana(lunesDe(f)));
     return 'Estudio, ' + PC.fmt.dia(f) + '\nHecho: ' + (si.join('; ') || 'nada') + '\nSin hacer: ' + (no.join('; ') || 'nada') +
-      '\nSemana: ' + c.h + ' de ' + c.m + ' tareas mínimas.';
+      '\nSemana: ' + c.h + ' de ' + c.m + ' tareas mínimas.' +
+      notas().filter(function (n) { return n.f === f; }).map(function (n) { return '\nNota: ' + linea(n); }).join('');
   }
 
-  /* lo mínimo sin marcar de los 14 días anteriores a hoy; cada fila lleva a su día */
+  /* lo mínimo sin marcar de los 14 días anteriores a hoy, sin los repasos cortos (no se recuperan); cada fila lleva a su día */
   function pintarPendiente(root, hoy) {
     var lista = [], f = PC.sumarDias(hoy, -14);
-    if (f < PRIMERO) f = PRIMERO;
+    if (f < E.desde) f = E.desde;
     for (; f < hoy; f = PC.sumarDias(f, 1)) {
       var T = tareas(f), H = hechas(f);
-      minimas(f).forEach(function (i) { if (!hecho(f, i, H)) lista.push([f, desc(T[i])[0]]); });
+      minimas(f).forEach(function (i) { if (T[i][0] !== 'q' && !hecho(f, i, H)) lista.push([f, desc(T[i])[0]]); });
     }
     var host = root.querySelector('#es-pend');
     host.innerHTML = '<div class="card-h"><div class="ic">' + PC.icon(lista.length ? 'alerta' : 'check') + '</div><div class="t"><h2>' +
       (lista.length ? 'Te quedan ' + lista.length + ' tarea' + (lista.length > 1 ? 's' : '') + ' de días anteriores' : 'Nada pendiente de días anteriores') +
-      '</h2><small>' + (lista.length ? 'Toca una para ir a su día y marcarla si ya la hiciste.' : 'Últimos 14 días, según lo que has marcado.') + '</small></div></div>' +
-      (lista.length ? '<ul class="es-pl">' + lista.map(function (x) {
+      '</h2><small>' + (lista.length ? (lista.length > 6 ? 'Estas son las 6 primeras. Avisa al tutor para recolocar el plan.' : 'Toca una para ir a su día y marcarla si ya la hiciste.') : 'Se cuenta desde el ' + PC.fmt.dia(E.desde, 'dm') + ', cuando empezó este plan.') + '</small></div></div>' +
+      (lista.length ? '<ul class="es-pl">' + lista.slice(0, 6).map(function (x) {
         return '<li><button type="button" data-ir="' + x[0] + '"><span class="num">' + esc(PC.fmt.dia(x[0])) + '</span>' + esc(x[1]) + '</button></li>'; }).join('') + '</ul>' : '');
   }
 
-  function pintar(root) {
+  /* ---------------------------------------------------------------- mis notas (solo en este móvil) */
+  var NV = { f: 'fácil', m: 'medio', a: 'difícil', s: 'simulacro' }, PESO = E.peso || {};
+  var PTOT = Object.keys(PESO).reduce(function (a, k) { return a + PESO[k]; }, 0) || 1;
+  function notas() { var v = PC.store.get('estudio-notas', null); return (Array.isArray(v) ? v : []).filter(function (n) { return n && typeof n === 'object' && Number.isInteger(n.id) && !valida(n); }).sort(function (a, b) { return a.f < b.f ? -1 : (a.f > b.f ? 1 : 0); }); }
+  function nota(n) { return Math.max(0, (n.a - n.x / 2) * 10 / n.p); }
+  function linea(n) { return [n.f, n.t || 'varios', n.n, n.p, n.a, n.x].join(' | ') + ' → ' + PC.fmt.num(nota(n), 2); }
+  function quien(n) { return (n.t ? 'Tema ' + n.t : (n.n === 's' ? 'Simulacro' : 'Varios temas')) + (n.n === 's' ? '' : ', ' + NV[n.n]); }
+  /* nota estimada: la última de cada tema por lo que ese tema pesa en los exámenes; sin test, el tema cuenta como en blanco (0) */
+  function estimada(v) { var u = {}, s = 0; v.forEach(function (n) { if (n.t) u[n.t] = nota(n); }); Object.keys(u).forEach(function (t) { s += u[t] * (PESO[t] || 0); }); return s / PTOT; }
+  function media(v) { return v.reduce(function (a, n) { return a + nota(n); }, 0) / (v.length || 1); }
+  function consejo(n) {
+    var c = n.a + n.x, t = [];
+    if (c && n.a / c < 1 / 3) t.push('Arriesgar te ha restado: deja en blanco las que no puedas reducir a dos opciones.');
+    if (nota(n) < 5) t.push('Relee los apartados de tus fallos y avisa al tutor para repetirlo en unos días.');
+    else if (n.n === 'f') t.push('Fácil superado: el tema pasa a los repasos.');
+    return t.join(' ') || 'Apuntado.';
+  }
+  function pintarNotas(root, hoy) {
+    var v = notas(), host = root.querySelector('#es-notas'), ops = '<option value="0">Varios temas</option>';
+    for (var i = 1; i <= 45; i++) ops += '<option value="' + i + '">' + i + ' · ' + esc(tema(i)) + '</option>';
+    var con = {}; v.forEach(function (n) { if (n.t) con[n.t] = 1; });
+    var ult = v.slice(-5), est = estimada(v);
+    host.innerHTML = '<div class="card-h"><div class="ic">' + PC.icon('examen') + '</div><div class="t"><h2>' +
+      (v.length ? 'Nota estimada hoy: ' + PC.fmt.num(est, 2) : 'Mis notas') + '</h2><small>' +
+      (v.length ? (Object.keys(con).length < 45 ? 'Sube con cada tema: los ' + (45 - Object.keys(con).length) + ' sin test cuentan como en blanco.' : 'Con la última nota de cada tema.') : 'Apunta tu primer test y aquí saldrá tu nota estimada.') + '</small></div></div>' +
+      (v.length ? '<div class="stats"><div class="stat"><b class="num">' + PC.fmt.num(media(ult), 2) + '</b><span>' + (ult.length > 1 ? 'media de tus últimos ' + ult.length + ' tests' : 'tu único test') + '</span></div>' +
+        '<div class="stat"><b class="num">' + Object.keys(con).length + ' de 45</b><span>temas con test</span></div></div>' : '') +
+      '<figure class="chart es-g"' + (v.length > 1 ? '' : ' hidden') + '><figcaption>Nota estimada de examen</figcaption></figure>' +
+      '<form class="es-f" id="es-form"><label class="an">Tema<select name="t">' + ops + '</select></label>' +
+      '<label>Nivel<select name="n">' + Object.keys(NV).map(function (k) { return '<option value="' + k + '">' + NV[k] + '</option>'; }).join('') + '</select></label>' +
+      '<label>Fecha<input name="f" type="date" value="' + (UI.f || hoy) + '" max="' + hoy + '" required></label>' +
+      [['p', 'Preguntas', 50], ['a', 'Aciertos', ''], ['x', 'Fallos', '']].map(function (c) {
+        return '<label class="te">' + c[1] + '<input name="' + c[0] + '" type="number" inputmode="numeric" min="' + (c[0] === 'p' ? 1 : 0) + '" max="200" step="1" value="' + c[2] + '" required></label>'; }).join('') +
+      '<button type="submit" class="btn pri an">Apuntar la nota</button></form><p class="es-av" id="es-av" role="status"></p>' +
+      (v.length ? '<details class="acc"' + (UI.abre ? ' open' : '') + ' id="es-todas"><summary>' + PC.icon('lista', 'sm') + 'Todas mis notas' + PC.icon('chev', 'sm chev') + '</summary><div class="in"><ul class="es-nl">' + v.slice().reverse().map(function (n) {
+        return '<li><span><b>' + esc(quien(n)) + '</b><small>' + PC.fmt.dia(n.f) + ' · ' + n.a + ' aciertos, ' + n.x + ' fallos, ' + (n.p - n.a - n.x) + ' en blanco</small></span><b class="num">' + PC.fmt.num(nota(n), 2) + '</b>' +
+          '<button type="button" class="btn ghost" data-es="borra" data-id="' + n.id + '" aria-label="Borrar ' + esc(quien(n) + ', ' + PC.fmt.dia(n.f)) + '">Borrar</button></li>'; }).join('') + '</ul></div></details>' : '') +
+      '<details class="acc why"><summary>' + PC.icon('info', 'sm') + 'Cómo se calcula y copia de seguridad' + PC.icon('chev', 'sm chev') + '</summary><div class="in"><ul>' +
+      '<li>Nota de un test: cada fallo quita medio acierto, como en el examen.</li>' +
+      '<li>Nota estimada: la última nota de cada tema por lo que pesa ese tema en unas 500 preguntas oficiales. Si solo llevas tests fáciles, sale más alta de lo real.</li>' +
+      '<li>Se guarda solo en este móvil. Cópialas de vez en cuando; si cambias de móvil, pégalas aquí.</li></ul>' +
+      '<div class="es-pie"><button type="button" class="btn sec" data-es="ncopia">' + PC.icon('copiar', 'sm') + 'Copiar mis notas</button></div>' +
+      '<label class="es-peg">Pegar notas<textarea id="es-peg" rows="3"></textarea></label><button type="button" class="btn sec" data-es="npega">Añadir las pegadas</button></div></details>';
+    setTimeout(function () { var a = host.querySelector('#es-av'); if (a && UI.av) a.textContent = UI.av; }, 30);   // así lo anuncia el lector de pantalla
+    if (v.length > 1) grafica(host.querySelector('.es-g'), v);
+  }
+  function grafica(fig, v) {
+    var P = []; v.forEach(function (n, i) { if (i === v.length - 1 || v[i + 1].f !== n.f) P.push({ f: n.f, y: estimada(v.slice(0, i + 1)) }); });
+    if (P.length < 2 || !fig.clientWidth) { fig.hidden = P.length < 2; if (fig.hidden) return; }
+    var mx = Math.max(5, Math.ceil(Math.max.apply(null, P.map(function (p) { return p.y; })))), ctx = PC.chart.base(fig, { h: 190, m: { t: 14, r: 40, b: 28, l: 28 } });
+    var fx = PC.chart.tiempo(P[0].f, P[P.length - 1].f, 6, ctx.iw - 6), fy = PC.chart.lineal(0, mx, ctx.ih, 0), ej = [0, mx / 2, mx];
+    PC.chart.ejeY(ctx, fy, ej, function (x) { return PC.fmt.num(x); });
+    PC.chart.ejeFechas(ctx, fx, P[0].f, P[P.length - 1].f);
+    PC.svg('path', { 'class': 'es-li', d: P.map(function (p, i) { return (i ? 'L' : 'M') + fx(p.f).toFixed(1) + ' ' + fy(p.y).toFixed(1); }).join('') }, ctx.g);
+    var pts = P.map(function (p) {
+      var c = PC.svg('circle', { 'class': 'es-pt', cx: fx(p.f), cy: fy(p.y), r: 4.5 }, ctx.g);
+      return { x: fx(p.f), y: fy(p.y), nodo: c, html: '<b>' + PC.fmt.num(p.y, 2) + '</b> el ' + PC.fmt.dia(p.f, 'larga') };
+    });
+    var u = P[P.length - 1]; PC.svg('text', { 'class': 'es-vl', x: fx(u.f) + 8, y: fy(u.y), 'dominant-baseline': 'middle', text: PC.fmt.num(u.y, 2) }, ctx.g);
+    PC.chart.seleccion(ctx, pts);
+    PC.chart.etiqueta(ctx, 'Nota estimada de examen: de ' + PC.fmt.num(P[0].y, 2) + ' a ' + PC.fmt.num(u.y, 2) + '.');
+    PC.chart.tabla(fig, ['Fecha', 'Nota estimada'], P.map(function (p) { return [PC.fmt.dia(p.f), PC.fmt.num(p.y, 2)]; }));
+  }
+  function valida(n) {
+    if (!/^\d{4}-\d\d-\d\d$/.test(n.f) || PC.iso(PC.fecha(n.f)) !== n.f || n.f > PC.hoyIso() || !NV[n.n] || !(Number.isInteger(n.t) && n.t >= 0 && n.t <= 45)) return 'Revisa el tema, el nivel y la fecha.';
+    if (![n.p, n.a, n.x].every(function (k) { return Number.isInteger(k) && k >= 0; }) || n.p < 1 || n.p > 200) return 'Pon preguntas, aciertos y fallos con números enteros.';
+    return n.a + n.x > n.p ? 'Aciertos y fallos suman más que las preguntas.' : '';
+  }
+  function guardar(v) { PC.store.set('estudio-notas', v); }
+  function nid(v) { return v.reduce(function (m, n) { return Math.max(m, n.id || 0); }, 0) + 1; }
+  function apuntar(fm) {
+    var g = function (k) { var e = fm.elements[k].value; return e === '' ? NaN : +e; }, n = { f: fm.elements.f.value, t: g('t'), n: fm.elements.n.value, p: g('p'), a: g('a'), x: g('x') }, e = valida(n), v = notas();
+    if (n.n === 's') n.t = 0;                 // un simulacro es de todos los temas
+    if (e) return e;
+    n.id = nid(v); v.push(n); guardar(v);
+    return quien(n) + ': ' + PC.fmt.num(nota(n), 2) + '. ' + consejo(n);
+  }
+  function pegar(txt) {
+    var v = notas(), mas = 0;
+    txt.split('\n').forEach(function (l) {
+      var m = /(\d{4}-\d\d-\d\d) \| (\d+|varios) \| ([fmas]) \| (\d+) \| (\d+) \| (\d+)/.exec(l); if (!m) return;
+      var n = { f: m[1], t: m[2] === 'varios' ? 0 : +m[2], n: m[3], p: +m[4], a: +m[5], x: +m[6] };
+      if (n.n === 's') n.t = 0;
+      if (valida(n) || v.some(function (o) { return linea(o) === linea(n); })) return;
+      n.id = nid(v); v.push(n); mas++;
+    });
+    if (mas) guardar(v);
+    return mas ? 'Notas añadidas: ' + mas + '.' : 'No hay notas nuevas en lo que has pegado.';
+  }
+
+  function pintar(root, sinNotas) {
     var hoy = PC.hoyIso();
     if (!UI.sel || UI.sel < PRIMERO || UI.sel > ULTIMO) UI.sel = hoy < PRIMERO ? PRIMERO : (hoy > ULTIMO ? ULTIMO : hoy);
     root.querySelector('#vt-estudio').textContent = PC.fmt.dia(hoy, 'larga') + (faseDe(hoy) ? ' · ' + faseDe(hoy) : '');
-    pintarSemana(root, hoy); pintarDia(root, hoy); pintarPendiente(root, hoy); pintarCamino(root, hoy);
+    pintarSemana(root, hoy); pintarDia(root, hoy); pintarPendiente(root, hoy); if (!sinNotas) pintarNotas(root, hoy); pintarCamino(root, hoy);
   }
 
   function init(root) {
@@ -169,6 +282,7 @@
       '<div class="week" id="es-week" role="group" aria-label="Días de la semana"></div></section>' +
       '<section class="card es-dia" id="es-dia" aria-live="polite"></section>' +
       '<section class="card es-pend" id="es-pend"></section>' +
+      '<section class="card es-notas" id="es-notas"></section>' +
       '<section class="card es-camino" id="es-camino"></section>';
     raiz.addEventListener('click', function (e) {
       try {
@@ -181,12 +295,29 @@
         else if ((b = e.target.closest('[data-ir]'))) { UI.sel = b.getAttribute('data-ir'); try { root.querySelector('#es-dia').scrollIntoView({ block: 'start', behavior: PC.reduceMotion() ? 'auto' : 'smooth' }); } catch (x) {} }
         else if ((b = e.target.closest('.es-t'))) { marcar(UI.sel, +b.getAttribute('data-i')); }
         else if ((b = e.target.closest('[data-es="copiar"]'))) { PC.copiar(parte(UI.sel)); return; }
+        else if ((b = e.target.closest('[data-es="borra"]'))) {
+          if (b.getAttribute('data-ok') !== '1') { b.setAttribute('data-ok', '1'); b.textContent = '¿Seguro?'; b.setAttribute('aria-label', '¿Seguro? Vuelve a tocar para borrar esta nota'); return; }
+          UI.abre = true; UI.av = 'Nota borrada.'; guardar(notas().filter(function (n) { return String(n.id) !== b.getAttribute('data-id'); })); pintarNotas(root, hoy); return;
+        }
+        else if (e.target.closest('[data-es="ncopia"]')) { PC.copiar(notas().map(linea).join('\n') || 'Sin notas'); return; }
+        else if (e.target.closest('[data-es="npega"]')) { UI.av = pegar(root.querySelector('#es-peg').value); pintarNotas(root, hoy); return; }
         else return;
-        pintar(root);
+        pintar(root, true);
       } catch (x) { if (PC._err) PC._err('cristina · estudio', x); }
+    });
+    raiz.addEventListener('submit', function (e) {
+      if (e.target.id !== 'es-form') return;
+      e.preventDefault();
+      try {
+        var n = notas().length; UI.av = apuntar(e.target);
+        if (notas().length > n) { UI.f = notas().slice(-1)[0] && e.target.elements.f.value; pintarNotas(root, PC.hoyIso()); } else root.querySelector('#es-av').textContent = UI.av;
+      } catch (x) { if (PC._err) PC._err('cristina · notas', x); }
     });
     pintar(root);
   }
 
-  PC.vista('estudio', { init: init, show: function () { pintar(document.getElementById('v-estudio')); }, repintar: function () { pintar(document.getElementById('v-estudio')); } });
+  PC.vista('estudio', { init: init, show: function () {
+    var r = document.getElementById('v-estudio'), m = r.querySelector('#es-form'), p = r.querySelector('#es-peg');
+    pintar(r, !!(m && (m.elements.a.value || m.elements.x.value || p.value)));     // sin perder una nota a medio escribir
+  }, repintar: function () { pintar(document.getElementById('v-estudio')); } });
 })();

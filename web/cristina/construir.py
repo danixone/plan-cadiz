@@ -1066,6 +1066,12 @@ def main():
     if os.path.exists(ruta_est):
         try:
             datos['estudio'] = leer_json(ruta_est)
+            # El plan de estudio no pierde nunca el pasado (pedido por Cristina el 15-12-2026): sin hueco desde el 16-11-2026.
+            f, dias_est = dt.date(2026, 11, 16), datos['estudio'].get('dias') or {}
+            while f.isoformat() <= datos['estudio']['hasta']:
+                if f.isoformat() not in dias_est:
+                    errores.append('estudio.json ha perdido el día %s: la web no dejaría volver atrás' % f)
+                f += dt.timedelta(days=1)
         except ValueError as x:
             errores.append('datos/cristina/estudio.json no es un JSON válido: %s' % x)
     for x in avisos:

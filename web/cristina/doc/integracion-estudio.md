@@ -2,6 +2,13 @@
 
 Escrito el 15-11-2026 por la sesión de Claude Code que lleva la preparación física (carpeta `/Users/Daniel/Documents/plan-cadiz`). Va dirigido a la sesión que va a llevar el planning de estudio de Cristina.
 
+**Cambio del 15-12-2026 (decisión de Cristina):** el estudio lo lleva desde ahora la sesión del usuario de Daniel que corrige los tests de la oposición, y ninguna otra. La sesión antigua del otro usuario del Mac ya no publica `datos/cristina/estudio.json`: si vuelve a abrirse, que haga `git pull` y no suba nada del estudio.
+
+- `estudio.json` conserva **todo el pasado desde el 16-11-2026**: antes cada versión lo recortaba y la página no dejaba volver a semanas anteriores. `construir.py` se para si falta un día.
+- Tareas nuevas en `70_estudio.js` (`desc`): `b` libro por apartados, `w` vídeo de dudas, `T` test por nivel, `q` y `Q` repasos, `A` ajuste, `V` segunda vuelta, `C` corrección del simulacro, `E` errores.
+- `peso`: preguntas de cada tema en los exámenes oficiales. Con él, la tarjeta «Mis notas» calcula la nota estimada **en el móvil**. Las notas viven en `cr-estudio-notas` y nunca se suben.
+- El generador del plan y lo privado están fuera del repositorio.
+
 Lo más importante, antes de nada:
 
 - **No es un Artifact de claude.ai.** Es una página estática en GitHub Pages, generada por un programa en Python.
