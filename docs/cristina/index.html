@@ -9,7 +9,7 @@ button{border:0;background:#0b2c58;color:#fff;font-weight:700;cursor:pointer}but
 <body><main><div class="i" aria-hidden="true">🔒</div><h1 id="t">Abriendo…</h1><div id="z" hidden><p>Escribe el código para entrar.</p><form id="f"><label class="s" for="c">Código</label><input id="c" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Código" required><button>Entrar</button></form>
 <small>Se pide cada vez que abres la página. Las mayúsculas y los signos cuentan.</small></div><p class="m" id="m" role="status"></p><button id="r" hidden>Probar otra vez</button></main><noscript>Hace falta JavaScript.</noscript>
 <script>(function(){'use strict';
-var K='puerta',V='bb5fb497f4',$=function(i){return document.getElementById(i)},S=crypto&&crypto.subtle;
+var K='puerta',V='7ddc241473',$=function(i){return document.getElementById(i)},S=crypto&&crypto.subtle;
 function lee(k){try{return sessionStorage.getItem(k)}catch(e){return null}}function pon(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}function borra(){try{sessionStorage.removeItem(K);localStorage.removeItem('cr-estudio-llave-p')}catch(e){}}
 function u8(b){return Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)})}function b64(a){return btoa(String.fromCharCode.apply(null,new Uint8Array(a)))}
 function pide(u,o){return fetch(u,o).then(function(r){if(!r.ok)throw Error('red');return r},function(){throw Error('red')})}

@@ -30,7 +30,7 @@
     if (caja) return; vuelve = document.activeElement;
     (svgTxt ? Promise.resolve(svgTxt) : new Promise(function (si, no) { var e = document.createElement('script'); e.src = 'img/muneca.js'; e.onload = si; e.onerror = no; document.head.append(e); }).then(function () { return fetch('img/muneca.svg'); }).then(function (r) { if (!r.ok) throw 0; return r.text(); })).then(function (x) {
       if (caja) return; svgTxt = x; caja = document.createElement('div'); caja.className = 'sorp'; caja.setAttribute('role', 'dialog'); caja.setAttribute('aria-modal', 'true'); caja.setAttribute('aria-label', 'Sorpresa');
-      caja.innerHTML = '<i></i><i></i><div class="sf"><canvas aria-hidden="true"></canvas><div class="sm"><h2>PROMOCIÓN 44</h2><b>¡A por la plaza, Cristina!</b><p>' + PC.esc(PC.muneca.frase(PC.hoyIso())) + '</p></div>' + x + '<div class="sb"><button type="button" data-s="1">Otra vez</button><button type="button" data-s="0">¡A estudiar!</button></div></div>';
+      caja.innerHTML = '<i></i><i></i><div class="sorp-sf"><canvas aria-hidden="true"></canvas><div class="sorp-sm"><h2>PROMOCIÓN 44</h2><b>¡A por la plaza, Cristina!</b><p>' + PC.esc(PC.muneca.frase(PC.hoyIso())) + '</p></div>' + x + '<div class="sorp-sb"><button type="button" data-s="1">Otra vez</button><button type="button" data-s="0">¡A estudiar!</button></div></div>';
       caja.addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (b) { if (b.dataset.s === '1') corre(); else cierra(); } });
       document.body.append(caja); document.addEventListener('keydown', tecla); circulo(false); caja.querySelector('[data-s="0"]').focus({ preventScroll: true }); corre();
     }).catch(function () { n = 0; });
