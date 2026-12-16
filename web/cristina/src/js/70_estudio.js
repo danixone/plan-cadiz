@@ -196,20 +196,26 @@
   function parte(f) {
     var T = tareas(f), H = hechas(f), si = [], no = [];
     T.forEach(function (t, i) { var d = desc(t)[0] + (extra(t) ? ' (si da tiempo)' : ''); (hecho(f, i, H) ? si : no).push(d); });
-    var c = cuenta(semana(lunesDe(f)));
+    var c = cuenta(semana(lunesDe(f))), p = pendientes(f);
     return 'Estudio, ' + PC.fmt.dia(f) + '\nHecho: ' + (si.join('; ') || 'nada') + '\nSin hacer: ' + (no.join('; ') || 'nada') +
       '\nSemana: ' + c.h + ' de ' + c.m + ' tareas mínimas.' +
+      '\nPendiente de días anteriores: ' + (p.map(function (x) { return PC.fmt.dia(x[0], 'dm') + ', ' + x[1]; }).join('; ') || 'nada') + '.' +
       notas().filter(function (n) { return n.f === f; }).map(function (n) { return '\nNota: ' + linea(n); }).join('');
   }
 
-  /* lo mínimo sin marcar de los 14 días anteriores a hoy, sin los repasos cortos (no se recuperan); cada fila lleva a su día */
-  function pintarPendiente(root, hoy) {
+  function pendientes(hoy) {
     var lista = [], f = PC.sumarDias(hoy, -14);
     if (f < E.desde) f = E.desde;
     for (; f < hoy; f = PC.sumarDias(f, 1)) {
       var T = tareas(f), H = hechas(f);
       minimas(f).forEach(function (i) { if (T[i][0] !== 'q' && !hecho(f, i, H)) lista.push([f, desc(T[i])[0]]); });
     }
+    return lista;
+  }
+
+  /* lo mínimo sin marcar de los 14 días anteriores a hoy, sin los repasos cortos (no se recuperan); cada fila lleva a su día */
+  function pintarPendiente(root, hoy) {
+    var lista = pendientes(hoy);
     var host = root.querySelector('#es-pend');
     host.innerHTML = '<div class="card-h"><div class="ic">' + PC.icon(lista.length ? 'alerta' : 'check') + '</div><div class="t"><h2>' +
       (lista.length ? 'Te quedan ' + lista.length + ' tarea' + (lista.length > 1 ? 's' : '') + ' de días anteriores' : 'Nada pendiente de días anteriores') +
