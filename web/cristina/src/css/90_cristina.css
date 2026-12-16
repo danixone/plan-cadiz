@@ -39,3 +39,7 @@
 .cr-cl-al button[aria-pressed="true"]{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:var(--fw-semi)}
 .cr-cl-pie{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;margin-top:var(--sp-4)}
 
+/* Plan: la etiqueta larga de las tarjetas de ejercicios salta de línea en vez de ensanchar la página */
+#v-plan .pl-grupos>*{min-width:0}
+#v-plan .pl-rb .card-h{flex-wrap:wrap}
+#v-plan .pl-rb .card-h .chip{white-space:normal;max-width:100%;height:auto}

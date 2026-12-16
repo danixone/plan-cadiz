@@ -16,6 +16,75 @@
   var DIAS = Object.keys(E.dias || {}).sort(), PRIMERO = DIAS[0] || E.desde, ULTIMO = E.hasta;
 
   function delos(v) { return (v.length > 1 ? 'de los temas ' : 'del tema ') + v.join(', ').replace(/, (\d+)$/, ' y $1'); }
+  /* color de cada tarea: li libro, vi vídeo, de repaso y Desafío, te test de la página, cl lo que da Claude, ps psicotécnicos */
+  function clase(t) {
+    var c = t[0].replace('+', '');
+    if (c === 'T') return t[4] === 'M' ? 'cl' : t[4] === 'D' ? 'de' : 'te';
+    if (c === 'Q') return t[6] === 'M' ? 'cl' : 'de';
+    return { b: 'li', V: 'li', l: 'li', e: 'li', w: 'vi', c: 'vi', q: 'de', k: 'de', r: 'de', A: 'de', t: 'te', L: 'cl', M: 'cl', s: 'cl', E: 'cl', C: 'cl', p: 'ps' }[c] || 'ps';
+  }
+  function emo(t) {
+    var c = t[0].replace('+', ''), k = clase(t);
+    return c === 'k' || c === 'A' ? '🛟' : c === 's' ? '⏱️' : c === 'h' ? '✔' : c === 'L' || c === 'E' ? '📬' : c === 'C' ? '🔍' : { li: '📖', vi: '🎬', de: '⚡', te: '📝', cl: '📄', ps: '🧩' }[k];
+  }
+  /* reloj de cada tarea: en los tests, el tiempo de examen (medio minuto por pregunta) */
+  function reloj(t) {
+    var c = t[0].replace('+', ''), z = desafio(t);
+    if (c === 'T') return t[4] ? (t[4] === 2 ? 25 : 15) : 25;
+    if (c === 'M' || (c === 'Q' && t[6] === 'M')) return 15;
+    if (c === 's') return Math.round(t[1] / 2);
+    if (c === 'L' || c === 'E') return fichas(t)[0].indexOf('20') === 0 ? 10 : 15;
+    return c === 'h' || c === 'o' ? 0 : z && c === 'k' ? 15 : desc(t)[2] || 0;
+  }
+  function resul(f, i) { var v = PC.store.get('estudio-des-' + f, null); v = v && typeof v === 'object' ? v[i] : null; return Array.isArray(v) ? v : []; }
+  function pieTarea(t, f, i, z) {
+    if (f < E.desde) return '';
+    var m = reloj(t), v = resul(f, i), N = ['Bien', 'Mal', 'Blanco'];
+    return '<div class="es-ex">' + (m ? '<button type="button" class="es-ini" data-es="ini" data-i="' + i + '">▶ Reloj de ' + m + ' min</button>' : '') +
+      (z ? '<div class="es-res" role="group" aria-label="Resultado del Desafío">' + N.map(function (n, k) { return '<label>' + n + '<input type="number" inputmode="numeric" min="0" max="' + z[1] + '" data-res="' + i + '" data-k="' + k + '" value="' + (v[k] == null ? '' : v[k]) + '" placeholder="–"></label>'; }).join('') + '</div>' : '') + '</div>';
+  }
+  /* cuenta atrás: se guarda la hora de final, así sigue aunque se cierre la página */
+  function crono() { var c = PC.store.get('estudio-crono', null); return c && typeof c === 'object' && c.min && tareas(c.f)[c.i] && (c.pausa != null || Date.now() - c.fin < 12 * 3600000) ? c : null; }
+  function mmss(x) { x = Math.max(0, Math.ceil(x / 1000)); return Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); }
+  function pintarCrono() {
+    var h = document.getElementById('es-cron'), c = crono(); if (!h) return;
+    h.hidden = !c; clearTimeout(UI.tic); if (!c) return;
+    var q = c.pausa != null ? c.pausa : c.fin - Date.now(), fin = q <= 0;
+    h.className = 'es-cron' + (fin ? ' fin' : '');
+    var est = (fin ? 'fin' : c.pausa != null ? 'pausa' : 'va') + c.f + c.i;
+    if (h.getAttribute('data-est') !== est) {
+      h.setAttribute('data-est', est);
+      h.innerHTML = '<div><b class="num"></b><small>' + esc(c.tit) + '</small></div>' + (fin ? '<button type="button" data-es="checho">✔ Marcar hecha</button>' : '<button type="button" data-es="cpausa">' + (c.pausa != null ? '▶ Seguir' : 'Pausa') + '</button>') + '<button type="button" data-es="cquita" aria-label="Quitar el reloj">✕</button>';
+      if (fin && !c.aviso) { c.aviso = 1; PC.store.set('estudio-crono', c); PC.vibrar([200, 100, 200]); PC.toast('¡Tiempo!'); }
+    }
+    h.querySelector('b').textContent = fin ? '¡Tiempo!' : mmss(q);
+    if (!fin && c.pausa == null) UI.tic = setTimeout(pintarCrono, 500);
+  }
+  /* lleva a una tarea (o al día) y la hace destacar un momento */
+  function ira(root, i) {
+    var x = i != null && root.querySelector('.es-t[data-i="' + i + '"]'); x = x ? x.parentNode : root.querySelector('#es-dia'); if (!x) return;
+    x.scrollIntoView({ block: i != null ? 'center' : 'start', behavior: PC.reduceMotion() ? 'auto' : 'smooth' });
+    x.classList.add('es-foco'); setTimeout(function () { x.classList.remove('es-foco'); }, 1600);
+  }
+  function empieza(f, i) {
+    var ya = crono();
+    if (ya && ya.f === f && ya.i === i && (ya.pausa != null || ya.fin > Date.now())) {
+      if (ya.pausa != null) { ya.fin = Date.now() + ya.pausa; ya.pausa = null; PC.store.set('estudio-crono', ya); pintarCrono(); }
+      PC.toast('El reloj de esta tarea sigue en marcha'); return;
+    }
+    var t = tareas(f)[i], m = t && reloj(t); if (!m) return;
+    PC.store.set('estudio-crono', { f: f, i: i, min: m, tit: corto(desc(t)[0]), fin: Date.now() + m * 60000, pausa: null }); pintarCrono(); PC.toast('Reloj en marcha: ' + m + ' min');
+  }
+  function corto(x) { return x.replace(/( parte \d+) de \d+: apartados? .*$/, '$1').replace(/, (50|30|20) preguntas$/, ''); }
+  function fichas(t) {
+    var c = t[0].replace('+', '');
+    if (c === 'b') return [(/[ay]/.test(t[5]) ? 'apartados ' : 'apartado ') + t[5], 'página ' + t[6]];
+    if (c === 'T' && !t[4]) return ['50 preguntas', '1.er intento'];
+    if (c === 'T' && t[4] === 2) return ['50 preguntas', '2.º intento'];
+    if (c === 'L' || c === 'E') return [(t[1] === 'e' && t[2] <= 15 ? 20 : 30) + ' preguntas'];
+    if (c === 'M' || (c === 'T' && t[4] === 'M') || (c === 'Q' && t[6] === 'M')) return ['30 preguntas', '15 min de reloj'];
+    return [];
+  }
   function tema(n) { return (E.temas || {})[n] || ''; }
   /* el Desafío que lleva cada tarea: [de qué temas, preguntas, nivel] */
   function desafio(t) {
@@ -31,7 +100,7 @@
   /* tarea → [título, detalle, minutos, icono] */
   function desc(t) {
     var c = t[0].replace('+', '');
-    if (c === 'b') return ['Tema ' + t[1] + ', parte ' + t[2] + ' de ' + t[3] + (/[ay]/.test(t[5]) ? ': apartados ' : ': apartado ') + t[5], 'Libro de temas, desde la página ' + t[6] + '. Lee un apartado, cierra el libro y cuenta en voz alta lo que recuerdas; después compruébalo. Pon ? en lo que no entiendas.', t[4], 'editar'];
+    if (c === 'b') return ['Tema ' + t[1] + ', parte ' + t[2] + ' de ' + t[3] + (/[ay]/.test(t[5]) ? ': apartados ' : ': apartado ') + t[5], 'Desde la página ' + t[6] + '. Lee un apartado, cierra el libro y cuéntalo en voz alta. Pon ? en lo que no entiendas.', t[4], 'editar'];
     if (c === 'w') return t[3] ? ['Tema ' + t[1] + ': lo que te falta de la clase', 'Primero los trozos que tienes con ?; después, lo que no habías visto. A 1,25x.', t[2], 'video'] :
       ['Tema ' + t[1] + ': vídeo de dudas', 'Solo los trozos de la clase que tienes con ?, a 1,25x. Al acabar, explícalos sin mirar.', t[2], 'video'];
     /* dos plataformas distintas: la página de ACRAPOL (3 tests de 50 por tema, 2 intentos) y Desafíos (10, 20 o 30 preguntas, sin límite) */
@@ -97,16 +166,24 @@
 
   /* ------------------------------------------------------------------ partes */
   function pintarSemana(root, hoy) {
-    var l = lunesDe(UI.sel), S = semanaDe(UI.sel), dias = semana(l), c = cuenta(dias);
-    root.querySelector('#es-sem-t').textContent = 'Del ' + PC.fmt.dia(l, 'dm') + ' al ' + PC.fmt.dia(dias[6], 'dm') + (S ? ' · ' + FASE[S[1]] : '');
+    var l = lunesDe(UI.sel), dias = semana(l), c = cuenta(dias);
+    root.querySelector('#es-sem-t').textContent = 'Del ' + PC.fmt.dia(l, 'dm') + ' al ' + PC.fmt.dia(dias[6], 'dm');
     root.querySelector('#es-sem-c').textContent = c.m ? c.h + ' de ' + c.m + ' tareas hechas' : 'sin tareas';
+    if (UI.k) {
+      var mk = 0; dias.forEach(function (f) { tareas(f).forEach(function (t) { if (!extra(t) && clase(t) === UI.k) mk += desc(t)[2] || 0; }); });
+      root.querySelector('#es-sem-c').textContent = 'De este color: ' + (mk ? minTxt(mk) : 'nada') + ' esta semana';
+    }
+    root.querySelector('#es-week').setAttribute('data-k', UI.k || '');
+    [].forEach.call(root.querySelectorAll('[data-es="ley"]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-k') === UI.k)); });
+    var tot = dias.map(function (f) { return tareas(f).reduce(function (a, t) { return a + (extra(t) ? 0 : desc(t)[2] || 0); }, 0); }), max = Math.max.apply(null, tot.concat(60));
     root.querySelector('#es-week').innerHTML = dias.map(function (f, i) {
       var m = minimas(f), H = hechas(f), cls = [], ok = m.length && m.every(function (x) { return hecho(f, x, H); });
-      if (f === hoy) cls.push('today'); else if (!m.length) cls.push('rest'); else if (ok) cls.push('done'); else if (f < hoy) cls.push('miss');
-      var lab = PC.fmt.dia(f, 'larga') + (bloqueado(f) ? ', sin estudio' : (m.length ? ', ' + m.length + ' tareas' : ', descanso')) + (ok ? ', hecho' : '');
-      return '<button type="button" class="' + cls.join(' ') + '" data-f="' + f + '" aria-pressed="' + (f === UI.sel) + '"' + (f === hoy ? ' aria-current="date"' : '') +
-        ' aria-label="' + esc(lab) + '"><span aria-hidden="true">' + LETRA[i] + '</span><b aria-hidden="true">' + (+f.slice(8)) + '</b>' +
-        PC.icon(ok ? 'check' : (m.length ? 'examen' : 'descanso')) + '</button>';
+      if (f === hoy) cls.push('hoy'); if (ok) cls.push('ok'); else if (m.length && f < hoy && f >= E.desde) cls.push('pte');
+      var lab = PC.fmt.dia(f, 'larga') + (bloqueado(f) ? ', sin estudio' : (m.length ? ', ' + m.length + ' tareas, ' + minTxt(tot[i]) : ', descanso')) + (ok ? ', hecho' : '');
+      return '<button type="button" class="' + cls.join(' ') + '" data-f="' + f + '" aria-pressed="' + (f === UI.sel) + '"' + (f === hoy ? ' aria-current="date"' : '') + ' aria-label="' + esc(lab) + '">' +
+        '<span class="es-min" aria-hidden="true">' + (ok ? '✔' : tot[i] ? (tot[i] < 60 ? tot[i] + '′' : PC.fmt.num(tot[i] / 60, 1).replace(/,0$/, '') + ' h') : '–') + '</span>' +
+        '<span class="es-pila" aria-hidden="true">' + m.map(function (x) { var t = tareas(f)[x], n = desc(t)[2] || 0; return n ? '<i class="es-k-' + clase(t) + (hecho(f, x, H) ? ' on' : '') + '" style="height:' + Math.max(5, Math.round(84 * n / max)) + 'px"></i>' : ''; }).join('') + '</span>' +
+        '<span class="es-pie-d" aria-hidden="true">' + LETRA[i] + ' <b>' + (+f.slice(8)) + '</b></span></button>';
     }).join('');
     root.querySelector('[data-es="ant"]').disabled = l <= lunesDe(PRIMERO);
     root.querySelector('[data-es="sig"]').disabled = l >= lunesDe(E.hasta);
@@ -116,27 +193,33 @@
     var f = UI.sel, T = tareas(f), H = hechas(f), host = root.querySelector('#es-dia');
     var mins = T.reduce(function (a, t) { return a + (extra(t) ? 0 : desc(t)[2]); }, 0);
     var cuando = f === hoy ? 'Hoy' : PC.fmt.dia(f, 'larga').replace(/^./, function (x) { return x.toUpperCase(); });
-    var tit, sub;
+    var tit, sub, pri = null;
     if (bloqueado(f)) { tit = cuando + ': sin estudio'; sub = 'Día libre en el plan.'; }
     else if (!T.length) { tit = cuando + (f < E.desde ? ': nada apuntado' : ': descanso'); sub = f < E.desde ? 'De ese día no hay datos.' : 'No hay nada de estudio.'; }
     else {
-      var pri = T.filter(function (t) { return 'bwTMVsE'.indexOf(t[0]) >= 0; })[0] || T.filter(function (t) { return !extra(t) && !fijo(t); })[0] || T.filter(function (t) { return !extra(t); })[0] || T[0];
+      pri = T.filter(function (t) { return 'bwTMVsE'.indexOf(t[0]) >= 0; })[0] || T.filter(function (t) { return !extra(t) && !fijo(t); })[0] || T.filter(function (t) { return !extra(t); })[0] || T[0];
       tit = cuando + ': ' + desc(pri)[0].replace(/^./, function (x) { return x.toLowerCase(); });
       sub = (mins ? minTxt(mins) + (f < E.desde ? '' : ' de mínimo') : (T.every(fijo) ? 'Hecho, según tu parte' : 'Solo si da tiempo')) + (T.length > 1 ? ' · ' + T.length + ' tareas' : '');
     }
-    var h = ['<div class="es-dcab"><button type="button" class="icon-btn es-ant" data-es="dant" aria-label="Día anterior"' + (f <= PRIMERO ? ' disabled' : '') + '>' + PC.icon('flecha') + '</button>' +
-      '<div class="card-h"><div class="t"><h2>' + esc(tit) + '</h2><small>' + esc(sub) + '</small></div></div>' +
-      '<button type="button" class="icon-btn" data-es="dsig" aria-label="Día siguiente"' + (f >= ULTIMO ? ' disabled' : '') + '>' + PC.icon('flecha') + '</button></div>'];
+    var mn = minimas(f), he = mn.filter(function (i) { return hecho(f, i, H); }).length, nt = pri && typeof pri[1] === 'number' && 'bwTMVl'.indexOf(pri[0]) >= 0 ? tema(pri[1]) : '';
+    var h = ['<div class="es-hero"><div class="es-dcab"><button type="button" class="icon-btn es-ant" data-es="dant" aria-label="Día anterior"' + (f <= PRIMERO ? ' disabled' : '') + '>' + PC.icon('flecha') + '</button>' +
+      '<p>' + esc(f === hoy ? 'Hoy, ' + PC.fmt.dia(f, 'larga') : cuando) + '</p>' +
+      '<button type="button" class="icon-btn" data-es="dsig" aria-label="Día siguiente"' + (f >= ULTIMO ? ' disabled' : '') + '>' + PC.icon('flecha') + '</button></div>' +
+      '<h2>' + esc(pri ? corto(desc(pri)[0]) : tit.replace(/^[^:]*: /, '').replace(/^./, function (x) { return x.toUpperCase(); })) + '</h2>' + (nt ? '<small>' + esc(nt) + '</small>' : '') +
+      '<p class="es-fic">' + (mins ? minTxt(mins) : esc(sub)) + (mn.length ? ' · ' + (he === mn.length ? '🎉 ¡día completo!' : he + ' de ' + mn.length + ' hechas') : '') + '</p>' +
+      (mn.length ? '<div class="es-bar" role="img" aria-label="' + he + ' de ' + mn.length + ' tareas hechas"><i style="width:' + Math.round(100 * he / mn.length) + '%"></i></div>' : '') +
+      (he < mn.length && f === hoy ? '<button type="button" class="es-emp" data-es="emp">▶ ' + (he ? 'Seguir con lo siguiente' : 'Empezar') + '</button>' : '') + '</div>'];
     if (T.length) {
       var orden = T.map(function (t, i) { return i; }).sort(function (a, b) { return (extra(T[a]) - extra(T[b])) || (a - b); });
       h.push('<ul class="es-l">' + orden.map(function (i) {
         var t = T[i], d = desc(t), on = hecho(f, i, H), z = desafio(t);
-        return '<li><button type="button" class="es-t' + (on ? ' on' : '') + '" data-i="' + i + '" aria-pressed="' + on + '">' +
-          '<span class="es-c" aria-hidden="true">' + (on ? PC.icon('check', 'sm') : '') + '</span>' +
-          '<span class="es-tx"><b>' + esc(d[0]) + '</b><small>' + esc(d[1]) + '</small>' + (z ? '<span class="es-des"><b>Desafío</b> ' + esc(z[0]) + ' · <b>' + z[1] + ' preguntas</b> · nivel <b>' + esc(z[2]) + '</b></span>' : '') + '</span>' +
-          '<span class="es-m">' + (d[2] ? '<span class="num">' + d[2] + ' min</span>' : (fijo(t) ? '<span class="chip ok">hecho</span>' : '')) + (extra(t) ? '<span class="chip sup">si da tiempo</span>' : '') + '</span></button></li>';
+        return '<li class="es-li es-k-' + clase(t) + (on ? ' on' : '') + '"><button type="button" class="es-t' + (on ? ' on' : '') + '" data-i="' + i + '" data-tit="' + esc(d[0]) + '" data-det="' + esc(d[1]) + '" data-min="' + d[2] + '" aria-pressed="' + on + '">' +
+          '<span class="es-ic" aria-hidden="true">' + emo(t) + '</span>' +
+          '<span class="es-tx"><b>' + esc(corto(d[0])) + '</b><span class="es-fi">' + (d[2] ? '<i>' + d[2] + ' min</i>' : fijo(t) ? '<i>hecho</i>' : '') + (extra(t) ? '<i>si da tiempo</i>' : '') + fichas(t).map(function (x) { return '<i class="f">' + esc(x) + '</i>'; }).join('') + '</span>' +
+          (d[1] ? '<small>' + esc(d[1].replace(/^Desde la página \d+\. /, '')) + '</small>' : '') + (z ? '<span class="es-des">⚡ <b>Desafío</b> ' + esc(z[0]) + ' · <b>' + z[1] + ' preguntas</b> · nivel <b>' + esc(z[2]) + '</b></span>' : '') + '</span>' +
+          '<span class="es-c" aria-hidden="true">' + (on ? PC.icon('check', 'sm') : '') + '</span></button>' + pieTarea(t, f, i, z) + '</li>';
       }).join('') + '</ul>');
-      h.push('<div class="es-pie"><small class="muted">Toca una tarea para marcarla. Lo que marcas se queda en este móvil.</small></div>');
+      h.push('<div class="es-pie"><small class="muted">Toca una tarea para marcarla, y otra vez para desmarcarla. Todo se queda en este móvil.</small></div>');
     }
     host.innerHTML = h.join('');
   }
@@ -232,7 +315,7 @@
   function msjSemana(f) {
     var l = lunesDe(f), dias = semana(l).filter(function (d) { return d >= E.desde && d <= f; }), c = cuenta(dias), des = [], e = encargo(PC.sumarDias(l, 7)), p = pendientes(PC.sumarDias(f, 1));
     dias.forEach(function (d) { var H = hechas(d); tareas(d).forEach(function (t, i) { var z = desafio(t);
-      if (z && t[0] !== 'T' && (!extra(t) || hecho(d, i, H))) des.push('· ' + PC.fmt.dia(d) + ', ' + z[0] + ', ' + z[1] + ' preguntas, nivel ' + z[2] + ': ' + (hecho(d, i, H) ? '__ bien, __ mal, __ en blanco' : 'sin hacer')); }); });
+      if (z && t[0] !== 'T' && (!extra(t) || hecho(d, i, H) || resul(d, i).length)) des.push('· ' + PC.fmt.dia(d) + ', ' + z[0] + ', ' + z[1] + ' preguntas, nivel ' + z[2] + ': ' + (resul(d, i).some(function (x) { return x != null; }) || hecho(d, i, H) ? ['bien', 'mal', 'en blanco'].map(function (n, k) { var x = resul(d, i)[k]; return (x == null ? '__' : x) + ' ' + n; }).join(', ') : 'sin hacer')); }); });
     var n = notas().filter(function (x) { return x.f >= l && x.f <= f; }).map(linea);
     return YO + 'Resumen de la semana del ' + PC.fmt.dia(l) + ' al ' + PC.fmt.dia(f) + '.\nTareas hechas: ' + c.h + ' de ' + c.m + '.\nMe falta: ' + (p.map(function (x) { return PC.fmt.dia(x[0]) + ', ' + x[1].replace(/ de \d+: apartados? .*$/, ''); }).join('; ') || 'nada') + '.' +
       (n.length ? '\nNotas: ' + n.join(' / ') : '') +
@@ -268,7 +351,7 @@
       ['Cambia mi tiempo para estudiar', 'Desde el __ puedo estudiar: entre semana, __ al día; sábado, __; domingo, __. Rehaz el plan.'],
       ['La academia ha mandado algo', 'La academia ha mandado esto: __. Dime si cambia algo del plan.']]]];
   function globo(t, x, h, k) {
-    return '<li><b>' + esc(t) + '</b><div class="es-glo">' + esc(x) + '</div>' + (h ? '<small>' + esc(h) + '</small>' : '') +
+    return '<li><b>' + esc(t) + '</b><div class="es-glo" data-es="msj" data-k="' + k + '">' + esc(x).replace(/__/g, '<s>__</s>') + '</div>' + (h ? '<small>' + esc(h) + '</small>' : '') +
       '<button type="button" class="btn sec" data-es="msj" data-k="' + k + '">' + PC.icon('copiar', 'sm') + 'Copiar</button></li>';
   }
   function pintarMensajes(root) {
@@ -277,9 +360,10 @@
     UI.msj = v.map(function (m) { return m[1]; });
     var otros = OTROS.map(function (g) { return '<h3>' + esc(g[0]) + '</h3><ul class="es-ms">' + g[1].map(function (m) { UI.msj.push(YO + m[1]); return globo(m[0], YO + m[1], '', UI.msj.length - 1); }).join('') + '</ul>'; }).join('');
     host.hidden = f < '2026-12-16';
-    host.innerHTML = '<div class="card-h"><div class="ic">' + PC.icon(v.length ? 'copiar' : 'check') + '</div><div class="t"><h2>' + (v.length ? 'Después, escribe a Claude' : 'Este día no hay que escribir a Claude') + '</h2><small>' +
-      (v.length ? 'Copia el mensaje, pégalo en el chat y rellena los huecos (__).' : 'Marca lo que hayas hecho y ya está.') + '</small></div></div>' +
-      (des && !dom ? '<p class="es-av">Del Desafío, guarda las capturas de los fallos y las blancas, y apunta el resultado: todo eso se manda el domingo.</p>' : '') +
+    host.innerHTML = '<div class="card-h"><div class="es-ic">' + (v.length ? '💬' : '😊') + '</div><div class="t"><h2>' + (v.length ? 'Después, escribe a Claude' : 'Este día no hay que escribir a Claude') + '</h2><small>' +
+      (v.length ? 'El mensaje ya está escrito.' : 'Marca lo que hayas hecho y ya está.') + '</small></div></div>' +
+      (v.length ? '<ol class="es-pasos"><li>Copia</li><li>Pega en el chat</li><li>Rellena los huecos</li></ol>' : '') +
+      (des && !dom ? '<p class="es-ojo">📸 Del Desafío, apunta arriba el resultado y guarda las capturas de los fallos y las blancas. El domingo sale ya escrito en el mensaje.</p>' : '') +
       (v.length ? '<ul class="es-ms">' + v.map(function (m, i) { return globo(m[0], m[1], m[2], i); }).join('') + '</ul>' : '') +
       '<details class="acc"' + (UI.otros ? ' open' : '') + ' id="es-otros"><summary>' + PC.icon('lista', 'sm') + 'Otros mensajes: dudas, más preguntas, tiempo' + PC.icon('chev', 'sm chev') + '</summary><div class="in">' + otros + '</div></details>';
   }
@@ -289,7 +373,7 @@
     if (f < E.desde) f = E.desde;
     for (; f < hoy; f = PC.sumarDias(f, 1)) {
       var T = tareas(f), H = hechas(f);
-      minimas(f).forEach(function (i) { if (T[i][0] !== 'q' && !hecho(f, i, H)) lista.push([f, desc(T[i])[0]]); });
+      minimas(f).forEach(function (i) { if (T[i][0] !== 'q' && !hecho(f, i, H)) lista.push([f, desc(T[i])[0], i]); });
     }
     return lista;
   }
@@ -298,11 +382,12 @@
   function pintarPendiente(root, hoy) {
     var lista = pendientes(hoy);
     var host = root.querySelector('#es-pend');
-    host.innerHTML = '<div class="card-h"><div class="ic">' + PC.icon(lista.length ? 'alerta' : 'check') + '</div><div class="t"><h2>' +
+    host.classList.toggle('hay', !!lista.length);
+    host.innerHTML = '<div class="card-h"><div class="es-ic">' + (lista.length ? '😓' : '👏') + '</div><div class="t"><h2>' +
       (lista.length ? 'Te quedan ' + lista.length + ' tarea' + (lista.length > 1 ? 's' : '') + ' de días anteriores' : 'Nada pendiente de días anteriores') +
       '</h2><small>' + (lista.length ? (lista.length > 6 ? 'Estas son las 6 primeras. Avisa a Claude para recolocar el plan.' : 'Toca una para ir a su día y marcarla si ya la hiciste.') : 'Se cuenta desde el ' + PC.fmt.dia(E.desde, 'dm') + ', cuando empezó este plan.') + '</small></div></div>' +
       (lista.length ? '<ul class="es-pl">' + lista.slice(0, 6).map(function (x) {
-        return '<li><button type="button" data-ir="' + x[0] + '"><span class="num">' + esc(PC.fmt.dia(x[0])) + '</span>' + esc(x[1]) + '</button></li>'; }).join('') + '</ul><div class="es-pie"><button type="button" class="btn sec" data-es="retraso">' + PC.icon('copiar', 'sm') + 'Copiar el mensaje de retraso</button><small class="muted">Si llevas dos días o más sin estudiar: pégalo en el chat y di cuánto tiempo tienes.</small></div>' : '');
+        return '<li><button type="button" data-ir="' + x[0] + '" data-n="' + x[2] + '"><span class="num">' + esc(PC.fmt.dia(x[0])) + '</span>' + esc(corto(x[1])) + '</button></li>'; }).join('') + '</ul><div class="es-pie"><button type="button" class="btn sec" data-es="retraso">' + PC.icon('copiar', 'sm') + 'Copiar el mensaje de retraso</button><small class="muted">Si llevas dos días o más sin estudiar: pégalo en el chat y di cuánto tiempo tienes.</small></div>' : '');
   }
 
   /* ---------------------------------------------------------------- mis notas (solo en este móvil) */
@@ -399,7 +484,7 @@
     var hoy = PC.hoyIso();
     if (!UI.sel || UI.sel < PRIMERO || UI.sel > ULTIMO) UI.sel = hoy < PRIMERO ? PRIMERO : (hoy > ULTIMO ? ULTIMO : hoy);
     root.querySelector('#vt-estudio').textContent = PC.fmt.dia(hoy, 'larga') + (faseDe(hoy) ? ' · ' + faseDe(hoy) : '');
-    pintarSemana(root, hoy); pintarDia(root, hoy); pintarMensajes(root); pintarPendiente(root, hoy); if (!sinNotas) pintarNotas(root, hoy); pintarCamino(root, hoy);
+    pintarSemana(root, hoy); pintarDia(root, hoy); pintarCrono(); pintarMensajes(root); pintarPendiente(root, hoy); if (!sinNotas) pintarNotas(root, hoy); pintarCamino(root, hoy);
   }
 
   function init(root) {
@@ -408,23 +493,57 @@
       '<section class="card es-semana" aria-label="Semana de estudio"><div class="es-cab"><button type="button" class="icon-btn es-ant" data-es="ant" aria-label="Semana anterior">' + PC.icon('flecha') + '</button>' +
       '<div class="es-cab-t"><b id="es-sem-t"></b><small class="muted" id="es-sem-c"></small></div>' +
       '<button type="button" class="icon-btn" data-es="sig" aria-label="Semana siguiente">' + PC.icon('flecha') + '</button></div>' +
-      '<div class="week" id="es-week" role="group" aria-label="Días de la semana"></div></section>' +
+      '<div class="week" id="es-week" role="group" aria-label="Días de la semana"></div>' +
+      '<div class="es-ley" role="group" aria-label="Ver solo un tipo de tarea">' + [['li', 'Libro'], ['vi', 'Vídeo'], ['de', 'Repaso'], ['te', 'Test'], ['cl', 'De Claude'], ['ps', 'Psicotécnicos']].map(function (x) { return '<button type="button" data-es="ley" data-k="' + x[0] + '" aria-pressed="false"><i class="es-k-' + x[0] + '"></i>' + x[1] + '</button>'; }).join('') + '</div></section>' +
       '<section class="card es-dia" id="es-dia" aria-live="polite"></section>' +
       '<section class="card es-msj" id="es-msj" aria-label="Escribe a Claude"></section>' +
       '<section class="card es-pend" id="es-pend"></section>' +
       '<section class="card es-notas" id="es-notas"></section>' +
-      '<section class="card es-camino" id="es-camino"></section>';
+      '<section class="card es-camino" id="es-camino"></section>' +
+      '<div class="es-cron" id="es-cron" role="timer" hidden></div>';
+    raiz.addEventListener('change', function (e) {
+      var b = e.target.closest('[data-res]'); if (!b) return;
+      var i = b.getAttribute('data-res'), v = PC.store.get('estudio-des-' + UI.sel, null), w = resul(UI.sel, i).slice(), z = desafio(tareas(UI.sel)[i]);
+      if (!v || typeof v !== 'object') v = {};
+      [].forEach.call(root.querySelectorAll('[data-res="' + i + '"]'), function (x, k) { w[k] = x.value === '' ? null : Math.max(0, Math.round(+x.value) || 0); });
+      if (w[0] != null && w[1] != null && w[2] == null && w[0] + w[1] <= z[1]) w[2] = z[1] - w[0] - w[1];
+      v[i] = w; PC.store.set('estudio-des-' + UI.sel, v);
+      [].forEach.call(root.querySelectorAll('[data-res="' + i + '"]'), function (x, k) { x.value = w[k] == null ? '' : w[k]; });
+      var su = w.reduce(function (a, x) { return a + (x || 0); }, 0);
+      PC.toast(su > z[1] ? 'Suman ' + su + ' y el Desafío es de ' + z[1] : 'Apuntado: saldrá en el mensaje del domingo'); pintarMensajes(root);
+    });
     raiz.addEventListener('click', function (e) {
       try {
         var b, hoy = PC.hoyIso();
-        if ((b = e.target.closest('#es-week button'))) { UI.sel = b.getAttribute('data-f'); }
+        if ((b = e.target.closest('#es-week button'))) {
+          if (UI.sel === b.getAttribute('data-f')) { ira(root, null); return; }
+          UI.sel = b.getAttribute('data-f');
+        }
         else if ((b = e.target.closest('[data-es="ant"]'))) { UI.sel = PC.sumarDias(lunesDe(UI.sel), -7); }
         else if ((b = e.target.closest('[data-es="sig"]'))) { UI.sel = PC.sumarDias(lunesDe(UI.sel), 7); }
         else if ((b = e.target.closest('[data-es="dant"]'))) { UI.sel = PC.sumarDias(UI.sel, -1); }
         else if ((b = e.target.closest('[data-es="dsig"]'))) { UI.sel = PC.sumarDias(UI.sel, 1); }
-        else if ((b = e.target.closest('[data-ir]'))) { UI.sel = b.getAttribute('data-ir'); try { root.querySelector('#es-dia').scrollIntoView({ block: 'start', behavior: PC.reduceMotion() ? 'auto' : 'smooth' }); } catch (x) {} }
-        else if ((b = e.target.closest('.es-t'))) { marcar(UI.sel, +b.getAttribute('data-i')); }
-        else if ((b = e.target.closest('[data-es="msj"]'))) { PC.copiar(UI.msj[+b.getAttribute('data-k')] || ''); return; }
+        else if ((b = e.target.closest('[data-ir]'))) { UI.sel = b.getAttribute('data-ir'); pintar(root, true); ira(root, b.getAttribute('data-n')); return; }
+        else if ((b = e.target.closest('.es-t'))) {
+          marcar(UI.sel, +b.getAttribute('data-i'));
+          var cm = crono(); if (cm && cm.f === UI.sel && cm.i === +b.getAttribute('data-i') && hecho(cm.f, cm.i)) PC.store.set('estudio-crono', null);
+          if (minimas(UI.sel).length && minimas(UI.sel).every(function (i) { return hecho(UI.sel, i); })) PC.toast('🎉 ¡Día completo!'); }
+        else if ((b = e.target.closest('[data-es="msj"]'))) {
+          PC.copiar(UI.msj[+b.getAttribute('data-k')] || '');
+          var bt = b.parentNode.querySelector('.btn'); if (bt) { bt.textContent = 'Copiado ✔ Ahora, pégalo en el chat'; setTimeout(function () { bt.innerHTML = PC.icon('copiar', 'sm') + 'Copiar'; }, 4000); }
+          return;
+        }
+        else if ((b = e.target.closest('[data-es="ley"]'))) { UI.k = UI.k === b.getAttribute('data-k') ? '' : b.getAttribute('data-k'); pintarSemana(root, hoy); return; }
+        else if ((b = e.target.closest('[data-es="ini"]'))) { empieza(UI.sel, +b.getAttribute('data-i')); return; }
+        else if (e.target.closest('[data-es="emp"]')) {
+          var sg = minimas(UI.sel).filter(function (i) { return !hecho(UI.sel, i); })[0], fi = sg != null; if (fi) empieza(UI.sel, sg);
+          if (fi) ira(root, sg); return;
+        }
+        else if (e.target.closest('[data-es="cquita"]')) { PC.store.set('estudio-crono', null); pintarCrono(); return; }
+        else if (e.target.closest('[data-es="cpausa"]')) {
+          var cr = crono(); if (cr) { if (cr.pausa != null) { cr.fin = Date.now() + cr.pausa; cr.pausa = null; } else cr.pausa = Math.max(1, cr.fin - Date.now()); PC.store.set('estudio-crono', cr); } pintarCrono(); return;
+        }
+        else if (e.target.closest('[data-es="checho"]')) { var ch = crono(); if (ch) { if (!hecho(ch.f, ch.i)) marcar(ch.f, ch.i); UI.sel = ch.f; } PC.store.set('estudio-crono', null); }
         else if (e.target.closest('#es-otros > summary')) { UI.otros = !root.querySelector('#es-otros').open; return; }
         else if (e.target.closest('[data-es="retraso"]')) { PC.copiar(retraso(hoy)); return; }
         else if ((b = e.target.closest('[data-es="borra"]'))) {
