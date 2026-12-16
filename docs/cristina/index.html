@@ -7,20 +7,20 @@ input,button{width:100%;min-height:52px;border-radius:14px;font:inherit}input{ma
 button{border:0;background:#0b2c58;color:#fff;font-weight:700;cursor:pointer}button:disabled{opacity:.65}.m{min-height:1.5em;margin:12px 0 0;color:#b3261e;font-weight:600}small{display:block;margin-top:8px;color:#4a5b73}.s{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none}
 @media(prefers-color-scheme:dark){body{background:#0b1117;color:#e8eef6}main{background:#141c25;box-shadow:none}input{background:#0b1117;border-color:#4a5b73}button{background:#2f6fbf}.m{color:#ff9d94}small{color:#a9b8cb}}</style></head>
 <body><main><div class="i" aria-hidden="true">🔒</div><h1 id="t">Abriendo…</h1><div id="z" hidden><p>Escribe el código para entrar.</p><form id="f"><label class="s" for="c">Código</label><input id="c" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Código" required><button>Entrar</button></form>
-<small>En este aparato solo se pide una vez. Las mayúsculas y los signos cuentan.</small></div><p class="m" id="m" role="status"></p><button id="r" hidden>Probar otra vez</button></main><noscript>Hace falta JavaScript.</noscript>
+<small>Se pide cada vez que abres la página. Las mayúsculas y los signos cuentan.</small></div><p class="m" id="m" role="status"></p><button id="r" hidden>Probar otra vez</button></main><noscript>Hace falta JavaScript.</noscript>
 <script>(function(){'use strict';
-var K='cr-estudio-llave',V='f00443e3b6',$=function(i){return document.getElementById(i)},S=crypto&&crypto.subtle;
-function lee(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}function pon(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var K='puerta',V='f00443e3b6',$=function(i){return document.getElementById(i)},S=crypto&&crypto.subtle;
+function lee(k){try{return sessionStorage.getItem(k)}catch(e){return null}}function pon(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}function borra(){try{sessionStorage.removeItem(K);localStorage.removeItem('cr-estudio-llave-p')}catch(e){}}
 function u8(b){return Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)})}function b64(a){return btoa(String.fromCharCode.apply(null,new Uint8Array(a)))}
 function pide(u,o){return fetch(u,o).then(function(r){if(!r.ok)throw Error('red');return r},function(){throw Error('red')})}
 function abre(ll){return Promise.all([S.importKey('raw',u8(ll),'AES-GCM',false,['decrypt']),pide('pagina.bin?v='+V).then(function(r){return r.arrayBuffer()})]).then(function(a){return S.decrypt({name:'AES-GCM',iv:a[1].slice(0,12)},a[0],a[1].slice(12)).catch(function(){throw Error('clave')})})
 .then(function(x){return new Response(new Blob([x]).stream().pipeThrough(new DecompressionStream('gzip'))).text()})}
-function pinta(h){document.open();document.write(h);document.close()}
+function pinta(h){pon(K+'-t',Date.now());document.open();document.write(h+'<script>(function(){function v(){if(!document.hidden)try{sessionStorage.setItem("puerta-t",Date.now())}catch(e){}}setInterval(v,5000);document.addEventListener("visibilitychange",v)})()<\/script>');document.close()}
 function puerta(m){$('t').textContent='Página privada';$('z').hidden=false;$('r').hidden=true;$('m').textContent=m||'';$('c').focus()}
 function falla(){$('t').textContent='Sin conexión';$('z').hidden=true;$('r').hidden=false;$('m').textContent='No se ha podido cargar la página.'}
 function entra(c){return S.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveBits']).then(function(k){return S.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:u8('MzME5Q/NnAyP9xigQI8tAg=='),iterations:3000000},k,256)})
-.then(function(b){var p=b64(b);return abre(p).then(function(h){pon(K+'-p',p);return h})})}
-function va(){var ll=lee(K+'-p');$('t').textContent='Abriendo…';$('r').hidden=true;$('m').textContent='';if(typeof ll!=='string')return puerta();abre(ll).then(pinta,function(e){if(e.message==='red')falla();else{try{localStorage.removeItem(K+'-p')}catch(x){}puerta('El código ha cambiado. Escríbelo otra vez.')}})}
+.then(function(b){var p=b64(b);return abre(p).then(function(h){pon(K,p);return h})})}
+function va(){var ll=lee(K),d=Date.now()-lee(K+'-t');if(!(d>=0&&d<3e5)){borra();ll=null}$('t').textContent='Abriendo…';$('r').hidden=true;$('m').textContent='';if(!ll)return puerta();abre(ll).then(pinta,function(e){if(e.message==='red')falla();else{borra();puerta('El código ha cambiado. Escríbelo otra vez.')}})}
 if(!S||!window.DecompressionStream){$('t').textContent='Navegador antiguo';$('m').textContent='Actualiza el móvil o prueba con otro navegador.';return}
 $('r').onclick=va;$('f').onsubmit=function(e){e.preventDefault();var c=$('c').value.trim().replace(/[‐-―−]/g,'-'),b=e.target.querySelector('button');if(!c)return;b.disabled=true;b.textContent='Comprobando…';$('m').textContent='';
 setTimeout(function(){entra(c).then(pinta,function(x){b.disabled=false;b.textContent='Entrar';$('m').textContent=x.message==='red'?'No hay conexión. Prueba otra vez.':'Ese código no es. Míralo y prueba otra vez.'})},30)};va()})()</script></body></html>

@@ -39,7 +39,7 @@ import argparse, json, os, re, shutil, socket, subprocess, sys, tempfile, time
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 IMPL = os.path.dirname(AQUI)
-ANTIGUA = os.path.join(os.path.dirname(IMPL), 'docs', 'anterior', 'index.html')
+ANTIGUA = os.path.join(IMPL, 'datos', 'corpus_web_antigua.html')
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 JS_DIETA = os.path.join(IMPL, 'src', 'js', '60_dieta.js')
 INICIO_BLOQUE = 'var F = {'

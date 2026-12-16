@@ -1102,7 +1102,11 @@ def main():
         # desde el 16-12-2026 la página se publica cifrada: en docs/ solo quedan la puerta (index.html) y pagina.bin
         sys.path.insert(0, os.path.join(RAIZ, 'web', 'cristina', 'herramientas'))
         import puerta
-        print('cifrada: docs/cristina/pagina.bin · %.1f KB · sin cifrar, para probar: web/cristina/out/pagina.html' % (puerta.cierra(pagina) / 1024))
+        abierta = os.path.join(RAIZ, 'web', 'cristina', 'out', 'pagina.html')
+        os.makedirs(os.path.dirname(abierta), exist_ok=True)
+        with open(abierta, 'w', encoding='utf-8') as f:
+            f.write(pagina)
+        print('cifrada: docs/cristina/pagina.bin · %.1f KB · sin cifrar, para probar: web/cristina/out/pagina.html' % (puerta.cierra(pagina, os.path.dirname(SALIDA)) / 1024))
     else:
         with open(a.salida, 'w', encoding='utf-8') as f:
             f.write(pagina)
