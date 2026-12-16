@@ -2,7 +2,7 @@
    · El plan sale de PC.D.estudio (datos/cristina/estudio.json), que genera el pipeline de la oposición y es PÚBLICO:
      solo temas, tareas y minutos. Nada de horas, trabajo, sueño, salud ni lugares.
    · Lo que marca Cristina se guarda solo en este móvil (PC.store «estudio-AAAA-MM-DD» → índices de tareas hechas).
-     «Copiar para el tutor» lo convierte en el parte diario que pega en el chat del estudio.
+     «Escribe a Claude» da el mensaje de cada día, listo para copiar para pegarlo en el chat del estudio (antes, el parte diario).
    · «Mis notas» (PC.store «estudio-notas») tampoco sale del móvil: la página es pública.
    · El plan guarda todo el pasado desde el 16-11-2026: E.dias no se recorta nunca (construir.py se para si falta algún día).
    · Fechas con PC.hoyIso() (respeta ?hoy=). Clases e ids con prefijo «es-». */
@@ -35,13 +35,13 @@
     if (c === 'w') return t[3] ? ['Tema ' + t[1] + ': lo que te falta de la clase', 'Primero los trozos que tienes con ?; después, lo que no habías visto. A 1,25x.', t[2], 'video'] :
       ['Tema ' + t[1] + ': vídeo de dudas', 'Solo los trozos de la clase que tienes con ?, a 1,25x. Al acabar, explícalos sin mirar.', t[2], 'video'];
     /* dos plataformas distintas: la página de ACRAPOL (3 tests de 50 por tema, 2 intentos) y Desafíos (10, 20 o 30 preguntas, sin límite) */
-    var CUAD = 'Cuadernillo que te prepara el tutor con preguntas de otros exámenes: 30 preguntas en 15 minutos, sin libro. ';
+    var CUAD = 'Cuadernillo que te prepara Claude con preguntas de otros exámenes: 30 preguntas en 15 minutos, sin libro. ';
     if (c === 'M') return ['Modelo de examen del tema ' + (t[1] || 'que peor lleves') + ', ' + t[2] + ' preguntas', CUAD + 'Mándale las letras y lee su corrección.', t[3], 'examen'];
     if (c === 'T') {
       if (t[4] === 'M') return ['Modelo de examen del tema ' + t[1] + ', 30 preguntas', CUAD + 'Cierra el tema sin gastar tu segundo intento de la página. Antes, 5 min de hoja en blanco. Mándale las letras y lee su corrección.', t[3], 'examen'];
-      if (t[4] === 'D') return ['Desafío de 30 del tema ' + t[1] + ', nivel ' + NIV[t[2]], 'En Desafíos, para cerrar el tema sin gastar tu segundo intento de la página. 5 min de hoja en blanco, 15 de test y el resto, leer la justificación de cada fallo y cada blanco. Captura las 30 corregidas para el tutor.', t[3], 'examen'];
+      if (t[4] === 'D') return ['Desafío de 30 del tema ' + t[1] + ', nivel ' + NIV[t[2]], 'En Desafíos, para cerrar el tema sin gastar tu segundo intento de la página. 5 min de hoja en blanco, 15 de test y el resto, leer la justificación de cada fallo y cada blanco. Captura las 30 corregidas para Claude.', t[3], 'examen'];
       var ini = t[4] === 2 ? 'En la página de ACRAPOL, segundo y último intento. Antes, relee lo que fallaste. ' : 'En la página de ACRAPOL, primer intento. ';
-      return ['Test de nivel ' + NIV[t[2]] + ' del tema ' + t[1] + ', 50 preguntas', ini + (t[2] === 'f' ? '5 min de hoja en blanco, 25 de test' : '25 min de test') + ' y el resto, leer la justificación de cada fallo y cada blanco. Captura las 50 corregidas para el tutor.', t[3], 'examen'];
+      return ['Test de nivel ' + NIV[t[2]] + ' del tema ' + t[1] + ', 50 preguntas', ini + (t[2] === 'f' ? '5 min de hoja en blanco, 25 de test' : '25 min de test') + ' y el resto, leer la justificación de cada fallo y cada blanco. Captura las 50 corregidas para Claude.', t[3], 'examen'];
     }
     if (c === 'q') {
       if (t[4]) return ['Repaso corto: acaba de corregir el test del tema ' + t[4], 'Primero, los fallos y blancos que te quedaron. Después, ' + (t[1].length ? 'el Desafío' : t[3] ? '5 min sin mirar sobre lo último del tema ' + t[3] : 'cuéntate los que más te costaron') + '.', t[2], 'temporizador'];
@@ -50,13 +50,13 @@
     }
     if (c === 'Q' && t[6] === 'M') return ['Modelo de examen combinado ' + delos(t[1]), CUAD + 'Hace de repaso largo. Mándale las letras y lee su corrección.', t[2], 'examen'];
     if (c === 'Q') return ['Repaso largo ' + delos(t[1]), (t[1].length > 1 ? 'Hoja en blanco del que peor lleves' : 'Hoja en blanco') + ', 5 min. Después, el Desafío y sus fallos.', t[2], 'lista'];
-    if (c === 'L') return t[1] === 'a' ? ['Test de tus acertadas', '30 preguntas que ya acertaste: 15 de tu Libro de aciertos y 15 gemelas, que preguntan lo mismo de otra forma. Sin mirar el solucionario. Manda las letras al tutor: la que falles pasa al Libro de errores.', t[2], 'examen'] :
-      t[1] === 'g' ? ['Preguntas gemelas', 'Las de tu Libro de gemelas que aún no has hecho, por este orden: de las falladas, de las blancas y de las acertadas. Manda las letras al tutor.', t[2], 'examen'] :
-      ['Test de tus libros', (t[2] > 15 ? 30 : 20) + ' preguntas que te prepara el tutor: ' + (t[2] > 15 ? '22 de fallos y blancas y 8' : '15 de fallos y blancas y 5') + ' de acertadas. Una semana, las mismas preguntas; la siguiente, sus gemelas. Mándale las letras. Si aún no hay, un Desafío de 10 de tu último tema, nivel bajo.', t[2], 'examen'];
+    if (c === 'L') return t[1] === 'a' ? ['Hoja de acertadas, 30 preguntas', 'Te la da Claude: 15 que ya acertaste y 15 gemelas, que preguntan lo mismo de otra forma. Mándale las letras: la que falles pasa a tus errores.', t[2], 'examen'] :
+      t[1] === 'g' ? ['Hoja de gemelas, 30 preguntas', 'Te la da Claude: lo mismo que ya te salió, preguntado de otra forma. Primero, lo fallado; después, las blancas y lo acertado. Mándale las letras.', t[2], 'examen'] :
+      ['Hoja de la semana, ' + (t[2] > 15 ? 30 : 20) + ' preguntas', 'Te la da Claude con lo de tus tests: ' + (t[2] > 15 ? '22 de fallos y blancas y 8' : '15 de fallos y blancas y 5') + ' de acertadas. Mándale las letras. Si aún no la tienes, pídesela o haz un Desafío de 10 de tu último tema, nivel bajo.', t[2], 'examen'];
     if (c === 'A') return ['Ajuste: ponte al día', 'Por este orden: repetir un test bajo con menos de 5 (antes, relee lo que fallaste), o recuperar algo pendiente.', t[1], 'reloj'];
-    if (c === 'V') return ['Segunda vuelta del tema ' + t[1], tema(t[1]) + '. Lo marcado con placa, los trucos y su bloque del Libro de errores. Los 10 últimos minutos, el Desafío.', t[2], 'lista'];
-    if (c === 'C') return ['Corrección del simulacro', 'Manda las letras al tutor y lee su corrección: fallos, blancos y dudas.', t[1] || 60, 'lista'];
-    if (c === 'E') return ['Libro de errores', 'Un bloque sin mirar el solucionario, empezando por lo que has fallado más de una vez.', t[1], 'lista'];
+    if (c === 'V') return ['Segunda vuelta del tema ' + t[1], tema(t[1]) + '. Lo marcado con placa y los trucos. Lo que fallaste de él va en la hoja de la semana. Los 10 últimos minutos, el Desafío.', t[2], 'lista'];
+    if (c === 'C') return ['Corrección del simulacro', 'Manda las letras a Claude y lee su corrección: fallos, blancos y dudas.', t[1] || 60, 'lista'];
+    if (c === 'E') return ['Hoja de errores, 30 preguntas', 'Te la da Claude, empezando por lo que has fallado más de una vez. Mándale las letras.', t[1], 'examen'];
     if (c === 'c') return ['Clase del tema ' + t[1] + (t[3] > 1 ? ', parte ' + t[2] + ' de ' + t[3] : ''), tema(t[1]) + '.', t[4] || 90, 'video'];
     if (c === 'l' && t[5]) return /clase/.test(t[5])
       ? ['Tema ' + t[1] + ': ' + t[5], /apoyo/.test(t[5]) ? 'Mira solo los trozos de la clase que no entendiste con el resumen.' : 'Sigue la clase donde la dejaste y toma tus apuntes.', t[4] || 50, 'video']
@@ -69,15 +69,15 @@
     if (c === 'o') return [t[1], t[2] || '', t[3] || 0, 'lista'];
     if (c === 'p') return ['Psicotécnicos' + (t[1] ? ', semana ' + t[1] : ''), t[2] === 'v' ? 'Los 3 vídeos de la semana.' : 'Ómnibus cronometrado.', t[2] === 'v' ? 50 : (t[1] ? 45 : 60), 'reloj'];
     if (c === 'v') return ['Segunda vuelta del tema ' + t[1], tema(t[1]) + '. Resumen, ley literal y esquema.', 90, 'lista'];
-    if (c === 's' && t[2] === 'm') return ['Simulacro a tu medida, ' + t[1] + ' preguntas', 'Lo prepara el tutor con los temas que ya has cerrado: cada uno, con las preguntas que le tocan en un examen de 100. Tienes ' + Math.round(t[1] / 2) + ' minutos, seguidos y con ? en las dudas.', t[3], 'examen'];
-    if (c === 's') return ['Simulacro de 100 preguntas' + (t[4] ? ': ' + t[4] : ''), (/oficial/.test(t[4] || '') ? 'Un examen oficial de verdad.' : 'Un simulacro completo de la promoción anterior.') + ' Pídeselo al tutor. 50 minutos, con ? en las dudas.', 60, 'examen'];
+    if (c === 's' && t[2] === 'm') return ['Simulacro a tu medida, ' + t[1] + ' preguntas', 'Lo prepara Claude con los temas que ya has cerrado: cada uno, con las preguntas que le tocan en un examen de 100. Tienes ' + Math.round(t[1] / 2) + ' minutos, seguidos y con ? en las dudas.', t[3], 'examen'];
+    if (c === 's') return ['Simulacro de 100 preguntas' + (t[4] ? ': ' + t[4] : ''), (/oficial/.test(t[4] || '') ? 'Un examen oficial de verdad.' : 'Un simulacro completo de la promoción anterior.') + ' Pídeselo a Claude. 50 minutos, con ? en las dudas.', 60, 'examen'];
     if (c === 'k') return ['Colchón', 'Lo que no salió esta semana. Si vas al día, el Desafío, y el resto, libre.', 60, 'descanso'];
     if (c === 'R') return ({ s: ['Repaso de la semana', 'Relee tus esquemas de lo visto.', 30], e: ['Repaso de esquemas', 'Los de los últimos temas.', 45],
       l: ['Libro de errores', 'El bloque más antiguo sin repasar.', 60], c: ['Corrección del simulacro', 'Fallos, blancos y dudas.', 60] })[t[1]].concat('lista');
     return [c, '', 0, 'info'];
   }
   function extra(t) { return t[0].charAt(0) === '+'; }
-  function fijo(t) { return t[0] === 'h'; }   /* «h»: ya hecho, apuntado por el tutor con el parte diario */
+  function fijo(t) { return t[0] === 'h'; }   /* «h»: ya hecho, apuntado por Claude con el parte diario */
   function tareas(f) { var T = (E.dias || {})[f] || []; return T.length && T[0][0] === 'x' ? [] : T; }
   function bloqueado(f) { var T = (E.dias || {})[f] || []; return !!(T.length && T[0][0] === 'x'); }
   function hechas(f) { var h = PC.store.get('estudio-' + f, null); return Array.isArray(h) ? h : []; }
@@ -136,8 +136,7 @@
           '<span class="es-tx"><b>' + esc(d[0]) + '</b><small>' + esc(d[1]) + '</small>' + (z ? '<span class="es-des"><b>Desafío</b> ' + esc(z[0]) + ' · <b>' + z[1] + ' preguntas</b> · nivel <b>' + esc(z[2]) + '</b></span>' : '') + '</span>' +
           '<span class="es-m">' + (d[2] ? '<span class="num">' + d[2] + ' min</span>' : (fijo(t) ? '<span class="chip ok">hecho</span>' : '')) + (extra(t) ? '<span class="chip sup">si da tiempo</span>' : '') + '</span></button></li>';
       }).join('') + '</ul>');
-      h.push('<div class="es-pie"><button type="button" class="btn sec" data-es="copiar">' + PC.icon('copiar', 'sm') + 'Copiar para el tutor</button>' +
-        '<small class="muted">Lo que marcas se queda en este móvil.</small></div>');
+      h.push('<div class="es-pie"><small class="muted">Toca una tarea para marcarla. Lo que marcas se queda en este móvil.</small></div>');
     }
     host.innerHTML = h.join('');
   }
@@ -177,12 +176,12 @@
       '<li>Empieza de cero, por el tema 1. Cada tema: libro por partes, vídeo solo para las dudas (los temas del 27 al 37 no llevan vídeo) y test de nivel bajo uno o dos días después.</li>' +
       '<li><b>Página de ACRAPOL:</b> 3 tests de 50 preguntas por tema, con dos intentos cada uno. El bajo cierra el tema. El medio va unas 4 semanas después; en los últimos temas, en la segunda vuelta. El avanzado, en la segunda vuelta, empezando por los temas que más caen.</li>' +
       '<li>El segundo intento se guarda: solo para repetir un bajo con menos de 5 y para el repaso final, en septiembre.</li>' +
-      '<li><b>Desafíos:</b> sin límite, para los repasos. Elige los temas, el nivel y las preguntas que pone cada día: 10 o 20 en el repaso corto y 30 en el largo. Nivel bajo la primera semana del tema, medio hasta el mes y avanzado después. Al tutor, el resultado y las capturas de los fallos y las blancas.</li>' +
+      '<li><b>Desafíos:</b> sin límite, para los repasos. Elige los temas, el nivel y las preguntas que pone cada día: 10 o 20 en el repaso corto y 30 en el largo. Nivel bajo la primera semana del tema, medio hasta el mes y avanzado después. A Claude, el resultado y las capturas de los fallos y las blancas.</li>' +
       '<li>¿Cinco minutos sueltos? Un Desafío de 10 desde el móvil, nivel bajo, de un tema que ya hayas cerrado. Es extra: no cuenta como tarea.</li>' +
       '<li>Cada tema vuelve al día siguiente, a los 3 días, a la semana, a las 2 semanas, al mes, a los 2 meses y a los 4. Puede moverse si coinciden muchos. El test medio cuenta como uno de esos repasos.</li>' +
-      '<li><b>Modelos de examen:</b> cuadernillos que prepara el tutor con preguntas de otros exámenes. Combinados, un domingo de cada cuatro, en lugar del Desafío. De un solo tema, en las semanas de ajuste, con el que peor lleves, y en la segunda vuelta, con los dos que más caen.</li>' +
+      '<li><b>Modelos de examen:</b> cuadernillos que prepara Claude con preguntas de otros exámenes. Combinados, un domingo de cada cuatro, en lugar del Desafío. De un solo tema, en las semanas de ajuste, con el que peor lleves, y en la segunda vuelta, con los dos que más caen.</li>' +
       '<li><b>Simulacros a tu medida:</b> el primer domingo de mes, de febrero a julio, solo con temas cerrados. Crecen contigo: de ' + medida(0) + ' preguntas a ' + medida(1) + '. <b>Los de 100,</b> desde el ' + PC.fmt.dia(primero100(), 'dm') + ', con el temario acabado.</li>' +
-      '<li><b>Tus tres libros</b> se hacen con los tests de la página y los modelos que pases al tutor. Errores (falladas y blancas), aciertos y gemelas. El de gemelas pregunta lo mismo de otra forma y lleva tres partes: de las falladas, de las blancas y de las acertadas.</li>' +
+      '<li><b>Tus tres libros</b> se hacen con los tests de la página y los modelos que pases a Claude. Errores (falladas y blancas), aciertos y gemelas. El de gemelas pregunta lo mismo de otra forma y lleva tres partes: de las falladas, de las blancas y de las acertadas.</li>' +
       '<li><b>Lo acertado también se repasa,</b> para que no se olvide: 5 preguntas cada semana y 30 al mes, la mitad gemelas.</li>' +
       '<li>El documento de ACRAPOL de cada tema sirve para buscar lo que te pregunte un test y no encuentres en el libro.</li>' +
       '<li>Hay tres semanas sin tema nuevo, para ponerte al día.</li>' +
@@ -193,14 +192,96 @@
       '</ul><p class="muted">Plan generado el ' + PC.fmt.dia(E.gen, 'dm') + '.</p></div></details>';
   }
 
-  function parte(f) {
-    var T = tareas(f), H = hechas(f), si = [], no = [];
-    T.forEach(function (t, i) { var d = desc(t)[0] + (extra(t) ? ' (si da tiempo)' : ''); (hecho(f, i, H) ? si : no).push(d); });
-    var c = cuenta(semana(lunesDe(f))), p = pendientes(f);
-    return 'Estudio, ' + PC.fmt.dia(f) + '\nHecho: ' + (si.join('; ') || 'nada') + '\nSin hacer: ' + (no.join('; ') || 'nada') +
-      '\nSemana: ' + c.h + ' de ' + c.m + ' tareas mínimas.' +
-      '\nPendiente de días anteriores: ' + (p.map(function (x) { return PC.fmt.dia(x[0], 'dm') + ', ' + x[1]; }).join('; ') || 'nada') + '.' +
-      notas().filter(function (n) { return n.f === f; }).map(function (n) { return '\nNota: ' + linea(n); }).join('');
+  /* ---------------------------------------------------------------- escribe a Claude: el mensaje de cada día, listo para copiar */
+  var YO = 'Soy Cristina. ', LETRAS = 'Escribe las letras así: 1a 2c 3- 4b? (el guion es una en blanco y la ? es una duda). También vale una foto de la hoja de respuestas.';
+  var PIDE = '\nCorrígelo y explícame los fallos y las blancas.';
+  function fechaTxt(f) { return PC.fmt.dia(f, 'larga'); }
+  function letras(que) { return YO + que + ', en __ minutos.\nRespuestas: __' + PIDE; }
+  function hoja(t) { return { e: 'la hoja de la semana', a: 'la hoja de acertadas', g: 'la hoja de gemelas' }[t[1]]; }
+  function msjTarea(t, f) {
+    var c = t[0].replace('+', ''), m = c === 'M' || (c === 'T' && t[4] === 'M') || (c === 'Q' && t[6] === 'M');
+    if (m) return ['Cuando acabes el modelo de examen', letras('Modelo de examen ' + (c === 'Q' ? delos(t[1]) : t[1] ? 'del tema ' + t[1] : 'del tema __') + ' del ' + fechaTxt(f)), LETRAS];
+    if (c === 'T') {
+      var n = t[4] === 'D' ? 30 : 50;
+      return ['Cuando acabes el ' + (n === 30 ? 'Desafío' : 'test'), YO + (n === 30 ? 'Desafío de 30' : 'Test de nivel ' + NIV[t[2]]) + ' del tema ' + t[1] + (n === 30 ? ', nivel ' + NIV[t[2]] : t[4] === 2 ? ', segundo intento' : ', primer intento') + ', hecho el ' + fechaTxt(f) +
+        '.\nBien: __ · Mal: __ · En blanco: __\nDudé en la: __\nTe mando las ' + n + ' corregidas en varios mensajes. No empieces hasta que te diga «ya están todas».' + PIDE,
+        'Después, las capturas, hasta 20 por mensaje. Al final, escribe: «Ya están todas».'];
+    }
+    if (c === 'L') return ['Cuando acabes la hoja', letras(hoja(t).replace(/^la h/, 'H') + ' del ' + fechaTxt(f)), LETRAS];
+    if (c === 'E') return ['Cuando acabes la hoja', letras('Hoja de errores del ' + fechaTxt(f)), LETRAS];
+    if (c === 's') return ['Cuando acabes el simulacro', letras('Simulacro de ' + t[1] + ' preguntas' + (t[4] ? ' (' + t[4] + ')' : '') + ' del ' + fechaTxt(f)) + '\nDime también en qué temas pierdo más puntos.', LETRAS];
+    if (c === 'p' && t[2] !== 'v') return ['Cuando acabes los psicotécnicos', YO + 'Psicotécnicos del ' + fechaTxt(f) + ', en __ minutos.\nBien: __ · Mal: __ · En blanco: __\nTe mando las fotos del ejercicio, con mis respuestas y las correctas.\nExplícame cada fallo y dame un truco para ir más rápido.', 'Adjunta las fotos de las hojas.'];
+    if (c === 'A') return ['Antes de empezar', YO + 'Hoy, ' + fechaTxt(f) + ', me toca el ajuste de ' + t[1] + ' minutos. Dime qué hago primero: qué tema repito o qué tengo pendiente.', ''];
+    return null;
+  }
+  /* lo que Claude tiene que dar preparado para la semana que empieza el lunes l */
+  function encargo(l) {
+    var v = [], temas = [];
+    semana(l).forEach(function (f) { tareas(f).forEach(function (t) {
+      var c = t[0].replace('+', ''), q = '';
+      if (c === 'L') q = hoja(t); else if (c === 'E') q = 'la hoja de errores';
+      else if (c === 'M' || (c === 'T' && t[4] === 'M')) q = 'el modelo de examen del tema ' + (t[1] || 'que peor llevo');
+      else if (c === 'Q' && t[6] === 'M') q = 'el modelo de examen ' + delos(t[1]);
+      else if (c === 's') q = 'el simulacro de ' + t[1] + ' preguntas' + (t[4] ? ' (' + t[4] + ')' : '');
+      else if (c === 'V' && temas.indexOf(t[1]) < 0) temas.push(t[1]);
+      if (q) v.push('· ' + PC.fmt.dia(f) + ': ' + q);
+    }); });
+    if (temas.length) v.push('· En la hoja, lo que fallé ' + delos(temas));
+    return v;
+  }
+  function msjSemana(f) {
+    var l = lunesDe(f), dias = semana(l).filter(function (d) { return d >= E.desde && d <= f; }), c = cuenta(dias), des = [], e = encargo(PC.sumarDias(l, 7)), p = pendientes(PC.sumarDias(f, 1));
+    dias.forEach(function (d) { var H = hechas(d); tareas(d).forEach(function (t, i) { var z = desafio(t);
+      if (z && t[0] !== 'T' && (!extra(t) || hecho(d, i, H))) des.push('· ' + PC.fmt.dia(d) + ', ' + z[0] + ', ' + z[1] + ' preguntas, nivel ' + z[2] + ': ' + (hecho(d, i, H) ? '__ bien, __ mal, __ en blanco' : 'sin hacer')); }); });
+    var n = notas().filter(function (x) { return x.f >= l && x.f <= f; }).map(linea);
+    return YO + 'Resumen de la semana del ' + PC.fmt.dia(l) + ' al ' + PC.fmt.dia(f) + '.\nTareas hechas: ' + c.h + ' de ' + c.m + '.\nMe falta: ' + (p.map(function (x) { return PC.fmt.dia(x[0]) + ', ' + x[1].replace(/ de \d+: apartados? .*$/, ''); }).join('; ') || 'nada') + '.' +
+      (n.length ? '\nNotas: ' + n.join(' / ') : '') +
+      (des.length ? '\n\nMis Desafíos (te mando las capturas de los fallos y las blancas):\n' + des.join('\n') : '') +
+      '\n\nPrepárame la semana que viene' + (e.length ? ':\n' + e.join('\n') : ' y dime si cambia algo.');
+  }
+  function mensajes(f) {
+    var v = f < '2026-12-16' ? [] : tareas(f).map(function (t) { return msjTarea(t, f); }).filter(Boolean).sort(function (a, b) { return (b[0] === 'Antes de empezar') - (a[0] === 'Antes de empezar'); });
+    if (f >= '2026-12-16' && PC.fecha(f).getDay() === 0 && f < ULTIMO) v.push(['Lo último del domingo: el resumen', msjSemana(f), 'Antes, marca aquí lo que has hecho. Después, añade las capturas de los Desafíos.']);
+    return v;
+  }
+  function retraso(hoy) {
+    var p = pendientes(hoy);
+    return YO + 'Voy con retraso. Me falta:\n' + (p.map(function (x) { return '· ' + PC.fmt.dia(x[0]) + ': ' + x[1]; }).join('\n') || '· __') + '\nEsta semana tengo libre: __\nRecoloca el plan y dime qué hago primero.';
+  }
+  /* mensajes sueltos: se piden cuando hacen falta, sin fecha */
+  var OTROS = [
+    ['Dudas', [
+      ['No entiendo algo del libro', 'No entiendo esto del tema __, apartado __: __\nExplícamelo desde cero, con un ejemplo, y hazme 3 preguntas para ver si lo he entendido.'],
+      ['No entiendo una corrección', 'De la última corrección no entiendo la pregunta __. Explícamela de otra forma.']]],
+    ['Más preguntas', [
+      ['De lo que he fallado', 'Dame 20 preguntas de mi Libro de errores, sin las respuestas. Temas: __'],
+      ['Lo mismo, preguntado de otra forma', 'Dame 20 preguntas de mi Libro de gemelas que aún no haya hecho, sin las respuestas. Temas: __'],
+      ['De lo que ya acerté', 'Dame 20 preguntas de mi Libro de aciertos, sin las respuestas. Temas: __'],
+      ['Preguntas rápidas en el chat', 'Hazme 10 preguntas del tema __, de una en una. Corrígeme cada una antes de pasar a la siguiente.'],
+      ['Otro modelo de examen', 'Tengo un rato libre. Prepárame otro modelo de examen de 30 preguntas, solo con temas que ya he cerrado.'],
+      ['No encuentro la hoja, el modelo o el simulacro', 'No tengo lo que me toca hoy: __. Mándamelo, por favor.']]],
+    ['Cómo voy', [
+      ['Qué es lo que más fallo', 'Dime en pocas líneas qué es lo que más fallo y qué páginas del libro tengo que releer.'],
+      ['Cómo voy en general', 'Dime cómo voy: qué temas llevo bien, cuáles llevo mal y si voy a tiempo.']]],
+    ['Tiempo', [
+      ['No voy a poder estudiar unos días', 'Del __ al __ no puedo estudiar. Recoloca el plan.'],
+      ['Cambia mi tiempo para estudiar', 'Desde el __ puedo estudiar: entre semana, __ al día; sábado, __; domingo, __. Rehaz el plan.'],
+      ['La academia ha mandado algo', 'La academia ha mandado esto: __. Dime si cambia algo del plan.']]]];
+  function globo(t, x, h, k) {
+    return '<li><b>' + esc(t) + '</b><div class="es-glo">' + esc(x) + '</div>' + (h ? '<small>' + esc(h) + '</small>' : '') +
+      '<button type="button" class="btn sec" data-es="msj" data-k="' + k + '">' + PC.icon('copiar', 'sm') + 'Copiar</button></li>';
+  }
+  function pintarMensajes(root) {
+    var f = UI.sel, v = mensajes(f), host = root.querySelector('#es-msj'), T = tareas(f);
+    var des = T.some(function (t) { return desafio(t) && t[0] !== 'T' && !extra(t); }), dom = PC.fecha(f).getDay() === 0;
+    UI.msj = v.map(function (m) { return m[1]; });
+    var otros = OTROS.map(function (g) { return '<h3>' + esc(g[0]) + '</h3><ul class="es-ms">' + g[1].map(function (m) { UI.msj.push(YO + m[1]); return globo(m[0], YO + m[1], '', UI.msj.length - 1); }).join('') + '</ul>'; }).join('');
+    host.hidden = f < '2026-12-16';
+    host.innerHTML = '<div class="card-h"><div class="ic">' + PC.icon(v.length ? 'copiar' : 'check') + '</div><div class="t"><h2>' + (v.length ? 'Después, escribe a Claude' : 'Este día no hay que escribir a Claude') + '</h2><small>' +
+      (v.length ? 'Copia el mensaje, pégalo en el chat y rellena los huecos (__).' : 'Marca lo que hayas hecho y ya está.') + '</small></div></div>' +
+      (des && !dom ? '<p class="es-av">Del Desafío, guarda las capturas de los fallos y las blancas, y apunta el resultado: todo eso se manda el domingo.</p>' : '') +
+      (v.length ? '<ul class="es-ms">' + v.map(function (m, i) { return globo(m[0], m[1], m[2], i); }).join('') + '</ul>' : '') +
+      '<details class="acc"' + (UI.otros ? ' open' : '') + ' id="es-otros"><summary>' + PC.icon('lista', 'sm') + 'Otros mensajes: dudas, más preguntas, tiempo' + PC.icon('chev', 'sm chev') + '</summary><div class="in">' + otros + '</div></details>';
   }
 
   function pendientes(hoy) {
@@ -219,9 +300,9 @@
     var host = root.querySelector('#es-pend');
     host.innerHTML = '<div class="card-h"><div class="ic">' + PC.icon(lista.length ? 'alerta' : 'check') + '</div><div class="t"><h2>' +
       (lista.length ? 'Te quedan ' + lista.length + ' tarea' + (lista.length > 1 ? 's' : '') + ' de días anteriores' : 'Nada pendiente de días anteriores') +
-      '</h2><small>' + (lista.length ? (lista.length > 6 ? 'Estas son las 6 primeras. Avisa al tutor para recolocar el plan.' : 'Toca una para ir a su día y marcarla si ya la hiciste.') : 'Se cuenta desde el ' + PC.fmt.dia(E.desde, 'dm') + ', cuando empezó este plan.') + '</small></div></div>' +
+      '</h2><small>' + (lista.length ? (lista.length > 6 ? 'Estas son las 6 primeras. Avisa a Claude para recolocar el plan.' : 'Toca una para ir a su día y marcarla si ya la hiciste.') : 'Se cuenta desde el ' + PC.fmt.dia(E.desde, 'dm') + ', cuando empezó este plan.') + '</small></div></div>' +
       (lista.length ? '<ul class="es-pl">' + lista.slice(0, 6).map(function (x) {
-        return '<li><button type="button" data-ir="' + x[0] + '"><span class="num">' + esc(PC.fmt.dia(x[0])) + '</span>' + esc(x[1]) + '</button></li>'; }).join('') + '</ul>' : '');
+        return '<li><button type="button" data-ir="' + x[0] + '"><span class="num">' + esc(PC.fmt.dia(x[0])) + '</span>' + esc(x[1]) + '</button></li>'; }).join('') + '</ul><div class="es-pie"><button type="button" class="btn sec" data-es="retraso">' + PC.icon('copiar', 'sm') + 'Copiar el mensaje de retraso</button><small class="muted">Si llevas dos días o más sin estudiar: pégalo en el chat y di cuánto tiempo tienes.</small></div>' : '');
   }
 
   /* ---------------------------------------------------------------- mis notas (solo en este móvil) */
@@ -237,7 +318,7 @@
   function consejo(n) {
     var c = n.a + n.x, t = [];
     if (c && n.a / c < 1 / 3) t.push('Arriesgar te ha restado: deja en blanco las que no puedas reducir a dos opciones.');
-    if (n.n === 'f' && n.p >= 50) t.push(nota(n) < 5 ? 'Relee los apartados de tus fallos y avisa al tutor: se repite en unos días.' : 'Superado: el tema pasa a los repasos.');
+    if (n.n === 'f' && n.p >= 50) t.push(nota(n) < 5 ? 'Relee los apartados de tus fallos y avisa a Claude: se repite en unos días.' : 'Superado: el tema pasa a los repasos.');
     else if (nota(n) < 5) t.push('Mira la justificación de cada fallo y cada blanco.');
     return t.join(' ') || 'Apuntado.';
   }
@@ -318,7 +399,7 @@
     var hoy = PC.hoyIso();
     if (!UI.sel || UI.sel < PRIMERO || UI.sel > ULTIMO) UI.sel = hoy < PRIMERO ? PRIMERO : (hoy > ULTIMO ? ULTIMO : hoy);
     root.querySelector('#vt-estudio').textContent = PC.fmt.dia(hoy, 'larga') + (faseDe(hoy) ? ' · ' + faseDe(hoy) : '');
-    pintarSemana(root, hoy); pintarDia(root, hoy); pintarPendiente(root, hoy); if (!sinNotas) pintarNotas(root, hoy); pintarCamino(root, hoy);
+    pintarSemana(root, hoy); pintarDia(root, hoy); pintarMensajes(root); pintarPendiente(root, hoy); if (!sinNotas) pintarNotas(root, hoy); pintarCamino(root, hoy);
   }
 
   function init(root) {
@@ -329,6 +410,7 @@
       '<button type="button" class="icon-btn" data-es="sig" aria-label="Semana siguiente">' + PC.icon('flecha') + '</button></div>' +
       '<div class="week" id="es-week" role="group" aria-label="Días de la semana"></div></section>' +
       '<section class="card es-dia" id="es-dia" aria-live="polite"></section>' +
+      '<section class="card es-msj" id="es-msj" aria-label="Escribe a Claude"></section>' +
       '<section class="card es-pend" id="es-pend"></section>' +
       '<section class="card es-notas" id="es-notas"></section>' +
       '<section class="card es-camino" id="es-camino"></section>';
@@ -342,7 +424,9 @@
         else if ((b = e.target.closest('[data-es="dsig"]'))) { UI.sel = PC.sumarDias(UI.sel, 1); }
         else if ((b = e.target.closest('[data-ir]'))) { UI.sel = b.getAttribute('data-ir'); try { root.querySelector('#es-dia').scrollIntoView({ block: 'start', behavior: PC.reduceMotion() ? 'auto' : 'smooth' }); } catch (x) {} }
         else if ((b = e.target.closest('.es-t'))) { marcar(UI.sel, +b.getAttribute('data-i')); }
-        else if ((b = e.target.closest('[data-es="copiar"]'))) { PC.copiar(parte(UI.sel)); return; }
+        else if ((b = e.target.closest('[data-es="msj"]'))) { PC.copiar(UI.msj[+b.getAttribute('data-k')] || ''); return; }
+        else if (e.target.closest('#es-otros > summary')) { UI.otros = !root.querySelector('#es-otros').open; return; }
+        else if (e.target.closest('[data-es="retraso"]')) { PC.copiar(retraso(hoy)); return; }
         else if ((b = e.target.closest('[data-es="borra"]'))) {
           if (b.getAttribute('data-ok') !== '1') { b.setAttribute('data-ok', '1'); b.textContent = '¿Seguro?'; b.setAttribute('aria-label', '¿Seguro? Vuelve a tocar para borrar esta nota'); return; }
           UI.abre = true; UI.av = 'Nota borrada.'; guardar(notas().filter(function (n) { return String(n.id) !== b.getAttribute('data-id'); })); pintarNotas(root, hoy); return;

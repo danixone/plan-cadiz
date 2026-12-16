@@ -55,3 +55,10 @@
 .chart svg .es-vl{fill:var(--text);font-weight:var(--fw-bold)}
 #es-week{margin:0 -8px;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 #es-week button{min-width:0}
+.es-msj[hidden]{display:none}
+.es-msj h3{font-size:var(--fs-md);margin:var(--sp-4) 0 var(--sp-2)}
+.es-ms{list-style:none;margin:var(--sp-3) 0;padding:0;display:grid;gap:var(--sp-4)}
+.es-ms li{display:grid;gap:var(--sp-2);justify-items:start}
+.es-ms li>b{font-weight:var(--fw-semi)}
+.es-ms li>small{color:var(--text-2);font-size:var(--fs-sm);line-height:1.4}
+.es-glo{width:100%;padding:var(--sp-3);border-radius:var(--r-sm);background:var(--ok-soft);color:var(--text);font-size:var(--fs-sm);line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
