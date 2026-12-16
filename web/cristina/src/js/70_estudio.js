@@ -37,24 +37,31 @@
     return c === 'h' || c === 'o' ? 0 : z && c === 'k' ? 15 : desc(t)[2] || 0;
   }
   function resul(f, i) { var v = PC.store.get('estudio-des-' + f, null); v = v && typeof v === 'object' ? v[i] : null; return Array.isArray(v) ? v : []; }
+  function campus(t) { return (t[0].replace('+', '') === 'T' && t[4] !== 'M') || t[0] === 't' || !!desafio(t); }
+  /* tema del libro al que lleva la tarea: [tema, apartados] */
+  function libro(t) { var c = t[0].replace('+', ''); return c === 'b' ? [t[1], t[5]] : (c === 'V' || c === 'w') && t[1] ? [t[1], ''] : c === 'q' && t[3] ? [t[3], ''] : null; }
   function pieTarea(t, f, i, z) {
     if (f < E.desde) return '';
-    var m = reloj(t), v = resul(f, i), N = ['Bien', 'Mal', 'Blanco'];
-    return '<div class="es-ex">' + (m ? '<button type="button" class="es-ini" data-es="ini" data-i="' + i + '">▶ Reloj de ' + m + ' min</button>' : '') +
-      (z ? '<div class="es-res" role="group" aria-label="Resultado del Desafío">' + N.map(function (n, k) { return '<label>' + n + '<input type="number" inputmode="numeric" min="0" max="' + z[1] + '" data-res="' + i + '" data-k="' + k + '" value="' + (v[k] == null ? '' : v[k]) + '" placeholder="–"></label>'; }).join('') + '</div>' : '') + '</div>';
+    var m = reloj(t), v = resul(f, i), N = ['Bien', 'Mal', 'Blanco'], ps = t[0].replace('+', '') === 'p' && t[2] !== 'v', pg = ps && PC.psico.del(f), l = libro(t);
+    return (z ? '<p class="es-res-t">Al acabar el Desafío, apunta:</p><div class="es-res" role="group" aria-label="Resultado del Desafío">' + N.map(function (n, k) { return '<label>' + n + '<input type="number" inputmode="numeric" min="0" max="' + z[1] + '" data-res="' + i + '" data-k="' + k + '" value="' + (v[k] == null ? '' : v[k]) + '" placeholder="–"></label>'; }).join('') + '</div>' : '') +
+      '<div class="es-ex">' + (l ? '<button type="button" class="es-ini ll" data-es="leer" data-i="' + i + '">📖 ' + (l[1] ? 'Leer ' + esc(l[1]) : 'Abrir el tema ' + l[0]) + '</button>' : '') +
+      (campus(t) ? '<a class="es-ini ll" href="' + (z ? PC.campus.des : PC.campus.url) + '" target="_blank" rel="noopener noreferrer">' + (z ? '🥊 Ir a Desafíos' : '🎓 Ir al campus') + '</a>' : '') +
+      (ps ? '<button type="button" class="es-ini ll" data-es="calc">🧮 ' + (pg ? 'Nota: ' + PC.psico.nota(pg) : 'Calcular mi nota') + '</button>' : '') +
+      (m ? '<button type="button" class="es-ini" data-es="ini" data-i="' + i + '">▶ Reloj de ' + m + ' min</button>' : '') +
+      (msjTarea(t, f) ? '<button type="button" class="es-ini" data-es="sub" data-k="claude">💬 Mensaje</button>' : '') + '</div>';
   }
   /* cuenta atrás: se guarda la hora de final, así sigue aunque se cierre la página */
-  function crono() { var c = PC.store.get('estudio-crono', null); return c && typeof c === 'object' && c.min && tareas(c.f)[c.i] && (c.pausa != null || Date.now() - c.fin < 12 * 3600000) ? c : null; }
+  function crono() { var c = PC.store.get('estudio-crono', null); return c && typeof c === 'object' && c.min && (c.i < 0 || tareas(c.f)[c.i]) && (c.pausa != null || Date.now() - c.fin < 12 * 3600000) ? c : null; }
   function mmss(x) { x = Math.max(0, Math.ceil(x / 1000)); return Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); }
   function pintarCrono() {
     var h = document.getElementById('es-cron'), c = crono(); if (!h) return;
     h.hidden = !c; clearTimeout(UI.tic); if (!c) return;
     var q = c.pausa != null ? c.pausa : c.fin - Date.now(), fin = q <= 0;
     h.className = 'es-cron' + (fin ? ' fin' : '');
-    var est = (fin ? 'fin' : c.pausa != null ? 'pausa' : 'va') + c.f + c.i;
+    var est = (fin ? 'fin' : c.pausa != null ? 'pausa' : 'va') + c.f + c.i + c.tit + c.min;
     if (h.getAttribute('data-est') !== est) {
       h.setAttribute('data-est', est);
-      h.innerHTML = '<div><b class="num"></b><small>' + esc(c.tit) + '</small></div>' + (fin ? '<button type="button" data-es="checho">✔ Marcar hecha</button>' : '<button type="button" data-es="cpausa">' + (c.pausa != null ? '▶ Seguir' : 'Pausa') + '</button>') + '<button type="button" data-es="cquita" aria-label="Quitar el reloj">✕</button>';
+      h.innerHTML = '<div><b class="num"></b><small>' + esc(c.tit) + '</small></div>' + (fin ? (c.res ? '<button type="button" data-es="rhecho">🌱 ¡Lo hice!</button>' : c.i < 0 ? '' : '<button type="button" data-es="checho">✔ Marcar hecha</button>') : '<button type="button" data-es="cpausa">' + (c.pausa != null ? '▶ Seguir' : 'Pausa') + '</button>') + '<button type="button" data-es="cquita" aria-label="Quitar el reloj">✕</button>';
       if (fin && !c.aviso) { c.aviso = 1; PC.store.set('estudio-crono', c); PC.vibrar([200, 100, 200]); PC.toast('¡Tiempo!'); }
     }
     h.querySelector('b').textContent = fin ? '¡Tiempo!' : mmss(q);
@@ -62,10 +69,12 @@
   }
   /* lleva a una tarea (o al día) y la hace destacar un momento */
   function ira(root, i) {
-    var x = i != null && root.querySelector('.es-t[data-i="' + i + '"]'); x = x ? x.parentNode : root.querySelector('#es-dia'); if (!x) return;
+    var x = i != null && root.querySelector('.es-t[data-i="' + i + '"]'); x = x ? x.closest('li') : root.querySelector('#es-dia'); if (!x) return;
     x.scrollIntoView({ block: i != null ? 'center' : 'start', behavior: PC.reduceMotion() ? 'auto' : 'smooth' });
     x.classList.add('es-foco'); setTimeout(function () { x.classList.remove('es-foco'); }, 1600);
   }
+  /* reloj suelto, sin tarea: el de los psicotécnicos y el rescate de 5 minutos */
+  function libre(m, tit, res) { PC.store.set('estudio-crono', { f: PC.hoyIso(), i: -1, min: m, tit: tit, res: res ? 1 : 0, fin: Date.now() + m * 60000, pausa: null }); pintarCrono(); PC.toast('Reloj en marcha: ' + m + ' min'); }
   function empieza(f, i) {
     var ya = crono();
     if (ya && ya.f === f && ya.i === i && (ya.pausa != null || ya.fin > Date.now())) {
@@ -177,12 +186,12 @@
     [].forEach.call(root.querySelectorAll('[data-es="ley"]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-k') === UI.k)); });
     var tot = dias.map(function (f) { return tareas(f).reduce(function (a, t) { return a + (extra(t) ? 0 : desc(t)[2] || 0); }, 0); }), max = Math.max.apply(null, tot.concat(60));
     root.querySelector('#es-week').innerHTML = dias.map(function (f, i) {
-      var m = minimas(f), H = hechas(f), cls = [], ok = m.length && m.every(function (x) { return hecho(f, x, H); });
+      var m = minimas(f), H = hechas(f), cls = [], ok = m.length && m.every(function (x) { return hecho(f, x, H); }), mk = ok ? '' : PC.marcador.estado(f);
       if (f === hoy) cls.push('hoy'); if (ok) cls.push('ok'); else if (m.length && f < hoy && f >= E.desde) cls.push('pte');
-      var lab = PC.fmt.dia(f, 'larga') + (bloqueado(f) ? ', sin estudio' : (m.length ? ', ' + m.length + ' tareas, ' + minTxt(tot[i]) : ', descanso')) + (ok ? ', hecho' : '');
+      var lab = PC.fmt.dia(f, 'larga') + (bloqueado(f) ? ', sin estudio' : (m.length ? ', ' + m.length + ' tareas, ' + minTxt(tot[i]) : ', descanso')) + (ok ? ', hecho' : mk ? ', ' + PC.marcador.nombre(mk) : '');
       return '<button type="button" class="' + cls.join(' ') + '" data-f="' + f + '" aria-pressed="' + (f === UI.sel) + '"' + (f === hoy ? ' aria-current="date"' : '') + ' aria-label="' + esc(lab) + '">' +
-        '<span class="es-min" aria-hidden="true">' + (ok ? '✔' : tot[i] ? (tot[i] < 60 ? tot[i] + '′' : PC.fmt.num(tot[i] / 60, 1).replace(/,0$/, '') + ' h') : '–') + '</span>' +
-        '<span class="es-pila" aria-hidden="true">' + m.map(function (x) { var t = tareas(f)[x], n = desc(t)[2] || 0; return n ? '<i class="es-k-' + clase(t) + (hecho(f, x, H) ? ' on' : '') + '" style="height:' + Math.max(5, Math.round(84 * n / max)) + 'px"></i>' : ''; }).join('') + '</span>' +
+        '<span class="es-min" aria-hidden="true">' + (ok ? '✔' : mk ? PC.marcador.cara(mk) : tot[i] ? (tot[i] < 60 ? tot[i] + '′' : PC.fmt.num(tot[i] / 60, 1).replace(/,0$/, '') + ' h') : '–') + '</span>' +
+        '<span class="es-pila" aria-hidden="true">' + m.map(function (x) { var t = tareas(f)[x], n = desc(t)[2] || 0; return n ? '<i class="es-k-' + clase(t) + (hecho(f, x, H) ? ' on' : '') + '" style="height:' + Math.max(4, Math.round(50 * n / max)) + 'px"></i>' : ''; }).join('') + '</span>' +
         '<span class="es-pie-d" aria-hidden="true">' + LETRA[i] + ' <b>' + (+f.slice(8)) + '</b></span></button>';
     }).join('');
     root.querySelector('[data-es="ant"]').disabled = l <= lunesDe(PRIMERO);
@@ -211,16 +220,18 @@
       (he < mn.length && f === hoy ? '<button type="button" class="es-emp" data-es="emp">▶ ' + (he ? 'Seguir con lo siguiente' : 'Empezar') + '</button>' : '') + '</div>'];
     if (T.length) {
       var orden = T.map(function (t, i) { return i; }).sort(function (a, b) { return (extra(T[a]) - extra(T[b])) || (a - b); });
+      var sig = orden.filter(function (i) { return !extra(T[i]) && !hecho(f, i, H); })[0], ab = UI.ab == null ? (f === hoy ? sig : null) : UI.ab;
       h.push('<ul class="es-l">' + orden.map(function (i) {
-        var t = T[i], d = desc(t), on = hecho(f, i, H), z = desafio(t);
-        return '<li class="es-li es-k-' + clase(t) + (on ? ' on' : '') + '"><button type="button" class="es-t' + (on ? ' on' : '') + '" data-i="' + i + '" data-tit="' + esc(d[0]) + '" data-det="' + esc(d[1]) + '" data-min="' + d[2] + '" aria-pressed="' + on + '">' +
-          '<span class="es-ic" aria-hidden="true">' + emo(t) + '</span>' +
-          '<span class="es-tx"><b>' + esc(corto(d[0])) + '</b><span class="es-fi">' + (d[2] ? '<i>' + d[2] + ' min</i>' : fijo(t) ? '<i>hecho</i>' : '') + (extra(t) ? '<i>si da tiempo</i>' : '') + fichas(t).map(function (x) { return '<i class="f">' + esc(x) + '</i>'; }).join('') + '</span>' +
-          (d[1] ? '<small>' + esc(d[1].replace(/^Desde la página \d+\. /, '')) + '</small>' : '') + (z ? '<span class="es-des">⚡ <b>Desafío</b> ' + esc(z[0]) + ' · <b>' + z[1] + ' preguntas</b> · nivel <b>' + esc(z[2]) + '</b></span>' : '') + '</span>' +
-          '<span class="es-c" aria-hidden="true">' + (on ? PC.icon('check', 'sm') : '') + '</span></button>' + pieTarea(t, f, i, z) + '</li>';
+        var t = T[i], d = desc(t), on = hecho(f, i, H), z = desafio(t), op = ab === i, pie = pieTarea(t, f, i, z), det = d[1].replace(/^Desde la página \d+\. /, '');
+        return '<li class="es-li es-k-' + clase(t) + (on ? ' on' : '') + (op ? ' ab' : '') + '"><div class="es-fila"><button type="button" class="es-go" data-es="go" data-i="' + i + '" aria-expanded="' + op + '"><span class="es-ic" aria-hidden="true">' + emo(t) + '</span>' +
+          '<span class="es-tx"><b>' + esc(corto(d[0])) + '</b><span class="es-fi">' + (d[2] ? '<i>' + d[2] + ' min</i>' : fijo(t) ? '<i>hecho</i>' : '') + (extra(t) ? '<i>si da tiempo</i>' : '') + fichas(t).map(function (x) { return '<i class="f">' + esc(x) + '</i>'; }).join('') + '</span></span></button>' +
+          '<button type="button" class="es-t' + (on ? ' on' : '') + '" data-i="' + i + '" data-tit="' + esc(d[0]) + '" data-det="' + esc(d[1]) + '" data-min="' + d[2] + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Hecha: ' : 'Marcar como hecha: ') + esc(corto(d[0])) + '"' + (fijo(t) ? ' disabled' : '') + '><span class="es-c" aria-hidden="true">' + (on ? PC.icon('check', 'sm') : '') + '</span></button></div>' +
+          (op ? '<div class="es-mas">' + (det ? '<p>' + esc(det) + '</p>' : '') + (z ? '<p class="es-des">⚡ <b>Desafío</b> ' + esc(z[0]) + ' · <b>' + z[1] + ' preguntas</b> · nivel <b>' + esc(z[2]) + '</b></p>' : '') + pie + '</div>' : '') + '</li>';
       }).join('') + '</ul>');
-      h.push('<div class="es-pie"><small class="muted">Toca una tarea para marcarla, y otra vez para desmarcarla. Todo se queda en este móvil.</small></div>');
+      h.push('<p class="es-nota">Toca una tarea para abrirla y el círculo para marcarla.</p>');
     }
+    var nm = mensajes(f).length, np = f === hoy ? pendientes(hoy).length : 0;
+    if (nm || np) h.push('<div class="es-sal">' + (nm ? '<button type="button" data-es="sub" data-k="claude"><span aria-hidden="true">💬</span><b>' + nm + '</b> mensaje' + (nm > 1 ? 's' : '') + ' para Claude</button>' : '') + (np ? '<button type="button" data-es="sub" data-k="voy" data-t="pend"><span aria-hidden="true">😓</span><b>' + np + '</b> pendiente' + (np > 1 ? 's' : '') + '</button>' : '') + '</div>');
     host.innerHTML = h.join('');
   }
 
@@ -293,7 +304,7 @@
     if (c === 'L') return ['Cuando acabes la hoja', letras(hoja(t).replace(/^la h/, 'H') + ' del ' + fechaTxt(f)), LETRAS];
     if (c === 'E') return ['Cuando acabes la hoja', letras('Hoja de errores del ' + fechaTxt(f)), LETRAS];
     if (c === 's') return ['Cuando acabes el simulacro', letras('Simulacro de ' + t[1] + ' preguntas' + (t[4] ? ' (' + t[4] + ')' : '') + ' del ' + fechaTxt(f)) + '\nDime también en qué temas pierdo más puntos.', LETRAS];
-    if (c === 'p' && t[2] !== 'v') return ['Cuando acabes los psicotécnicos', YO + 'Psicotécnicos del ' + fechaTxt(f) + ', en __ minutos.\nBien: __ · Mal: __ · En blanco: __\nTe mando las fotos del ejercicio, con mis respuestas y las correctas.\nExplícame cada fallo y dame un truco para ir más rápido.', 'Adjunta las fotos de las hojas.'];
+    if (c === 'p' && t[2] !== 'v') return ['Cuando acabes los psicotécnicos', YO + 'Psicotécnicos del ' + fechaTxt(f) + (function (g) { return g ? ' (' + PC.psico.tipo(g).toLowerCase() + '), en ' + (g.m || '__') + ' minutos.\nBien: ' + g.a + ' · Mal: ' + g.x + ' · En blanco: ' + (g.p - g.a - g.x) + ' · Nota: ' + PC.psico.nota(g) : ', en __ minutos.\nBien: __ · Mal: __ · En blanco: __'; })(PC.psico.del(f)) + '\nTe mando las fotos del ejercicio, con mis respuestas y las correctas.\nExplícame cada fallo y dame un truco para ir más rápido.', 'Adjunta las fotos de las hojas.'];
     if (c === 'A') return ['Antes de empezar', YO + 'Hoy, ' + fechaTxt(f) + ', me toca el ajuste de ' + t[1] + ' minutos. Dime qué hago primero: qué tema repito o qué tengo pendiente.', ''];
     return null;
   }
@@ -318,7 +329,8 @@
       if (z && t[0] !== 'T' && (!extra(t) || hecho(d, i, H) || resul(d, i).length)) des.push('· ' + PC.fmt.dia(d) + ', ' + z[0] + ', ' + z[1] + ' preguntas, nivel ' + z[2] + ': ' + (resul(d, i).some(function (x) { return x != null; }) || hecho(d, i, H) ? ['bien', 'mal', 'en blanco'].map(function (n, k) { var x = resul(d, i)[k]; return (x == null ? '__' : x) + ' ' + n; }).join(', ') : 'sin hacer')); }); });
     var n = notas().filter(function (x) { return x.f >= l && x.f <= f; }).map(linea);
     return YO + 'Resumen de la semana del ' + PC.fmt.dia(l) + ' al ' + PC.fmt.dia(f) + '.\nTareas hechas: ' + c.h + ' de ' + c.m + '.\nMe falta: ' + (p.map(function (x) { return PC.fmt.dia(x[0]) + ', ' + x[1].replace(/ de \d+: apartados? .*$/, ''); }).join('; ') || 'nada') + '.' +
-      (n.length ? '\nNotas: ' + n.join(' / ') : '') +
+      PC.marcador.resumen(dias) +
+      (n.length ? '\nNotas: ' + n.join(' / ') : '') + PC.psico.semana(l, f) +
       (des.length ? '\n\nMis Desafíos (te mando las capturas de los fallos y las blancas):\n' + des.join('\n') : '') +
       '\n\nPrepárame la semana que viene' + (e.length ? ':\n' + e.join('\n') : ' y dime si cambia algo.');
   }
@@ -351,22 +363,22 @@
       ['Cambia mi tiempo para estudiar', 'Desde el __ puedo estudiar: entre semana, __ al día; sábado, __; domingo, __. Rehaz el plan.'],
       ['La academia ha mandado algo', 'La academia ha mandado esto: __. Dime si cambia algo del plan.']]]];
   function globo(t, x, h, k) {
-    return '<li><b>' + esc(t) + '</b><div class="es-glo" data-es="msj" data-k="' + k + '">' + esc(x).replace(/__/g, '<s>__</s>') + '</div>' + (h ? '<small>' + esc(h) + '</small>' : '') +
-      '<button type="button" class="btn sec" data-es="msj" data-k="' + k + '">' + PC.icon('copiar', 'sm') + 'Copiar</button></li>';
+    return '<li><b>' + esc(t) + '</b><div class="es-glo' + (x.length > 420 ? ' largo' : '') + '" data-es="msj" data-k="' + k + '">' + esc(x).replace(/__/g, '<s>__</s>') + '</div>' + (h ? '<small>' + esc(h) + '</small>' : '') +
+      '<button type="button" class="btn sec" data-es="msj" data-k="' + k + '">' + PC.icon('copiar', 'sm') + 'Copiar</button>' + (x.length > 420 ? '<button type="button" class="btn ghost" data-es="entero">Ver el mensaje entero</button>' : '') + '</li>';
   }
   function pintarMensajes(root) {
     var f = UI.sel, v = mensajes(f), host = root.querySelector('#es-msj'), T = tareas(f);
     var des = T.some(function (t) { return desafio(t) && t[0] !== 'T' && !extra(t); }), dom = PC.fecha(f).getDay() === 0;
     UI.msj = v.map(function (m) { return m[1]; });
-    var otros = OTROS.map(function (g) { return '<h3>' + esc(g[0]) + '</h3><ul class="es-ms">' + g[1].map(function (m) { UI.msj.push(YO + m[1]); return globo(m[0], YO + m[1], '', UI.msj.length - 1); }).join('') + '</ul>'; }).join('');
-    host.hidden = f < '2026-12-16';
+    var otros = OTROS.map(function (g, i) { return '<section class="card es-msj" data-tab="claude:o' + i + '"><h2>' + esc(g[0]) + '</h2><ul class="es-ms">' + g[1].map(function (m) { UI.msj.push(YO + m[1]); return globo(m[0], YO + m[1], '', UI.msj.length - 1); }).join('') + '</ul></section>'; }).join('');
     host.innerHTML = '<div class="card-h"><div class="es-ic">' + (v.length ? '💬' : '😊') + '</div><div class="t"><h2>' + (v.length ? 'Después, escribe a Claude' : 'Este día no hay que escribir a Claude') + '</h2><small>' +
-      (v.length ? 'El mensaje ya está escrito.' : 'Marca lo que hayas hecho y ya está.') + '</small></div></div>' +
+      esc(PC.fmt.dia(f, 'larga').replace(/^./, function (x) { return x.toUpperCase(); })) + '. ' + (v.length ? 'El mensaje ya está escrito.' : 'Marca lo que hayas hecho y ya está.') + '</small></div></div>' +
       (v.length ? '<ol class="es-pasos"><li>Copia</li><li>Pega en el chat</li><li>Rellena los huecos</li></ol>' : '') +
-      (des && !dom ? '<p class="es-ojo">📸 Del Desafío, apunta arriba el resultado y guarda las capturas de los fallos y las blancas. El domingo sale ya escrito en el mensaje.</p>' : '') +
-      (v.length ? '<ul class="es-ms">' + v.map(function (m, i) { return globo(m[0], m[1], m[2], i); }).join('') + '</ul>' : '') +
-      '<details class="acc"' + (UI.otros ? ' open' : '') + ' id="es-otros"><summary>' + PC.icon('lista', 'sm') + 'Otros mensajes: dudas, más preguntas, tiempo' + PC.icon('chev', 'sm chev') + '</summary><div class="in">' + otros + '</div></details>';
+      (des && !dom ? '<p class="es-ojo">📸 Del Desafío, apunta el resultado en «Hoy» y guarda las capturas de los fallos y las blancas. El domingo sale ya escrito en el mensaje.</p>' : '') +
+      (v.length ? '<ul class="es-ms">' + v.map(function (m, i) { return globo(m[0], m[1], m[2], i); }).join('') + '</ul>' : '');
+    root.querySelector('#es-otros').innerHTML = otros;
   }
+  function pintarMarca(root, hoy) { var h = root.querySelector('#es-marca'), x = PC.marcador.tarjeta(UI.sel, hoy); h.hidden = !x; h.innerHTML = x; }
 
   function pendientes(hoy) {
     var lista = [], f = PC.sumarDias(hoy, -14);
@@ -480,27 +492,73 @@
     return mas ? 'Notas añadidas: ' + mas + '.' : 'No hay notas nuevas en lo que has pegado.';
   }
 
+  var MENU = [['hoy', '📅', 'Hoy'], ['temario', '📖', 'Temario'], ['campus', '🎓', 'Campus'], ['psico', '🧠', 'Psicos'], ['claude', '💬', 'Claude'], ['voy', '📈', 'Cómo voy']];
+  UI.t = { claude: 'dia', voy: 'dias', psico: 'nota' };
+  function barra(g, v) { return '<div class="es-tabs" role="group" aria-label="Apartados">' + v.map(function (x) { return '<button type="button" data-es="tab" data-g="' + g + '" data-k="' + x[0] + '" aria-pressed="false"><span aria-hidden="true">' + x[1] + '</span>' + x[2] + '</button>'; }).join('') + '</div>'; }
+  function pestanas(root) {
+    [].forEach.call(root.querySelectorAll('[data-tab]'), function (d) { var x = d.getAttribute('data-tab').split(':'); d.hidden = UI.t[x[0]] !== x[1]; });
+    [].forEach.call(root.querySelectorAll('[data-es="tab"]'), function (b) { b.setAttribute('aria-pressed', String(UI.t[b.getAttribute('data-g')] === b.getAttribute('data-k'))); });
+  }
+  function arriba(root) { var y = root.querySelector('#es-top').getBoundingClientRect().top + window.pageYOffset - 6; if (window.pageYOffset > y) window.scrollTo(0, y); }
+  function vuelve(root) { return function (f, i, ok) {   // del lector a la tarea; ok: parte terminada
+    if (f) UI.sel = f; if (ok && f && !hecho(f, i)) { marcar(f, i); PC.toast('✔ Tarea marcada como hecha'); }
+    var c = crono(); if (ok && c && c.f === f && c.i === i) PC.store.set('estudio-crono', null);
+    UI.ab = ok ? null : i; menu(root, 'hoy'); ira(root, ok ? null : i); }; }
+  /* temas empezados: los que ya han salido en el plan y los que ha leído en la web; si no hay ninguno, el primero */
+  function llevo(hoy) {
+    var v = {}, L = PC.store.get('estudio-leido', null); DIAS.forEach(function (f) { if (f <= hoy) tareas(f).forEach(function (t) { if (t[0].replace('+', '') === 'b') v[t[1]] = 1; }); });
+    Object.keys(L && typeof L === 'object' ? L : {}).forEach(function (k) { v[parseInt(k, 10)] = 1; }); v = Object.keys(v).map(Number).filter(function (n) { return n > 0 && n < 46; }).sort(function (a, b) { return a - b; });
+    return v.length ? v : [1];
+  }
+  /* lo de hoy que se hace en el campus */
+  function delCampus(hoy) { return tareas(hoy).filter(function (t) { return campus(t) && !extra(t); }).map(function (t) { var z = desafio(t), d = desc(t); return [corto(d[0]), t[0] === 'T' ? d[2] + ' min' : 'Desafío ' + z[0] + ', ' + z[1] + ' preguntas, nivel ' + z[2]]; }); }
+  function abreLibro(root, f, i) { var l = libro(tareas(f)[i]); if (!l) return; if (l[1]) PC.temario.via(l[0], l[1], f, i).then(function () { menu(root, 'temario'); window.scrollTo(0, 0); arriba(root); }); else { PC.temario.ver(l[0]); menu(root, 'temario'); } }
+  function aMedias(root) { var m = root.querySelector('#es-form'), p = root.querySelector('#es-peg'); return !!(m && (m.elements.a.value || m.elements.x.value || p.value)); }   // una nota a medio escribir
+  function menu(root, k) {
+    UI.m = k; pintar(root, aMedias(root)); arriba(root);
+  }
   function pintar(root, sinNotas) {
     var hoy = PC.hoyIso();
     if (!UI.sel || UI.sel < PRIMERO || UI.sel > ULTIMO) UI.sel = hoy < PRIMERO ? PRIMERO : (hoy > ULTIMO ? ULTIMO : hoy);
     root.querySelector('#vt-estudio').textContent = PC.fmt.dia(hoy, 'larga') + (faseDe(hoy) ? ' · ' + faseDe(hoy) : '');
-    pintarSemana(root, hoy); pintarDia(root, hoy); pintarCrono(); pintarMensajes(root); pintarPendiente(root, hoy); if (!sinNotas) pintarNotas(root, hoy); pintarCamino(root, hoy);
+    UI.m = UI.m || 'hoy';
+    [].forEach.call(root.querySelectorAll('[data-sub]'), function (d) { d.hidden = d.getAttribute('data-sub') !== UI.m; });
+    [].forEach.call(root.querySelectorAll('[data-es="sub"]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-k') === UI.m)); });
+    pestanas(root); pintarSemana(root, hoy); pintarDia(root, hoy); pintarMarca(root, hoy); pintarCrono(); pintarMensajes(root); pintarPendiente(root, hoy); if (!sinNotas) pintarNotas(root, hoy); pintarCamino(root, hoy);
+    root.querySelector('#es-mosaico').innerHTML = PC.marcador.mosaico(hoy);
+    if (UI.m === 'psico') PC.psico.montar(root.querySelector('#es-psico'), hoy, function (o) {
+      UI.t.voy = 'notas'; menu(root, 'voy'); var fm = root.querySelector('#es-form'); ['p', 'a', 'x'].forEach(function (k) { fm.elements[k].value = o[k]; });
+      fm.scrollIntoView({ block: 'center' }); fm.elements.t.focus({ preventScroll: true }); PC.toast('Elige el tema y toca «Apuntar la nota»');
+    }, barra('psico', [['nota', '🧮', 'Mi nota'], ['duda', '🤔', '¿Contesto?'], ['reloj', '⏱️', 'Reloj'], ['hist', '📈', 'Historial']]), function () { pestanas(root); });
+    if (UI.m === 'campus') { var hc = root.querySelector('#es-campus'), rc = function () { PC.campus.pintar(hc, delCampus(hoy)); }; PC.campus.montar(hc, rc, { arriba: function () { arriba(root); }, temas: function () { return llevo(PC.hoyIso()); }, nombres: function () { var v = []; for (var n = 1; n < 46; n++) v.push(tema(n)); return v; }, abreTema: function (n) { PC.temario.ver(n); menu(root, 'temario'); window.scrollTo(0, 0); } }); rc(); }
+    if (UI.m !== 'temario' || !PC.temario.leyendo()) root.querySelector('#es-raiz').classList.remove('leyendo');
+    if (UI.m === 'temario') PC.temario.pintar(root.querySelector('#es-temario'));
+    pestanas(root);
   }
 
   function init(root) {
     var raiz = root.querySelector('#es-raiz');
+    PC.marcador.usa({ desde: E.desde, minimas: minimas, hecho: function (f, i) { return hecho(f, i); }, marcar: marcar, lunes: lunesDe, corto: function (f, i) { return corto(desc(tareas(f)[i])[0]); } });
     raiz.innerHTML =
-      '<section class="card es-semana" aria-label="Semana de estudio"><div class="es-cab"><button type="button" class="icon-btn es-ant" data-es="ant" aria-label="Semana anterior">' + PC.icon('flecha') + '</button>' +
+      '<header class="es-ban" id="es-ban"><img src="img/emblema.webp" alt="Emblema del Cuerpo Nacional de Policía" width="42" height="52"><div><b>Escala Básica</b><small>44.ª promoción · camino a la placa</small></div></header>' +
+      '<div id="es-top"></div><nav class="es-sub" aria-label="Menú de Estudio">' + MENU.map(function (x) { return '<button type="button" data-es="sub" data-k="' + x[0] + '" aria-pressed="false"><span aria-hidden="true">' + x[1] + '</span>' + x[2] + '</button>'; }).join('') + '</nav>' +
+      '<div data-sub="hoy"><section class="card es-semana" aria-label="Semana de estudio"><div class="es-cab"><button type="button" class="icon-btn es-ant" data-es="ant" aria-label="Semana anterior">' + PC.icon('flecha') + '</button>' +
       '<div class="es-cab-t"><b id="es-sem-t"></b><small class="muted" id="es-sem-c"></small></div>' +
       '<button type="button" class="icon-btn" data-es="sig" aria-label="Semana siguiente">' + PC.icon('flecha') + '</button></div>' +
       '<div class="week" id="es-week" role="group" aria-label="Días de la semana"></div>' +
       '<div class="es-ley" role="group" aria-label="Ver solo un tipo de tarea">' + [['li', 'Libro'], ['vi', 'Vídeo'], ['de', 'Repaso'], ['te', 'Test'], ['cl', 'De Claude'], ['ps', 'Psicotécnicos']].map(function (x) { return '<button type="button" data-es="ley" data-k="' + x[0] + '" aria-pressed="false"><i class="es-k-' + x[0] + '"></i>' + x[1] + '</button>'; }).join('') + '</div></section>' +
       '<section class="card es-dia" id="es-dia" aria-live="polite"></section>' +
-      '<section class="card es-msj" id="es-msj" aria-label="Escribe a Claude"></section>' +
-      '<section class="card es-pend" id="es-pend"></section>' +
-      '<section class="card es-notas" id="es-notas"></section>' +
-      '<section class="card es-camino" id="es-camino"></section>' +
+      '<section class="card es-marca" id="es-marca" aria-label="Cómo ha ido el día"></section>' +
+      '</div><div data-sub="temario" id="es-temario" hidden></div><div data-sub="campus" id="es-campus" hidden></div><div data-sub="psico" id="es-psico" hidden></div>' +
+      '<div data-sub="claude" hidden>' + barra('claude', [['dia', '📨', 'De hoy'], ['o0', '🙋‍♀️', 'Dudas'], ['o1', '➕', 'Preguntas'], ['o2', '📊', 'Cómo voy'], ['o3', '⏳', 'Tiempo']]) +
+      '<section class="card es-msj" id="es-msj" data-tab="claude:dia" aria-label="Escribe a Claude"></section><div id="es-otros"></div></div>' +
+      '<div data-sub="voy" hidden>' + barra('voy', [['dias', '🧩', 'Mis días'], ['notas', '📝', 'Notas'], ['pend', '😓', 'Pendiente'], ['camino', '🗺️', 'Camino']]) +
+      '<section class="card" id="es-mosaico" data-tab="voy:dias"></section><section class="card es-pend" id="es-pend" data-tab="voy:pend"></section>' +
+      '<section class="card es-notas" id="es-notas" data-tab="voy:notas"></section><section class="card es-camino" id="es-camino" data-tab="voy:camino"></section></div>' +
+      '<p class="es-cred">Página personal de estudio: no es de la Policía Nacional ni de ACRAPOL. Emblema: «Emblema del Cuerpo Nacional de Policía», de David Ll L, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>' +
       '<div class="es-cron" id="es-cron" role="timer" hidden></div>';
+    PC.temario.montar(root.querySelector('#es-temario'), { arriba: function () { arriba(root); }, vuelve: vuelve(root), sigue: function () { if (UI.via) { var u = UI.via; UI.via = null; abreLibro(root, u[0], u[1]); } else pintar(root, true); },
+      temaDeHoy: function () { var h = PC.hoyIso(), q = null; for (var k = 0; k < 14 && !q; k++) tareas(PC.sumarDias(h, k)).forEach(function (t) { var l = libro(t); if (!q && l && t[0] === 'b') q = l[0]; }); return q; } });
     raiz.addEventListener('change', function (e) {
       var b = e.target.closest('[data-res]'); if (!b) return;
       var i = b.getAttribute('data-res'), v = PC.store.get('estudio-des-' + UI.sel, null), w = resul(UI.sel, i).slice(), z = desafio(tareas(UI.sel)[i]);
@@ -517,34 +575,62 @@
         var b, hoy = PC.hoyIso();
         if ((b = e.target.closest('#es-week button'))) {
           if (UI.sel === b.getAttribute('data-f')) { ira(root, null); return; }
-          UI.sel = b.getAttribute('data-f');
+          UI.sel = b.getAttribute('data-f'); UI.ab = null;
         }
-        else if ((b = e.target.closest('[data-es="ant"]'))) { UI.sel = PC.sumarDias(lunesDe(UI.sel), -7); }
-        else if ((b = e.target.closest('[data-es="sig"]'))) { UI.sel = PC.sumarDias(lunesDe(UI.sel), 7); }
-        else if ((b = e.target.closest('[data-es="dant"]'))) { UI.sel = PC.sumarDias(UI.sel, -1); }
-        else if ((b = e.target.closest('[data-es="dsig"]'))) { UI.sel = PC.sumarDias(UI.sel, 1); }
-        else if ((b = e.target.closest('[data-ir]'))) { UI.sel = b.getAttribute('data-ir'); pintar(root, true); ira(root, b.getAttribute('data-n')); return; }
+        else if ((b = e.target.closest('[data-es="ant"]'))) { UI.sel = PC.sumarDias(lunesDe(UI.sel), -7); UI.ab = null; }
+        else if ((b = e.target.closest('[data-es="sig"]'))) { UI.sel = PC.sumarDias(lunesDe(UI.sel), 7); UI.ab = null; }
+        else if ((b = e.target.closest('[data-es="dant"]'))) { UI.sel = PC.sumarDias(UI.sel, -1); UI.ab = null; }
+        else if ((b = e.target.closest('[data-es="dsig"]'))) { UI.sel = PC.sumarDias(UI.sel, 1); UI.ab = null; }
+        else if ((b = e.target.closest('[data-ir]'))) { UI.sel = b.getAttribute('data-ir'); UI.m = 'hoy'; UI.ab = b.hasAttribute('data-n') ? +b.getAttribute('data-n') : null; pintar(root, true); arriba(root); ira(root, b.getAttribute('data-n')); return; }
         else if ((b = e.target.closest('.es-t'))) {
-          marcar(UI.sel, +b.getAttribute('data-i'));
+          marcar(UI.sel, +b.getAttribute('data-i')); UI.ab = null;
           var cm = crono(); if (cm && cm.f === UI.sel && cm.i === +b.getAttribute('data-i') && hecho(cm.f, cm.i)) PC.store.set('estudio-crono', null);
           if (minimas(UI.sel).length && minimas(UI.sel).every(function (i) { return hecho(UI.sel, i); })) PC.toast('🎉 ¡Día completo!'); }
+        else if ((b = e.target.closest('[data-es="entero"]'))) { var gl = b.parentNode.querySelector('.es-glo').classList.toggle('largo'); b.textContent = gl ? 'Ver el mensaje entero' : 'Ver menos'; return; }
         else if ((b = e.target.closest('[data-es="msj"]'))) {
           PC.copiar(UI.msj[+b.getAttribute('data-k')] || '');
           var bt = b.parentNode.querySelector('.btn'); if (bt) { bt.textContent = 'Copiado ✔ Ahora, pégalo en el chat'; setTimeout(function () { bt.innerHTML = PC.icon('copiar', 'sm') + 'Copiar'; }, 4000); }
           return;
         }
         else if ((b = e.target.closest('[data-es="ley"]'))) { UI.k = UI.k === b.getAttribute('data-k') ? '' : b.getAttribute('data-k'); pintarSemana(root, hoy); return; }
+        else if ((b = e.target.closest('[data-es="sub"]'))) {
+          var sk = b.getAttribute('data-k'); if (b.getAttribute('data-t')) UI.t[sk] = b.getAttribute('data-t');
+          if (UI.m === sk) { if (sk === 'temario') PC.temario.indice(); if (sk === 'campus') { PC.campus.inicio(); root.querySelector('#es-campus').innerHTML = ''; } if (sk === 'hoy') { UI.sel = hoy; UI.ab = null; } if (UI.t[sk]) UI.t[sk] = { claude: 'dia', voy: 'dias', psico: 'nota' }[sk]; menu(root, sk); window.scrollTo({ top: 0, behavior: PC.reduceMotion() ? 'auto' : 'smooth' }); return; }
+          if (sk === 'claude') UI.t.claude = 'dia';
+          menu(root, sk); return;
+        }
+        else if ((b = e.target.closest('[data-es="tab"]'))) { UI.t[b.getAttribute('data-g')] = b.getAttribute('data-k'); pestanas(root); if (b.getAttribute('data-k') === 'notas' && !aMedias(root)) pintarNotas(root, hoy); arriba(root); return; }
+        else if ((b = e.target.closest('[data-es="leer"]'))) { var li = +b.getAttribute('data-i'); if (!PC.temario.hay()) UI.via = [UI.sel, li]; abreLibro(root, UI.sel, li); return; }
+        else if ((b = e.target.closest('[data-es="go"]'))) {
+          var gi = +b.getAttribute('data-i'), gt = tareas(UI.sel)[gi];
+          if (gt[0].replace('+', '') === 'b' && PC.temario.hay()) { abreLibro(root, UI.sel, gi); return; }
+          UI.ab = b.getAttribute('aria-expanded') === 'true' ? -1 : gi; var gy = b.getBoundingClientRect().top; pintar(root, true); var g2 = root.querySelector('.es-go[data-i="' + gi + '"]'); if (g2) window.scrollBy(0, g2.getBoundingClientRect().top - gy); return;
+        }
+        else if (e.target.closest('[data-es="calc"]')) { PC.psico.fijar({ k: 'psi', f: UI.sel < hoy ? UI.sel : hoy }); menu(root, 'psico'); return; }
+        else if ((b = e.target.closest('[data-es="libre"]'))) { libre(+b.getAttribute('data-min'), 'Psicotécnicos, ' + b.getAttribute('data-min') + ' min'); return; }
+        else if ((b = e.target.closest('[data-mk]'))) {
+          var mk = b.getAttribute('data-mk'), me = PC.marcador.estado(UI.sel), md = PC.marcador.de(UI.sel);
+          if (me === mk && !md) { PC.toast('Está todo marcado: el día ya sale como «Todo»'); return; }
+          if (me === 'todo' && mk !== 'todo' && !(md && md.a && md.a.length)) { PC.toast('Tienes todas las tareas marcadas. Desmarca arriba las que no hiciste'); return; }
+          PC.marcador.poner(UI.sel, me === mk ? '' : mk); if (me !== mk) PC.toast(mk === 'todo' ? '🤩 Tareas marcadas. ¡Día completo!' : 'Apuntado');
+          var y0 = b.getBoundingClientRect().top; pintar(root, true); var b2 = root.querySelector('[data-mk="' + mk + '"]'); if (b2) window.scrollBy(0, b2.getBoundingClientRect().top - y0); return;
+        }
+        else if ((b = e.target.closest('[data-mr]'))) { var mq = PC.marcador.de(UI.sel) || {}; PC.marcador.poner(UI.sel, 'nada', mq.r === b.getAttribute('data-mr') ? '' : b.getAttribute('data-mr')); }
+        else if (e.target.closest('[data-mkc]')) { PC.copiar(PC.marcador.mensaje(UI.sel, hoy)); return; }
+        else if (e.target.closest('[data-mk5]')) { libre(5, 'Rescate: una página o un Desafío de 10', 1); return; }
+        else if (e.target.closest('[data-es="rhecho"]')) { var rc = crono(); PC.store.set('estudio-crono', null); if (rc) { if (PC.marcador.estado(rc.f) !== 'todo') PC.marcador.poner(rc.f, 'poco'); UI.sel = rc.f; } PC.toast('De «No he podido» a «Un poco» 🌱'); }
         else if ((b = e.target.closest('[data-es="ini"]'))) { empieza(UI.sel, +b.getAttribute('data-i')); return; }
         else if (e.target.closest('[data-es="emp"]')) {
-          var sg = minimas(UI.sel).filter(function (i) { return !hecho(UI.sel, i); })[0], fi = sg != null; if (fi) empieza(UI.sel, sg);
-          if (fi) ira(root, sg); return;
+          var sg = minimas(UI.sel).filter(function (i) { return !hecho(UI.sel, i); })[0], fi = sg != null; if (!fi) return;
+          empieza(UI.sel, sg); UI.ab = sg; pintar(root, true);
+          if (tareas(UI.sel)[sg][0] === 'b' && PC.temario.hay()) abreLibro(root, UI.sel, sg); else ira(root, sg);
+          return;
         }
         else if (e.target.closest('[data-es="cquita"]')) { PC.store.set('estudio-crono', null); pintarCrono(); return; }
         else if (e.target.closest('[data-es="cpausa"]')) {
           var cr = crono(); if (cr) { if (cr.pausa != null) { cr.fin = Date.now() + cr.pausa; cr.pausa = null; } else cr.pausa = Math.max(1, cr.fin - Date.now()); PC.store.set('estudio-crono', cr); } pintarCrono(); return;
         }
-        else if (e.target.closest('[data-es="checho"]')) { var ch = crono(); if (ch) { if (!hecho(ch.f, ch.i)) marcar(ch.f, ch.i); UI.sel = ch.f; } PC.store.set('estudio-crono', null); }
-        else if (e.target.closest('#es-otros > summary')) { UI.otros = !root.querySelector('#es-otros').open; return; }
+        else if (e.target.closest('[data-es="checho"]')) { var ch = crono(); if (ch) { if (!hecho(ch.f, ch.i)) marcar(ch.f, ch.i); UI.sel = ch.f; PC.toast('Tarea marcada como hecha'); } PC.store.set('estudio-crono', null); }
         else if (e.target.closest('[data-es="retraso"]')) { PC.copiar(retraso(hoy)); return; }
         else if ((b = e.target.closest('[data-es="borra"]'))) {
           if (b.getAttribute('data-ok') !== '1') { b.setAttribute('data-ok', '1'); b.textContent = '¿Seguro?'; b.setAttribute('aria-label', '¿Seguro? Vuelve a tocar para borrar esta nota'); return; }
@@ -568,7 +654,6 @@
   }
 
   PC.vista('estudio', { init: init, show: function () {
-    var r = document.getElementById('v-estudio'), m = r.querySelector('#es-form'), p = r.querySelector('#es-peg');
-    pintar(r, !!(m && (m.elements.a.value || m.elements.x.value || p.value)));     // sin perder una nota a medio escribir
+    var r = document.getElementById('v-estudio'); pintar(r, aMedias(r));
   }, repintar: function () { pintar(document.getElementById('v-estudio')); } });
 })();

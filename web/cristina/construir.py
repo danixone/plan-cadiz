@@ -18,7 +18,7 @@ datos/cristina/privado.json (en .gitignore): la construcción se para si alguno 
 vigilados aparece en la página.
 
 Uso:
-  python3 web/cristina/construir.py                       escribe docs/cristina/index.html
+  python3 web/cristina/construir.py                       escribe docs/cristina/index.html (la puerta) y pagina.bin (la página, cifrada)
   python3 web/cristina/construir.py --salida x.html       escribe en otro sitio (pruebas)
   python3 web/cristina/construir.py --hoy 2026-10-12      fecha de construcción (si no, la del día)
   python3 web/cristina/construir.py --modulos hoy,plan    solo esos módulos de pestaña (pruebas)
@@ -46,7 +46,7 @@ VISTAS = ['hoy', 'plan', 'marcas', 'tecnica']
 MOD_DE = {'hoy': '20_hoy.js', 'plan': '30_plan.js', 'marcas': '40_marcas.js', 'tecnica': '50_tecnica.js'}
 DOW = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
 TECHO = {'suave': None}     # plan.pulso.techoSuave (desde el 26-10): lo pone construir()
-LIMITE_GZIP = 270 * 1024   # 240 → 270 KB el 15-11-2026, para la pestaña «Estudio» (pedido por Daniel y Cristina)
+LIMITE_GZIP = 310 * 1024   # 270 → 310 KB el 16-12-2026: seis menús, calculadora, marcador, juegos y lector del temario en «Estudio» (pedidos por Daniel)
 
 
 def leer(p):
@@ -966,7 +966,7 @@ def pestana_estudio(shell):
 
 def ensamblar(datos, B, modulos):
     head = leer(os.path.join(SRC_D, '00_head.html'))
-    head = sustituir(head, '<title data-inv="C1">Plan Cádiz</title>', '<title>Plan 2027</title>', '00_head.html')
+    head = sustituir(head, '<title data-inv="C1">Plan Cádiz</title>', '<title>Plan 2027</title><meta name="robots" content="noindex,nofollow">', '00_head.html')
     head = sustituir(head, 'content="Plan de preparación física para las pruebas de la Escala Básica: 1.000 m, dominadas y circuito"',
                      'content="Plan de carrera de un año para el 1.000 m de las pruebas físicas de la Escala Básica"', '00_head.html')
     head = sustituir(head, '<meta name="apple-mobile-web-app-title" content="Plan Cádiz">', '<meta name="apple-mobile-web-app-title" content="Plan 2027">', '00_head.html')
@@ -1098,8 +1098,14 @@ def main():
             print('  x', x)
         sys.exit(1)
     os.makedirs(os.path.dirname(os.path.abspath(a.salida)), exist_ok=True)
-    with open(a.salida, 'w', encoding='utf-8') as f:
-        f.write(pagina)
+    if os.path.abspath(a.salida) == os.path.abspath(SALIDA):
+        # desde el 16-12-2026 la página se publica cifrada: en docs/ solo quedan la puerta (index.html) y pagina.bin
+        sys.path.insert(0, os.path.join(RAIZ, 'web', 'cristina', 'herramientas'))
+        import puerta
+        print('cifrada: docs/cristina/pagina.bin · %.1f KB · sin cifrar, para probar: web/cristina/out/pagina.html' % (puerta.cierra(pagina) / 1024))
+    else:
+        with open(a.salida, 'w', encoding='utf-8') as f:
+            f.write(pagina)
     crudo = len(pagina.encode('utf-8'))
     comp = len(gzip.compress(pagina.encode('utf-8'), 9))
     nd = sum(1 for d in datos['derivados']['dias'] if d.get('cr'))
