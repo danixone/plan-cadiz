@@ -24,7 +24,10 @@
     if (c === 'w') return t[3] ? ['Tema ' + t[1] + ': lo que te falta de la clase', 'Primero los trozos que tienes con ?; después, lo que no habías visto. A 1,25x.', t[2], 'video'] :
       ['Tema ' + t[1] + ': vídeo de dudas', 'Solo los trozos de la clase que tienes con ?, a 1,25x. Al acabar, explícalos sin mirar.', t[2], 'video'];
     /* dos plataformas distintas: la página de ACRAPOL (3 tests de 50 por tema, 2 intentos) y Desafíos (10, 20 o 30 preguntas, sin límite) */
+    var CUAD = 'Cuadernillo que te prepara el tutor con preguntas de otros exámenes: 30 preguntas en 15 minutos, sin libro. ';
+    if (c === 'M') return ['Modelo de examen del tema ' + (t[1] || 'que peor lleves') + ', ' + t[2] + ' preguntas', CUAD + 'Mándale las letras y lee su corrección.', t[3], 'examen'];
     if (c === 'T') {
+      if (t[4] === 'M') return ['Modelo de examen del tema ' + t[1] + ', 30 preguntas', CUAD + 'Cierra el tema sin gastar tu segundo intento de la página. Antes, 5 min de hoja en blanco. Mándale las letras y lee su corrección.', t[3], 'examen'];
       if (t[4] === 'D') return ['Desafío de 30 del tema ' + t[1] + ', nivel ' + NIV[t[2]], 'En Desafíos, para cerrar el tema sin gastar tu segundo intento de la página. 5 min de hoja en blanco, 15 de test y el resto, leer la justificación de cada fallo y cada blanco. Captura las 30 corregidas para el tutor.', t[3], 'examen'];
       var ini = t[4] === 2 ? 'En la página de ACRAPOL, segundo y último intento. Antes, relee lo que fallaste. ' : 'En la página de ACRAPOL, primer intento. ';
       return ['Test de nivel ' + NIV[t[2]] + ' del tema ' + t[1] + ', 50 preguntas', ini + (t[2] === 'f' ? '5 min de hoja en blanco, 25 de test' : '25 min de test') + ' y el resto, leer la justificación de cada fallo y cada blanco. Captura las 50 corregidas para el tutor.', t[3], 'examen'];
@@ -34,13 +37,14 @@
       if (t[4]) return ['Repaso corto: acaba de corregir el test del tema ' + t[4], 'Primero, los fallos y blancos que te quedaron. Después, ' + (de || (t[3] ? '5 min sin mirar sobre lo último del tema ' + t[3] : 'cuéntate los que más te costaron')) + '.', t[2], 'temporizador'];
       return ['Repaso corto' + (t[3] ? ' de lo último del tema ' + t[3] : '') + (t[1].length ? (t[3] ? ' y ' : ' ') + delos(t[1]) : ''), 'Primero 5 min sin mirar: escribe lo que recuerdas. Después, ' + (de || 'mira en el libro lo que te faltó') + '.', t[2], 'temporizador'];
     }
+    if (c === 'Q' && t[6] === 'M') return ['Modelo de examen combinado ' + delos(t[1]), CUAD + 'Hace de repaso largo. Mándale las letras y lee su corrección.', t[2], 'examen'];
     if (c === 'Q') return ['Repaso largo ' + delos(t[1]), (t[1].length > 1 ? 'Hoja en blanco del que peor lleves' : 'Hoja en blanco') + '. Después, un Desafío de ' + (t[1].length > 2 ? 30 : 20) + ' preguntas de ' + (t[1].length > 1 ? 'esos temas' : 'ese tema') + ', nivel ' + NIV[t[5] || 'f'] + ', y sus fallos.', t[2], 'lista'];
     if (c === 'L') return t[1] === 'a' ? ['Test de tus acertadas', '30 preguntas de tu Libro de aciertos, sin mirar el solucionario. Manda las letras al tutor: la que falles pasa al Libro de errores.', t[2], 'examen'] :
       t[1] === 'g' ? ['Preguntas gemelas de tus fallos', 'Las del Libro de gemelas que aún no has hecho: el mismo dato con otra pregunta. Manda las letras al tutor.', t[2], 'examen'] :
       ['Test de tus fallos y blancas', (t[2] > 15 ? 30 : 20) + ' preguntas de tu Libro de errores, las que te prepare el tutor, sin mirar el solucionario. Mándale las letras. Si aún no hay, un Desafío de 10 de tu último tema.', t[2], 'examen'];
-    if (c === 'A') return ['Ajuste: ponte al día', 'Por este orden: repetir un test bajo con menos de 5 (antes, relee lo que fallaste y haz un Desafío de 30), o recuperar algo pendiente.', t[1], 'reloj'];
+    if (c === 'A') return ['Ajuste: ponte al día', 'Por este orden: repetir un test bajo con menos de 5 (antes, relee lo que fallaste), o recuperar algo pendiente.', t[1], 'reloj'];
     if (c === 'V') return ['Segunda vuelta del tema ' + t[1], tema(t[1]) + '. Lo marcado con placa, los trucos y su bloque del Libro de errores.', t[2], 'lista'];
-    if (c === 'C') return ['Corrección del simulacro', 'Fallos, blancos y dudas, con su justificación.', 60, 'lista'];
+    if (c === 'C') return ['Corrección del simulacro', 'Manda las letras al tutor y lee su corrección: fallos, blancos y dudas.', t[1] || 60, 'lista'];
     if (c === 'E') return ['Libro de errores', 'Un bloque sin mirar el solucionario, empezando por lo que has fallado más de una vez.', t[1], 'lista'];
     if (c === 'c') return ['Clase del tema ' + t[1] + (t[3] > 1 ? ', parte ' + t[2] + ' de ' + t[3] : ''), tema(t[1]) + '.', t[4] || 90, 'video'];
     if (c === 'l' && t[5]) return /clase/.test(t[5])
@@ -54,7 +58,8 @@
     if (c === 'o') return [t[1], t[2] || '', t[3] || 0, 'lista'];
     if (c === 'p') return ['Psicotécnicos' + (t[1] ? ', semana ' + t[1] : ''), t[2] === 'v' ? 'Los 3 vídeos de la semana.' : 'Ómnibus cronometrado.', t[2] === 'v' ? 50 : (t[1] ? 45 : 60), 'reloj'];
     if (c === 'v') return ['Segunda vuelta del tema ' + t[1], tema(t[1]) + '. Resumen, ley literal y esquema.', 90, 'lista'];
-    if (c === 's') return ['Simulacro de 100 preguntas', 'En la página de ACRAPOL, si ya están abiertos. Si no, pide al tutor un examen oficial. 50 minutos, con ? en las dudas.', 60, 'examen'];
+    if (c === 's' && t[2] === 'm') return ['Simulacro a tu medida, ' + t[1] + ' preguntas', 'Lo prepara el tutor con los temas que ya has cerrado: cada uno, con las preguntas que le tocan en un examen de 100. Tienes ' + Math.round(t[1] / 2) + ' minutos, seguidos y con ? en las dudas.', t[3], 'examen'];
+    if (c === 's') return ['Simulacro de 100 preguntas' + (t[4] ? ': ' + t[4] : ''), (/oficial/.test(t[4] || '') ? 'Un examen oficial de verdad.' : 'Un simulacro completo de la promoción anterior.') + ' Pídeselo al tutor. 50 minutos, con ? en las dudas.', 60, 'examen'];
     if (c === 'k') return ['Colchón', 'Lo que no salió esta semana. Si no queda nada, libre.', 60, 'descanso'];
     if (c === 'R') return ({ s: ['Repaso de la semana', 'Relee tus esquemas de lo visto.', 30], e: ['Repaso de esquemas', 'Los de los últimos temas.', 45],
       l: ['Libro de errores', 'El bloque más antiguo sin repasar.', 60], c: ['Corrección del simulacro', 'Fallos, blancos y dudas.', 60] })[t[1]].concat('lista');
@@ -104,7 +109,7 @@
     if (bloqueado(f)) { tit = cuando + ': sin estudio'; sub = 'Día libre en el plan.'; }
     else if (!T.length) { tit = cuando + (f < E.desde ? ': nada apuntado' : ': descanso'); sub = f < E.desde ? 'De ese día no hay datos.' : 'No hay nada de estudio.'; }
     else {
-      var pri = T.filter(function (t) { return 'bwTVsE'.indexOf(t[0]) >= 0; })[0] || T.filter(function (t) { return !extra(t) && !fijo(t); })[0] || T.filter(function (t) { return !extra(t); })[0] || T[0];
+      var pri = T.filter(function (t) { return 'bwTMVsE'.indexOf(t[0]) >= 0; })[0] || T.filter(function (t) { return !extra(t) && !fijo(t); })[0] || T.filter(function (t) { return !extra(t); })[0] || T[0];
       tit = cuando + ': ' + desc(pri)[0].replace(/^./, function (x) { return x.toLowerCase(); });
       sub = (mins ? minTxt(mins) + (f < E.desde ? '' : ' de mínimo') : (T.every(fijo) ? 'Hecho, según tu parte' : 'Solo si da tiempo')) + (T.length > 1 ? ' · ' + T.length + ' tareas' : '');
     }
@@ -124,6 +129,15 @@
         '<small class="muted">Lo que marcas se queda en este móvil.</small></div>');
     }
     host.innerHTML = h.join('');
+  }
+
+  /* simulacros del plan: tamaño del primero y del último «a medida», y fecha del primero de 100 */
+  function sims(k) { return DIAS.filter(function (f) { return tareas(f).some(function (t) { return t[0] === 's' && t[2] === k; }); }); }
+  function medida(ult) { var v = sims('m'), f = v[ult ? v.length - 1 : 0]; return f ? tareas(f).filter(function (t) { return t[0] === 's'; })[0][1] : 0; }
+  function primero100() { return sims('e')[0] || E.hasta; }
+  function porCien() {
+    var g = {}; Object.keys(E.cien).forEach(function (t) { (g[E.cien[t]] = g[E.cien[t]] || []).push(+t); });
+    return Object.keys(g).sort(function (a, b) { return b - a; }).map(function (n) { return '<li><span class="num">' + n + '</span>' + (g[n].length > 1 ? 'Temas ' : 'Tema ') + g[n].join(', ').replace(/, (\d+)$/, ' y $1') + (g[n].length > 1 ? ' (cada uno)' : ': ' + esc(tema(g[n][0]))) + '</li>'; }).join('');
   }
 
   function pintarCamino(root, hoy) {
@@ -146,13 +160,17 @@
       '<ol class="es-fases">' + fases + '</ol>' +
       (sl.length ? '<details class="acc"><summary>' + PC.icon('plan', 'sm') + 'Próximas semanas' + PC.icon('chev', 'sm chev') + '</summary><div class="in"><ul class="es-prox">' +
         sl.map(function (s) { return '<li><span class="num">' + PC.fmt.dia(s[0], 'dm') + '</span>' + (s[1] === '1' ? 'Temas nuevos: ' : 'Segunda vuelta: ') + s[2].join(', ') + '</li>'; }).join('') + '</ul></div></details>' : '') +
+      (E.cien ? '<details class="acc"><summary>' + PC.icon('examen', 'sm') + 'Cuántas preguntas caen de cada tema' + PC.icon('chev', 'sm chev') + '</summary><div class="in"><ul class="es-prox">' + porCien() + '</ul>' +
+        '<p class="muted">De 100 preguntas, lo que suele tocar a cada tema. Sale de 5 exámenes con preguntas oficiales y 22 simulacros; lo oficial pesa más. En cada examen cambia algo.</p></div></details>' : '') +
       '<details class="acc why"><summary>' + PC.icon('info', 'sm') + 'Cómo está hecho el plan' + PC.icon('chev', 'sm chev') + '</summary><div class="in"><ul>' +
       '<li>Empieza de cero, por el tema 1. Cada tema: libro por partes, vídeo solo para las dudas (los temas del 27 al 37 no llevan vídeo) y test de nivel bajo uno o dos días después.</li>' +
       '<li><b>Página de ACRAPOL:</b> 3 tests de 50 preguntas por tema, con dos intentos cada uno. El bajo cierra el tema. El medio va unas 4 semanas después; en los últimos temas, en la segunda vuelta. El avanzado, en la segunda vuelta, empezando por los temas que más caen.</li>' +
       '<li>El segundo intento se guarda: solo para repetir un bajo con menos de 5 y para el repaso final, en septiembre.</li>' +
       '<li><b>Desafíos:</b> sin límite, para los repasos. Elige los temas, el nivel y las preguntas que pone cada día. Al tutor, solo la pregunta que falles dos veces, la que no entiendas o la que creas que está mal.</li>' +
       '<li>Cada tema vuelve al día siguiente, a los 3 días, a la semana, a las 2 semanas, al mes, a los 2 meses y a los 4. Puede moverse si coinciden muchos. El test medio cuenta como uno de esos repasos.</li>' +
-      '<li><b>Tus tres libros</b> se hacen con los tests de la página que pases al tutor. El de errores y blancas, cada semana; el de aciertos, una vez al mes; el de gemelas, en las semanas de ajuste.</li>' +
+      '<li><b>Modelos de examen:</b> cuadernillos que prepara el tutor con preguntas de otros exámenes. Combinados, un domingo de cada cuatro, en lugar del Desafío. De un solo tema, en las semanas de ajuste, con el que peor lleves, y en la segunda vuelta, con los dos que más caen.</li>' +
+      '<li><b>Simulacros a tu medida:</b> el primer domingo de mes, de febrero a julio, solo con temas cerrados. Crecen contigo: de ' + medida(0) + ' preguntas a ' + medida(1) + '. <b>Los de 100,</b> desde el ' + PC.fmt.dia(primero100(), 'dm') + ', con el temario acabado.</li>' +
+      '<li><b>Tus tres libros</b> se hacen con los tests de la página y los modelos que pases al tutor. El de errores y blancas, cada semana; el de aciertos, una vez al mes; el de gemelas, en las semanas de ajuste.</li>' +
       '<li>El documento de ACRAPOL de cada tema sirve para buscar lo que te pregunte un test y no encuentres en el libro.</li>' +
       '<li>Hay tres semanas sin tema nuevo, para ponerte al día.</li>' +
       '<li>En un test, contesta si puedes descartar una opción. Si no descartas ninguna, en blanco.</li>' +
