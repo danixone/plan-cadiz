@@ -46,7 +46,7 @@ VISTAS = ['hoy', 'plan', 'marcas', 'tecnica']
 MOD_DE = {'hoy': '20_hoy.js', 'plan': '30_plan.js', 'marcas': '40_marcas.js', 'tecnica': '50_tecnica.js'}
 DOW = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
 TECHO = {'suave': None}     # plan.pulso.techoSuave (desde el 26-10): lo pone construir()
-LIMITE_GZIP = 310 * 1024   # 270 → 310 KB el 16-12-2026: seis menús, calculadora, marcador, juegos y lector del temario en «Estudio» (pedidos por Daniel)
+LIMITE_GZIP = 320 * 1024   # 270 → 310 KB el 16-12-2026 («Estudio», pedido por Daniel); 310 → 320 el 17-12 (pedido por Cristina: 310,1 con el test de barra del 14-12)
 
 
 def leer(p):

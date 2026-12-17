@@ -99,6 +99,38 @@
   ],
   "carrera": [
     {
+      "fecha": "2026-12-16",
+      "sesion": "Barra B (la del examen)",
+      "hecho": true,
+      "resumen": "Barra B hecha (dicho por ella), 3 × 20 s · 18 min, pulso 108 de media",
+      "resultado": {
+        "duracion": "18:09",
+        "fcMedia": 108,
+        "fcMax": 142,
+        "fuente": "Salud, 17-12."
+      },
+      "valoracion": "Cuenta como la B de la semana; sin segundos, ni limpia ni fallo."
+    },
+    {
+      "fecha": "2026-12-15",
+      "sesion": "20 min suave + 4 rectas",
+      "hecho": false,
+      "motivo": "No corrió (dicho por ella el 17-12). No se recupera.",
+      "resumen": "No hecho"
+    },
+    {
+      "fecha": "2026-12-14",
+      "sesion": "Test de barra",
+      "hecho": true,
+      "resumen": "Unos 35 s (33-36) · barra del Arsenal · de frente, sin «ya» · 36 ya es 1 punto",
+      "resultado": {
+        "duracion": "35,1 s: de la cadera quieta (17,3 s del vídeo) a la barbilla en la barra (52,4).",
+        "nota": "Acaba por los brazos, no por el agarre. Subió con salto y patada; piernas que se abren a ratos; sin vista de lado.",
+        "fuente": "Vídeo del 14-12."
+      },
+      "valoracion": "Marca nueva; no se compara con los 41 (otra barra). Línea rehecha y B y C a 17 s. El 11-1, de lado, con «ya» y sin salto."
+    },
+    {
       "fecha": "2026-12-12",
       "sesion": "25 min suave",
       "hecho": false,
