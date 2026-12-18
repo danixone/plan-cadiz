@@ -1314,35 +1314,17 @@
         {
           "fecha": "2026-12-17",
           "dia": "Jue",
-          "tipo": "suave",
-          "titulo": "20 min suave + 3 rectas",
-          "min": 20,
-          "detalle": "Al final, 3 rectas."
+          "tipo": "otro",
+          "titulo": "Descanso (el suave pasa al viernes 18)",
+          "objetivo": "Descanso (cambiado el 18-12, dicho por ti): el suave de hoy pasa al viernes 18 y la barra C, al sábado 19, después de correr."
         },
         {
           "fecha": "2026-12-18",
           "dia": "Vie",
-          "tipo": "otro",
-          "titulo": "Barra C (corta)",
-          "objetivo": "Agilidad sin vallas (10 min, mientras no llegue el kit) · Barra C (10 min): hombros 5 min · 2 series de la mitad de tu último test en la postura del examen, 2 min entre series. Sin bajadas. Si cerrar la mano o apretar la barra duele, hoy sin barra.",
-          "barra": [
-            {
-              "t": "Agilidad sin vallas",
-              "seg": 600,
-              "d": "Antes de la barra, mientras no llegue el kit: 5 min de trote suave y movilidad de tobillo, y después, con 4-5 marcas en el suelo (conos o cajones), 4-6 pasadas rápidas de slalom, cambios de dirección de 5-10 m y salidas de pie a la voz, 1 min entre ellas, sin saltos. Mañana es la larga: al 80-90 %, no a tope. Con dolor de 3 o más en gemelos, Aquiles o talón, se acaba."
-            },
-            {
-              "t": "Hombros",
-              "seg": 300
-            },
-            {
-              "t": "Postura del examen",
-              "n": 2,
-              "seg": "mitad",
-              "rec": 120,
-              "d": "La barra C: corta, dos días después de la B y con su mismo tiempo, en la postura del examen; si una se rompe, ahí se acaba."
-            }
-          ],
+          "tipo": "suave",
+          "titulo": "20 min suave",
+          "min": 20,
+          "detalle": "El suave del jueves, pasado a hoy (cambiado el 18-12, dicho por ti), sin rectas. En la cinta, con la pendiente al 1 %. Sin reloj: manda poder hablar con frases enteras. Antes, las comprobaciones de la regla «Dolor»: si algo duele, hoy no corres. Hoy sin barra ni agilidad: la C va mañana.",
           "circuito": {
             "titulo": "circuito suave",
             "texto": "Después, circuito suave: 3 pasadas enteras al 70 %, 1 min 30 s entre ellas.",
@@ -1365,7 +1347,21 @@
           "tipo": "suave",
           "titulo": "25 min suave",
           "min": 25,
-          "detalle": "Suave de principio a fin: el martes, el control en Arucas. Al acabar, 3 × 15 elevaciones de talón a una pierna. (Bajado el 10-12: vuelves tras tres semanas sin correr, y la carga sube poco a poco.)"
+          "detalle": "Suave de principio a fin: el martes, el control en Arucas. Al acabar, 3 × 15 elevaciones de talón a una pierna. Después, la barra C (pasada desde el viernes 18). (Bajado el 10-12: vuelves tras tres semanas sin correr, y la carga sube poco a poco.)",
+          "objetivo": "Barra C después de correr (10 min): hombros 5 min · 2 series de la mitad de tu último test en la postura del examen, 2 min entre series. Sin bajadas. Entre la carrera y la barra, come o bebe algo. Si cerrar la mano o apretar la barra duele, hoy sin barra.",
+          "barra": [
+            {
+              "t": "Hombros",
+              "seg": 300
+            },
+            {
+              "t": "Postura del examen",
+              "n": 2,
+              "seg": "mitad",
+              "rec": 120,
+              "d": "La barra C, pasada desde el viernes: corta y en la postura del examen; si una se rompe, ahí se acaba."
+            }
+          ]
         },
         {
           "fecha": "2026-12-20",

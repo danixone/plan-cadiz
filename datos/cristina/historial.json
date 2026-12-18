@@ -99,6 +99,13 @@
   ],
   "carrera": [
     {
+      "fecha": "2026-12-17",
+      "sesion": "20 min suave + 3 rectas",
+      "hecho": false,
+      "motivo": "Se lo tomó de descanso (dicho por ella el 18-12). El suave pasa al viernes 18 y la barra C al sábado 19, después de correr: cambio de orden dentro de la semana.",
+      "resumen": "No hecho"
+    },
+    {
       "fecha": "2026-12-16",
       "sesion": "Barra B (la del examen)",
       "hecho": true,
