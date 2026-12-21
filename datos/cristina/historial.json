@@ -99,6 +99,52 @@
   ],
   "carrera": [
     {
+      "fecha": "2026-12-19",
+      "sesion": "25 min suave + barra C",
+      "hecho": true,
+      "resumen": "Barra C antes de correr y 19:47 en la cinta (pedía 25) · pulso 147 de media, 159 de máximo · 57 % por encima de 150",
+      "resultado": {
+        "duracion": "Barra C 11:44; carrera 19:47",
+        "fcMedia": 147,
+        "fcMax": 159,
+        "fcPrimeros10min": 142,
+        "bloques5min": {
+          "fc": [
+            130,
+            153,
+            152,
+            151
+          ]
+        },
+        "nota": "Desde el minuto 4:30, entre 147 y 159 sin bajar. Barra C en vídeo: sube con impulso desde el cajón, pies por delante de la barra en toda la parte quieta; los vídeos se cortan con ella colgada (9,6 y 8,9 s quieta como mínimo).",
+        "fuente": "Salud (20-12) y dos vídeos del 19-12."
+      },
+      "valoracion": "La larga se quedó en 20 min y no fue suave: 11 min seguidos por encima de 150 sin bajar ni andar. Tercera carrera seguida por encima del techo: remedio en la regla «Cinta». Ninguna serie de la C limpia (pies por delante)."
+    },
+    {
+      "fecha": "2026-12-18",
+      "sesion": "20 min suave",
+      "hecho": true,
+      "resumen": "20 min seguidos en la cinta · pulso 141 de media, 163 de máximo · 19 % por encima de 150",
+      "resultado": {
+        "duracion": "20:10 seguidos, tras 4 min suaves y una pausa",
+        "fcMedia": 141,
+        "fcMax": 163,
+        "fcPrimeros10min": 138,
+        "bloques5min": {
+          "fc": [
+            128,
+            148,
+            148,
+            141
+          ]
+        },
+        "nota": "Dos tramos por encima de 150 (minutos 8 y 11) con más cadencia. Primera carrera desde el 22-11.",
+        "fuente": "Salud (20-12)."
+      },
+      "valoracion": "Vuelve a correr tras 26 días. Pasó de 150 casi 4 min en dos tramos más rápidos, en un día sin rectas."
+    },
+    {
       "fecha": "2026-12-17",
       "sesion": "20 min suave + 3 rectas",
       "hecho": false,
