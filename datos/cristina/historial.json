@@ -99,6 +99,20 @@
   ],
   "carrera": [
     {
+      "fecha": "2026-12-21",
+      "sesion": "Barra A (fuerza)",
+      "hecho": true,
+      "resumen": "Barra A hecha · 25 min, pulso 88 de media · en vídeo, una bajada de 5,1 s y dos suspensiones en la postura del examen (20 y 27 s o más) en lugar de la colgada a 90°",
+      "resultado": {
+        "duracion": "25:11 (11 series en el reloj)",
+        "fcMedia": 88,
+        "fcMax": 116,
+        "nota": "Bajada: sube con patada, 1,3 s arriba y cae 0,4 s al pasar por el ángulo recto. Suspensiones: entra con patada, se balancea 4-6 s y lleva los pies por delante; en la segunda, cabeza atrás al final. Suelta con la barbilla arriba.",
+        "fuente": "Garmin Connect (22-12) y vídeo del 21-12."
+      },
+      "valoracion": "Cuenta como la A. Aguanta más de 17 s en la postura, pero ninguna serie limpia: tercera sesión seguida con patada y pies por delante. Guías cambiadas: contar desde quieta y subir con las piernas juntas y estiradas. La A del 28 repite 4 × 4."
+    },
+    {
       "fecha": "2026-12-19",
       "sesion": "25 min suave + barra C",
       "hecho": true,
@@ -116,7 +130,7 @@
             151
           ]
         },
-        "nota": "Desde el minuto 4:30, entre 147 y 159 sin bajar. Barra C en vídeo: sube con impulso desde el cajón, pies por delante de la barra en toda la parte quieta; los vídeos se cortan con ella colgada (9,6 y 8,9 s quieta como mínimo).",
+        "nota": "Desde el minuto 4:30, entre 147 y 159 sin bajar. Barra C en vídeo: sube con impulso desde el cajón, pies por delante de la barra en toda la parte quieta; los vídeos se cortan con ella colgada (9,6 y 8,9 s quieta como mínimo). Cinta a 6,4 km/h (9:23 /km; dicho por ella el 22-12 como su velocidad de rodaje).",
         "fuente": "Salud (20-12) y dos vídeos del 19-12."
       },
       "valoracion": "La larga se quedó en 20 min y no fue suave: 11 min seguidos por encima de 150 sin bajar ni andar. Tercera carrera seguida por encima del techo: remedio en la regla «Cinta». Ninguna serie de la C limpia (pies por delante)."
@@ -139,7 +153,7 @@
             141
           ]
         },
-        "nota": "Dos tramos por encima de 150 (minutos 8 y 11) con más cadencia. Primera carrera desde el 22-11.",
+        "nota": "Dos tramos por encima de 150 (minutos 8 y 11) con más cadencia. Primera carrera desde el 22-11. Cinta a 6,4 km/h (9:23 /km; dicho por ella el 22-12 como su velocidad de rodaje).",
         "fuente": "Salud (20-12)."
       },
       "valoracion": "Vuelve a correr tras 26 días. Pasó de 150 casi 4 min en dos tramos más rápidos, en un día sin rectas."
