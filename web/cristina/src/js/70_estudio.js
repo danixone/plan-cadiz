@@ -21,6 +21,7 @@
     var c = t[0].replace('+', '');
     if (c === 'T') return t[4] === 'M' ? 'cl' : t[4] === 'D' ? 'de' : 'te';
     if (c === 'Q') return t[6] === 'M' ? 'cl' : 'de';
+    if (c === 'o' && t[4]) return t[4];   /* «o»: tarea suelta [título, detalle, minutos, color, reloj, mensaje] */
     return { b: 'li', V: 'li', l: 'li', e: 'li', w: 'vi', c: 'vi', q: 'de', k: 'de', r: 'de', A: 'de', t: 'te', L: 'cl', M: 'cl', s: 'cl', E: 'cl', C: 'cl', p: 'ps' }[c] || 'ps';
   }
   function emo(t) {
@@ -34,7 +35,7 @@
     if (c === 'M' || (c === 'Q' && t[6] === 'M')) return 15;
     if (c === 's') return Math.round(t[1] / 2);
     if (c === 'L' || c === 'E') return fichas(t)[0].indexOf('20') === 0 ? 10 : 15;
-    return c === 'h' || c === 'o' ? 0 : z && c === 'k' ? 15 : desc(t)[2] || 0;
+    return c === 'o' ? t[5] || 0 : c === 'h' ? 0 : z && c === 'k' ? 15 : desc(t)[2] || 0;
   }
   function resul(f, i) { var v = PC.store.get('estudio-des-' + f, null); v = v && typeof v === 'object' ? v[i] : null; return Array.isArray(v) ? v : []; }
   function campus(t) { return (t[0].replace('+', '') === 'T' && t[4] !== 'M') || t[0] === 't' || !!desafio(t); }
@@ -305,6 +306,7 @@
     if (c === 'E') return ['Cuando acabes la hoja', letras('Hoja de errores del ' + fechaTxt(f)), LETRAS];
     if (c === 's') return ['Cuando acabes el simulacro', letras('Simulacro de ' + t[1] + ' preguntas' + (t[4] ? ' (' + t[4] + ')' : '') + ' del ' + fechaTxt(f)) + '\nDime también en qué temas pierdo más puntos.', LETRAS];
     if (c === 'p' && t[2] !== 'v') return ['Cuando acabes los psicotécnicos', YO + 'Psicotécnicos del ' + fechaTxt(f) + (function (g) { return g ? ' (' + PC.psico.tipo(g).toLowerCase() + '), en ' + (g.m || '__') + ' minutos.\nBien: ' + g.a + ' · Mal: ' + g.x + ' · En blanco: ' + (g.p - g.a - g.x) + ' · Nota: ' + PC.psico.nota(g) : ', en __ minutos.\nBien: __ · Mal: __ · En blanco: __'; })(PC.psico.del(f)) + '\nTe mando las fotos del ejercicio, con mis respuestas y las correctas.\nExplícame cada fallo y dame un truco para ir más rápido.', 'Adjunta las fotos de las hojas.'];
+    if (c === 'o' && t[6]) return ['Cuando acabes el test', YO + t[6] + ' hecho el ' + fechaTxt(f) + ', en __ minutos.\nTe mando el PDF con las letras rodeadas.\nCorrígelo en el mismo documento y explícame los fallos y las dudas.', 'Adjunta el PDF marcado.'];
     if (c === 'A') return ['Antes de empezar', YO + 'Hoy, ' + fechaTxt(f) + ', me toca el ajuste de ' + t[1] + ' minutos. Dime qué hago primero: qué tema repito o qué tengo pendiente.', ''];
     return null;
   }
