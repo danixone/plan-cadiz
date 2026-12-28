@@ -1,0 +1,346 @@
+[
+ {
+  "id": "video_se_mueve_solo",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica/ej/curl-femoral",
+  "pasos": [
+   [
+    "espera",
+    1800
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelector('.ej-vista'),v=x.querySelector('video'),b=document.querySelector('[data-mov]').textContent;if(!v||v.paused||!v.muted||!x.classList.contains('anda')||!/Parar/.test(b)||document.querySelector('.ej-tfigs [data-pos][aria-pressed=true]'))throw new Error('no se mueve solo: '+(v&&v.paused)+' '+x.className+' '+b);if(v.videoWidth<600||Math.abs(v.videoWidth/v.videoHeight-x.clientWidth/x.clientHeight)>.02)throw new Error('mide '+v.videoWidth+'×'+v.videoHeight);window._t=v.currentTime;return true})()"
+   ],
+   [
+    "espera",
+    500
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelector('.ej-vista'),v=x.querySelector('video'),b=document.querySelector('[data-mov]').textContent;if(v.currentTime===window._t)throw new Error('no avanza: '+v.currentTime);return true})()"
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelector('.ej-vista'),v=x.querySelector('video'),b=document.querySelector('[data-mov]').textContent;var k=document.createElement('canvas'),g,p,f=getComputedStyle(x).backgroundColor.match(/\\d+/g).map(Number);k.width=v.videoWidth;k.height=v.videoHeight;g=k.getContext('2d');g.drawImage(v,0,0);p=g.getImageData(6,k.height-6,1,1).data;if([0,1,2].some(function(i){return Math.abs(p[i]-f[i])>2}))throw new Error('fondo del vídeo '+[p[0],p[1],p[2]]+' y de la tarjeta '+f);return true})()"
+   ],
+   [
+    "clic",
+    "[data-mov]"
+   ],
+   [
+    "espera",
+    200
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelector('.ej-vista'),v=x.querySelector('video'),b=document.querySelector('[data-mov]').textContent;if(!v.paused||!/Ver el movimiento/.test(b))throw new Error('no se para');return true})()"
+   ],
+   [
+    "espera",
+    900
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelector('.ej-vista'),v=x.querySelector('video'),b=document.querySelector('[data-mov]').textContent;if(!v.paused)throw new Error('arranca sola después de pararla');return true})()"
+   ],
+   [
+    "clic",
+    ".ej-tfigs [data-pos=\"1\"]"
+   ],
+   [
+    "espera",
+    150
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelector('.ej-vista'),v=x.querySelector('video'),b=document.querySelector('[data-mov]').textContent;var i=x.querySelectorAll('img');if(x.classList.contains('anda')||i[0].style.opacity!=='0'||i[1].style.opacity!=='1')throw new Error('no enseña la foto final');return true})()"
+   ],
+   [
+    "clic",
+    "[data-mov]"
+   ],
+   [
+    "espera",
+    500
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelector('.ej-vista'),v=x.querySelector('video'),b=document.querySelector('[data-mov]').textContent;if(v.paused||!x.classList.contains('anda'))throw new Error('no vuelve a moverse');return true})()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "video_cambia_de_angulo_y_de_tema",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica/ej/curl-femoral",
+  "pasos": [
+   [
+    "espera",
+    1500
+   ],
+   [
+    "js",
+    "(function(){var b=document.querySelector('[data-vis=\"1\"]');if(b.offsetWidth)b.click();return true})()"
+   ],
+   [
+    "espera",
+    1100
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelectorAll('.ej-vista')[1],v=x.querySelector('video');if(!v||v.paused||!x.classList.contains('anda'))throw new Error('el otro ángulo no se mueve');window._s=v.src;return true})()"
+   ],
+   [
+    "js",
+    "(function(){var h=document.documentElement;h.setAttribute('data-theme',h.getAttribute('data-theme')==='dark'?'light':'dark');return true})()"
+   ],
+   [
+    "espera",
+    2600
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelectorAll('.ej-vista')[1],v=x.querySelector('video'),k=document.createElement('canvas'),g,p,f=getComputedStyle(x).backgroundColor.match(/\\d+/g).map(Number);if(v.src===window._s||v.paused)throw new Error('sigue el vídeo del otro tema');k.width=v.videoWidth;k.height=v.videoHeight;g=k.getContext('2d');g.drawImage(v,0,0);p=g.getImageData(6,k.height-6,1,1).data;if([0,1,2].some(function(i){return Math.abs(p[i]-f[i])>2}))throw new Error('fondo '+[p[0],p[1],p[2]]+' y tarjeta '+f);return true})()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "video_sin_red_quedan_las_fotos",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "window.fetch=function(){return Promise.reject(new Error('sin red'))};true"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    1300
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelector('.ej-vista'),v=x.querySelector('video'),b=document.querySelector('[data-mov]').textContent;var i=x.querySelectorAll('img');if(document.querySelector('.ej-tfigs').hidden||x.classList.contains('anda')||i[0].style.opacity!=='1'||!/Ver el movimiento/.test(b))throw new Error('sin red: '+x.className+' '+b);return true})()"
+   ],
+   [
+    "clic",
+    "[data-mov]"
+   ],
+   [
+    "espera",
+    700
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelector('.ej-vista'),v=x.querySelector('video'),b=document.querySelector('[data-mov]').textContent;if(!/Parar/.test(b))throw new Error('no pasa de una foto a la otra');return true})()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "video_en_ahorro_de_bateria",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "window._p=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){return Promise.reject(new DOMException('no','NotAllowedError'))};true"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    1500
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelector('.ej-vista'),v=x.querySelector('video'),b=document.querySelector('[data-mov]').textContent;if(x.classList.contains('anda')||!/Ver el movimiento/.test(b)||x.querySelector('img').style.opacity!=='1')throw new Error('no se queda en la foto: '+x.className+' '+b);HTMLMediaElement.prototype.play=window._p;return true})()"
+   ],
+   [
+    "clic",
+    "[data-mov]"
+   ],
+   [
+    "espera",
+    600
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelector('.ej-vista'),v=x.querySelector('video'),b=document.querySelector('[data-mov]').textContent;if(v.paused||!x.classList.contains('anda')||!/Parar/.test(b))throw new Error('al tocar no se mueve');return true})()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "video_al_salir_se_para",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica/ej/curl-femoral",
+  "pasos": [
+   [
+    "espera",
+    1500
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelector('.ej-vista'),v=x.querySelector('video'),b=document.querySelector('[data-mov]').textContent;window._v=v;return !v.paused})()"
+   ],
+   [
+    "ir",
+    "tecnica/pierna"
+   ],
+   [
+    "espera",
+    600
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    1600
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelector('.ej-vista'),v=x.querySelector('video'),b=document.querySelector('[data-mov]').textContent;if(document.querySelectorAll('.ej-tfigs').length!==1||!v||v.paused||!/Parar/.test(b))throw new Error('no vuelve a moverse');if(window._v!==v&&!window._v.paused)throw new Error('el de antes sigue en marcha');return true})()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "video_cambia_de_angulo_mientras_baja",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "window._f=window.fetch;window.fetch=function(u,o){return new Promise(function(r){setTimeout(function(){r(window._f(u,o))},900)})};true"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    500
+   ],
+   [
+    "js",
+    "(function(){var b=document.querySelector('[data-vis=\"1\"]');if(b.offsetWidth)b.click();return true})()"
+   ],
+   [
+    "espera",
+    2300
+   ],
+   [
+    "js",
+    "(function(){var l=[].slice.call(document.querySelectorAll('.ej-vista')),m=l.map(function(x){var v=x.querySelector('video');return (x.offsetWidth?'se ve':'oculta')+' '+(v&&!v.paused?'anda':'quieta')});if(m.some(function(t){return t==='se ve quieta'||t==='oculta anda'})||!/Parar/.test(document.querySelector('[data-mov]').textContent))throw new Error(m.join(' | '));return true})()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "video_al_volver_a_la_pagina",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica/ej/curl-femoral",
+  "pasos": [
+   [
+    "espera",
+    1500
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelector('.ej-vista'),v=x.querySelector('video'),b=document.querySelector('[data-mov]').textContent;v.pause();document.dispatchEvent(new Event('visibilitychange'));return true})()"
+   ],
+   [
+    "espera",
+    500
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelector('.ej-vista'),v=x.querySelector('video'),b=document.querySelector('[data-mov]').textContent;if(v.paused||!/Parar/.test(b))throw new Error('al volver no sigue');return true})()"
+   ],
+   [
+    "clic",
+    "[data-mov]"
+   ],
+   [
+    "espera",
+    150
+   ],
+   [
+    "js",
+    "document.dispatchEvent(new Event('visibilitychange'));true"
+   ],
+   [
+    "espera",
+    400
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelector('.ej-vista'),v=x.querySelector('video'),b=document.querySelector('[data-mov]').textContent;if(!v.paused)throw new Error('la había parado él y arranca al volver');return true})()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "sin_video_como_antes",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "PC.EJ.FIGURAS.abductor.vistas.forEach(function(x){delete x.mov});true"
+   ],
+   [
+    "ir",
+    "tecnica/ej/abductor"
+   ],
+   [
+    "espera",
+    900
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelector('.ej-vista'),v=x.querySelector('video'),b=document.querySelector('[data-mov]').textContent;if(!/Ver el movimiento/.test(b)||v)throw new Error('arranca sola sin vídeo');return true})()"
+   ],
+   [
+    "clic",
+    "[data-mov]"
+   ],
+   [
+    "espera",
+    400
+   ],
+   [
+    "js",
+    "/Parar/.test(document.querySelector('[data-mov]').textContent)"
+   ],
+   [
+    "espera",
+    5600
+   ],
+   [
+    "js",
+    "(function(){var x=document.querySelector('.ej-vista'),v=x.querySelector('video'),b=document.querySelector('[data-mov]').textContent;var p=[].map.call(x.querySelectorAll('img'),function(i){return +i.style.opacity}).indexOf(1);if(p!==0||!/Ver el movimiento/.test(b))throw new Error('no acaba: '+p);return true})()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ }
+]

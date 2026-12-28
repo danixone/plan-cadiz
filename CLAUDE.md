@@ -286,7 +286,7 @@ Directo y sin adornos. Encaja bien las malas noticias y corrige rápido; lo que 
 - La pestaña Estudio de Cristina es la referencia y no se toca. Colores, letra, tarjetas y botones salen de `web/piel/css/`; en `web/ejercicio/css/` y en `92_zona.css` solo va lo propio de cada pantalla.
 - Primero el móvil: se mira a 390 y a 320 px, en claro y en oscuro, y después a 1280. El entrenamiento de hoy se entiende sin bajar.
 - Frases cortas y una idea por tarjeta. Lo que se toca, de 44 px o más; la letra, de 12 px o más. Lo que no tiene datos no se pinta.
-- Técnica sin fotos: figuras realistas en 3D con los músculos marcados en color y vídeos enlazados a su página original. Ni dibujos planos, ni monigotes, ni GIF, ni imágenes de otras webs.
+- Técnica sin fotos: figuras realistas en 3D con los músculos marcados en color, que se mueven en vídeos cortos hechos aquí (aprobados por Daniel el 28-12; cómo, en `web/doc/ejercicio.md`, 2.8), y vídeos enlazados a su página original. Ni dibujos planos, ni monigotes, ni GIF, ni imágenes de otras webs.
 - No se renombra ni se borra ninguna clave `pc-…` del móvil. El candado y el `noindex` no se tocan.
 
 **La página del examen** (`web/src/`, sin publicar desde el 28-12-2026): Hoy, Plan, Marcas y Técnica, con el simulador de la nota y la mascota, un corredor de uniforme azul genérico que solo celebra con datos reales. Su último commit publicado lleva la etiqueta `web-examen-final`. En la de Cristina, lo simulado, supuesto o autoinformado se dibuja en contorno o discontinuo.

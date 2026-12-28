@@ -14,7 +14,7 @@ let MUDO = """
     createBuffer: function (c, l) { return { length: l, getChannelData: function () { return new Float32Array(l); } }; } };
   ['resume', 'suspend', 'close'].forEach(function (k) { A.prototype[k] = function () { return Promise.resolve(); }; });
   window.AudioContext = window.webkitAudioContext = A;
-  if (window.HTMLMediaElement) HTMLMediaElement.prototype.play = function () { return Promise.resolve(); };
+  if (window.HTMLMediaElement) { var p = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { return this.tagName === 'VIDEO' && this.muted ? p.call(this) : Promise.resolve(); }; }
 })();
 """
 struct Item: Codable { let id: String; let url: String; let w: Int; let h: Int; let png: String }
