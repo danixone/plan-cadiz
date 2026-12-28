@@ -3622,7 +3622,7 @@
     {
       "semana": "2027-01-11/2027-01-17",
       "titulo": "Fase 0 · Readaptación · semana 3 de 3",
-      "nota": "Semana suave: 68 min de trote. El domingo 17 se mira el criterio para pasar a la Fase 1. Con Cristina, aparte, 15 min más al día como mucho; el sábado, 10.",
+      "nota": "Semana suave: 68 min de trote. El domingo 17 se mira el criterio para pasar a la Fase 1. Con Cristina, aparte, 15 min más al día como mucho; el sábado, 10. La cifra exacta, cada domingo.",
       "dias": [
         {
           "fecha": "2027-01-11",
@@ -3750,7 +3750,7 @@
     {
       "semana": "2027-01-25/2027-01-31",
       "titulo": "Fase 1 · Base · bloque 1 · semana 2 de 4",
-      "nota": "Test de base T0 el martes y primeras sesiones de 3 series: 80 min de trote. Con Cristina, aparte, 15 min más al día y 45 en la semana como mucho.",
+      "nota": "Test de base T0 el martes y primeras sesiones de 3 series: 80 min de trote. Con Cristina, aparte, 15 min más al día y 45 en la semana como mucho; la cifra exacta, cada domingo.",
       "dias": [
         {
           "fecha": "2027-01-25",
@@ -3817,7 +3817,7 @@
     {
       "semana": "2027-02-01/2027-02-07",
       "titulo": "Fase 1 · Base · bloque 1 · semana 3 de 4",
-      "nota": "Primeras rectas el martes, si se cumplió el criterio de la Fase 0 y el T0 está hecho: 81 min de trote. Con Cristina, aparte, 15 min más al día y 45 en la semana como mucho.",
+      "nota": "Primeras rectas el martes, si se cumplió el criterio de la Fase 0 y el T0 está hecho: 81 min de trote. Con Cristina, aparte, 15 min más al día y 45 en la semana como mucho; la cifra exacta, cada domingo.",
       "dias": [
         {
           "fecha": "2027-02-01",
@@ -4830,7 +4830,7 @@
       {
         "id": "prueba-cargas",
         "titulo": "La prueba de cargas",
-        "texto": "Ningún kilo viene escrito de antes: todo sale de la prueba. Torso, semana del 28-12: series de 10 subiendo, con 2 min; con 5 o más en reserva, dos escalones; con 3 o 4, uno; la serie que deje 2 o menos es la de prueba; 5 series como mucho. Pierna, esa semana: paras en la primera serie que deje 4 o menos; 4 series como mucho. Prueba corta, del 20 al 25-1 en todos los ejercicios con peso (pierna el 20, torso B el 22 y torso A el 25) y en cada descarga solo en los 6 principales (jalón y press inclinado; sentadilla y rumano; press de banca y remo en T): una serie de 10 con el peso de la semana anterior y subir hasta la serie de 10 que deje 2; 3 series como mucho. De la prueba sale un índice para compararte contigo, no tu máximo; el de referencia es el de la prueba corta del 20 al 25-1. Los resultados no se publican.",
+        "texto": "Ningún kilo viene escrito de antes: todo sale de la prueba. Torso, semana del 28-12: series de 10 subiendo, con 2 min; con 5 o más en reserva, dos escalones; con 3 o 4, uno; la serie que deje 2 o menos es la de prueba; 5 series como mucho. Pierna, esa semana: paras en la primera serie que deje 4 o menos; 4 series como mucho. Prueba corta, del 20 al 25-1 en todos los ejercicios con peso (pierna el 20, torso B el 22 y torso A el 25) y en cada descarga solo en los 6 principales (jalón y press inclinado; sentadilla y rumano; press de banca y remo en T): una serie de 10 con el último peso que usaste y subir hasta la serie de 10 que deje 2; 3 series como mucho. De la prueba sale un índice para compararte contigo, no tu máximo; el de referencia es el de la prueba corta del 20 al 25-1. Los resultados no se publican.",
         "origen": "Plan del 28-12-2026."
       },
       {
@@ -4860,7 +4860,7 @@
       {
         "id": "apuntar",
         "titulo": "Qué se apunta",
-        "texto": "Gimnasio: el número de la placa (no los kilos), los discos que cargas y si es por lado, los kilos por mano en las mancuernas y, en las barras, el total y qué barra; las repeticiones de cada serie y la reserva de la última; la posición del asiento, una vez. Carrera: minutos de trote, pulso medio y máximo, minutos por encima del techo, con banda o sin ella, ritmo medio, cintillo (nada, lo noto, me molesta), talón al levantarte y sueño. Peso: lunes, miércoles y viernes al levantarte, en la misma báscula; cuenta la media de la semana. Cinta, los lunes: ombligo, abdomen bajo (4 cm por debajo del ombligo) y cuello. De las carreras se publican los minutos, el ritmo y el pulso, como siempre. Peso, medidas, cargas, resultados de los tests, molestias y sueño, no.",
+        "texto": "Gimnasio: el número de la placa (no los kilos), los discos que cargas y si es por lado, los kilos por mano en las mancuernas y, en las barras, el total y qué barra; las repeticiones de cada serie y la reserva de la última; la posición del asiento, una vez. Carrera: minutos de trote, pulso medio y máximo, minutos por encima del techo, con banda o sin ella, ritmo medio, cintillo (nada, lo noto, me molesta), talón al levantarte y sueño. Peso: lunes, miércoles y viernes al levantarte, en la misma báscula; cuenta la media de la semana. Cinta, los lunes: ombligo, abdomen bajo (4 cm por debajo del ombligo) y cuello. De las carreras se publican los minutos, el ritmo y el pulso, como siempre. Peso, medidas, cargas, resultados de los tests y molestias, no.",
         "origen": "Plan del 28-12-2026."
       }
     ],
@@ -4868,7 +4868,7 @@
       {
         "semana": "2027-02-15/2027-02-21",
         "titulo": "Fase 1 · Base · bloque 2 · semana 1 de 4",
-        "nota": "Los 200 del martes entran si las tiradas de las tres semanas del 18-1 al 7-2 se hicieron enteras, el pulso medio de la de 33 min fue de 145 o menos y ninguna sesión del bloque 1 se cortó por una parada que cuente. Los jueves ya van con techo 145. 88 min de trote. Con Cristina, aparte, 45 en la semana como mucho.",
+        "nota": "Los 200 del martes entran si las tiradas de las tres semanas del 18-1 al 7-2 se hicieron enteras, el pulso medio de la de 33 min fue de 145 o menos y ninguna sesión del bloque 1 se cortó por una parada que cuente. Los jueves ya van con techo 145. 88 min de trote. Con Cristina, aparte, 45 en la semana como mucho; la cifra exacta, cada domingo.",
         "dias": [
           {
             "fecha": "2027-02-15",
@@ -4935,7 +4935,7 @@
       {
         "semana": "2027-02-22/2027-02-28",
         "titulo": "Fase 1 · Base · bloque 2 · semana 2 de 4",
-        "nota": "91 min de trote. Con Cristina, aparte, 44 en la semana como mucho.",
+        "nota": "91 min de trote. Con Cristina, aparte, 44 en la semana como mucho; la cifra exacta, cada domingo.",
         "dias": [
           {
             "fecha": "2027-02-22",
@@ -5002,7 +5002,7 @@
       {
         "semana": "2027-03-01/2027-03-07",
         "titulo": "Fase 1 · Base · bloque 2 · semana 3 de 4",
-        "nota": "98 min de trote. La tirada de 42 min del sábado es la primera que vale para medir la deriva. Con Cristina, aparte, 37 en la semana como mucho.",
+        "nota": "98 min de trote. La tirada de 42 min del sábado es la primera que vale para medir la deriva. Con Cristina, aparte, 37 en la semana como mucho; la cifra exacta, cada domingo.",
         "dias": [
           {
             "fecha": "2027-03-01",
@@ -5136,7 +5136,7 @@
       {
         "semana": "2027-03-15/2027-03-21",
         "titulo": "Fase 1 · Base · bloque 3 · semana 1 de 4",
-        "nota": "Los bloques del martes entran si la tirada de 42 min tuvo una deriva por debajo del 5 %, el T2 no fue peor que el T0 en más de 20 s por km, hubo tres martes de 200 sin que el cintillo se notara y ese día llevas banda. 108 min de trote. Con Cristina, aparte, 27 en la semana como mucho.",
+        "nota": "Los bloques del martes entran si la tirada de 42 min tuvo una deriva por debajo del 5 %, el T2 no fue peor que el T0 en más de 20 s por km, hubo tres martes de 200 sin que el cintillo se notara y ese día llevas banda. 108 min de trote. Con Cristina, aparte, 27 en la semana como mucho; la cifra exacta, cada domingo.",
         "dias": [
           {
             "fecha": "2027-03-15",
@@ -5203,7 +5203,7 @@
       {
         "semana": "2027-03-22/2027-03-28",
         "titulo": "Fase 1 · Base · bloque 3 · semana 2 de 4",
-        "nota": "106 min de trote. Con Cristina, aparte, 29 en la semana como mucho.",
+        "nota": "106 min de trote. Con Cristina, aparte, 29 en la semana como mucho; la cifra exacta, cada domingo.",
         "dias": [
           {
             "fecha": "2027-03-22",
@@ -5270,7 +5270,7 @@
       {
         "semana": "2027-03-29/2027-04-04",
         "titulo": "Fase 1 · Base · bloque 3 · semana 3 de 4",
-        "nota": "122 min de trote. La tirada de 55 min del sábado es criterio de fase: entera, con pulso medio de 145 o menos y deriva por debajo del 5 %. Con Cristina, aparte, 13 en la semana como mucho.",
+        "nota": "122 min de trote. La tirada de 55 min del sábado es criterio de fase: entera, con pulso medio de 145 o menos y deriva por debajo del 5 %. Con Cristina, aparte, 13 en la semana como mucho; la cifra exacta, cada domingo.",
         "dias": [
           {
             "fecha": "2027-03-29",
