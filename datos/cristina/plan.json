@@ -1560,9 +1560,10 @@
         {
           "fecha": "2026-12-29",
           "dia": "Mar",
-          "tipo": "calidad",
-          "titulo": "4 × 5 min a umbral, rec. 1 min",
-          "detalle": "Calentamiento: 15 min suave + movilidad + 4 rectas. Umbral: frases cortas, no conversación, y pulso de 160 a 170; el ritmo de la tabla de Ritmos es el tope: aunque te sobre, no vas más rápido. Después, 10 min muy suave."
+          "tipo": "suave",
+          "titulo": "20 min suave + 4 rectas",
+          "min": 20,
+          "detalle": "Hoy iba el 4 × 5 min a umbral, pero con lo que corriste la semana pasada esta solo admite unos 47 min en total. Repites los 20 min con rectas del martes 22, que no se hicieron; el umbral no se recupera. Con el freno de la regla «Cinta»: si pasas de 150, andas 1 min. Al final, 4 rectas."
         },
         {
           "fecha": "2026-12-30",
@@ -1633,9 +1634,9 @@
           "fecha": "2027-01-02",
           "dia": "Sáb",
           "tipo": "suave",
-          "titulo": "36 min suave",
-          "min": 36,
-          "detalle": "La larga: suave de principio a fin. Al acabar, 3 × 15 elevaciones de talón a una pierna. (Bajado el 10-12: vuelves tras tres semanas sin correr, y la carga sube poco a poco.)"
+          "titulo": "25 min suave",
+          "min": 25,
+          "detalle": "La larga: suave de principio a fin, por debajo de 150. Al acabar, 3 × 15 elevaciones de talón a una pierna. (Bajada el 28-12 de 36 a 25: esta semana corres como mucho un 30 % más que la pasada.)"
         },
         {
           "fecha": "2027-01-03",
@@ -8108,7 +8109,7 @@
     },
     {
       "id": "tope-30-dic",
-      "texto": "Del 21-12 al 10-1, cada semana corre como mucho un 30 % más que la anterior de verdad (la del 14-12: unos 40 min; la del 21-12: unos 52). El domingo se recalcula la siguiente con lo corrido: primero se recorta el jueves (sin cuestas ni 6 × 200), y la calidad del martes y la larga van más cortas. Desde la descarga del 11-1, lo escrito ya cabe. El 31-12, el 1-1 y el 6-1 son descanso (dicho por ella el 26-12): el recálculo cuenta con ellos, y lo de esos días no se reparte en los demás.",
+      "texto": "Del 21-12 al 10-1, cada semana corre como mucho un 30 % más que la anterior de verdad (la del 14-12: unos 40 min; la del 28-12, ya recortada: 20 el martes y 25 el sábado). El domingo se recalcula la siguiente con lo corrido: primero se recorta el jueves (sin cuestas ni 6 × 200), y la calidad del martes y la larga van más cortas. Desde la descarga del 11-1, lo escrito ya cabe. El 31-12, el 1-1 y el 6-1 son descanso (dicho por ella el 26-12): el recálculo cuenta con ellos, y lo de esos días no se reparte en los demás.",
       "desde": "2026-12-20",
       "hasta": "2027-01-10"
     }
