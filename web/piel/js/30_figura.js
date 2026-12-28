@@ -1,6 +1,6 @@
 /* 30_figura.js · la figura en 3D de un ejercicio, común a la página de Daniel y a la de Cristina.
    PC.figura(F, {perezosa: 1}) devuelve su HTML; PC.figura.mini(F, href), las dos posturas en pequeño, con enlace.
-     F = {vistas: [{nombre: 'De lado', ancho, alto, fotos: [inicio, final]}, …], musculos: {principales: […], ayudan: […]}, rotulos: ['Inicio', 'Final'], comparar: 1}
+     F = {vistas: [{nombre: 'De lado', ancho, alto, fotos: [inicio, final], nota}, …], musculos: {principales: […], ayudan: […]}, rotulos: ['Inicio', 'Final'], comparar: 1}
    La primera vista es la que mejor enseña el músculo principal: en el móvil se ve esa, a todo el ancho, y un botón lleva a la otra; en ancho, las dos.
    Dos botones, uno por postura, y «Ver el movimiento», que pasa de una a otra tres veces. Las fotos salen de una en una: a medio fundir
    se verían dos cuerpos. Con «comparar» son dos posturas sueltas («Base» y «Más difícil», «Vale» y «Nula»): los dos botones y nada que se mueva.
@@ -22,7 +22,7 @@
     var v = vistas(F), R, z = op && op.perezosa ? ' loading="lazy"' : ''; if (!v.length) return ''; R = rot(F);
     return '<div class="ej-tfigs">' + (v.length > 1 ? botones('vis', v.map(function (x) { return x.nombre; }), 'Desde dónde se ve') : '') + '<div class="ej-vistas">' + v.map(function (x, i) {
       return '<figure' + (i ? '' : ' class="on"') + '><div class="ej-vista" role="img" aria-label="' + esc(x.nombre) + '"' + (x.ancho ? ' style="aspect-ratio:' + x.ancho + '/' + x.alto + '"' : '') + '>' +
-        x.fotos.map(function (s, n) { return '<img src="' + esc(s) + '" alt="" decoding="async"' + z + ' style="opacity:' + (n ? 0 : 1) + '">'; }).join('') + '</div><figcaption>' + esc(x.nombre) + '</figcaption></figure>';
+        x.fotos.map(function (s, n) { return '<img src="' + esc(s) + '" alt="" decoding="async"' + z + ' style="opacity:' + (n ? 0 : 1) + '">'; }).join('') + '</div><figcaption>' + esc(x.nombre) + '</figcaption>' + (x.nota ? '<p class="ej-fnota">' + esc(x.nota) + '</p>' : '') + '</figure>';
     }).join('') + '</div>' + botones('pos', R, 'Qué postura') + (F.comparar ? '' : '<button type="button" class="ej-mov" data-mov>▶ Ver el movimiento</button>') + musculos(F.musculos) + '</div>';
   };
   PC.figura.mini = function (F, href) {
