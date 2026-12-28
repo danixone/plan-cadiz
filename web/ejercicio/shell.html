@@ -1,0 +1,67 @@
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true" style="display:none">
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3.8L2.8 19.5h18.4z"/><path d="M12 9.5V14"/><circle cx="12" cy="16.9" r="1" style="fill:currentColor;stroke:none"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r="1" style="fill:currentColor;stroke:none"/></symbol>
+<symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2"/><path d="M12 19.5v2"/><path d="M2.5 12h2"/><path d="M19.5 12h2"/><path d="M5.3 5.3l1.4 1.4"/><path d="M17.3 17.3l1.4 1.4"/><path d="M5.3 18.7l1.4-1.4"/><path d="M17.3 6.7l1.4-1.4"/></symbol>
+<symbol id="i-luna" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.75 7.75 0 1 0 10 10z"/></symbol>
+<symbol id="i-flecha" viewBox="0 0 24 24"><path d="M4.5 12h15"/><path d="M13.5 6l6 6-6 6"/></symbol>
+<symbol id="i-reloj" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l.5-3.5h5L15 7"/><path d="M9 17l.5 3.5h5L15 17"/><path d="M12 9.75V12l1.5 1"/></symbol>
+</svg>
+<div class="sb-fondo" aria-hidden="true"></div>
+<div class="ej ej-pag" id="ej">
+<div class="ej-cab">
+  <header class="ej-ban">
+    <img class="ej-emb" src="cristina/img/emblema.webp" width="38" height="47" alt="">
+    <div><b>Daniel</b><small id="ej-fase"></small></div>
+    <a class="ej-otra" href="cristina/">Cristina</a>
+  </header>
+  <div class="ej-pega" id="ej-pega">
+    <nav class="ej-menu" id="ej-menu" aria-label="Ejercicio">
+      <i class="ej-ind" aria-hidden="true"></i>
+      <a href="#hoy" data-ir="hoy"><span aria-hidden="true">📅</span>Hoy</a>
+      <a href="#plan" data-ir="plan"><span aria-hidden="true">🧭</span>Plan</a>
+      <a href="#tecnica" data-ir="tecnica"><span aria-hidden="true">🏋️</span>Técnica</a>
+      <a href="#marcas/registro" data-ir="registro"><span aria-hidden="true">📝</span>Registro</a>
+      <a href="#marcas" data-ir="voy"><span aria-hidden="true">📈</span>Cómo voy</a>
+    </nav>
+    <div class="ej-cron" id="ej-cron" hidden role="timer" aria-live="off"></div>
+  </div>
+</div>
+<main id="main">
+<section class="view" id="v-hoy" aria-label="Hoy" hidden>
+<!--__VISTA:hoy-->
+</section>
+<section class="view" id="v-plan" aria-label="Plan" hidden>
+<!--__VISTA:plan-->
+</section>
+<section class="view" id="v-marcas" aria-label="Registro y cómo voy" hidden>
+<!--__VISTA:marcas-->
+</section>
+<section class="view" id="v-tecnica" aria-label="Técnica" hidden>
+<!--__VISTA:tecnica-->
+</section>
+</main>
+<footer class="ej-pie"><p data-pc="pie"></p>
+  <p>El emblema es de David Ll L (Wikimedia Commons, CC BY-SA 4.0). Esta página es personal y no es de la Policía Nacional.</p>
+  <div class="seg tema ej-tema" role="group" aria-label="Tema"><button type="button" data-tema="">Sistema</button><button type="button" data-tema="light">Claro</button><button type="button" data-tema="dark">Oscuro</button></div>
+</footer>
+</div>
+<div class="sheet-bg" hidden></div>
+<aside class="sheet ej" role="dialog" aria-modal="true" aria-labelledby="sh-t" tabindex="-1" hidden><div class="grab" aria-hidden="true"></div><button type="button" class="icon-btn sh-x" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button><h2 id="sh-t"></h2><div class="sh-in"></div></aside>
+<div class="focus ej" id="focus" role="dialog" aria-modal="true" aria-label="Sesión a pantalla completa" tabindex="-1" hidden>
+  <header class="focus-h"><button type="button" class="btn ghost" data-act="cerrar">Salir</button><span class="focus-t"></span><button type="button" class="btn ghost" data-act="sonido" aria-pressed="true">Sonido</button><button type="button" class="btn ghost" data-act="sol" aria-pressed="false">Contraste</button></header>
+  <p class="focus-nota" data-f="vibrar" hidden>En iPhone no vibra: sube el volumen y quita el modo silencio.</p>
+  <p class="focus-nota" data-f="wake" hidden>Ajusta el móvil para que la pantalla no se apague</p>
+  <div class="focus-b"></div>
+</div>
+<div class="destello" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="ej ej-toast" id="ej-toast" role="status" aria-live="polite"></div>
+<!--__DATOS__-->
+<!--__JS__-->
+</body>
+</html>

@@ -1,0 +1,13 @@
+/* 92_zona.css (prototipo) · zona «Ejercicio» de Cristina. Va detrás de 91_estudio.css: la regla de las cinco columnas está allí. */
+#cr-zona{display:contents}
+#cr-zona .ej-ban{margin:10px var(--gutter) 8px}
+#cr-zona .ej-pega{margin:0 var(--gutter) 4px}
+#cr-zona .ej-menu{grid-template-columns:repeat(4,minmax(0,1fr))}
+#cr-zona .ej-ind{width:calc((100% - 14px)/4)}
+@media (max-width:1023px){
+  .tabbar:has(> #t-estudio){grid-template-columns:repeat(2,1fr)}
+  :root{--subnav-h:136px}
+  .view:not(#v-estudio) .subnav{top:calc(env(safe-area-inset-top) + 76px)}
+  #v-hoy .hoy-atleta{display:none}
+}
+@media (min-width:1024px){#cr-zona{display:none}}

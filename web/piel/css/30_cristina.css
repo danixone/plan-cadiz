@@ -1,0 +1,36 @@
+/* 30_cristina.css (prototipo) · la piel sobre el marcado antiguo. Solo en la página de Cristina, capa «piel»: por debajo de «cristina»,
+   donde está Estudio. Todo bajo .view:not(#v-estudio), .sheet o .focus. Sin !important. */
+.view:not(#v-estudio) :is(h1,h2,h3){font-weight:800;color:var(--tit)}
+.view:not(#v-estudio) .vt{font-size:1.5rem;font-weight:800;color:var(--tit)}
+.view:not(#v-estudio) .card{border:0;box-shadow:var(--sh-1)}
+.view:not(#v-estudio) .card-h .ic{border-radius:50%}
+.view:not(#v-estudio) .card-h .t h2{font-weight:800}
+.view:not(#v-estudio) .card.hi{padding-top:0;box-shadow:var(--sh-1)}
+.view:not(#v-estudio) .card.hi>.card-h{position:relative;margin:0 calc(-1*var(--sp-4)) var(--sp-4);padding:18px var(--sp-4) 14px;border-radius:20px 20px 0 0;overflow:hidden;
+  background:linear-gradient(#AA151B 25%,#F1BF00 25% 75%,#AA151B 75%) top/100% 6px no-repeat,linear-gradient(150deg,var(--n),var(--n2));color:#fff}
+.view:not(#v-estudio) .card.hi>.card-h .ic{background:rgba(255,255,255,.14);color:#fff}
+.view:not(#v-estudio) .card.hi>.card-h .t h2{color:#fff;font-size:1.375rem;line-height:1.15}
+.view:not(#v-estudio) .card.hi>.card-h .t small{color:#FFD972;font-weight:600}
+.view:not(#v-estudio) .card.hi>.card-h .chip{background:rgba(255,255,255,.16);color:#fff}
+.view:not(#v-estudio) .card.hi>.card-h :is(.icon-btn,.btn){color:#fff}
+@media (min-width:768px){.view:not(#v-estudio) .card.hi{padding-top:0}.view:not(#v-estudio) .card.hi>.card-h{margin:0 calc(-1*var(--sp-5)) var(--sp-4);padding:20px var(--sp-5) 16px}}
+.view:not(#v-estudio) .btn{border-radius:999px;font-weight:700}
+.view:not(#v-estudio) .btn.pri{background:var(--oro);color:#0B2A55;font-weight:800}
+.view:not(#v-estudio) .seg{border-radius:14px;background:var(--surface-3)}
+.view:not(#v-estudio) .seg button{border-radius:11px;font-weight:700}
+.view:not(#v-estudio) .stat b{font-weight:800;color:var(--tit)}
+.view:not(#v-estudio) .week button{border-radius:12px}
+.view:not(#v-estudio) .week button[aria-current],.view:not(#v-estudio) .week button.hoy{border-color:transparent}
+.view:not(#v-estudio) .acc{border:0;border-radius:16px;box-shadow:var(--sh-1)}
+.view:not(#v-estudio) .aviso{border-left-width:6px;border-radius:16px}
+.view:not(#v-estudio) .hoy-quien{font-weight:800}
+.sheet{border-radius:22px 22px 0 0;font-family:var(--font)}
+.sheet h2,.focus-h .focus-t{font-weight:800;color:var(--tit)}
+.focus{font-family:var(--font)}
+.focus .btn{border-radius:999px;font-weight:700}
+#v-hoy,#v-plan,#v-marcas,#v-tecnica{color:var(--text);font-family:var(--font)}
+/* Técnica se salía por la derecha a 390 px (ya pasaba antes de la piel): su rejilla de fichas no fija la columna */
+@media (max-width:767px){#v-tecnica .te-fichas{grid-template-columns:minmax(0,1fr)}}
+#v-tecnica .te-ej *{max-width:100%}
+/* «Calentamiento» se partía a media palabra */
+.view:not(#v-estudio) .acc>summary{flex-wrap:wrap;overflow-wrap:normal;padding-top:8px;padding-bottom:8px}

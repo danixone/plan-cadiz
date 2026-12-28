@@ -275,7 +275,8 @@ def cifras(texto):
 NIVELES = ('sensible', 'revisar', 'interno', 'descartado', 'publico')
 
 
-def reglas_campos(campos):
+def reglas_campos(campos, pagina=None):
+    """«usa»: ["EJ"] = solo entra en la página nueva de Daniel (pagina == 'ejercicio'); en las demás, descartado."""
     R = {k: [] for k in NIVELES}
     usa = {}
     for k in ('sensible', 'revisar', 'interno'):
@@ -287,7 +288,7 @@ def reglas_campos(campos):
             continue
         ruta, u = e.get('ruta'), e.get('usa')
         base = _patron(ruta)
-        if ruta.startswith('plan.') and not u:
+        if ruta.startswith('plan.') and (not u or (u == ['EJ'] and pagina != 'ejercicio')):
             R['descartado'].append(base)
         else:
             R['publico'].append(base)
@@ -841,7 +842,7 @@ def decisiones_29sep(plan):
 
 
 # ---------------------------------------------------------------------------- construcción
-def construir(plan, historial, web, campos, hoy=None, aceptar=None, **_):
+def construir(plan, historial, web, campos, hoy=None, aceptar=None, pagina=None, **_):
     """→ (datos, errores, avisos). No modifica los objetos que recibe."""
     P, H, W = copy.deepcopy(plan), copy.deepcopy(historial), copy.deepcopy(web or {})
     errores, avisos = [], []
@@ -862,7 +863,7 @@ def construir(plan, historial, web, campos, hoy=None, aceptar=None, **_):
         c['serie'] = 'dietista' if ('dietista' in b.lower() and 'no la del dietista' not in b.lower()) or 'Tanita' in b else 'otra'
 
     # 2 · lista blanca
-    R, usa = reglas_campos(campos)
+    R, usa = reglas_campos(campos, pagina)
     pub_plan = proyectar(R, P, 'plan', False, informe)
     pub_hist = proyectar(R, H, 'historial', False, informe)
     for r in sorted(informe['sin_clasificar']):
@@ -1353,6 +1354,10 @@ def construir(plan, historial, web, campos, hoy=None, aceptar=None, **_):
         'fuente': {'hash': sello(plan, historial, web or {}), 'construido': hoy, 'indice': indice},
         'plan': pub_plan, 'historial': pub_hist, 'web': W, 'derivados': derivados,
     }
+
+    if pagina == 'ejercicio':
+        import derivar_ej
+        derivar_ej.aplicar(datos, plan, web or {}, errores, avisos)
 
     # 21 · privacidad del bloque (el validador lo repite sobre el HTML entero)
     txt = serializar(datos)

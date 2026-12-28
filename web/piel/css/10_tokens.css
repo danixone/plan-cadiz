@@ -1,0 +1,36 @@
+/* 10_tokens.css (prototipo) */
+.ej,#v-hoy,#v-plan,#v-marcas,#v-tecnica,.sheet,#focus{--bg:#F3F5F8;--surface:#FFFFFF;--surface-2:#EDF1F5;--surface-3:#E3E9EF;--border:#D9E0E8;--border-strong:#8493A5;
+--text:#0F1822;--text-2:#3E4C5B;--text-3:#5B6B7C;
+--n:#0B2A55;--n2:#163F78;--na:var(--n);--nb:var(--n);--oro:#FFD972;--tit:var(--n);
+--fu:#1F5FAE;--fus:#E8F0FB;--fub:#1F5FAE;
+--ca:#0C737C;--cas:#DFF4F5;--cab:#0E7C86;
+--co:#9A5B00;--cos:#FFF3D3;--cob:#E08A00;
+--me:#6D28D9;--mes:#F1EBFD;--meb:#6D28D9;
+--dn:#5B6B7C;--dns:#EDF1F5;--dnb:#8E9DAD;
+--ok:#1A7F43;--oks:#E3F5EA;--ro:#B3261E;--ros:#FDECEB;--glo:#D9F7C8;--glt:#17310C;
+/* los nombres del sistema antiguo que cambian de valor */
+--primary:#163F78;--primary-strong:#0B2A55;--primary-soft:#E8F0FB;--on-primary:#FFFFFF;--ok-soft:var(--oks);--warn:#8A5A00;--warn-soft:#FFF3D3;--bad:var(--ro);--bad-soft:var(--ros);--r-sm:12px;--r-md:20px;
+--font:"Avenir Next","Avenir",'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+--sh-1:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);--sh-menu:0 3px 14px rgba(11,42,85,.18);
+--d1:120ms;--d2:200ms;--d3:400ms;--ease:cubic-bezier(.2,.8,.2,1);font-family:var(--font)}
+:root[data-theme="dark"] .ej,:root[data-theme="dark"] #v-hoy,:root[data-theme="dark"] #v-plan,:root[data-theme="dark"] #v-marcas,:root[data-theme="dark"] #v-tecnica,:root[data-theme="dark"] .sheet,:root[data-theme="dark"] #focus{--bg:#0B1117;--surface:#131B24;--surface-2:#1B2530;--surface-3:#243140;--border:#2B3745;--border-strong:#5B6B7C;
+--text:#E9EEF3;--text-2:#B4C0CC;--text-3:#8E9DAD;
+--n:#12315E;--n2:#1D4A88;--na:#3468B8;--nb:var(--fu);--tit:var(--text);
+--fu:#7FB0F2;--fus:#14263F;--fub:#7FB0F2;--ca:#63CBD3;--cas:#0E2A2D;--cab:#63CBD3;--co:#F2B24A;--cos:#2E220C;--cob:#E08A00;
+--me:#BFA3FA;--mes:#251A40;--meb:#BFA3FA;--dn:#B4C0CC;--dns:#1B2530;--dnb:#5B6B7C;
+--ok:#5FD08F;--oks:#11291C;--ro:#FF9A8A;--ros:#33170F;--glo:#1C3B18;--glt:#E4F6DC;
+--primary:#7FB0F2;--primary-strong:#A9CBF7;--primary-soft:#14263F;--on-primary:#0B1117;--ok-soft:var(--oks);--warn:#F2B24A;--warn-soft:#2E220C;--bad:var(--ro);--bad-soft:var(--ros);
+--sh-1:0 0 0 1px var(--border);--sh-menu:0 0 0 1px var(--border)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ej,:root:not([data-theme="light"]) #v-hoy,:root:not([data-theme="light"]) #v-plan,:root:not([data-theme="light"]) #v-marcas,:root:not([data-theme="light"]) #v-tecnica,:root:not([data-theme="light"]) .sheet,:root:not([data-theme="light"]) #focus{--bg:#0B1117;--surface:#131B24;--surface-2:#1B2530;--surface-3:#243140;--border:#2B3745;--border-strong:#5B6B7C;
+--text:#E9EEF3;--text-2:#B4C0CC;--text-3:#8E9DAD;
+--n:#12315E;--n2:#1D4A88;--na:#3468B8;--nb:var(--fu);--tit:var(--text);
+--fu:#7FB0F2;--fus:#14263F;--fub:#7FB0F2;--ca:#63CBD3;--cas:#0E2A2D;--cab:#63CBD3;--co:#F2B24A;--cos:#2E220C;--cob:#E08A00;
+--me:#BFA3FA;--mes:#251A40;--meb:#BFA3FA;--dn:#B4C0CC;--dns:#1B2530;--dnb:#5B6B7C;
+--ok:#5FD08F;--oks:#11291C;--ro:#FF9A8A;--ros:#33170F;--glo:#1C3B18;--glt:#E4F6DC;
+--primary:#7FB0F2;--primary-strong:#A9CBF7;--primary-soft:#14263F;--on-primary:#0B1117;--ok-soft:var(--oks);--warn:#F2B24A;--warn-soft:#2E220C;--bad:var(--ro);--bad-soft:var(--ros);
+--sh-1:0 0 0 1px var(--border);--sh-menu:0 0 0 1px var(--border)}}
+.ej-k-fu{--k:var(--fu);--ks:var(--fus);--kb:var(--fub)}
+.ej-k-ca{--k:var(--ca);--ks:var(--cas);--kb:var(--cab)}
+.ej-k-co{--k:var(--co);--ks:var(--cos);--kb:var(--cob)}
+.ej-k-me{--k:var(--me);--ks:var(--mes);--kb:var(--meb)}
+.ej-k-de{--k:var(--dn);--ks:var(--dns);--kb:var(--dnb)}

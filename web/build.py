@@ -65,7 +65,7 @@ def capa_de(nombre):
 
 
 # ---------------------------------------------------------------------------------------------- datos
-def datos_de_m1(args):
+def datos_de_m1(args, pagina=None):
     ruta = os.path.join(AQUI, 'herramientas', 'construir_web.py')
     if not os.path.exists(ruta):
         return None
@@ -93,6 +93,8 @@ def datos_de_m1(args):
         if nombre in params and args.aceptar_conflicto:
             kw[nombre] = args.aceptar_conflicto
             break
+    if 'pagina' in params and pagina and pagina.get('datos'):
+        kw['pagina'] = pagina['datos']
     res = mod.construir(plan, hist, web, campos, **kw)
     datos, errores, avisos = res[0], res[1], res[2]
     for a in avisos or []:
@@ -249,40 +251,93 @@ def sha12(txt):
     return hashlib.sha256(txt.encode('utf-8')).hexdigest()[:12]
 
 
-def ensamblar(datos):
-    head = leer(os.path.join(SRC, '00_head.html'))
-    shell = leer(os.path.join(SRC, '20_shell.html'))
-    dcss = os.path.join(SRC, 'css')
-    css_archivos = sorted(f for f in os.listdir(dcss) if f.endswith('.css')) if os.path.isdir(dcss) else []
-    partes = ['@layer sistema, modulos%s;' % (', dieta' if any(capa_de(f) == 'dieta' for f in css_archivos) else '')]
-    for f in css_archivos:
-        cuerpo = leer(os.path.join(dcss, f))
+def leer_pagina(ruta):
+    """28-12-2026 (rediseño): una página con su propia lista de archivos, en un manifiesto JSON, en lugar de todo src/.
+    Las rutas salen de web/. Sin manifiesto (la página de siempre y la de Cristina) nada cambia."""
+    p = leer_json(ruta)
+    base = os.path.realpath(AQUI) + os.sep
+
+    def ok(rel, que):
+        ab = os.path.realpath(os.path.join(AQUI, rel))
+        if not ab.startswith(base):
+            sys.exit('ERROR: %s: %s «%s» sale de web/' % (ruta, que, rel))
+        if not os.path.isfile(ab):
+            sys.exit('ERROR: %s: no existe %s «%s»' % (ruta, que, rel))
+        return ab
+
+    capas = p['capas']
+    for rel, capa in p['css']:
+        if capa not in capas:
+            sys.exit('ERROR: %s: «%s» pide la capa «%s», que no está en capas' % (ruta, rel, capa))
+    if set(p['vistas']) != set(VISTAS):
+        sys.exit('ERROR: %s: las vistas tienen que ser %s (con null si van vacías)' % (ruta, ', '.join(VISTAS)))
+    pag = {'nombre': p['nombre'], 'head': ok(p['head'], 'head'), 'shell': ok(p['shell'], 'shell'), 'capas': capas,
+           'css': [(os.path.basename(rel), ok(rel, 'css'), capa) for rel, capa in p['css']],
+           'js': [(os.path.basename(rel), ok(rel, 'js')) for rel in p['js']],
+           'vistas': {v: ok(p['vistas'][v], 'vista') if p['vistas'][v] else None for v in VISTAS},
+           'limite': p.get('limiteKB', LIMITE_GZIP // 1024) * 1024,
+           'datos': p.get('datos'), 'titulo': p.get('titulo'), 'descripcion': p.get('descripcion')}
+    for que in ('css', 'js'):
+        nombres = [x[0] for x in pag[que]]
+        if len(set(nombres)) != len(nombres):
+            sys.exit('ERROR: %s: hay dos archivos %s con el mismo nombre' % (ruta, que))
+    return pag
+
+
+def pagina_de_src():
+    """La página de siempre: todo src/, con la capa que dice el número de cada CSS."""
+    dcss, djs = os.path.join(SRC, 'css'), os.path.join(SRC, 'js')
+    css = sorted(f for f in os.listdir(dcss) if f.endswith('.css')) if os.path.isdir(dcss) else []
+    js = sorted(f for f in os.listdir(djs) if f.endswith('.js')) if os.path.isdir(djs) else []
+    vistas = {v: os.path.join(SRC, 'views', v + '.html') for v in VISTAS}
+    return {'nombre': 'index', 'head': os.path.join(SRC, '00_head.html'), 'shell': os.path.join(SRC, '20_shell.html'),
+            'capas': ['sistema', 'modulos'] + (['dieta'] if any(capa_de(f) == 'dieta' for f in css) else []),
+            'css': [(f, os.path.join(dcss, f), capa_de(f)) for f in css],
+            'js': [(f, os.path.join(djs, f)) for f in js],
+            'vistas': {v: r if os.path.exists(r) else None for v, r in vistas.items()},
+            'limite': LIMITE_GZIP}
+
+
+def ensamblar(datos, pagina=None):
+    pagina = pagina or pagina_de_src()
+    head = leer(pagina['head'])
+    shell = leer(pagina['shell'])
+    partes = ['@layer %s;' % ', '.join(pagina['capas'])]
+    for f, ruta, capa in pagina['css']:
+        cuerpo = leer(ruta)
         sin_coment = re.sub(r'/\*.*?\*/', '', cuerpo, flags=re.S)
         if re.search(r'@import\b', sin_coment):
             sys.exit('ERROR: %s usa @import (no se permite: todo va en línea y dentro de su capa)' % f)
         if re.search(r'@layer\b', sin_coment):
-            sys.exit('ERROR: %s declara @layer por su cuenta; build.py ya lo envuelve en «%s»' % (f, capa_de(f)))
-        partes.append(('/* ===== %s ===== */\n' % f if not MINIFICAR else '') + '@layer %s{\n%s\n}' % (capa_de(f), min_css(cuerpo, f)))
+            sys.exit('ERROR: %s declara @layer por su cuenta; build.py ya lo envuelve en «%s»' % (f, capa))
+        partes.append(('/* ===== %s ===== */\n' % f if not MINIFICAR else '') + '@layer %s{\n%s\n}' % (capa, min_css(cuerpo, f)))
     css = '\n'.join(partes)
     fuera = css_fuera_de_capa(css)
     if fuera:
         sys.exit('ERROR: CSS fuera de capa: %s' % fuera[:120])
     if '/*__CSS__*/' not in head:
-        sys.exit('ERROR: src/00_head.html no tiene /*__CSS__*/')
+        sys.exit('ERROR: %s no tiene /*__CSS__*/' % os.path.relpath(pagina['head'], AQUI))
+    for que, rx in (('titulo', r'(<title[^>]*>)[^<]*(</title>)'), ('titulo', r'(<meta name="apple-mobile-web-app-title" content=")[^"]*(")'),
+                    ('descripcion', r'(<meta name="description"[^>]*content=")[^"]*(")')):
+        if pagina.get(que):
+            head, n = re.subn(rx, lambda m: m.group(1) + pagina[que] + m.group(2), head)
+            if n != 1:
+                sys.exit('ERROR: %s: no encuentro dónde poner «%s» (%d veces)' % (os.path.relpath(pagina['head'], AQUI), que, n))
     head = head.replace('/*__CSS__*/', css)
 
+    for marca in ('<!--__DATOS__-->', '<!--__JS__-->'):
+        if shell.count(marca) != 1:
+            sys.exit('ERROR: %s tiene que llevar %s una vez' % (os.path.relpath(pagina['shell'], AQUI), marca))
     for v in VISTAS:
         marca = '<!--__VISTA:%s-->' % v
         if marca not in shell:
-            sys.exit('ERROR: src/20_shell.html no tiene %s' % marca)
-        pv = os.path.join(SRC, 'views', v + '.html')
-        shell = shell.replace(marca, leer(pv).strip() if os.path.exists(pv) else '')
+            sys.exit('ERROR: %s no tiene %s' % (os.path.relpath(pagina['shell'], AQUI), marca))
+        pv = pagina['vistas'][v]
+        shell = shell.replace(marca, leer(pv).strip() if pv else '')
 
-    djs = os.path.join(SRC, 'js')
-    js_archivos = sorted(f for f in os.listdir(djs) if f.endswith('.js')) if os.path.isdir(djs) else []
     scripts = []
-    for f in js_archivos:
-        cuerpo = leer(os.path.join(djs, f))
+    for f, ruta in pagina['js']:
+        cuerpo = leer(ruta)
         if re.search(r'</script', cuerpo, re.I):
             sys.exit('ERROR: %s contiene «</script»; escríbelo como «<\\/script»' % f)
         salida = min_js(cuerpo, f)
@@ -292,7 +347,7 @@ def ensamblar(datos):
     head, shell = min_html(head), min_html(shell)
     shell = shell.replace('<!--__DATOS__-->', bloque_datos(datos))
     shell = shell.replace('<!--__JS__-->', '\n'.join(scripts))
-    return head + shell, css_archivos, js_archivos
+    return head + shell, [f for f, _, _ in pagina['css']], [f for f, _ in pagina['js']]
 
 
 def main():
@@ -300,13 +355,16 @@ def main():
     ap.add_argument('--hoy', help='fecha de construcción para el constructor (AAAA-MM-DD)')
     ap.add_argument('--muestra', action='store_true', help='construir con datos/muestra.json')
     ap.add_argument('--aceptar-conflicto', action='append', default=[], metavar='K', help='deja un conflicto como aviso (p. ej. K5)')
-    ap.add_argument('--salida', default=os.path.join(AQUI, 'out', 'index.html'))
+    ap.add_argument('--salida', help='por defecto, out/index.html (o out/<nombre>.html con --pagina)')
+    ap.add_argument('--pagina', metavar='MANIFIESTO', help='monta la página con la lista de archivos de ese JSON en lugar de todo src/')
     ap.add_argument('--hacer-muestra', action='store_true', help='regenera datos/muestra.json y sale')
     ap.add_argument('--catalogo', action='store_true', help='escribe también out/catalogo.html (componentes del sistema, solo para revisar)')
     ap.add_argument('--sin-minificar', action='store_true', help='ensambla los fuentes tal cual (para depurar)')
     args = ap.parse_args()
     global MINIFICAR
     MINIFICAR = not args.sin_minificar
+    pagina = leer_pagina(args.pagina) if args.pagina else pagina_de_src()
+    args.salida = args.salida or os.path.join(AQUI, 'out', pagina['nombre'] + '.html')
 
     if args.hacer_muestra:
         hacer_muestra(args.hoy)
@@ -315,7 +373,7 @@ def main():
     datos = None
     origen = 'muestra'
     if not args.muestra:
-        datos = datos_de_m1(args)
+        datos = datos_de_m1(args, pagina)
         if datos is not None:
             origen = 'M1 (herramientas/construir_web.py)'
         else:
@@ -326,23 +384,23 @@ def main():
             hacer_muestra(args.hoy)
         datos = leer_json(pm)
 
-    html, css, js = ensamblar(datos)
+    html, css, js = ensamblar(datos, pagina)
     os.makedirs(os.path.dirname(os.path.abspath(args.salida)), exist_ok=True)
     with open(args.salida, 'w', encoding='utf-8') as f:
         f.write(html)
     crudo = len(html.encode('utf-8'))
     comp = len(gzip.compress(html.encode('utf-8'), 9))
     print('datos: %s · construido %s' % (origen, (datos.get('fuente') or {}).get('construido', '?')))
-    print('css: %s' % ', '.join('%s→%s' % (c, capa_de(c)) for c in css))
+    print('css: %s' % ', '.join('%s→%s' % (f, capa) for f, _, capa in pagina['css']))
     print('js: %s%s' % (', '.join(js), ' · minificado' if MINIFICAR else ' · sin minificar'))
     for x in _MIN_INFO:
         print(x)
-    print('vistas: %s' % ', '.join('%s%s' % (v, '' if os.path.exists(os.path.join(SRC, 'views', v + '.html')) else ' (vacía)') for v in VISTAS))
-    print('%s · %.1f KB sin comprimir · %.1f KB con gzip (límite 270 KB)%s' % (
-        os.path.relpath(args.salida, AQUI), crudo / 1024, comp / 1024, '' if comp <= LIMITE_GZIP else '  ERROR: pasa del límite'))
+    print('vistas: %s' % ', '.join('%s%s' % (v, '' if pagina['vistas'][v] else ' (vacía)') for v in VISTAS))
+    print('%s · %.1f KB sin comprimir · %.1f KB con gzip (límite %d KB)%s' % (
+        os.path.relpath(args.salida, AQUI), crudo / 1024, comp / 1024, pagina['limite'] // 1024, '' if comp <= pagina['limite'] else '  ERROR: pasa del límite'))
     if args.catalogo:
         escribir_catalogo(datos)
-    if comp > LIMITE_GZIP:
+    if comp > pagina['limite']:
         sys.exit(3)
 
 

@@ -44,6 +44,7 @@ SRC_C = os.path.join(AQUI, 'src')                              # fuentes de Cris
 SALIDA = os.path.join(RAIZ, 'docs', 'cristina', 'index.html')
 VISTAS = ['hoy', 'plan', 'marcas', 'tecnica']
 MOD_DE = {'hoy': '20_hoy.js', 'plan': '30_plan.js', 'marcas': '40_marcas.js', 'tecnica': '50_tecnica.js'}
+PIEL = ['10_tokens.css', '20_armazon.css', '30_cristina.css']   # de web/piel/css, en este orden
 DOW = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
 TECHO = {'suave': None}     # plan.pulso.techoSuave (desde el 26-10): lo pone construir()
 LIMITE_GZIP = 320 * 1024   # 270 → 310 KB el 16-12-2026 («Estudio», pedido por Daniel); 310 → 320 el 17-12 (pedido por Cristina: 310,1 con el test de barra del 14-12)
@@ -985,9 +986,14 @@ def ensamblar(datos, B, modulos):
     css_d = sorted(f for f in os.listdir(dcss) if f.endswith('.css') and B.capa_de(f) in ('sistema', 'modulos'))
     ccss = os.path.join(SRC_C, 'css')
     css_c = sorted(f for f in os.listdir(ccss) if f.endswith('.css')) if os.path.isdir(ccss) else []
-    partes = ['@layer sistema, modulos, cristina;']
+    partes = ['@layer sistema, modulos, piel, cristina;']
     for f in css_d:
         partes.append('@layer %s{\n%s\n}' % (B.capa_de(f), B.min_css(leer(os.path.join(dcss, f)), f)))
+    for f in PIEL:   # la piel común, por debajo de la capa «cristina» (donde está Estudio): Estudio gana siempre
+        cuerpo = leer(os.path.join(WEB, 'piel', 'css', f))
+        if re.search(r'@(import|layer)\b|!important', re.sub(r'/\*.*?\*/', '', cuerpo, flags=re.S)):
+            raise SystemExit('ERROR: piel/css/%s usa @import, @layer o !important' % f)
+        partes.append('@layer piel{\n%s\n}' % B.min_css(cuerpo, f))
     for f in css_c:
         cuerpo = leer(os.path.join(ccss, f))
         if re.search(r'@(import|layer)\b', re.sub(r'/\*.*?\*/', '', cuerpo, flags=re.S)):

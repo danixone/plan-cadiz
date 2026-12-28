@@ -1,0 +1,84 @@
+[
+ {
+  "id": "nucleo",
+  "hoy": "2026-12-28",
+  "guarda": true,
+  "guardaSolo": "^pc-ej-",
+  "antes": {
+   "pc-ses-2026-11-20": {
+    "fue": {
+     "nota": "dato inventado"
+    }
+   },
+   "cr-consejo-2026-12-01": {
+    "x": 1
+   }
+  },
+  "pasos": [
+   [
+    "js",
+    "PC.sheet.abrir('Hoja','<p>texto</p><button type=\"button\">uno</button>'); PC.sheet.abierta()"
+   ],
+   [
+    "js",
+    "document.querySelector('.sheet').getBoundingClientRect().height > 60"
+   ],
+   [
+    "js",
+    "PC.sheet.cerrar(); !PC.sheet.abierta()"
+   ],
+   [
+    "js",
+    "PC.focus.abrir({titulo:'Sesión',nodo:'<p>x</p>'}); PC.focus.abierto()"
+   ],
+   [
+    "js",
+    "PC.focus.cerrar(); !PC.focus.abierto()"
+   ],
+   [
+    "js",
+    "PC.EJ.guardar('2026-12-28', function (g) { g.ej.jalon = { s: [{ p: 45, u: 'placa', r: 10, rir: 5 }] }; }); PC.EJ.leer('2026-12-28').ej.jalon.s.length === 1"
+   ],
+   [
+    "js",
+    "PC.EJ.leer('2026-12-29').ini === null"
+   ],
+   [
+    "js",
+    "var n = 0; ['2026-12-28','2026-12-30','2027-01-01','2027-01-04','2027-01-20','2027-02-08','2027-02-12'].forEach(function (f) { var d = PC.EJ.dia(f), b = PC.EJ.bloques(d.st); n += b.length; if (!d.titulo || b.some(function (x) { return !x.id || (x.descansoS === null && !x.par); })) throw new Error(f); }); n > 60"
+   ],
+   [
+    "js",
+    "PC.EJ.dia('2026-12-27') === null && PC.EJ.dia('2027-02-14') !== null && PC.EJ.dia('2027-02-16') === null"
+   ],
+   [
+    "js",
+    "PC.EJ.plantilla('torsoAT').min === null && PC.EJ.plantilla('torsoAT').corto === 'Torso A' && PC.EJ.plantilla('piernaA0').min === 50"
+   ],
+   [
+    "js",
+    "PC.EJ.fase('Fase 1 · Base · bloque 1 · descarga').descarga === true && PC.EJ.fase('Fase 0 · Readaptación · semana 1 de 3').n === 1"
+   ],
+   [
+    "js",
+    "PC.EJ.ficha('jalon').nombre === 'Jalón al pecho' && PC.EJ.ficha('bulgara') !== null && PC.EJ.reglas.length === 12"
+   ],
+   [
+    "js",
+    "PC.EJ.aviso('Serie guardada', { accion: 'Deshacer', alPulsar: function () { window._d = 1; } }); document.querySelector('#ej-toast button').click(); window._d === 1"
+   ],
+   [
+    "js",
+    "var a = PC.timer.crear({ clave: 'ej-desc', seg: 120 }).empezar(), b = PC.timer.crear({ clave: 'ej-ca', seg: 60 }).empezar(); a.activo() && b.activo() && Math.abs(a.restante() - b.restante() - 60) < 1"
+   ],
+   [
+    "avanza",
+    61000
+   ],
+   [
+    "js",
+    "PC.timer.crear({ clave: 'ej-ca', seg: 60 }).acabado()"
+   ]
+  ]
+ }
+]

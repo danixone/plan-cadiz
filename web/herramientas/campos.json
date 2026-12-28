@@ -59,6 +59,10 @@
     {"ruta": "plan.sesionesTipo.martesFuerza.*", "usa": ["M2", "M5"]},
     {"ruta": "plan.sesionesTipo.gimnasio.*", "usa": ["M2", "M3", "M5"]},
     {"ruta": "plan.tecnicaGimnasio[].*", "usa": ["M5"]},
+    {"ruta": "plan.plan2027.desde", "usa": ["EJ"]},
+    {"ruta": "plan.plan2027.reglas[].*", "usa": ["EJ"]},
+    {"ruta": "plan.plan2027.semanasSiguientes[].*", "usa": ["EJ"]},
+    {"ruta": "plan.plan2027.fichasEnEspera[].*", "usa": ["EJ"]},
     {"ruta": "plan.sesionesTipo.juevesCircuito.*", "usa": ["M0", "M2", "M5"]},
     {"ruta": "plan.sesionesTipo.sabadoComplemento.*", "usa": ["M2", "M5"]},
 
@@ -200,7 +204,8 @@
     "plan.objetivo.pruebasFisicas.sedeNota",
     "plan.objetivo.objetivoNuevo23sep.*",
     "plan.atleta.nombre",
-    "plan.plan2027.*",
+    "plan.plan2027.nota",
+    "plan.plan2027.reglas[].origen",
     "historial.meta.*",
     "historial.composicion[].bascula"
   ],

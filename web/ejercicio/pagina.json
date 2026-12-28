@@ -1,0 +1,13 @@
+{
+  "nombre": "ejercicio",
+  "titulo": "Entreno",
+  "descripcion": "Entrenamiento de Daniel",
+  "head": "src/00_head.html",
+  "shell": "ejercicio/shell.html",
+  "vistas": {"hoy": "ejercicio/views/hoy.html", "plan": "ejercicio/views/plan.html", "marcas": "ejercicio/views/marcas.html", "tecnica": "ejercicio/views/tecnica.html"},
+  "capas": ["sistema", "piel", "modulos"],
+  "css": [["src/css/10_sistema.css", "sistema"], ["piel/css/10_tokens.css", "piel"], ["piel/css/20_armazon.css", "piel"], ["ejercicio/css/20_pagina.css", "modulos"], ["ejercicio/css/30_hoy.css", "modulos"]],
+  "js": ["src/js/00_core.js", "ejercicio/js/20_ej_base.js", "ejercicio/js/30_ej_hoy.js", "src/js/99_arranque.js"],
+  "limiteKB": 270,
+  "datos": "ejercicio"
+}
