@@ -10,7 +10,7 @@ Va en tiempo real, no acelerado: un caso que cuente segundos exactos puede falla
 No prueba lo que solo tiene un teléfono de verdad: vibrar (en el iPhone la web no puede), el botón de silencio o la pantalla bloqueada.
 Compila safari.swift la primera vez en la carpeta temporal y sirve la página en 127.0.0.1 mientras dura la prueba.
 """
-import argparse, functools, glob, hashlib, http.server, json, os, shutil, subprocess, sys, tempfile, threading, urllib.parse
+import argparse, functools, glob, hashlib, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading, urllib.parse
 sys.dont_write_bytecode = True
 AQUI = os.path.dirname(os.path.abspath(__file__)); WEB = os.path.dirname(os.path.dirname(AQUI)); sys.path.insert(0, AQUI)
 import qa_ej
@@ -55,19 +55,49 @@ def pasa(lista, carpeta, a='2'):
     srv.shutdown(); return R
 
 
+def sin_registros(html, desde='2026-12-28'):
+    """los casos usan días del plan como ejemplo: se les quita lo registrado desde el 28-12, para que no cambien cada vez que se apunta una sesión.
+    Un caso con "real": true, y lo que se mira con --ruta, llevan la página tal cual"""
+    m = re.search(r'<script[^>]*id="datos"[^>]*>(.*?)</script>', html, re.S)
+    D = json.loads(m.group(1)) if m else {}
+    dias = (D.get('derivados') or {}).get('dias')
+    assert isinstance(dias, list) and dias and 'hist' in dias[0], 'la página no lleva derivados.dias[].hist: mira sin_registros'
+    for d in dias:   # solo el día: las listas de historial se quedan, porque los demás días las señalan por su posición
+        if d['fecha'] >= desde and d['hist']:
+            d['hist'], d['estadoHist'] = [], 'noreg'
+    return html[:m.start(1)] + json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + html[m.end(1):]
+
+
+# El reloj del caso: la fecha de «hoy» a la hora que diga o, si no dice ninguna, a la que sea ahora. El marco hace la cuenta y se la pasa a la página en la dirección
+CUENTA = """var RELOJ = (function (h, t) { var a = new Date(), d = (h || '').split('-'), m = /^(\\d{1,2}):(\\d{2})$/.exec(t || '');
+    return d.length === 3 ? new Date(+d[0], d[1] - 1, +d[2], m ? +m[1] : a.getHours(), m ? +m[2] : a.getMinutes(), a.getSeconds(), a.getMilliseconds()) - a : 0; })(q.get('hoy'), q.get('hora'));"""
+MUEVE = """<script>(function(){var n=+new URLSearchParams(location.search).get('reloj')||0,R=Date;if(!n)return;
+function F(){return new.target?Reflect.construct(R,arguments.length?arguments:[R.now()+n],new.target):new R(R.now()+n).toString()}
+F.prototype=R.prototype;F.now=function(){return R.now()+n};F.UTC=R.UTC;F.parse=R.parse;window.Date=F})()</script>"""
+
+
+def con_reloj(html):
+    """el reloj entero de la página (Date) va a la fecha del caso, no solo PC.hoy(): «empezada hoy» o «hace dos horas» se miran con él"""
+    html, n = re.subn(r'<head(?:\s[^>]*)?>', lambda m: m.group(0) + MUEVE, html, count=1); assert n, 'la página no tiene cabecera'
+    return html
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--pagina', default=os.path.join(WEB, 'out', 'index.html')); ap.add_argument('--casos', nargs='*'); ap.add_argument('--solo', nargs='*')
     ap.add_argument('--anchos', default='390'); ap.add_argument('--temas', default='light'); ap.add_argument('--capturas'); ap.add_argument('--a', default='2'); ap.add_argument('--ruta', nargs='*'); ap.add_argument('--hoy', default='2026-12-28'); ap.add_argument('--alto', type=int); ap.add_argument('-v', action='store_true')
     a = ap.parse_args(); mal = 0
     with tempfile.TemporaryDirectory() as T:
-        shutil.copy(a.pagina, T + '/p.html')
+        suya = os.sep + 'cristina' + os.sep in os.path.abspath(a.pagina); t = open(a.pagina, encoding='utf-8').read()
+        for n, x in (('r', t), ('p', t if suya else sin_registros(t))):
+            open('%s/%s.html' % (T, n), 'w', encoding='utf-8').write(con_reloj(x))
         docs = os.path.join(os.path.dirname(WEB), 'docs', 'cristina' if os.sep + 'cristina' + os.sep in os.path.abspath(a.pagina) else '')   # cada página pide lo suyo a su carpeta
         for k in ('img', 'cristina', 'temario'):
             if os.path.exists(os.path.join(docs, k)):
                 os.symlink(os.path.join(docs, k), os.path.join(T, k))
         m = open(os.path.join(AQUI, 'marco_ej.html'), encoding='utf-8').read()
         for x, y in (('}, 9000);', '}, 50000);'),   # va en tiempo real: más margen
+                     ('var RELOJ = 0;', CUENTA),
                      ('W = f.contentWindow, D = W.document;', 'W = f.contentWindow, D = W.document; if (!W.PC || f._ya) return; f._ya = 1;')):   # WebKit avisa también de la página vacía
             assert m.count(x) == 1, x; m = m.replace(x, y)
         open(T + '/marco.html', 'w', encoding='utf-8').write(m)
@@ -80,7 +110,7 @@ def main():
                 for w in map(int, a.anchos.split(',')):
                     for t in a.temas.split(','):
                         h = a.alto or (900 if w >= 900 else 844); i = '%s_%d_%s' % (c['id'], w, 'claro' if t == 'light' else 'oscuro'); i = i if i not in Q else '%s_%d' % (i, len(Q)); Q[i] = (c, w)   # dos archivos pueden repetir id
-                        u = urllib.parse.urlparse(qa_ej.url(T + '/p.html', c, w, h, t)); q = dict(urllib.parse.parse_qsl(u.query), p='p.html')
+                        u = urllib.parse.urlparse(qa_ej.url(T + '/p.html', c, w, h, t)); q = dict(urllib.parse.parse_qsl(u.query), p='r.html' if a.ruta or c.get('real') else 'p.html')
                         L.append({'id': i, 'w': w, 'h': h, 'ruta': 'marco.html?' + urllib.parse.urlencode(q, quote_via=urllib.parse.quote),
                                   'png': os.path.join(os.path.abspath(a.capturas), i + '.png') if a.capturas else ''})
         if a.capturas:

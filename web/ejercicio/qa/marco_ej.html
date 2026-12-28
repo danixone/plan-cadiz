@@ -2,16 +2,18 @@
 <html lang="es"><head><meta charset="utf-8"><title>Marco de QA de la página de ejercicio</title>
 <style>html,body{margin:0;background:#777}iframe{display:block;border:0;background:#fff}#res{display:none}</style></head><body>
 <!-- marco_ej.html?p=<página>&w=390&h=844&tema=light&hoy=AAAA-MM-DD&hora=15:00&ruta=hoy&c=<caso en JSON>
-     El caso: {"antes": {clave de localStorage: valor; "@-310000" es la hora de ahora menos 310.000 ms}, "pasos": [["clic", sel], ["texto", sel, valor], ["ir", ruta], ["espera", ms], ["avanza", ms], ["js", código que devuelve false si falla]], "ve": [sel], "lee": [sel], "guarda": true}
+     El caso: {"antes": {clave de localStorage: valor; "@-310000" es la hora del caso menos 310.000 ms}, "pasos": [["clic", sel], ["texto", sel, valor], ["ir", ruta], ["espera", ms], ["avanza", ms], ["js", código que devuelve false si falla]], "ve": [sel], "lee": [sel], "guarda": true}
      Mide TODA la página (no solo la vista): errores, desbordes, toques de menos de 44 px, letra de menos de 12 px, y dónde cae cada selector de «ve».
      «chico»: un selector que se sabe pequeño y no cuenta (la nota de la barra de arriba de Cristina en ancho: con ratón, y sale también en Estudio, que no se toca). -->
 <iframe id="f" title="página"></iframe><pre id="res"></pre>
 <script>
 (function () {
   var q = new URLSearchParams(location.search), w = +(q.get('w') || 390), h = +(q.get('h') || 844), f = document.getElementById('f'), c = JSON.parse(q.get('c') || '{}'), A = {};
+  var RELOJ = 0;   /* qa_safari.py pone aquí lo que hay que mover el reloj para que la página viva en la fecha y la hora del caso, y «@…» se cuenta desde ahí */
   f.style.width = w + 'px'; f.style.height = h + 'px';
-  try { localStorage.clear(); sessionStorage.clear(); Object.keys(c.antes || {}).forEach(function (k) { localStorage.setItem(k, A[k] = (typeof c.antes[k] === 'string' ? c.antes[k] : JSON.stringify(c.antes[k])).replace(/"@(-?\d+)"/g, function (m, n) { return Date.now() + +n; })); }); } catch (e) {}
+  try { localStorage.clear(); sessionStorage.clear(); Object.keys(c.antes || {}).forEach(function (k) { localStorage.setItem(k, A[k] = (typeof c.antes[k] === 'string' ? c.antes[k] : JSON.stringify(c.antes[k])).replace(/"@(-?\d+)"/g, function (m, n) { return Date.now() + RELOJ + +n; })); }); } catch (e) {}
   var a = ['qa=1']; ['tema', 'hoy', 'hora'].forEach(function (k) { if (q.get(k)) a.push(k + '=' + encodeURIComponent(q.get(k))); });
+  if (RELOJ) a.push('reloj=' + RELOJ);
   f.src = q.get('p') + '?' + a.join('&') + '#' + (q.get('ruta') || 'hoy');
   var fallosPaso = [];
   function fin(o) { document.getElementById('res').textContent = JSON.stringify(o); document.documentElement.setAttribute('data-fin', '1'); }
