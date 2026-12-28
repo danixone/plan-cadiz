@@ -9,6 +9,13 @@ Escrito el 15-11-2026 por la sesión de Claude Code que lleva la preparación f�
 - `peso`: preguntas de cada tema en los exámenes oficiales. Con él, la tarjeta «Mis notas» calcula la nota estimada **en el móvil**. Las notas viven en `cr-estudio-notas` y nunca se suben.
 - El generador del plan y lo privado están fuera del repositorio.
 
+**Cambio del 28-12-2026 (diseño, pedido por Daniel):** las pestañas de ejercicio llevan ahora el estilo de Estudio. Estudio no cambia: ni su código ni su aspecto.
+
+- En el móvil, la barra de abajo tiene dos botones, Ejercicio y Estudio; Hoy, Plan, Marcas y Técnica van en un menú de iconos dentro de Ejercicio (`65_zona.js` y `92_zona.css`). Desde 1024 px sigue la barra de arriba con las cinco.
+- `construir.py` mete además la piel común de `web/piel/css/` en la capa `piel`, por debajo de `cristina`. El CSS de Estudio sigue en `cristina` y manda siempre.
+- La página baja a unos 308 KB con gzip (límite, 320), porque salen los dibujos antiguos que ya no se pintaban.
+- Antes de reconstruir, `git pull --rebase`, como siempre.
+
 Lo más importante, antes de nada:
 
 - **No es un Artifact de claude.ai.** Es una página estática en GitHub Pages, generada por un programa en Python.

@@ -56,6 +56,8 @@
   /* «1:25 → 1:24» → ['1:25', '1:24'] */
   function dosValores(txt) { var p = String(txt || '').split(/\s*→\s*/); return [p[0], p[1] || null]; }
   var ICONO = { carrera: 'carrera', fuerza: 'fuerza', circuito: 'circuito', descanso: 'descanso', control: 'control', examen: 'examen', prueba: 'prueba', otro: 'fuerza' };
+  /* en la página de Cristina, «otro» puede ser barra, CrossFit o descanso: el icono y el nombre los dice PC.CR */
+  function iconoDe(d) { return d && d.tipo === 'otro' && PC.CR ? PC.CR.icono(d) : ICONO[d && d.tipo]; }
   var TIPO_TXT = { carrera: 'carrera', fuerza: 'fuerza', circuito: 'circuito', descanso: 'descanso', control: 'control', examen: 'examen', prueba: 'prueba', otro: 'otro entreno' };
   var EST_CLS = { hoy: 'today', hecho: 'done', nomide: 'nomide', miss: 'miss', noreg: 'noreg', futuro: 'fut', rest: 'rest', otro: 'otro' };
   var EST_TXT = { hoy: 'hoy', hecho: 'hecho', nomide: 'no mide', miss: 'no hecho', noreg: 'sin registrar', futuro: 'futuro', rest: 'descanso' };
@@ -147,7 +149,7 @@
     if (dia.version) etq.push(dia.version.nombre);
     return '<button type="button" class="' + cls.join(' ') + '" data-f="' + iso + '" aria-label="' + esc(etq.join(' · ')) + '"' +
       (est === 'hoy' ? ' aria-current="date"' : '') + '>' +
-      '<span class="n num">' + n + '</span>' + (tipo ? PC.icon(ICONO[tipo] || 'plan', 'ti') : '') +
+      '<span class="n num">' + n + '</span>' + (tipo ? PC.icon((tipo === 'otro' ? iconoDe(dia) : ICONO[tipo]) || 'plan', 'ti') : '') +
       (rot ? '<span class="rot">' + esc(rot) + '</span>' : '') + '</button>';
   }
   function cabSemana(s) {
@@ -260,7 +262,7 @@
     ['semaforo', 'Semáforo del día'], ['regla', 'Regla'], ['medir', 'Medir'], ['registro', 'Qué apuntar'], ['nota', 'Nota'], ['porQue', 'Por qué']];
   function chipsDia(dia) {
     var c = [];
-    if (dia.tipo) c.push('<span class="chip">' + PC.icon(ICONO[dia.tipo] || 'plan', 'sm') + esc(TIPO_TXT[dia.tipo] || dia.tipo) + '</span>');
+    if (dia.tipo) c.push('<span class="chip">' + PC.icon(iconoDe(dia) || 'plan', 'sm') + esc(dia.tipo === 'otro' && PC.CR ? PC.CR.tipoTxt(dia) : TIPO_TXT[dia.tipo] || dia.tipo) + '</span>');
     var et = estadoTxt(dia);
     if (et && dia.estado !== 'rest') c.push('<span class="chip ' + (EST_CHIP[dia.estado] || '') + '">' + esc(et) + '</span>');
     if (dia.bloque) c.push('<span class="chip pri">' + esc('bloque ' + dia.bloque) + '</span>');
@@ -411,7 +413,7 @@
   var PF = PC.PERFIL || null;
   function semanaPF(box) {
     box.innerHTML = '<ol class="pl-st">' + (P.semanaTipo || []).map(function (d) {
-      var tipo = /^Carrera/.test(d.que || '') ? 'carrera' : 'otro';
+      var tipo = /^Carrera/.test(d.que || '') ? 'carrera' : /^Descanso/.test(d.que || '') ? 'descanso' : 'otro';
       return '<li class="pl-dt t-' + tipo + '"><div class="pl-dt-c"><span class="ic">' + PC.icon(ICONO[tipo] || 'plan') + '</span><div class="pl-dt-d"><b>' + esc(d.dia) + '</b></div></div>' +
         '<p class="pl-dt-t">' + esc(d.que) + '</p></li>';
     }).join('') + '</ol>';

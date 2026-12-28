@@ -1,4 +1,4 @@
-/* 10_tokens.css (prototipo) */
+/* 10_tokens.css */
 .ej,#v-hoy,#v-plan,#v-marcas,#v-tecnica,.sheet,#focus{--bg:#F3F5F8;--surface:#FFFFFF;--surface-2:#EDF1F5;--surface-3:#E3E9EF;--border:#D9E0E8;--border-strong:#8493A5;
 --text:#0F1822;--text-2:#3E4C5B;--text-3:#5B6B7C;
 --n:#0B2A55;--n2:#163F78;--na:var(--n);--nb:var(--n);--oro:#FFD972;--tit:var(--n);

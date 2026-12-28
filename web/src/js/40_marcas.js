@@ -131,7 +131,7 @@
   }
   function esReal() { return ST.estado === 'hoy'; }
   function quienElimina(p) {
-    return p.dom === 0 ? 'las dominadas' : p.mil === 0 ? 'el 1.000' : p.cir === 0 ? 'el circuito' : '';
+    return p.dom === 0 ? (PF ? 'la barra' : 'las dominadas') : p.mil === 0 ? 'el 1.000' : p.cir === 0 ? 'el circuito' : '';
   }
   function clsRes(txt) { return txt === 'APTO' ? 'ok' : txt === 'ELIMINADO' ? 'bad' : 'warn'; }
 
@@ -203,7 +203,7 @@
       : 'M' + (fx + fw).toFixed(1) + ' 18h-' + fw + 'l7 12l-7 12h' + fw + 'Z';
     svg.querySelector('.mc-g1-flag').innerHTML = '<path d="' + flag + '"/><text x="' + (ladoDer ? fx + 8 : fx + fw - 8).toFixed(1) + '" y="34" text-anchor="' + (ladoDer ? 'start' : 'end') + '">5,00 apto</text>';
     var rot = svg.querySelector('.mc-g1-rot'), rtxt = '', rcls = '';
-    if (res === 'ELIMINADO') { rtxt = 'eliminado' + (o.eliminaPor ? ' por ' + o.eliminaPor : ''); rcls = 'bad'; }
+    if (res === 'ELIMINADO') { rtxt = (PF ? 'eliminada' : 'eliminado') + (o.eliminaPor ? ' por ' + o.eliminaPor : ''); rcls = 'bad'; }
     else if (media < 5) { rtxt = 'faltan ' + num(Math.round((5 - media) * 100) / 100, 2); rcls = 'warn'; }
     else { rtxt = num(Math.round((media - 5) * 100) / 100, 2) + ' de margen'; rcls = 'ok'; }
     rot.textContent = rtxt;
@@ -234,7 +234,7 @@
         (PF && PF.primerControl && REAL.mil === null ? ' (el primer control del 1.000 es el ' + corta(PF.primerControl) + ')' : '');
     }
     if (NR.txt === 'APTO') return 'Con las marcas de hoy apruebas: ' + num(NR.media, 2);
-    if (NR.txt === 'ELIMINADO') return 'Con las marcas de hoy quedas eliminado por ' + quienElimina(NR.pts);
+    if (NR.txt === 'ELIMINADO') return 'Con las marcas de hoy quedas ' + (PF ? 'eliminada' : 'eliminado') + ' por ' + quienElimina(NR.pts);
     return 'Con las marcas de hoy no apruebas: ' + num(NR.media, 2);
   }
   function tramosV(k) {                       /* tramos del baremo en unidades del deslizador */
@@ -427,7 +427,7 @@
     var iEsc = ST.estado.indexOf('esc') === 0 ? +ST.estado.slice(3) : -1;
     if (real) ESC.forEach(function (x) { if (iEsc < 0 && igualV(x.v, REAL)) iEsc = x.i; });
     q('[data-m="estado"]').textContent = real ? 'media · Marcas de hoy' : ST.estado === 'sim' ? 'media · Simulado' : 'media · ' + ESC[iEsc].corto;
-    var cr = q('[data-m="res"]'); cr.textContent = res; cr.className = 'chip ' + clsRes(res);
+    var cr = q('[data-m="res"]'); cr.textContent = PF && res === 'ELIMINADO' ? 'ELIMINADA' : res; cr.className = 'chip ' + clsRes(res);
     var cs = q('[data-m="sim"]');
     cs.hidden = real; cs.textContent = ST.estado === 'sim' ? 'simulado' : 'supuesto';
     q('[data-m="volver"]').hidden = real;

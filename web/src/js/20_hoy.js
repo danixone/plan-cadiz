@@ -69,6 +69,8 @@
     return null;
   }
   var ICONO = { carrera: 'carrera', fuerza: 'fuerza', circuito: 'circuito', descanso: 'descanso', control: 'control', examen: 'examen', prueba: 'prueba', otro: 'fuerza' };
+  /* en la página de Cristina, «otro» puede ser barra, CrossFit o descanso: el icono lo dice PC.CR */
+  function iconoDe(d) { return d && d.tipo === 'otro' && PC.CR ? PC.CR.icono(d) : ICONO[d && d.tipo]; }
   /* web de Cristina (web/cristina/): PC.PERFIL lo pone su 10_cristina.js; en la de Daniel no existe */
   function perfil() { return PC.PERFIL || null; }
   /* días sin sesión que hacer aquí: descanso, examen y, en la web de Cristina, «otro» (CrossFit) */
@@ -1237,7 +1239,7 @@
     var h = [], qa = modo === 'hoy';
     /* 27-10: con la fila «¿Cómo has dormido?» abierta justo debajo, el chip «noche sin anotar» repetía lo mismo y empujaba los números fuera de la primera pantalla */
     var vc = vivo && !reposo && !sal ? '' : chipCab(dia, rel, sal), vchip = vc ? '<div class="hoy-vchip">' + vc + '</div>' : '';
-    h.push('<div class="card-h"><div class="ic">' + PC.icon(ICONO[dia.tipo] || (dia.final ? 'prueba' : 'plan')) + '</div><div class="t"><h2' + (qa ? ' data-qa-clave="titulo"' : '') + '>' +
+    h.push('<div class="card-h"><div class="ic">' + PC.icon(iconoDe(dia) || (dia.final ? 'prueba' : 'plan')) + '</div><div class="t"><h2' + (qa ? ' data-qa-clave="titulo"' : '') + '>' +
       esc(tituloDe(dia) || 'Sin sesión') + '</h2><small>' + esc(metaTxt(dia, rel)) + '</small>' + vchip + '</div></div>');
     h.push(avisoConflicto(dia));
     if (rel === 'hoy' && (dia.hist || []).length) h.push(htmlRegistrado(dia));   /* registrada el mismo día */
@@ -1430,7 +1432,7 @@
       if (!d) cls.push('hoy-fuera');
       var lab = PC.fmt.dia(f, 'larga') + ', ' + (tipo ? tipoTxt(tipo) : 'sin sesión en el plan') + (f === hoy ? ', hoy' : (e && EST_TXT[e] && e !== 'rest' ? ', ' + EST_TXT[e] : '')) + (d && d.clave ? ', día clave' : '');
       return '<button type="button" class="' + cls.join(' ') + '" data-f="' + f + '" aria-pressed="' + (f === sel ? 'true' : 'false') + '"' + (f === hoy ? ' aria-current="date"' : '') +
-        ' aria-label="' + esc(lab) + '"><span aria-hidden="true">' + LETRA[i] + '</span><b aria-hidden="true">' + (+f.slice(8)) + '</b>' + (tipo ? PC.icon(ICONO[tipo]) : '<svg class="icon" aria-hidden="true"></svg>') + '</button>';
+        ' aria-label="' + esc(lab) + '"><span aria-hidden="true">' + LETRA[i] + '</span><b aria-hidden="true">' + (+f.slice(8)) + '</b>' + (tipo ? PC.icon(tipo === 'otro' ? iconoDe(d) : ICONO[tipo]) : '<svg class="icon" aria-hidden="true"></svg>') + '</button>';
     }).join('');
     var R = rangoPlan();
     root.querySelector('.hoy-prev').disabled = !!(R.ini && lun <= R.ini);

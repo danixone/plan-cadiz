@@ -13,7 +13,9 @@
   --ill-zapa:#E0569A;--ill-zapa-2:#C2407F;--ill-pelo:#3B2A22}
 .ill-agente text{visibility:hidden}
 /* «Sesión de Cristina» encima de la tarjeta del día */
-.hoy-quien{margin:0 0 6px;color:#C2407F;font-weight:700;letter-spacing:.02em}
+.hoy-quien{margin:0 0 6px;color:#AF3570;font-weight:700;letter-spacing:.02em}
+:root[data-theme="dark"] .hoy-quien{color:#F07FB3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hoy-quien{color:#F07FB3}}
 
 /* «Cómo llegas hoy» (60_consejo.js): debajo de la tarjeta del día */
 .cr-cl{margin-top:var(--sp-4)}
