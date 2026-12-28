@@ -2,14 +2,14 @@
 <html lang="es"><head><meta charset="utf-8"><title>Marco de QA de la página de ejercicio</title>
 <style>html,body{margin:0;background:#777}iframe{display:block;border:0;background:#fff}#res{display:none}</style></head><body>
 <!-- marco_ej.html?p=<página>&w=390&h=844&tema=light&hoy=AAAA-MM-DD&hora=15:00&ruta=hoy&c=<caso en JSON>
-     El caso: {"antes": {clave de localStorage: valor}, "pasos": [["clic", sel], ["texto", sel, valor], ["ir", ruta], ["espera", ms], ["avanza", ms], ["js", código que devuelve false si falla]], "ve": [sel], "lee": [sel], "guarda": true}
+     El caso: {"antes": {clave de localStorage: valor; "@-310000" es la hora de ahora menos 310.000 ms}, "pasos": [["clic", sel], ["texto", sel, valor], ["ir", ruta], ["espera", ms], ["avanza", ms], ["js", código que devuelve false si falla]], "ve": [sel], "lee": [sel], "guarda": true}
      Mide TODA la página (no solo la vista): errores, desbordes, toques de menos de 44 px, letra de menos de 12 px, y dónde cae cada selector de «ve». -->
 <iframe id="f" title="página"></iframe><pre id="res"></pre>
 <script>
 (function () {
-  var q = new URLSearchParams(location.search), w = +(q.get('w') || 390), h = +(q.get('h') || 844), f = document.getElementById('f'), c = JSON.parse(q.get('c') || '{}');
+  var q = new URLSearchParams(location.search), w = +(q.get('w') || 390), h = +(q.get('h') || 844), f = document.getElementById('f'), c = JSON.parse(q.get('c') || '{}'), A = {};
   f.style.width = w + 'px'; f.style.height = h + 'px';
-  try { localStorage.clear(); sessionStorage.clear(); Object.keys(c.antes || {}).forEach(function (k) { localStorage.setItem(k, typeof c.antes[k] === 'string' ? c.antes[k] : JSON.stringify(c.antes[k])); }); } catch (e) {}
+  try { localStorage.clear(); sessionStorage.clear(); Object.keys(c.antes || {}).forEach(function (k) { localStorage.setItem(k, A[k] = (typeof c.antes[k] === 'string' ? c.antes[k] : JSON.stringify(c.antes[k])).replace(/"@(-?\d+)"/g, function (m, n) { return Date.now() + +n; })); }); } catch (e) {}
   var a = ['qa=1']; ['tema', 'hoy', 'hora'].forEach(function (k) { if (q.get(k)) a.push(k + '=' + encodeURIComponent(q.get(k))); });
   f.src = q.get('p') + '?' + a.join('&') + '#' + (q.get('ruta') || 'hoy');
   var fallosPaso = [];
@@ -30,7 +30,7 @@
       });
       (c.ve || []).forEach(function (s) { var e = D.querySelector(s); if (!e || !vis(e)) { o.ve[s] = null; return; } var r = e.getBoundingClientRect(); o.ve[s] = { y: Math.round(r.top), fin: Math.round(r.bottom), cabe: r.top >= 0 && r.bottom <= h }; });
       (c.lee || []).forEach(function (s) { o.lee[s] = [].map.call(D.querySelectorAll(s), function (e) { return (e.value !== undefined && e.tagName !== 'BUTTON' ? e.value : e.innerText || '').trim(); }); });
-      if (c.guarda) { o.guarda = {}; for (var i = 0; i < W.localStorage.length; i++) { var k = W.localStorage.key(i); o.guarda[k] = W.localStorage.getItem(k); } }
+      if (c.guarda) { o.antes = A; o.guarda = {}; for (var i = 0; i < W.localStorage.length; i++) { var k = W.localStorage.key(i); o.guarda[k] = W.localStorage.getItem(k); } }
       o.texto = D.querySelector('main').innerText.slice(0, 6000);
       return o;
     }
@@ -44,7 +44,7 @@
         else if (p[0] === 'js') { var rr = W.eval(p[1]); if (rr === false) fallosPaso.push('da false: ' + p[1]); }
         else if (p[0] === 'avanza') { W.PC._qa.adelantar(p[1]); W.PC.timer.revisar(); }
         else if (!e) fallosPaso.push('no está: ' + p[1]);
-        else if (p[0] === 'clic') e.click();
+        else if (p[0] === 'clic') { W.__clic = e; W.setTimeout('window.__clic.click()', 0); }   /* desde dentro de la página: pulsado desde aquí, Safari resuelve «location.replace('#…')» contra este marco y la recarga */
         else if (p[0] === 'texto') { e.value = p[2]; e.dispatchEvent(new W.Event('input', { bubbles: true })); e.dispatchEvent(new W.Event('change', { bubbles: true })); }
       } catch (x) { fallosPaso.push(p.join(' ') + ': ' + x); }
       setTimeout(sig, ms);

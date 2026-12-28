@@ -652,6 +652,8 @@ def servidor(raiz):
 
 def lanzar_chrome(perfil):
     os.makedirs(perfil, exist_ok=True)
+    if not os.environ.get('PLAN_CHROME'):
+        sys.exit('Daniel no quiere pruebas en Chrome (28-12-2026): esta prueba, archivada, solo funciona con él')
     p = subprocess.Popen([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--mute-audio', '--no-first-run',
                           '--no-default-browser-check', '--disable-extensions', '--remote-debugging-port=0',
                           '--user-data-dir=' + perfil, '--window-size=1280,900', 'about:blank'],

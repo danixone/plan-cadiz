@@ -35,6 +35,15 @@
         porLado: / por (lado|pierna)$/.test(r), descansoS: q ? (q.primero ? null : q.s) : seg(b.descanso), par: q ? q.con : null, detalle: b.detalle || '' };
     });
   }
+  /* cuántas series: las de la plantilla, salvo que el objetivo de ese día diga otra cosa («la plancha lateral, una vez por lado») */
+  function nSeries(b, d) { return (d && d.nser && d.nser[b.clave]) || b.series || 1; }
+  /* la pauta de un ejercicio, la misma en Hoy, en Plan y en Técnica: «3 × 8-12»; en la prueba de cargas, «hasta 5 × 10» (el tope sale del objetivo de ese día) */
+  function pauta(b, d) {
+    var R = d && d.rampa, n = nSeries(b, d);
+    return b.modo === 'rampa' ? (R && R.max ? 'hasta ' + R.max : 'subiendo') + ' × ' + b.reps : b.modo === 'libre' ? n + (n === 1 ? ' serie, ' : ' series, ') + b.reps : n + ' × ' + b.reps;
+  }
+  /* el otro ejercicio de la superserie, o null */
+  function pareja(b, st) { return b.par ? bloques(st).filter(function (x) { return x.clave === b.par; })[0] || null : null; }
   function fase(t) {
     var a = String(t || '').split(' · '), u = a[a.length - 1], m = /^semana (\d+) de (\d+)$/.exec(u);
     return { fase: a[0] || '', nombre: a[1] || '', bloque: a.length > 3 ? a[2] : '', n: m ? +m[1] : null, de: m ? +m[2] : null, descarga: u === 'descarga', texto: a.slice(1).join(' · ') };
@@ -43,11 +52,14 @@
     var c = iso >= DESDE ? PC.cal.dia(iso) : null; if (!c) return null;
     var d = c.plan || {}, f = DIAS[iso] || {}, p = d.sesionTipo ? plantilla(d.sesionTipo) : null, s = c.sesion || '';
     var m = /^(.+?)(?: \d+ min| \(|: | a \d)/.exec(s), t = p ? p.corto : c.tipo === 'descanso' ? 'Descanso' : m ? m[1] : s;
-    return { iso: iso, k: TIPO[c.tipo] || 'de', st: d.sesionTipo || null, titulo: t + (f.test ? ' ' + f.test : ''), detalle: p ? p.detalle : '', sesion: s, objetivo: c.objetivo || '',
-      hora: c.hora || '', lugar: c.lugar || (p && p.lugar) || '', min: p ? p.min : f.min || null, trote: f.trote || null, techo: f.techo || null, forma: f.forma || null,
-      numeros: f.numeros || [], pasos: f.pasos || [], rampa: f.rampa || null, calentamiento: p ? p.calentamiento : '', prioridad: p ? p.prioridad : '',
+    var mod = p ? /^[^,·]+, ([^·]+?)(?: ·|$)/.exec(s) : null;   /* «prueba de cargas», «descarga» */
+    return { iso: iso, k: TIPO[c.tipo] || 'de', st: d.sesionTipo || null, titulo: t + (f.test ? ' ' + f.test : ''), mod: mod ? mod[1] : '', detalle: p ? p.detalle : '', sesion: s, objetivo: c.objetivo || '',
+      hora: c.hora || '', lugar: c.lugar || (p && p.lugar) || '', min: p ? p.min : f.min || null, trote: f.trote || null, techo: f.techo || null, forma: f.forma || null, cond: f.cond || '',
+      numeros: f.numeros || [], pasos: f.pasos || [], rampa: f.rampa || null, deja: f.deja || null, nser: f.series || null, calentamiento: p ? p.calentamiento : '', prioridad: p ? p.prioridad : '',
       nota: c.semanaNota || '', semana: c.semanaTitulo || '', fase: fase(c.semanaTitulo), estado: c.estado, hist: c.hist || [] };
   }
+  /* el último día cargado en el calendario */
+  var hasta = ''; (P.calendario || []).forEach(function (s) { (s.dias || []).forEach(function (c) { if (c.fecha > hasta) hasta = c.fecha; }); });
   var porId = {};
   (P.tecnicaGimnasio || []).concat((P.plan2027 || {}).fichasEnEspera || []).forEach(function (f) { porId[f.id] = f; });
 
@@ -61,6 +73,101 @@
     var g = leer(iso); fn(g); PC.store.set(CL + iso, g);
     try { DOC.dispatchEvent(new CustomEvent('ej:cambio', { detail: iso })); } catch (e) {}
     return g;
+  }
+
+  /* ---- la forma de lo guardado en pc-ej-dia-FECHA (lo escriben 35_ej_sesion.js y, para las series, 60_ej_registro.js):
+     ini, fin   hora de empezar y de acabar la sesión (ms)
+     ej[id]     {series: [serie…], hecho: true}. Una serie es {p, u, b, r, rir, seg, seg2, t, c}: p, peso o número de placa; u, unidad (ver UNI); b, qué barra;
+                r, repeticiones; rir, las que quedaban (5 = «5 o más»); seg, segundos de una plancha (seg2, el otro lado); t, cuándo se apuntó (la identifica); c, cuándo
+                se corrigió. Lo que no se apunta no está
+     ca         la carrera: {f: texto de la sesión, est: 'va'|'fin', i, t, pa, ac, tr, sal, ok, mano}. est 'fin' y ok: hecha entera; ac, segundos en total; tr, de trote;
+                mano: marcada a mano, sin reloj
+     antes      {sueno (min), sintomas: ninguno|encima|debajo, talon: nada|dolor, cintillo: nada|noto|molesta, andar, elevaciones, saltitos: bien|duele}
+     fue        {min, ritmo ('m:ss'), fcm, fcx, sobre (min por encima del techo), con: banda|muneca, cintillo, talon, molestias: no|si, donde, nota}
+     pc-ej-ajustes: {id: {u, barra, asiento, salto}}, lo que se recuerda de cada máquina */
+  var UNI = { placa: 'placa n.º', lado: 'kg por lado', barra: 'kg con la barra', mano: 'kg por mano', disco: 'kg en discos', lastre: 'kg de lastre', cuerpo: 'sin peso' };
+  function coma(n) { return String(Math.round(n * 100) / 100).replace('.', ','); }
+  /* «placa N», «N kg por lado», «N kg con la barra»; vacío si no lleva peso */
+  function peso(s) { return !s || s.p == null || s.u === 'cuerpo' ? '' : s.u === 'placa' ? 'placa ' + coma(s.p) : coma(s.p) + ' ' + (UNI[s.u] || 'kg'); }
+  function ajuste(id) { return (PC.store.get('ej-ajustes', {}) || {})[id] || {}; }
+  /* cómo se cuenta el peso de cada ejercicio mientras él no lo cambie en «Máquina»; lo que no está aquí va por número de placa */
+  var DEF = { lado: 'press-inclinado-maquina press-militar curl-scott sentadilla-palanca', barra: 'peso-muerto-rumano press-banca hip-thrust peso-muerto-hexagonal', mano: 'elevaciones-laterales curl-inclinado press-inclinado-mancuernas bulgara',
+    disco: 'remo-t gemelo-sentado', cuerpo: 'rodillas-silla talon-una-pierna crunch-inverso crunch-declinado dominadas-lastradas fondos piernas-colgado sissy extension-lumbar' };
+  function unidad(id) {
+    var u = ajuste(id).u; if (u) return u;
+    for (var k in DEF) if ((' ' + DEF[k] + ' ').indexOf(' ' + id + ' ') >= 0) return k;
+    return 'placa';
+  }
+  function ajustar(id, o) {
+    var a = PC.store.get('ej-ajustes', {}) || {}, x = a[id] = a[id] || {};
+    Object.keys(o).forEach(function (k) { if (o[k] === '' || o[k] == null) delete x[k]; else x[k] = o[k]; });
+    PC.store.set('ej-ajustes', a); return x;
+  }
+  /* las series de una máquina en todos los días, de la más antigua a la más nueva: [{f, series}] */
+  function cargas(id) {
+    return PC.store.claves(CL).map(function (k) { var f = k.slice(-10), e = leer(f).ej[id]; return { f: f, series: (e && e.series) || [] }; })
+      .filter(function (x) { return x.series.length; });
+  }
+  function ultima(id, antes) { var a = cargas(id).filter(function (x) { return !antes || x.f < antes; }); return a.length ? a[a.length - 1] : null; }
+  /* un número imposible es un dedo mal puesto: [campo, aviso] o null */
+  function raro(s) {
+    if (s.p > (s.u === 'placa' ? 200 : 400)) return ['p', (s.u === 'placa' ? 'Revisa la placa: ' : 'Revisa el peso: ') + coma(s.p)];
+    if (s.r > 100) return ['r', 'Revisa las repeticiones: ' + coma(s.r)];
+    return s.seg > 900 ? ['seg', 'Revisa los segundos: ' + coma(s.seg)] : s.seg2 > 900 ? ['seg2', 'Revisa los segundos: ' + coma(s.seg2)] : null;
+  }
+  /* lo que escribió ese día en la página del examen (pc-ses-FECHA); solo se lee */
+  function viejo(iso) { var x = (PC.store.get('ses-' + iso, null) || {}).fue || {}; return [x.pesos, x.nota].filter(function (t) { return typeof t === 'string' && t.trim(); }).join('\n').trim(); }
+  /* lo que dice el historial de la sesión de ese día: 'si', 'no' o '' si no hay nada. Las salidas con Cristina van aparte: no dan por hecha la suya */
+  function registrada(d) {
+    var h = d.k === 'de' ? [] : (d.hist || []).filter(function (x) { return d.k === 'fu' ? x.arr === 'dominadas' : x.arr !== 'dominadas' && (!/^correr con cristina/i.test(x.resumen) || /cristina/i.test(d.sesion)); });
+    return !h.length ? '' : h.some(function (x) { return x.hecho !== false; }) ? 'si' : 'no';
+  }
+  /* 'si', 'medias' o 'no'. Manda el historial; si aún no está, lo apuntado en el móvil */
+  function hecha(iso) {
+    var d = dia(iso), g = leer(iso); if (!d || d.k === 'de') return 'no';
+    if (registrada(d)) return registrada(d);
+    if (d.k === 'fu') {
+      var B = bloques(d.st), n = B.filter(function (b) { return (g.ej[b.id] || {}).hecho; }).length;
+      if (n && n === B.length) return 'si';
+      if (n || B.some(function (b) { return ((g.ej[b.id] || {}).series || []).length; })) return 'medias';
+    } else if (g.ca && g.ca.est === 'fin') return g.ca.ok ? 'si' : 'medias';
+    else if (g.ca) return 'medias';
+    else if (g.fue.min) return 'si';
+    return 'no';
+  }
+
+  /* ---- texto largo → lista: una frase por línea; si la frase lleva «rótulo: a; b», el rótulo en negrita y cada parte en la suya. No quita ni cambia palabras */
+  function cortar(t, c) {
+    var out = [], n = 0, a = 0, i, x;
+    for (i = 0; i < t.length; i++) {
+      x = t.charAt(i);
+      if (x === '(') n++; else if (x === ')') n--;
+      else if (x === c && !n && t.charAt(i + 1) === ' ' && (c !== '.' || /[A-ZÁÉÍÓÚÑ¿¡«\d]/.test(t.charAt(i + 2)))) { out.push(t.slice(a, i + 1)); a = i + 2; }
+    }
+    out.push(t.slice(a)); return out;
+  }
+  function lis(L) { return '<ul>' + L.map(function (x) { return '<li>' + PC.esc(x) + '</li>'; }).join('') + '</ul>'; }
+  function lista(t) {
+    return '<ul class="ej-pu">' + cortar(String(t || '').trim(), '.').map(function (f) {
+      var m = /^([^:;.]{3,95}:) (.+)$/.exec(f), r = m ? m[2] : f, p = cortar(r, ';'), a = m ? '<b>' + PC.esc(m[1]) + '</b> ' : '';
+      if (p.length > 1 && m) return '<li>' + a + lis(p) + '</li>';
+      if (p.length > 1 && f.length > 200) return '<li>' + PC.esc(p[0]) + lis(p.slice(1)) + '</li>';
+      return '<li>' + a + PC.esc(r) + '</li>';
+    }).join('') + '</ul>';
+  }
+
+  /* el objetivo sin las frases que ya salen en el aviso de arriba */
+  function objetivo(d) { var t = d.objetivo || ''; cortar(d.cond || '', '.').forEach(function (f) { if (f) t = t.replace(f, ''); }); return t.replace(/ {2,}/g, ' ').trim(); }
+
+  /* el campo de la reserva, en Hoy y en Registro: seis botones, de 0 a «5+». i, id para el rótulo; v, la marcada o null; at(n), los atributos de cada botón */
+  function reserva(i, v, sub, at) {
+    return '<div class="ej-st ej-rir" data-campo="rir"><span class="l" id="' + i + '">En reserva<small>' + sub + '</small></span><div role="group" aria-labelledby="' + i + '">' + [0, 1, 2, 3, 4, 5].map(function (n) {
+      return '<button type="button" ' + at(n) + ' aria-pressed="' + (v != null && Math.min(5, v) === n) + '"' + (n > 4 ? ' aria-label="5 o más"' : '') + '>' + (n > 4 ? '5+' : n) + '</button>'; }).join('') + '</div></div>';
+  }
+  /* de un toque; tocar la marcada la quita. Devuelve el valor que queda */
+  function tocaReserva(b, n) {
+    var v = b.getAttribute('aria-pressed') === 'true' ? null : n;
+    PC.$$('button', b.parentNode).forEach(function (o) { o.setAttribute('aria-pressed', v !== null && o === b); }); PC.vibrar(8); return v;
   }
 
   /* ---- ganchos: gancho(nombre, fn) apunta la función; correr(nombre, …) devuelve la lista de lo que devuelven */
@@ -82,8 +189,9 @@
     e.classList.add('on'); clearTimeout(avT); avT = setTimeout(function () { e.classList.remove('on'); }, op.ms || (op.accion ? 6000 : 2200));
   }
 
-  PC.EJ = { desde: DESDE, dia: dia, plantilla: plantilla, bloques: bloques, fase: fase, ficha: function (id) { return porId[id] || null; }, reglas: (P.plan2027 || {}).reglas || [],
-    leer: leer, guardar: guardar, gancho: gancho, correr: correr, aviso: aviso };
+  PC.EJ = { desde: DESDE, hasta: hasta, dia: dia, plantilla: plantilla, bloques: bloques, nSeries: nSeries, pauta: pauta, pareja: pareja, fase: fase, cortar: cortar, lista: lista, objetivo: objetivo, raro: raro, reserva: reserva, tocaReserva: tocaReserva, ficha: function (id) { return porId[id] || null; }, reglas: (P.plan2027 || {}).reglas || [],
+    leer: leer, guardar: guardar, gancho: gancho, correr: correr, aviso: aviso,
+    UNI: UNI, peso: peso, coma: coma, ajuste: ajuste, ajustar: ajustar, unidad: unidad, cargas: cargas, ultima: ultima, viejo: viejo, registrada: registrada, hecha: hecha };
 
   /* ---- menú: se marca con pc:vista y apaga las entradas cuya vista no tiene módulo */
   var ORDEN = ['hoy', 'plan', 'tecnica', 'registro', 'voy'];

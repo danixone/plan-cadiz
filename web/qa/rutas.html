@@ -20,7 +20,7 @@
   var q = {}; location.search.replace(/^\?/, '').split('&').forEach(function (p) { if (!p) return; var i = p.indexOf('='); q[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1)); });
   var w = +(q.w || 390), h = +(q.h || 844);
   var f = document.getElementById('f'); f.style.width = w + 'px'; f.style.height = h + 'px';
-  var base = (q.pagina || '../out/index.html') + '?hoy=2026-09-29';
+  var base = (q.pagina || '../out/examen.html') + '?hoy=2026-09-29';
   var R = { ancho: w, pasos: [], ok: true };
   function paso(nombre, ok, det) { R.pasos.push({ paso: nombre, ok: !!ok, det: det }); if (!ok) R.ok = false; }
   function fin() { document.getElementById('res').textContent = JSON.stringify(R); document.documentElement.setAttribute('data-listo', '1'); }

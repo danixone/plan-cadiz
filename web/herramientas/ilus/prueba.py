@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Banco de pruebas de M6 (no forma parte de la web).
 
-Toma out/index.html ya construido (mismo CSS en capas, tokens, núcleo PC y bloque de datos reales) y escribe
+Toma out/examen.html (la página del examen: python3 build.py --pagina src) ya construido (mismo CSS en capas, tokens, núcleo PC y bloque de datos reales) y escribe
 herramientas/ilus/prueba.html: una página que pinta con la API PC.ill el agente en todas sus poses, las escenas
 I2, I3 e I4 en varios estados, ejemplos de uso para I8, I9 e I10 y las cinco láminas. Al final comprueba sola:
 letra por debajo de 12 px (fuera de [data-deco]), ids repetidos, hexadecimales, data-umbral="229" en I2,
@@ -9,13 +9,13 @@ la punta del pie en x(s) ±1 px y la cota de margen = (229 − s) × 12. El resu
 
 Uso:
   python3 build.py && python3 herramientas/ilus/prueba.py
-  Chrome sin cabecera: prueba.html?tema=dark  (ancho con --window-size)
+  y se abre prueba.html en Safari (con ?tema=dark, en oscuro). Es de la página del examen, que ya no se publica
 """
 import json, os, re
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 IMPL = os.path.abspath(os.path.join(AQUI, '..', '..'))
-html = open(os.path.join(IMPL, 'out', 'index.html'), encoding='utf-8').read()
+html = open(os.path.join(IMPL, 'out', 'examen.html'), encoding='utf-8').read()
 
 cuerpo = r'''
 <div id="ill-prueba">

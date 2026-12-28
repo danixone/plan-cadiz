@@ -19,7 +19,7 @@ IMPL = os.path.dirname(AQUI)
 REDISENO = os.path.dirname(IMPL)
 RAIZ_PROYECTO = os.environ.get('PLAN_RAIZ', REDISENO)  # la carpeta que contiene web/
 CHROME = os.environ.get('CHROME', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
-OUT = os.path.join(IMPL, 'out', 'index.html')
+OUT = os.path.join(IMPL, 'out', 'examen.html')   # la web del examen; la de ejercicio se prueba con ejercicio/qa/qa_ej.py
 
 # 18-11-2026: sin Node en el PATH falla la comprobación de pictogramas. Node está en ~/.local/node/bin en los dos
 # usuarios del Mac; lo mismo hace node_al_path() en web/build.py.
@@ -106,7 +106,9 @@ def chrome(args, timeout=60):
     """Chrome sin cabecera (modo nuevo): cada llamada usa un perfil temporal propio, así que
     nada de localStorage pasa de un caso a otro. No se pasa --user-data-dir: con un perfil
     nuevo explícito, --dump-dom no termina."""
-    cmd = [CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files', '--mute-audio'] + args
+    if not os.environ.get('PLAN_CHROME'):
+        sys.exit('Daniel no quiere pruebas en Chrome (28-12-2026). Con el motor de Safari: python3 web/ejercicio/qa/qa_safari.py')
+    cmd = [CHROME, '--headless=new', '--disable-features=MacAppCodeSignClone', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files', '--mute-audio'] + args
     try:
         r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=timeout)
         return r.stdout.decode('utf-8', 'replace')
@@ -118,6 +120,7 @@ def url_marco(ruta, w, h, tema, hoy, extra, hora=''):
     q = {'w': w, 'h': h, 'ruta': ruta, 'tema': tema, 'hoy': hoy}
     if hora:
         q['hora'] = hora
+    q['pagina'] = os.path.relpath(OUT, AQUI)
     q.update(extra or {})
     return 'file://' + os.path.join(AQUI, 'marco.html') + '?' + '&'.join('%s=%s' % (k, v) for k, v in q.items())
 
@@ -344,14 +347,14 @@ def main():
     a = ap.parse_args()
     extra = {}
     if a.construir:
-        r = subprocess.run([sys.executable, os.path.join(IMPL, 'build.py')] + (['--muestra'] if a.muestra else []), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        r = subprocess.run([sys.executable, os.path.join(IMPL, 'build.py'), '--pagina', 'src'] + (['--muestra'] if a.muestra else []), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         salida = r.stdout.decode('utf-8', 'replace')
         print(salida.strip())
         ok = r.returncode == 0
         det = {'build': salida.strip().split('\n')[-5:]}
         val = os.path.join(IMPL, 'herramientas', 'validar_web.py')
         if os.path.exists(val):
-            v = subprocess.run([sys.executable, val, '--render'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=IMPL)
+            v = subprocess.run([sys.executable, val, OUT, '--render'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=IMPL)
             det['validar'] = v.stdout.decode('utf-8', 'replace').strip().split('\n')[-15:]
             ok = ok and v.returncode == 0
         else:
@@ -366,7 +369,7 @@ def main():
     casos['nucleo'] = (base.get('res') or {}).get('pruebas')
     for w in (390, 1280):
         dom = chrome(['--virtual-time-budget=30000', '--force-prefers-reduced-motion', '--window-size=%d,%d' % (max(500, w), a.alto),
-                      '--dump-dom', 'file://' + os.path.join(AQUI, 'rutas.html') + '?w=%d&h=%d' % (w, a.alto)])
+                      '--dump-dom', 'file://' + os.path.join(AQUI, 'rutas.html') + '?w=%d&h=%d&pagina=%s' % (w, a.alto, os.path.relpath(OUT, AQUI))])
         rr = leer_res(dom)
         casos['rutas_%d' % w] = {'ok': bool(rr.get('ok')), 'fallos': [p for p in rr.get('pasos', []) if not p.get('ok')] or ([rr['error']] if rr.get('error') else []),
                                  'pasos': len(rr.get('pasos', []))}

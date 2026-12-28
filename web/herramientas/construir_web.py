@@ -1320,7 +1320,8 @@ def construir(plan, historial, web, campos, hoy=None, aceptar=None, pagina=None,
         if x['fecha'] >= hoy and dd.get('tipo') == 'carrera' and x['principal'] is None and \
                 (re.search(r'\d+ × \d+ m\b', ses) or re.search(r'(?i)kilómetro partido', ses) or re.search(r'\d{3} m \+ \d{3} m', ses)):
             avisos.append('%s: día con series sin principal derivable ni entrada en web.dias' % x['fecha'])
-        if x['fecha'] >= hoy and not x['condicion']:
+        # las condiciones de web.dias solo las pinta la página del examen (y la de Cristina); en la de ejercicio, el texto del día sale entero
+        if pagina != 'ejercicio' and x['fecha'] >= hoy and not x['condicion']:
             for c in ('sesion', 'objetivo'):
                 for m in re.finditer(r'(?<![\wáéíóú])[Ss]i (?!no\b)[^.;·]{3,60}', dd.get(c) or ''):
                     avisos.append('%s: «%s» sin condición (revisar si cambia qué se hace)' % (x['fecha'], m.group(0).strip()))

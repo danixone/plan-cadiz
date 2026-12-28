@@ -3514,7 +3514,7 @@
           "tipo": "fuerza",
           "sesion": "Pierna, prueba de cargas · gimnasio, con abdomen",
           "sesionTipo": "piernaAT",
-          "objetivo": "Prueba de cargas en rampa: series de 10 subiendo, con 2 min de descanso; la primera, muy fácil (que sobren 5 o más). Con 5 o más en reserva subes dos escalones. En cuanto una serie te deje 4 o menos, esa es la de prueba y paras. 4 series como mucho; si la cuarta aún deja 5 o más, apuntas «5+». El rumano empieza con la barra sola. Talón a una pierna: 2 × 10 con cada una. Abdomen: 2 series limpias; en el leñador, la placa con la que salen 10 por lado; el crunch declinado, sin disco. Dura hasta unos 93 min; lo normal, menos. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Y la posición de hombreras, asiento y rodillos.",
+          "objetivo": "Prueba de cargas en rampa: series de 10 subiendo, con 2 min de descanso; la primera, muy fácil (que sobren 5 o más). Con 5 o más en reserva subes dos escalones. En cuanto una serie te deje 4 o menos, esa es la de prueba y paras. 4 series como mucho; si la cuarta aún deja 5 o más, apuntas «5+». El rumano empieza con la barra sola. Talón a una pierna: 2 × 10-12 con cada una. Abdomen: 2 series limpias; en el leñador, la placa con la que salen 10 por lado; el crunch declinado, sin disco. Dura hasta unos 93 min; lo normal, menos. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Y la posición de hombreras, asiento y rodillos.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -4287,9 +4287,6 @@
     {
       "id": "press-banca",
       "nombre": "Press de banca con barra",
-      "foto": "img/tecnica/press-banca.jpg",
-      "ancho": 618,
-      "alto": 750,
       "marcas": [
         "Agarre: un poco más ancho que los hombros, con las muñecas rectas encima de los codos.",
         "Banco: cabeza, espalda alta y glúteo apoyados, y los pies firmes en el suelo.",
@@ -4308,13 +4305,10 @@
     {
       "id": "remo-t",
       "nombre": "Remo en T con apoyo de pecho",
-      "foto": "img/tecnica/remo-t.jpg",
-      "ancho": 618,
-      "alto": 800,
       "marcas": [
         "Apoyo: el pecho pegado durante toda la serie.",
         "Agarres: con cualquiera, muñecas rectas; el más ancho abre más los codos.",
-        "Plataforma: los pies aquí, a la distancia que deje el pecho justo en el apoyo."
+        "Plataforma: los pies a la distancia que deje el pecho justo en el apoyo."
       ],
       "como": [
         "Empieza con los brazos estirados y la espalda recta.",
@@ -4328,14 +4322,11 @@
     {
       "id": "jalon",
       "nombre": "Jalón al pecho",
-      "foto": "img/tecnica/jalon.jpg",
-      "ancho": 618,
-      "alto": 1020,
       "marcas": [
         "Barra: agarre algo más ancho que los hombros, palmas al frente.",
         "Rodillos: que sujeten los muslos sin holgura.",
         "Asiento: siéntate al fondo, con los pies en el suelo.",
-        "Clavija: el peso."
+        "Clavija: con ella eliges el peso."
       ],
       "como": [
         "Empieza con los brazos estirados y el pecho alto.",
@@ -4363,14 +4354,10 @@
     {
       "id": "curl-scott",
       "nombre": "Curl en el banco Scott",
-      "foto": "img/tecnica/scott.jpg",
-      "ancho": 618,
-      "alto": 760,
       "marcas": [
         "Cojín: los brazos apoyados enteros y las axilas en el borde.",
         "Asiento: a la altura que deje las axilas justo en el borde del cojín.",
-        "Agarres: con las palmas hacia arriba.",
-        "Discos aquí."
+        "Agarres: con las palmas hacia arriba."
       ],
       "como": [
         "Empieza con los brazos casi estirados.",
@@ -4384,12 +4371,9 @@
     {
       "id": "triceps-cuerda",
       "nombre": "Tríceps en polea con cuerda",
-      "foto": "img/tecnica/polea.jpg",
-      "ancho": 618,
-      "alto": 940,
       "marcas": [
         "Polea: arriba del todo; se sube o se baja por el carril.",
-        "Aquí se engancha la cuerda."
+        "Cuerda: se engancha al final del cable."
       ],
       "como": [
         "De pie frente a la polea, con los codos pegados al cuerpo.",
@@ -4403,13 +4387,10 @@
     {
       "id": "rodillas-silla",
       "nombre": "Elevación de rodillas en la silla romana",
-      "foto": "img/tecnica/silla-rodillas.jpg",
-      "ancho": 618,
-      "alto": 820,
       "marcas": [
         "Respaldo: la espalda pegada todo el rato.",
         "Apoyos: los antebrazos enteros encima.",
-        "Agarres: cógete aquí."
+        "Agarres: cógete a ellos durante toda la serie."
       ],
       "como": [
         "Empieza con las piernas colgando y quietas.",
@@ -4423,9 +4404,6 @@
     {
       "id": "crunch-maquina",
       "nombre": "Crunch en la máquina de abdominales",
-      "foto": "img/tecnica/abdominales.jpg",
-      "ancho": 618,
-      "alto": 800,
       "marcas": [
         "Agarres: por encima de los hombros.",
         "Asiento: la cadera al fondo.",
@@ -4443,14 +4421,10 @@
     {
       "id": "sentadilla-palanca",
       "nombre": "Sentadilla en la máquina de palanca",
-      "foto": "img/tecnica/sentadilla-palanca.jpg",
-      "ancho": 618,
-      "alto": 800,
       "marcas": [
         "Almohadillas: sobre los hombros, ajustadas.",
-        "Agarres: cógete aquí para ir estable.",
-        "Plataforma: pies a la anchura de los hombros, en el centro.",
-        "Discos aquí."
+        "Agarres: cógete a ellos para ir estable.",
+        "Plataforma: pies a la anchura de los hombros, en el centro."
       ],
       "como": [
         "Colócate debajo con la espalda recta.",
@@ -4478,9 +4452,6 @@
     {
       "id": "extension-cuadriceps",
       "nombre": "Extensión de cuádriceps",
-      "foto": "img/tecnica/extension.jpg",
-      "ancho": 560,
-      "alto": 680,
       "marcas": [
         "Asiento: la espalda apoyada y la rodilla justo en el borde.",
         "Rodillo: delante de los tobillos.",
@@ -4498,9 +4469,6 @@
     {
       "id": "curl-femoral",
       "nombre": "Curl femoral tumbado",
-      "foto": "img/tecnica/femoral.jpg",
-      "ancho": 618,
-      "alto": 950,
       "marcas": [
         "Rodillo: detrás de los tobillos, por encima del talón.",
         "Banco: boca abajo, con la cadera pegada.",
@@ -4518,9 +4486,6 @@
     {
       "id": "gemelo-sentado",
       "nombre": "Gemelo sentado",
-      "foto": "img/tecnica/gemelo.jpg",
-      "ancho": 468,
-      "alto": 850,
       "marcas": [
         "Almohadillas: sobre los muslos, justo encima de las rodillas.",
         "Plataforma: la parte de delante del pie; los talones, en el aire.",
@@ -4550,13 +4515,10 @@
     {
       "id": "pallof",
       "nombre": "Pallof en polea",
-      "foto": "img/tecnica/polea-doble.jpg",
-      "ancho": 618,
-      "alto": 940,
       "marcas": [
         "Polea: a la altura del pecho; se mueve por el carril.",
-        "Los números del carril: apunta en cuál la pones.",
-        "Agarre de una mano."
+        "Número del carril: apunta en cuál la pones.",
+        "Agarre: el de una mano."
       ],
       "como": [
         "De lado a la polea, a un paso o dos, con los pies a la anchura de la cadera.",
@@ -4570,15 +4532,12 @@
     {
       "id": "dominadas-lastradas",
       "nombre": "Dominadas",
-      "foto": "img/tecnica/lastre.jpg",
-      "ancho": 368,
-      "alto": 980,
       "marcas": [
         "Cinturón de lastre: a la cadera.",
         "Cadena: pasa por el agujero del disco y se engancha al cinturón."
       ],
       "como": [
-        "Sin lastre hasta que salgan 3 × 10 dejando 2: el cinturón de la foto es para entonces.",
+        "Sin lastre hasta que salgan 3 × 10 dejando 2: el cinturón, para entonces.",
         "Agarre prono, algo más ancho que los hombros, como en el examen.",
         "Desde los brazos estirados, sube hasta pasar la barbilla de la barra.",
         "Baja controlado hasta estirar del todo."
@@ -4591,13 +4550,9 @@
     {
       "id": "press-militar",
       "nombre": "Press militar en máquina",
-      "foto": "img/tecnica/press-militar.jpg",
-      "ancho": 618,
-      "alto": 770,
       "marcas": [
         "Agarres: a la altura de los hombros al empezar.",
-        "Asiento: súbelo o bájalo hasta que los agarres queden ahí.",
-        "Discos aquí."
+        "Asiento: súbelo o bájalo hasta que los agarres queden ahí."
       ],
       "como": [
         "Espalda pegada al respaldo.",
@@ -4611,13 +4566,9 @@
     {
       "id": "remo-polea-baja",
       "nombre": "Remo en polea baja",
-      "foto": "img/tecnica/remo-polea.jpg",
-      "ancho": 618,
-      "alto": 650,
       "marcas": [
-        "Asiento.",
         "Plataforma: los pies apoyados, con las rodillas un poco dobladas.",
-        "Aquí se engancha el agarre (el triángulo, de manos juntas)."
+        "Agarre: el triángulo, de manos juntas."
       ],
       "como": [
         "Espalda recta y quieta.",
@@ -4631,14 +4582,9 @@
     {
       "id": "press-inclinado-maquina",
       "nombre": "Press de banca inclinado en máquina",
-      "foto": "img/tecnica/press-inclinado.jpg",
-      "ancho": 578,
-      "alto": 640,
       "marcas": [
-        "Agarres.",
         "Respaldo: la espalda pegada.",
-        "Asiento: que los agarres queden a la altura del pecho.",
-        "Discos aquí."
+        "Asiento: que los agarres queden a la altura del pecho."
       ],
       "como": [
         "Ajusta el asiento antes de cargar.",
@@ -4652,17 +4598,14 @@
     {
       "id": "fondos",
       "nombre": "Fondos en paralelas",
-      "foto": "img/tecnica/silla-fondos.jpg",
-      "ancho": 618,
-      "alto": 820,
       "marcas": [
         "Agarres de fondos: empiezas arriba, con los brazos estirados.",
-        "Escalones: subes por aquí."
+        "Escalones: sube por ellos."
       ],
       "como": [
         "Con el cuerpo un poco inclinado adelante, baja hasta que los hombros queden a la altura de los codos.",
         "Sube hasta estirar los brazos.",
-        "Con más de 12, con el cinturón de lastre."
+        "El cinturón de lastre, cuando salgan 3 × 10 dejando 2."
       ],
       "ojo": [
         "Si molesta el hombro, baja menos."
@@ -4671,13 +4614,9 @@
     {
       "id": "curl-inclinado",
       "nombre": "Curl inclinado con mancuernas",
-      "foto": "img/tecnica/banco-inclinado.jpg",
-      "ancho": 468,
-      "alto": 610,
       "marcas": [
         "Respaldo: a 45-60°.",
-        "Asiento: un punto subido.",
-        "Aquí se cambia la inclinación."
+        "Asiento: un punto subido."
       ],
       "como": [
         "Sentado con la espalda apoyada y los brazos colgando.",
@@ -4691,12 +4630,9 @@
     {
       "id": "triceps-sobre-cabeza",
       "nombre": "Tríceps sobre la cabeza en polea",
-      "foto": "img/tecnica/polea.jpg",
-      "ancho": 618,
-      "alto": 940,
       "marcas": [
         "Polea: a la altura de la cabeza o algo más abajo.",
-        "Aquí se engancha la cuerda."
+        "Cuerda: se engancha al final del cable."
       ],
       "como": [
         "De espaldas a la polea, con la cuerda detrás de la cabeza y un pie adelantado.",
@@ -4710,9 +4646,6 @@
     {
       "id": "piernas-colgado",
       "nombre": "Elevación de rodillas colgado de la barra",
-      "foto": "img/tecnica/barra.jpg",
-      "ancho": 250,
-      "alto": 570,
       "marcas": [
         "Barra: agarre a la anchura de los hombros, con los brazos estirados."
       ],
@@ -4728,14 +4661,11 @@
     {
       "id": "abductor",
       "nombre": "Abductor en máquina",
-      "foto": "img/tecnica/abductor.jpg",
-      "ancho": 618,
-      "alto": 700,
       "marcas": [
         "Cojines: por fuera de las rodillas.",
         "Respaldo: la espalda pegada.",
         "Rueda: la apertura de salida; empieza con poca.",
-        "Clavija: el peso."
+        "Clavija: con ella eliges el peso."
       ],
       "como": [
         "Siéntate con la espalda apoyada y las piernas juntas.",
@@ -4749,13 +4679,10 @@
     {
       "id": "lenador",
       "nombre": "Leñador en polea",
-      "foto": "img/tecnica/polea-doble.jpg",
-      "ancho": 618,
-      "alto": 940,
       "marcas": [
         "Polea: arriba del todo.",
-        "Los números del carril.",
-        "Agarre de una mano (o la cuerda)."
+        "Número del carril: apunta en cuál la pones.",
+        "Agarre: el de una mano o la cuerda."
       ],
       "como": [
         "De lado a la polea, coge el agarre con las dos manos por encima del hombro.",
@@ -4769,9 +4696,6 @@
     {
       "id": "crunch-declinado",
       "nombre": "Crunch en el banco declinado",
-      "foto": "img/tecnica/declinado.jpg",
-      "ancho": 518,
-      "alto": 420,
       "marcas": [
         "Rodillos: las piernas sujetas.",
         "Banco: la espalda apoyada al bajar.",
@@ -5406,13 +5330,9 @@
       {
         "id": "press-inclinado-mancuernas",
         "nombre": "Press inclinado con mancuernas",
-        "foto": "img/tecnica/banco-inclinado.jpg",
-        "ancho": 468,
-        "alto": 610,
         "marcas": [
           "Respaldo: a unos 30°, pocas muescas por encima de plano.",
-          "Asiento: un punto subido para no resbalar.",
-          "Aquí se cambia la inclinación."
+          "Asiento: un punto subido para no resbalar."
         ],
         "como": [
           "Túmbate con las mancuernas apoyadas en los muslos y súbelas al pecho.",
@@ -5438,12 +5358,9 @@
       {
         "id": "face-pull",
         "nombre": "Face pull en polea con cuerda",
-        "foto": "img/tecnica/polea.jpg",
-        "ancho": 618,
-        "alto": 940,
         "marcas": [
           "Polea: a la altura de la cara.",
-          "Aquí se engancha la cuerda."
+          "Cuerda: se engancha al final del cable."
         ],
         "como": [
           "Coge la cuerda con las palmas hacia dentro y da un paso atrás.",
@@ -5457,9 +5374,6 @@
       {
         "id": "peso-muerto-hexagonal",
         "nombre": "Peso muerto con barra hexagonal",
-        "foto": "img/tecnica/hexagonal.jpg",
-        "ancho": 230,
-        "alto": 630,
         "marcas": [
           "Agarres: en el centro, dentro de la barra."
         ],
@@ -5488,9 +5402,6 @@
       {
         "id": "sentadilla-hack",
         "nombre": "Sentadilla hack en la máquina de trineo",
-        "foto": "img/tecnica/hack.jpg",
-        "ancho": 458,
-        "alto": 740,
         "marcas": [
           "Hombreras: debajo de ellas, ajustadas.",
           "Respaldo: la espalda pegada.",
@@ -5509,14 +5420,10 @@
       {
         "id": "sissy",
         "nombre": "Sentadilla sissy en su máquina",
-        "foto": "img/tecnica/sissy.jpg",
-        "ancho": 480,
-        "alto": 470,
         "marcas": [
           "Rodillos de abajo: sujetan los tobillos, con los pies en las placas.",
           "Rodillos de arriba: la parte alta de las pantorrillas.",
-          "Pomo amarillo: la altura.",
-          "Agarres."
+          "Pomo amarillo: la altura."
         ],
         "como": [
           "Cógete a los agarres.",
@@ -5530,9 +5437,6 @@
       {
         "id": "extension-lumbar",
         "nombre": "Extensión lumbar en el banco de 45°",
-        "foto": "img/tecnica/lumbar.jpg",
-        "ancho": 570,
-        "alto": 500,
         "marcas": [
           "Almohadillas: el borde, a la altura de la cadera, por debajo del ombligo.",
           "Rodillos: los talones debajo.",

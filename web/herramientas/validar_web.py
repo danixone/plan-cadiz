@@ -33,6 +33,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 IMPL = os.path.dirname(AQUI)
 sys.path.insert(0, AQUI)
 import construir_web as cw  # noqa: E402
+import privacidad_ej
 
 # 18-11-2026: sin Node en el PATH fallan la comprobación de sintaxis y la de pictogramas. Node está en ~/.local/node/bin
 # en los dos usuarios del Mac; lo mismo hace node_al_path() en web/build.py.
@@ -439,7 +440,9 @@ def render(inf, ruta_html, D, frases, hoy):
     with open(marco, 'w', encoding='utf-8') as f:
         f.write(MARCO.replace('__CASOS__', json.dumps(casos, ensure_ascii=False)))
     try:
-        dom = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--allow-file-access-from-files',
+        if not os.environ.get('PLAN_CHROME'):
+            sys.exit('Daniel no quiere pruebas en Chrome (28-12-2026). Con el motor de Safari: python3 web/ejercicio/qa/qa_safari.py')
+        dom = subprocess.run([CHROME, '--headless=new', '--disable-features=MacAppCodeSignClone', '--disable-gpu', '--allow-file-access-from-files',
                               '--window-size=1400,1000', '--virtual-time-budget=40000', '--dump-dom', 'file://' + marco],
                              capture_output=True, text=True, timeout=240).stdout
     except subprocess.TimeoutExpired:
@@ -531,8 +534,12 @@ def main(argv=None):
     else:
         inf.bien('corpus congelado: sha256 %s… coincide' % corpus['sha'][:16])
 
+    # qué página es: la de ejercicio lleva su módulo base; la del examen, no
+    html = open(a.web_html, encoding='utf-8').read() if not a.solo_datos and os.path.exists(a.web_html) else ''
+    pagina = 'ejercicio' if 'data-mod="20_ej_base.js"' in html else None
+
     # constructor: lista blanca, firmas, calendario, baremo, privacidad del bloque, K5
-    datos, errs, avisos = cw.construir(plan, hist, web, campos, hoy=a.hoy, aceptar=a.aceptar_conflicto)
+    datos, errs, avisos = cw.construir(plan, hist, web, campos, hoy=a.hoy, aceptar=a.aceptar_conflicto, pagina=pagina)
     for x in errs:
         inf.e(x)
     for x in avisos:
@@ -540,6 +547,11 @@ def main(argv=None):
     if not errs:
         inf.bien('constructor: sin errores (lista blanca, firmas, calendario, baremo, privacidad del bloque)')
     comprobar_literalidad(inf, plan, hist, web, corpus)
+    fugas = privacidad_ej.comprobar(plan, hist, web) + privacidad_ej.centinela()
+    for x in fugas:
+        inf.e('privado en un archivo público: ' + x)
+    if not fugas:
+        inf.bien('privacidad de lo nuevo: nada privado en historial.json, plan.json ni web.json desde el %s' % privacidad_ej.DESDE)
 
     # frases clave: formato
     frases = {}
@@ -564,16 +576,17 @@ def main(argv=None):
         if not os.path.exists(a.web_html):
             inf.e('no existe %s: construye con build.py (o usa --solo-datos)' % a.web_html)
         else:
-            html = open(a.web_html, encoding='utf-8').read()
             D = comprobar_html(inf, html, plan, hist, web, campos)
-            if frases:
+            if frases and not pagina:
                 txt = cw.norm(re.sub(r'<[^>]+>', ' ', html)) + ' ' + cw.norm(html)
                 for k, lista in frases.items():
                     for fr in lista:
                         if cw.norm(fr) not in txt:
                             inf.a('frase clave de %s que no está en ningún sitio del HTML (tampoco en los datos): «%s»' % (k, fr))
         comprobar_src(inf, a.src)
-        if a.render and D is not None:
+        if a.render and pagina:
+            inf.a('--render es de la web del examen: la página de ejercicio se comprueba con ejercicio/qa/qa_ej.py')
+        elif a.render and D is not None:
             render(inf, a.web_html, D, frases, a.hoy)
 
     for x in inf.ok:

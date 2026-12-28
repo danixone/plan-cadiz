@@ -136,8 +136,8 @@ def main():
     casos.append(('calendario: día de la semana', code == 1 and 'calendario: 2026-10-06 dice «Mié» y es Mar' in out, 'día de la semana'))
 
     # 11 · privacidad en el HTML construido (un relato retenido pegado en la página)
-    if os.path.exists(os.path.join(IMPL, 'out', 'index.html')):
-        html = open(os.path.join(IMPL, 'out', 'index.html'), encoding='utf-8').read()
+    if os.path.exists(os.path.join(IMPL, 'out', 'examen.html')):
+        html = open(os.path.join(IMPL, 'out', 'examen.html'), encoding='utf-8').read()
         rel = next(e['relato'] for e in base['historial']['carrera'] if e.get('relato'))
         ph = os.path.join(tmp, 'index.html')
         open(ph, 'w', encoding='utf-8').write(html.replace('</body>', '<p>%s</p></body>' % rel))

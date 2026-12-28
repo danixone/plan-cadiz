@@ -6,8 +6,10 @@
   "shell": "ejercicio/shell.html",
   "vistas": {"hoy": "ejercicio/views/hoy.html", "plan": "ejercicio/views/plan.html", "marcas": "ejercicio/views/marcas.html", "tecnica": "ejercicio/views/tecnica.html"},
   "capas": ["sistema", "piel", "modulos"],
-  "css": [["src/css/10_sistema.css", "sistema"], ["piel/css/10_tokens.css", "piel"], ["piel/css/20_armazon.css", "piel"], ["ejercicio/css/20_pagina.css", "modulos"], ["ejercicio/css/30_hoy.css", "modulos"]],
-  "js": ["src/js/00_core.js", "ejercicio/js/20_ej_base.js", "ejercicio/js/30_ej_hoy.js", "src/js/99_arranque.js"],
+  "css": [["src/css/10_sistema.css", "sistema"], ["piel/css/10_tokens.css", "piel"], ["piel/css/20_armazon.css", "piel"], ["ejercicio/css/20_pagina.css", "modulos"], ["ejercicio/css/30_hoy.css", "modulos"], ["ejercicio/css/35_sesion.css", "modulos"],
+          ["ejercicio/css/40_plan.css", "modulos"], ["ejercicio/css/50_tecnica.css", "modulos"], ["ejercicio/css/60_registro.css", "modulos"]],
+  "js": ["src/js/00_core.js", "ejercicio/js/20_ej_base.js", "ejercicio/js/30_ej_hoy.js", "ejercicio/js/35_ej_sesion.js",
+         "ejercicio/js/40_ej_plan.js", "ejercicio/js/48_ej_videos.js", "ejercicio/js/50_ej_tecnica.js", "ejercicio/js/60_ej_registro.js", "ejercicio/js/70_ej_voy.js", "src/js/99_arranque.js"],
   "limiteKB": 270,
   "datos": "ejercicio"
 }

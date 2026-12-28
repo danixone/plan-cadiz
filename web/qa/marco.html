@@ -12,8 +12,8 @@
 <body>
 <!--
   Marco de QA (M0 · §10.6). Uso:
-    qa/marco.html?w=390&h=844&ruta=hoy&hoy=2026-09-29&tema=light&abrir=1[&hora=08:00][&prueba=28-30][&sem=verde][&sinvibrar=1][&pruebas=1][&casos=1][&pagina=../out/index.html]
-  Carga ../out/index.html?qa=1&… en un iframe del ancho pedido y copia iframe.contentWindow.__qa al bloque «res»,
+    qa/marco.html?w=390&h=844&ruta=hoy&hoy=2026-09-29&tema=light&abrir=1[&hora=08:00][&prueba=28-30][&sem=verde][&sinvibrar=1][&pruebas=1][&casos=1][&pagina=../out/examen.html]
+  Carga ../out/examen.html?qa=1&… en un iframe del ancho pedido y copia iframe.contentWindow.__qa al bloque «res»,
   que se lee con --dump-dom. Chrome necesita --allow-file-access-from-files.
   pruebas=1: además, pruebas del núcleo dentro de la página (temporizador con Date.now adelantado, audio y vibración).
   casos=1: además, pasa qa/baremo_casos.json, qa/parse_casos.json y qa/sem_casos.json (este, si PC.sem existe).
@@ -30,7 +30,7 @@
   f.style.width = w + 'px'; f.style.height = h + 'px';
   var pas = ['qa=1'];
   ['hoy', 'hora', 'tema', 'abrir', 'prueba', 'sem', 'sinvibrar', 'pruebas'].forEach(function (k) { if (q[k]) pas.push(k + '=' + encodeURIComponent(q[k])); });
-  f.src = (q.pagina || '../out/index.html') + '?' + pas.join('&') + '#' + (q.ruta || 'hoy');
+  f.src = (q.pagina || '../out/examen.html') + '?' + pas.join('&') + '#' + (q.ruta || 'hoy');
 
   function leerJSON(ruta) {
     try { var x = new XMLHttpRequest(); x.open('GET', ruta, false); x.send(null); return JSON.parse(x.responseText); }

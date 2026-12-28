@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Ensamblado de la web del plan (M0 · especificación §10.2).
 
-    python3 build.py [--hoy AAAA-MM-DD] [--muestra] [--aceptar-conflicto K5] [--salida out/index.html]
+    python3 build.py [--hoy AAAA-MM-DD] [--muestra] [--aceptar-conflicto K5] [--salida out/index.html]   # la página de Daniel (ejercicio/pagina.json)
+    python3 build.py --pagina src           # la del examen, con src/: out/examen.html
     python3 build.py --hacer-muestra        # regenera datos/muestra.json desde los JSON del proyecto
 
 1. Datos: importa herramientas/construir_web.py (M1) y llama a
@@ -290,7 +291,7 @@ def pagina_de_src():
     css = sorted(f for f in os.listdir(dcss) if f.endswith('.css')) if os.path.isdir(dcss) else []
     js = sorted(f for f in os.listdir(djs) if f.endswith('.js')) if os.path.isdir(djs) else []
     vistas = {v: os.path.join(SRC, 'views', v + '.html') for v in VISTAS}
-    return {'nombre': 'index', 'head': os.path.join(SRC, '00_head.html'), 'shell': os.path.join(SRC, '20_shell.html'),
+    return {'nombre': 'examen', 'head': os.path.join(SRC, '00_head.html'), 'shell': os.path.join(SRC, '20_shell.html'),
             'capas': ['sistema', 'modulos'] + (['dieta'] if any(capa_de(f) == 'dieta' for f in css) else []),
             'css': [(f, os.path.join(dcss, f), capa_de(f)) for f in css],
             'js': [(f, os.path.join(djs, f)) for f in js],
@@ -355,16 +356,16 @@ def main():
     ap.add_argument('--hoy', help='fecha de construcción para el constructor (AAAA-MM-DD)')
     ap.add_argument('--muestra', action='store_true', help='construir con datos/muestra.json')
     ap.add_argument('--aceptar-conflicto', action='append', default=[], metavar='K', help='deja un conflicto como aviso (p. ej. K5)')
-    ap.add_argument('--salida', help='por defecto, out/index.html (o out/<nombre>.html con --pagina)')
-    ap.add_argument('--pagina', metavar='MANIFIESTO', help='monta la página con la lista de archivos de ese JSON en lugar de todo src/')
+    ap.add_argument('--salida', help='por defecto, out/index.html (o out/<nombre>.html con --pagina; la del examen, out/examen.html)')
+    ap.add_argument('--pagina', metavar='MANIFIESTO', help='monta la página de ese manifiesto; «src», la web del examen. Por defecto, ejercicio/pagina.json')
     ap.add_argument('--hacer-muestra', action='store_true', help='regenera datos/muestra.json y sale')
     ap.add_argument('--catalogo', action='store_true', help='escribe también out/catalogo.html (componentes del sistema, solo para revisar)')
     ap.add_argument('--sin-minificar', action='store_true', help='ensambla los fuentes tal cual (para depurar)')
     args = ap.parse_args()
     global MINIFICAR
     MINIFICAR = not args.sin_minificar
-    pagina = leer_pagina(args.pagina) if args.pagina else pagina_de_src()
-    args.salida = args.salida or os.path.join(AQUI, 'out', pagina['nombre'] + '.html')
+    pagina = pagina_de_src() if args.pagina == 'src' else leer_pagina(args.pagina or os.path.join(AQUI, 'ejercicio', 'pagina.json'))
+    args.salida = args.salida or os.path.join(AQUI, 'out', (pagina['nombre'] if args.pagina else 'index') + '.html')
 
     if args.hacer_muestra:
         hacer_muestra(args.hoy)

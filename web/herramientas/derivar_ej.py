@@ -2,7 +2,8 @@
 """derivar_ej.py · lo que la página nueva de Daniel necesita y el plan solo trae en texto (rediseño, 28-12-2026).
 
 Lee `sesion`, `objetivo` y la regla «carrera» de plan2027 y saca, por día:
-  carrera → {forma, min, trote, techo, numeros, pasos}      fuerza → {rampa: {max, para, dos, uno}, claves}
+  carrera → {forma, min, trote, techo, numeros, pasos, cond}
+  fuerza  → {rampa: {max, para, dos, uno}, deja: {clave: repeticiones en reserva}, series: {clave: n}}
 Regla: una forma que no conoce no rompe nada. Devuelve None, `aplicar` deja un AVISO y la página enseña el texto del plan.
 El error solo salta en ejercicio/qa/probar_derivar.py.
 """
@@ -12,6 +13,9 @@ ANDA1 = 'A paso vivo. No cuenta como trote.'
 ANDA2 = 'Para acabar.'
 SIN_FICHA = {'Plancha frontal': 'plancha-frontal', 'Plancha lateral': 'plancha-lateral',
              'Crunch inverso en el banco declinado': 'crunch-inverso'}
+CORE = set('rodillas-silla pallof plancha-frontal crunch-inverso lenador crunch-declinado piernas-colgado crunch-maquina plancha-lateral'.split())
+SIN_CARGA, CUELGA = {'talon-una-pierna'}, {'dominadas-lastradas', 'fondos'}
+AISLADOS = {'curl-scott', 'triceps-cuerda', 'elevaciones-laterales', 'curl-inclinado', 'triceps-sobre-cabeza'}
 RECTA_S, RAPIDO_S = 22, 45      # centro de 21-23 s y de 0:44-0:46: solo para el total de minutos de trote
 
 
@@ -54,14 +58,34 @@ def _suave(min_, techo, resto=''):
             {'t': 'Sigue %d min' % (min_ - prim), 'd': 'Sin parar · techo %d%s' % (t, resto), 'timer': (min_ - prim) * 60}]
 
 
+def _suaves(techo):
+    """el techo de pulso cuando solo manda en los minutos suaves"""
+    return [{'v': 'techo %d' % techo[0], 'l': 'en lo suave; los %d primeros min, %d' % (techo[1], techo[2])}] if techo else []
+
+
+_COND = re.compile(r'solo si se cumpl|aún no han entrado|^Sin banda ese día|^Con agujetas fuertes|^Si las piernas siguen cargadas')
+
+
+def _cond(obj):
+    """las frases del objetivo que dicen si hoy toca o qué se hace si no, literales; '' si no hay"""
+    return ' '.join(f for f in re.split(r'(?<=\.)\s+', obj or '') if _COND.search(f))
+
+
+def _limite(pat, obj, txt):
+    """el límite que corta la sesión, dentro del paso: es lo que se mira corriendo"""
+    m = re.search(pat, obj or '')
+    return ' · ' + txt % m.groups() if m else ''
+
+
 def _rectas(n, obj):
     m = re.search(r'Las rectas: (\d+) m en (\d+-\d+) s, con (\d+) s andando', obj or '')
     if not m:
         return None
     m_, s, a = m.group(1), m.group(2), int(m.group(3))
+    lim = _limite(r'una recta por debajo de (\d+) s es la última', obj, 'si baja de %s s, es la última')
     out = []
     for i in range(1, n + 1):
-        out.append({'t': 'Recta de %s m' % m_, 'd': 'Recta %d de %d · %s s' % (i, n, s)})
+        out.append({'t': 'Recta de %s m' % m_, 'd': 'Recta %d de %d · %s s' % (i, n, s) + lim})
         if i < n:
             out.append({'t': 'Anda %d s' % a, 'timer': a})
     return out, s
@@ -72,10 +96,11 @@ def _rapidos(n, extra, obj):
     if not m:
         return None
     t, t1, a, fc = m.group(1), m.group(2), int(m.group(3)), m.group(4)
+    lim = _limite(r'un 200 por debajo de (\d:\d\d) es el último', obj, 'si baja de %s, es el último')
     out = [{'t': 'Anda %d min' % a, 'd': 'Como mínimo: no salgas hasta bajar de %s' % fc, 'timer': a * 60}]
     total = extra or n
     for i in range(1, total + 1):
-        out.append({'t': '200 m', 'd': '%s %d de %d · %s, el 100 en %s' % ('Rápido', i, total, t, t1) + (' · solo si cabe' if i > n else '')})
+        out.append({'t': '200 m', 'd': '%s %d de %d · %s, el 100 en %s' % ('Rápido', i, total, t, t1) + lim + (' · solo si cabe' if i > n else '')})
         if i < total:
             out.append({'t': 'Anda %d min' % a, 'd': 'Como mínimo: no salgas hasta bajar de %s' % fc, 'timer': a * 60})
     return out, t
@@ -160,7 +185,7 @@ def carrera(dia, plan):
         if rec and rap:
             out = {'forma': 'rapidos', 'trote': a + z + (r * RECTA_S + n * RAPIDO_S) // 60, 'techo': tc[0] if tc else None,
                    'numeros': [{'v': '%d min' % (a + z), 'l': 'suaves en total'}, {'v': '%d rectas' % r, 'l': '100 m en %s s' % rec[1]},
-                               {'v': '%d × 200 m' % n, 'l': 'en ' + rap[1]}],
+                               {'v': '%d × 200 m' % n, 'l': 'en ' + rap[1]}] + _suaves(tc),
                    'pasos': ini + _suave(a, tc) + rec[0] + rap[0] + [{'t': 'Trota %d min' % z, 'd': 'Muy suave', 'timer': z * 60}] + fin}
 
     m = None if out else _n(r'^Bloques a (\d+)-(\d+): (\d+) min suaves \+ (\d+) rectas \+ (\d+) × (\d+) min, con (\d+) min andando entre bloques, \+ (\d+) min suaves$', s)
@@ -168,25 +193,31 @@ def carrera(dia, plan):
         p1, p2, a, r, n, t, p, z = m
         rec = _rectas(r, obj)
         if rec:
-            blo = [{'t': 'Anda %d min' % p, 'timer': p * 60}]
+            blo, lim = [], _limite(r'Si el pulso llega a (\d+), aflojas hasta (\d+)', obj, 'si llega a %s, afloja hasta %s')
             for i in range(1, n + 1):
-                blo.append({'t': 'Bloque de %d min' % t, 'd': 'Bloque %d de %d · pulso %d-%d' % (i, n, p1, p2), 'timer': t * 60})
-                blo.append({'t': 'Anda %d min' % p, 'timer': p * 60})
+                blo.append({'t': 'Bloque de %d min' % t, 'd': 'Bloque %d de %d · pulso %d-%d' % (i, n, p1, p2) + lim, 'timer': t * 60})
+                if i < n:
+                    blo.append({'t': 'Anda %d min' % p, 'timer': p * 60})
             out = {'forma': 'bloques', 'trote': a + n * t + z + r * RECTA_S // 60, 'techo': techo_r[0] if techo_r else None,
                    'numeros': [{'v': '%d × %d min' % (n, t), 'l': 'pulso %d-%d' % (p1, p2)}, {'v': '%d min' % p, 'l': 'andando entre bloques'},
-                               {'v': '%d rectas' % r, 'l': '100 m en %s s' % rec[1]}],
+                               {'v': '%d rectas' % r, 'l': '100 m en %s s' % rec[1]}] + _suaves(techo_r),
                    'pasos': ini + _suave(a, techo_r) + rec[0] + blo + [{'t': 'Trota %d min' % z, 'd': 'Muy suave', 'timer': z * 60}] + fin}
 
     m = None if out else re.match(r'^Trote suave (\d+) min con Cristina: (.+)$', s)
     if m:
         tc = _n(r'Lo suave, con techo (\d+)', obj)
+        su = re.search(r'su primer 200 marcándole el paso \((\d:\d\d,\d), con (\d:\d\d,\d) a los 100 m', obj)
         out = {'forma': 'acompanada', 'trote': int(m.group(1)), 'techo': tc[0] if tc else None, 'pasos': [],
-               'numeros': [{'v': m.group(1) + ' min', 'l': 'de trote, con Cristina'}] + ([{'v': 'techo %d' % tc[0], 'l': 'en lo suave'}] if tc else [])}
+               'numeros': [{'v': m.group(1) + ' min', 'l': 'de trote, con Cristina'}] +
+                          ([{'v': su.group(1), 'l': 'su primer 200'}, {'v': su.group(2), 'l': 'a los 100 m'}] if su else []) +
+                          ([{'v': 'techo %d' % tc[0], 'l': 'en lo suave'}] if tc else [])}
 
     if not out:
         return None
     if out['pasos']:
         out['pasos'] += _talon(obj)
+    if _cond(obj):
+        out['cond'] = _cond(obj)
     out['min'] = sum(p.get('timer', 0) for p in out['pasos']) // 60 or None
     return out
 
@@ -208,6 +239,36 @@ def id_ejercicio(b):
     return b.get('ej') or SIN_FICHA.get(b.get('ejercicio'))
 
 
+def reserva(dia, bloques):
+    """cuántas repeticiones se dejan en reserva en cada ejercicio, por clave. Solo lo que el objetivo de ese día dice con una de sus formas; el core no lleva"""
+    t, out = dia.get('objetivo') or '', {}
+    todo = _n(r'^\d+ series de cada ejercicio, dejando (\d) repeticiones en reserva', t) or _n(r'El resto, \d+ series con (\d) en reserva', t)
+    pierna = _n(r'; todo dejando (\d) en reserva', t)
+    dos = _n(r'dejando (\d) en reserva; (?:laterales, )?curl y tríceps, de \d+-\d+ dejando (\d)', t)
+    cuelga = _n(r'Dominadas y fondos: [^.;]*dejando (\d)', t)
+    for b in bloques:
+        i, n = id_ejercicio(b), None
+        if i in CORE or b.get('series') == 'rampa':
+            continue
+        if i in CUELGA and cuelga:
+            n = cuelga[0]
+        elif todo:
+            n = todo[0]
+        elif pierna and i not in SIN_CARGA:
+            n = pierna[0]
+        elif dos and i not in CUELGA:
+            n = dos[1] if i in AISLADOS else dos[0]
+        if n is not None:
+            out[b.get('clave')] = n
+    return out
+
+
+def series_dia(dia, bloques):
+    """las series que el objetivo de ese día cambia sobre la plantilla: «la plancha lateral, una vez por lado»"""
+    t = (dia.get('objetivo') or '').lower()
+    return {b.get('clave'): 1 for b in bloques if b.get('ejercicio') and b['ejercicio'].lower() + ', una vez por lado' in t}
+
+
 def dia_ej(dia, plan):
     """(ficha derivada, aviso)"""
     f = dia.get('fecha')
@@ -222,7 +283,11 @@ def dia_ej(dia, plan):
             av = '%s: ejercicios sin id: %s' % (f, ', '.join(sin))
         elif r is None and any(b.get('series') == 'rampa' for b in pl.get('bloques') or []):
             av = '%s: hay rampas y el objetivo no dice el máximo de series o cuándo parar: la página no sugiere nada' % f
-        return ({'rampa': r} if r else {}), av
+        out = {'rampa': r} if r else {}
+        for k, v in (('deja', reserva(dia, pl.get('bloques') or [])), ('series', series_dia(dia, pl.get('bloques') or []))):
+            if v:
+                out[k] = v
+        return out, av
     if dia.get('tipo') in ('carrera', 'control'):
         c = carrera(dia, plan)
         return c, (None if c else '%s: forma de carrera desconocida, la página enseña el texto: «%s»' % (f, dia.get('sesion')))

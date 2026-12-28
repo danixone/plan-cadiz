@@ -9,7 +9,7 @@
 <!--
   Criterios de aceptación de M3 (§10.5) comprobados dentro de la página construida.
   Uso (Chrome sin cabecera con --allow-file-access-from-files y --dump-dom):
-    qa/plan_m3.html?hoy=2026-09-29[&w=390][&pagina=../out/index.html]
+    qa/plan_m3.html?hoy=2026-09-29[&w=390][&pagina=../out/examen.html]
   Escribe el resultado en el bloque «res» como JSON: {ok, fallos:[…], datos:{…}}.
 -->
 <iframe id="f" title="web"></iframe>
@@ -21,7 +21,7 @@
   var hoy = q.hoy || '2026-09-29', w = +(q.w || 390);
   var f = document.getElementById('f');
   f.style.width = w + 'px'; f.style.height = '844px';
-  f.src = (q.pagina || '../out/index.html') + '?hoy=' + hoy + '&tema=light#plan';
+  f.src = (q.pagina || '../out/examen.html') + '?hoy=' + hoy + '&tema=light#plan';
   var R = { ok: true, fallos: [], datos: { hoy: hoy, ancho: w } };
   function falla(t, extra) { R.ok = false; R.fallos.push(extra === undefined ? t : t + ' · ' + JSON.stringify(extra)); }
   function fin() { document.getElementById('res').textContent = JSON.stringify(R); document.documentElement.setAttribute('data-listo', '1'); }

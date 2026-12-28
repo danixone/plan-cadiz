@@ -7,6 +7,7 @@
 .ej-rb{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}
 .ej-rb:disabled{opacity:.3;cursor:default}
 .ej .ej-hero h2{font-size:1.75rem;line-height:1.12;color:#fff}
+.ej .ej-hero h2 small{display:block;margin-top:3px;font-size:1rem;font-weight:700;line-height:1.25;color:var(--oro)}
 .ej-hfi{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0}
 .ej-hfi li{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:1rem;font-weight:700;line-height:1.3}
 .ej-hdato{margin:12px 0 0;font-size:.875rem;font-weight:700}
@@ -42,7 +43,12 @@
 .ej-lcab{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 10px}
 .ej-lcab span{font-size:.875rem;font-weight:700;color:var(--text-2)}
 .ej-lista{display:grid;gap:8px}
+.ej-cal{display:flex;align-items:center;gap:8px;margin:0;padding:6px 10px;border-radius:12px;background:var(--surface-3);font-size:.8125rem;line-height:1.35}
+.ej-cal>span:first-child{flex:none;font-size:18px;line-height:1}
+.ej-cal b{margin-right:5px;font-weight:800;color:var(--tit)}
 .ej-lado{display:grid;gap:12px}
+.ej-pend{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 16px;border-radius:20px;background:var(--surface);box-shadow:var(--sh-1);color:var(--tit);font-size:1rem;text-decoration:none}
+.ej-pend b{flex:1;font-weight:800}
 .ej-grupo{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:8px 4px 0;font-size:.875rem;font-weight:600;line-height:1.35;color:var(--text-2)}
 .ej-grupo:first-child{margin-top:0}
 .ej-grupo b{font-size:1rem;font-weight:800;color:var(--k)}
@@ -66,6 +72,7 @@
 @keyframes ej-pop{0%{transform:scale(.6)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
 .ej-mas{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease)}
 .ej-ex.ab .ej-mas{grid-template-rows:1fr}
+.ej-lista.ya *{transition:none}
 .ej-mas>div{min-height:0;overflow:hidden}
 .ej-masi{display:grid;gap:10px;padding:2px 10px 12px}
 .ej-acc{display:flex;gap:8px}
@@ -83,7 +90,7 @@
 .ej-prev small:empty{display:none}
 .ej-prev li.act{background:var(--k);color:var(--surface);border-left-color:var(--oro)}
 .ej-prev li.act small{color:inherit}
-.ej-prev li.on small{color:var(--text);font-weight:800}
+.ej-prev li.on .va{color:var(--ok)}
 .ej-nom li{min-height:48px;padding:6px 12px}
 .ej-nom{margin-bottom:0}
 .ej-ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--surface);font-size:22px;line-height:1}
@@ -100,7 +107,7 @@
 .pre .ej-chk{width:44px;height:44px}
 .pre .ej-c{width:26px;height:26px}
 .pre .ej-tx{display:flex;align-items:center;gap:8px}
-.pre .ej-tx>b{flex:1;font-size:.9375rem}
+.pre .ej-tx>b{flex:1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;font-size:.9375rem}
 .pre .ej-pil{flex:none;flex-wrap:nowrap}
 .pre .ej-ex{border-left-width:5px;border-radius:12px}
 .pre .ej-mas{display:none}

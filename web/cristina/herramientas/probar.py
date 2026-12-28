@@ -1,26 +1,20 @@
 #!/usr/bin/env python3
-"""Prueba la web de Cristina en Chrome sin cabecera (con el marco de QA de Daniel, web/qa/marco.html).
+"""Prueba la web de Cristina con el motor de Safari de este Mac (el del iPhone) y el marco de QA web/qa/marco.html.
+Sin ventanas y sin Chrome: Daniel no quiere pruebas en Chrome (28-12-2026).
 
   python3 web/cristina/herramientas/probar.py [--pagina web/cristina/out/pagina.html] [--ruta hoy] [--hoy 2026-10-12]
                                               [--ancho 390] [--alto 844] [--tema light] [--captura salida.png] [--abrir 1]
                                               [--extra clave=valor ...]
 
 Imprime los errores de JavaScript (window.__errores), si hay desbordamiento horizontal y, con --captura,
-guarda una captura PNG de la ventana (ancho mínimo de ventana 500 px; la página va dentro de un iframe del ancho pedido).
+guarda una captura PNG de la página, del ancho y el alto pedidos (al doble de píxeles).
 """
-import argparse, html, json, os, re, subprocess, sys
+import argparse, os, sys, tempfile, urllib.parse
 
-CHROME = os.environ.get('CHROME', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-MARCO = os.path.join(RAIZ, 'web', 'qa', 'marco.html')
-
-
-def chrome(args, timeout=90):
-    cmd = [CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files', '--mute-audio'] + args
-    try:
-        return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=timeout).stdout.decode('utf-8', 'replace')
-    except subprocess.TimeoutExpired:
-        return ''
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(RAIZ, 'web', 'ejercicio', 'qa'))
+import qa_safari
 
 
 def main():
@@ -35,20 +29,25 @@ def main():
     ap.add_argument('--abrir', help='abrir=1 abre todos los desplegables')
     ap.add_argument('--extra', nargs='*', default=[])
     a = ap.parse_args()
-    pag = os.path.relpath(os.path.abspath(a.pagina), os.path.dirname(MARCO))
-    q = {'w': a.ancho, 'h': a.alto, 'ruta': a.ruta, 'tema': a.tema, 'hoy': a.hoy, 'pagina': pag}
+    pag = os.path.abspath(a.pagina)
+    q = {'w': a.ancho, 'h': a.alto, 'ruta': a.ruta, 'tema': a.tema, 'hoy': a.hoy, 'pagina': '/_p/' + os.path.basename(pag)}
     if a.abrir:
         q['abrir'] = a.abrir
     for kv in a.extra:
         k, v = kv.split('=', 1)
         q[k] = v
-    u = 'file://' + MARCO + '?' + '&'.join('%s=%s' % (k, v) for k, v in q.items())
-    dom = chrome(['--virtual-time-budget=12000', '--window-size=%d,%d' % (max(500, a.ancho), a.alto), '--dump-dom', u])
-    m = re.findall(r'<pre id="res">(.*?)</pre>', dom, re.S)
-    if not m or not m[-1].strip():
-        print('SIN RESULTADO del marco (¿la página no cargó?)')
+    with tempfile.TemporaryDirectory() as T:
+        os.symlink(os.path.join(RAIZ, 'web', 'qa'), T + '/qa'); os.mkdir(T + '/_p'); os.symlink(pag, T + '/_p/' + os.path.basename(pag))
+        for k in ('img', 'temario'):                         # lo que la página pide aparte: de su carpeta o, si no está, de lo publicado
+            b = next((x for x in (os.path.join(os.path.dirname(pag), k), os.path.join(RAIZ, 'docs', 'cristina', k)) if os.path.exists(x)), None)
+            if b:
+                os.symlink(b, T + '/_p/' + k)
+        r = qa_safari.pasa([{'id': 'p', 'w': a.ancho, 'h': a.alto, 'ruta': 'qa/marco.html?' + urllib.parse.urlencode(q, quote_via=urllib.parse.quote),
+                             'png': os.path.abspath(a.captura) if a.captura else ''}], T, 1)['p']
+    if r.get('error'):
+        print('SIN RESULTADO del marco:', r['error'])
         sys.exit(2)
-    r = json.loads(html.unescape(m[-1])).get('qa') or {}
+    r = r.get('qa') or {}
     err = r.get('errores') or []
     print('errores JS (%d)%s' % (len(err), ':' if err else ''))
     for e in err:
@@ -56,8 +55,7 @@ def main():
     sw, cw = r.get('scrollW'), r.get('clientW')
     print('ancho: scrollWidth %s · clientWidth %s%s' % (sw, cw, '  ← DESBORDA' if sw and cw and sw > cw + 1 else ''))
     if a.captura:
-        chrome(['--virtual-time-budget=8000', '--window-size=%d,%d' % (max(500, a.ancho), a.alto), '--screenshot=' + os.path.abspath(a.captura), u])
-        print('captura:', a.captura, '(la página ocupa los %d px de la izquierda)' % a.ancho if a.ancho < 500 else '')
+        print('captura:', a.captura)
     sys.exit(1 if err else 0)
 
 
