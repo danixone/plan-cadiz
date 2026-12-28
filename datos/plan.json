@@ -463,7 +463,7 @@
       "dia": "Sábado",
       "tipo": "carrera",
       "contenido": "La carrera más larga de la semana, fuera y en llano. Después, elevaciones de talón a una pierna",
-      "nota": "San Cristóbal, cambiando de sentido cada 10 min, hasta que haya una ruta llana mejor. Evita la cinta."
+      "nota": "San Cristóbal, cambiando de sentido cada 10 min, hasta que haya una ruta llana mejor."
     },
     {
       "dia": "Domingo",
@@ -982,7 +982,7 @@
             "series": 3,
             "reps": "según la prueba",
             "descanso": "2 min",
-            "detalle": "Cuerpo un poco inclinado adelante; baja hasta que los hombros queden a la altura de los codos. Con más de 12, con lastre.",
+            "detalle": "Cuerpo un poco inclinado adelante; baja hasta que los hombros queden a la altura de los codos. El lastre entra con 3 × 10 dejando 2.",
             "ej": "fondos"
           },
           {
@@ -1711,7 +1711,7 @@
             "ejercicio": "Sentadilla en la máquina de palanca",
             "series": "rampa",
             "reps": "10",
-            "descanso": "2:30",
+            "descanso": "2 min",
             "detalle": "Pies a la anchura de los hombros; baja hasta que los muslos queden al menos paralelos, con las rodillas en la línea de los pies.",
             "ej": "sentadilla-palanca"
           },
@@ -1720,7 +1720,7 @@
             "ejercicio": "Peso muerto rumano con barra",
             "series": "rampa",
             "reps": "10",
-            "descanso": "2:30",
+            "descanso": "2 min",
             "detalle": "Rodillas un poco dobladas y fijas; la barra baja pegada a las piernas echando la cadera atrás, con la espalda recta, hasta notar los isquios. Apunta qué barra usas.",
             "ej": "peso-muerto-rumano"
           },
@@ -1874,7 +1874,7 @@
             "series": 2,
             "reps": "las de la prueba − 2",
             "descanso": "2 min",
-            "detalle": "Cuerpo un poco inclinado adelante; baja hasta que los hombros queden a la altura de los codos. Con más de 12, con lastre.",
+            "detalle": "Cuerpo un poco inclinado adelante; baja hasta que los hombros queden a la altura de los codos. El lastre entra con 3 × 10 dejando 2.",
             "ej": "fondos"
           },
           {
@@ -2007,7 +2007,7 @@
             "series": 1,
             "reps": "dejando 2",
             "descanso": "2 min",
-            "detalle": "Cuerpo un poco inclinado adelante; baja hasta que los hombros queden a la altura de los codos. Con más de 12, con lastre.",
+            "detalle": "Cuerpo un poco inclinado adelante; baja hasta que los hombros queden a la altura de los codos. El lastre entra con 3 × 10 dejando 2.",
             "ej": "fondos"
           },
           {
@@ -2136,7 +2136,7 @@
             "series": 1,
             "reps": "dejando 2",
             "descanso": "2 min",
-            "detalle": "Cuerpo un poco inclinado adelante; baja hasta que los hombros queden a la altura de los codos. Con más de 12, con lastre.",
+            "detalle": "Cuerpo un poco inclinado adelante; baja hasta que los hombros queden a la altura de los codos. El lastre entra con 3 × 10 dejando 2.",
             "ej": "fondos"
           },
           {
@@ -3488,7 +3488,7 @@
     {
       "semana": "2026-12-28/2027-01-03",
       "titulo": "Fase 0 · Readaptación · semana 1 de 3",
-      "nota": "Pruebas de carga en el gimnasio y trote con pausas: 62 min de trote. Con Cristina, lo que corras con ella sale de tu sesión.",
+      "nota": "Pruebas de carga en el gimnasio y trote con pausas: 62 min de trote. Con Cristina, lo que corras con ella sale de tu sesión. En los días de después del gimnasio, orina oscura, o dolor o hinchazón desproporcionados: a urgencias.",
       "dias": [
         {
           "fecha": "2026-12-28",
@@ -3555,7 +3555,7 @@
     {
       "semana": "2027-01-04/2027-01-10",
       "titulo": "Fase 0 · Readaptación · semana 2 de 3",
-      "nota": "2 series con 4 en reserva y los primeros trotes seguidos: 70 min de trote.",
+      "nota": "2 series con 4 en reserva y los primeros trotes seguidos: 70 min de trote. Con Cristina, aparte, de 11 a 30 min en toda la semana: el número te lo digo el domingo 3.",
       "dias": [
         {
           "fecha": "2027-01-04",
@@ -3563,7 +3563,7 @@
           "tipo": "fuerza",
           "sesion": "Torso A · gimnasio, con abdomen",
           "sesionTipo": "torsoA0",
-          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva, con el peso que salió de la prueba. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última.",
+          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva. El peso te lo digo yo con tu prueba: casi siempre, un escalón menos que el de la serie de prueba; si apuntaste «5+», un escalón más. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -3581,7 +3581,7 @@
           "tipo": "fuerza",
           "sesion": "Pierna · gimnasio, con abdomen",
           "sesionTipo": "piernaA0",
-          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva, con el peso que salió de la prueba. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Si el Arsenal cierra por el festivo: la pierna pasa al jueves 7 y la carrera del jueves, al miércoles 6.",
+          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva. El peso te lo digo yo con tu prueba: casi siempre, el mismo de la serie de prueba; si apuntaste «5+», un escalón más. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Si el Arsenal cierra por el festivo: la pierna pasa al jueves 7 y la carrera del jueves, al miércoles 6.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -3599,7 +3599,7 @@
           "tipo": "fuerza",
           "sesion": "Torso B · gimnasio, con abdomen",
           "sesionTipo": "torsoB0",
-          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva, con el peso que salió de la prueba. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Dominadas y fondos: las repeticiones de la prueba menos 2. Si la prueba de cargas de torso B no se pudo hacer el 1 ni el 2, es hoy.",
+          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva. El peso te lo digo yo con tu prueba: casi siempre, un escalón menos que el de la serie de prueba; si apuntaste «5+», un escalón más. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Dominadas y fondos: las repeticiones de la prueba menos 2. Si la prueba de cargas de torso B no se pudo hacer el 1 ni el 2, es hoy: sigue la tarjeta del viernes 1.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -3622,7 +3622,7 @@
     {
       "semana": "2027-01-11/2027-01-17",
       "titulo": "Fase 0 · Readaptación · semana 3 de 3",
-      "nota": "Semana suave: 68 min de trote. El domingo 17 se mira el criterio para pasar a la Fase 1.",
+      "nota": "Semana suave: 68 min de trote. El domingo 17 se mira el criterio para pasar a la Fase 1. Con Cristina, aparte, 15 min más al día como mucho; el sábado, 10.",
       "dias": [
         {
           "fecha": "2027-01-11",
@@ -3630,7 +3630,7 @@
           "tipo": "fuerza",
           "sesion": "Torso A · gimnasio, con abdomen",
           "sesionTipo": "torsoA0",
-          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva, con el peso que salió de la prueba. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última.",
+          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva. El peso te lo digo yo con tu prueba: casi siempre, un escalón menos que el de la serie de prueba; si apuntaste «5+», un escalón más. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -3639,7 +3639,7 @@
           "dia": "Mar",
           "tipo": "carrera",
           "sesion": "Rodaje 28 min seguidos",
-          "objetivo": "Es la carrera que cuenta para pasar de fase: una pausa andando como mucho. Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
+          "objetivo": "Es la carrera que cuenta para pasar de fase: una pausa andando como mucho y, con banda, pulso medio de 142 o menos (sin banda, a 8:00 /km o más lento y hablando con frases enteras). Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
           "lugar": "Pista de Arucas"
         },
         {
@@ -3648,7 +3648,7 @@
           "tipo": "fuerza",
           "sesion": "Pierna · gimnasio, con abdomen",
           "sesionTipo": "piernaA0",
-          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva, con el peso que salió de la prueba. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última.",
+          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva. El peso te lo digo yo con tu prueba: casi siempre, el mismo de la serie de prueba; si apuntaste «5+», un escalón más. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -3666,7 +3666,7 @@
           "tipo": "fuerza",
           "sesion": "Torso B · gimnasio, con abdomen",
           "sesionTipo": "torsoB0",
-          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva, con el peso que salió de la prueba. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Dominadas y fondos: las repeticiones de la prueba menos 2.",
+          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva. El peso te lo digo yo con tu prueba: casi siempre, un escalón menos que el de la serie de prueba; si apuntaste «5+», un escalón más. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Dominadas y fondos: las repeticiones de la prueba menos 2.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -3689,7 +3689,7 @@
     {
       "semana": "2027-01-18/2027-01-24",
       "titulo": "Fase 1 · Base · bloque 1 · semana 1 de 4",
-      "nota": "Lunes y martes, descanso. Pruebas cortas de carga y 52 min de trote. Si el domingo 17 falló algún criterio de la Fase 0: jueves y sábado, 20 min, y todo se corre una semana.",
+      "nota": "Lunes y martes, descanso. Pruebas cortas de carga y 52 min de trote. Si el domingo 17 falló algún criterio de la Fase 0: jueves y sábado, 20 min, y todo se corre una semana. Con Cristina, solo lo que quepa en tu sesión.",
       "dias": [
         {
           "fecha": "2027-01-18",
@@ -3709,7 +3709,7 @@
           "tipo": "fuerza",
           "sesion": "Pierna, prueba corta de cargas · gimnasio, con abdomen",
           "sesionTipo": "piernaAT",
-          "objetivo": "Rampa corta en todos los ejercicios con peso: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba; si la tercera aún deja 3 o más, paras y apuntas la reserva. Abdomen y talón: 2 series, como la semana pasada. Mismo orden, misma máquina y mismo asiento que en la primera prueba.",
+          "objetivo": "Rampa corta en todos los ejercicios con peso: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba; si la tercera aún deja 3 o más, paras y apuntas la reserva. Abdomen y talón: 2 series, como la semana pasada. Mismo orden, misma máquina y mismo asiento que en la primera prueba.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -3717,8 +3717,8 @@
           "fecha": "2027-01-21",
           "dia": "Jue",
           "tipo": "carrera",
-          "sesion": "Trote suave 22 min seguidos, techo 140",
-          "objetivo": "Hoy es el control de 1.000 m de Cristina en Arucas: le marcas el primer 200 a su ritmo y le cronometras el resto. Tus 22 min salen de lo suave que trotes con ella. Antes y después, 5 min andando: no cuentan. Techo 140 todo el rato: es el día después de la pierna. Con agujetas fuertes de la pierna: 15 min de trote, o 30 andando. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
+          "sesion": "Trote suave 22 min con Cristina: 15 antes de su control y 6 después",
+          "objetivo": "Hoy es su control de 1.000 m en Arucas. Tus 22 min: sus 15 min suaves, su primer 200 marcándole el paso (1:02,5; el resto lo cronometras) y 6 de sus 10 min finales. Lo suave, con techo 140; el 200 no lleva techo. Sus rectas no las haces. Antes y después, 5 min andando: no cuentan. Con agujetas fuertes de la pierna: 15 min de trote, o 30 andando. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
           "lugar": "Pista de Arucas"
         },
         {
@@ -3727,7 +3727,7 @@
           "tipo": "fuerza",
           "sesion": "Torso B, prueba corta de cargas · gimnasio, con abdomen",
           "sesionTipo": "torsoBT",
-          "objetivo": "Rampa corta en todos los ejercicios con peso: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba; si la tercera aún deja 3 o más, paras y apuntas la reserva. Abdomen: 2 series, como la semana pasada. Mismo orden, misma máquina y mismo asiento que en la primera prueba. Dominadas y fondos: una serie dejando 2.",
+          "objetivo": "Rampa corta en todos los ejercicios con peso: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba; si la tercera aún deja 3 o más, paras y apuntas la reserva. Abdomen: 2 series, como la semana pasada. Mismo orden, misma máquina y mismo asiento que en la primera prueba. Dominadas y fondos: una serie dejando 2.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -3736,7 +3736,7 @@
           "dia": "Sáb",
           "tipo": "carrera",
           "sesion": "Rodaje 30 min seguidos",
-          "objetivo": "Si las piernas siguen cargadas de la prueba del miércoles: 26 min. Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre. Después, en un escalón: elevación de talón a una pierna, 2 × 10-12 con cada una, 2 s abajo y 1 arriba.",
+          "objetivo": "Si las piernas siguen cargadas de la prueba del miércoles: 26 min, que cuentan como la tirada entera. Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre. Después, en un escalón: elevación de talón a una pierna, 2 × 10-12 con cada una, 2 s abajo y 1 arriba.",
           "lugar": "Fuera y en llano"
         },
         {
@@ -3750,7 +3750,7 @@
     {
       "semana": "2027-01-25/2027-01-31",
       "titulo": "Fase 1 · Base · bloque 1 · semana 2 de 4",
-      "nota": "Test de base T0 el martes y primeras sesiones de 3 series: 80 min de trote.",
+      "nota": "Test de base T0 el martes y primeras sesiones de 3 series: 80 min de trote. Con Cristina, aparte, 15 min más al día y 45 en la semana como mucho.",
       "dias": [
         {
           "fecha": "2027-01-25",
@@ -3758,7 +3758,7 @@
           "tipo": "fuerza",
           "sesion": "Torso A, prueba corta de cargas · gimnasio, con abdomen",
           "sesionTipo": "torsoAT",
-          "objetivo": "Rampa corta en todos los ejercicios con peso: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba; si la tercera aún deja 3 o más, paras y apuntas la reserva. Abdomen: 2 series, como la semana pasada. Mismo orden, misma máquina y mismo asiento que en la primera prueba.",
+          "objetivo": "Rampa corta en todos los ejercicios con peso: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba; si la tercera aún deja 3 o más, paras y apuntas la reserva. Abdomen: 2 series, como la semana pasada. Mismo orden, misma máquina y mismo asiento que en la primera prueba.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -3817,7 +3817,7 @@
     {
       "semana": "2027-02-01/2027-02-07",
       "titulo": "Fase 1 · Base · bloque 1 · semana 3 de 4",
-      "nota": "Primeras rectas el martes, si se cumplió el criterio de la Fase 0 y el T0 está hecho: 81 min de trote.",
+      "nota": "Primeras rectas el martes, si se cumplió el criterio de la Fase 0 y el T0 está hecho: 81 min de trote. Con Cristina, aparte, 15 min más al día y 45 en la semana como mucho.",
       "dias": [
         {
           "fecha": "2027-02-01",
@@ -3884,7 +3884,7 @@
     {
       "semana": "2027-02-08/2027-02-14",
       "titulo": "Fase 1 · Base · bloque 1 · descarga",
-      "nota": "Descarga: 70 min de trote, test de base T1 y prueba corta de los 6 ejercicios principales. Primera revisión de peso, medidas y fuerza. Las semanas del 15-2 al 11-4 ya están hechas: se cargan aquí más adelante.",
+      "nota": "Descarga: 70 min de trote, test de base T1 y prueba corta de los 6 ejercicios principales. Primera revisión de peso, medidas y fuerza. Con Cristina, solo lo que quepa en tu sesión. Las semanas del 15-2 al 11-4 ya están hechas: se cargan aquí más adelante.",
       "dias": [
         {
           "fecha": "2027-02-08",
@@ -3892,7 +3892,7 @@
           "tipo": "fuerza",
           "sesion": "Torso A, descarga · gimnasio, con abdomen",
           "sesionTipo": "torsoAD",
-          "objetivo": "Descarga. Rampa corta en jalón y press inclinado: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+          "objetivo": "Descarga. Rampa corta en jalón y press inclinado: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -3910,7 +3910,7 @@
           "tipo": "fuerza",
           "sesion": "Pierna, descarga · gimnasio, con abdomen",
           "sesionTipo": "piernaAD",
-          "objetivo": "Descarga. Rampa corta en sentadilla y rumano: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+          "objetivo": "Descarga. Rampa corta en sentadilla y rumano: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -3928,7 +3928,7 @@
           "tipo": "fuerza",
           "sesion": "Torso B, descarga · gimnasio, con abdomen",
           "sesionTipo": "torsoBD",
-          "objetivo": "Descarga. Rampa corta en press de banca y remo en T: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Dominadas y fondos: una serie dejando 2. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+          "objetivo": "Descarga. Rampa corta en press de banca y remo en T: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Dominadas y fondos: una serie dejando 2. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -4211,13 +4211,23 @@
       "desde": "2026-12-28"
     },
     {
+      "id": "control-21-1",
+      "texto": "Decidir antes del 18-1: marcarle a Cristina el primer 200 de su control del 21-1 (lo que está puesto) o correrlo entero con ella.",
+      "desde": "2026-12-28"
+    },
+    {
+      "id": "tanita-enero",
+      "texto": "Volver al dietista en enero y hacerte la Tanita: sin ella no se decide nada de la grasa en la revisión de la semana del 8-2.",
+      "desde": "2026-12-28"
+    },
+    {
       "id": "ruta-llana",
       "texto": "Decirme un paseo llano para los jueves y los sábados. Hasta entonces, San Cristóbal cambiando de sentido cada 10 min.",
       "desde": "2026-12-28"
     },
     {
       "id": "arsenal-festivos",
-      "texto": "Mirar el cartel del Arsenal: si abre el viernes 1-1 y el miércoles 6-1.",
+      "texto": "Mirar el cartel del Arsenal: si abre el viernes 1-1, el miércoles 6-1 y el viernes 26-3. Y si la pista de Arucas abre el martes 9-2 (Carnaval), que hay test de base.",
       "desde": "2026-12-28"
     },
     {
@@ -4240,17 +4250,20 @@
     {
       "id": "piernas-dominadas",
       "texto": "Dominadas: en el vídeo del 3-10 las piernas se van por delante en cada subida (cadera a 148-159° arriba, pies 106-141 px por delante). Con el BOE literal, nulas. Grabar de lado cada serie de 3 × 5 hasta que la cadera se quede en 170° o más arriba. Vídeo de lado de la aproximación de 3 sin lastre del 13-10: cadera 171-177° arriba y 177-178° abajo, cumple; los pies, 17-29 cm por delante arriba con el cuerpo recto (se inclina entero, no se dobla). La barbilla no se puede juzgar: la barra va hacia la cámara y la tapa el poste.",
-      "desde": "2026-10-03"
+      "desde": "2026-10-03",
+      "hasta": "2026-12-27"
     },
     {
       "id": "pista-arucas",
       "texto": "Confirmar que la pista de Arucas es de 400 m: foto de las salidas escalonadas o de la salida del 1.000. El 3:27 del simulacro del 19-10 se corrió allí y sigue sin distancia verificada (±1 %); ya no hay más 1.000 cronometrados antes de Cádiz.",
-      "desde": "2026-09-28"
+      "desde": "2026-09-28",
+      "hasta": "2026-12-27"
     },
     {
       "id": "sueno",
       "texto": "Luz apagada a las 22:15 entre semana y cena terminada 2 h antes. Mandar el CSV de sueño cuando puedas: faltan noches.",
-      "desde": "2026-09-29"
+      "desde": "2026-09-29",
+      "hasta": "2026-12-27"
     },
     {
       "id": "cadiz-llegada",
@@ -4787,19 +4800,19 @@
       {
         "id": "carrera",
         "titulo": "Reglas de todas las carreras",
-        "texto": "Los números de pulso son de banda de pecho. Cada sesión empieza y acaba con 5 min andando, que no cuentan. Suave es techo 145, con los 10 primeros min a 140; los jueves del 7-1 al 11-2, techo 140 todo el rato, porque van 24 h después de la pierna. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Nada sostenido por encima de 172. Mientras no esté comparada la banda con la muñeca: no más rápido de 8:00 /km y poder hablar con frases enteras. Ninguna sesión pasa en más de un 10 % de la más larga de los 30 días anteriores, y ninguna semana, en más de un 30 % de la más alta hecha de verdad en las cuatro últimas. Lo que no se hace no se recupera; si se pierde una semana entera, se repite la anterior. En la pista, cambia de sentido a mitad. Pasos cortos y sin cruzar los pies. Evita la cinta.",
+        "texto": "Los números de pulso son de banda de pecho. Cada sesión empieza y acaba con 5 min andando, que no cuentan. Suave es techo 145, con los 10 primeros min a 140; los jueves del 7-1 al 11-2, techo 140 todo el rato, porque van 24 h después de la pierna. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Nada sostenido por encima de 172. Mientras no esté comparada la banda con la muñeca: no más rápido de 8:00 /km y poder hablar con frases enteras. Desde el 5-1, ninguna sesión pasa en más de un 10 % de la más larga de los 30 días anteriores, y ninguna semana, en más de un 30 % de la más alta hecha de verdad en las cuatro últimas. Lo que no se hace no se recupera; si se pierde una semana entera, se repite la anterior. En la pista, cambia de sentido a mitad. Pasos cortos y sin cruzar los pies. Fuera, no en la cinta de correr.",
         "origen": "Plan del 28-12-2026."
       },
       {
         "id": "paradas",
         "titulo": "Reglas de parada",
-        "texto": "Antes de cada carrera, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos con los dos pies, todo sin dolor; si falla una, no se corre (cuenta). Cintillo: si «lo noto», sigues y lo apuntas; si «me molesta al correr», la sesión se acaba, la siguiente carrera es la de la semana pasada y no hay rectas, 200 ni bloques hasta dos carreras limpias (cuenta). Dolor de talón en los primeros pasos de la mañana: ese día no se corre (cuenta). Síntomas por debajo del cuello: no se entrena (cuenta). Orina oscura, o dolor o hinchazón desproporcionados entre 1 y 4 días después del gimnasio: a urgencias (cuenta). Pulso por encima del techo: andas hasta 135 (no cuenta). Agujetas fuertes de pierna el jueves: 15 min de trote, o 30 andando (no cuenta). Tres carreras seguidas cortadas por lo mismo: se para y se rehace el plan de carrera.",
+        "texto": "Antes de cada carrera, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos con los dos pies, todo sin dolor; si falla una, no se corre (cuenta). Cintillo: si «lo noto», sigues y lo apuntas; si «me molesta al correr», la sesión se acaba, la siguiente carrera es la de la semana pasada y no hay rectas, 200 ni bloques hasta dos carreras limpias (cuenta). Dolor de talón en los primeros pasos de la mañana: ese día no se corre (cuenta); si pasa dos mañanas en una semana, me lo dices y la tirada vuelve a la de dos semanas antes. Dolor en la cara externa del gemelo corriendo: se para (cuenta); a urgencias si se hincha mucho, sale un moratón grande, no puedes apoyar o va a más. Síntomas por debajo del cuello: no se entrena (cuenta). Orina oscura, o dolor o hinchazón desproporcionados entre 1 y 4 días después del gimnasio: a urgencias (cuenta). Pulso por encima del techo: andas hasta 135 (no cuenta). Agujetas fuertes de pierna el jueves: 15 min de trote, o 30 andando (no cuenta). Tres carreras seguidas cortadas por lo mismo: se para y se rehace el plan de carrera.",
         "origen": "Plan del 28-12-2026."
       },
       {
         "id": "puertas",
         "titulo": "Rectas, 200 y bloques: cuándo entran",
-        "texto": "Rectas, desde el martes 2-2, con el criterio de la Fase 0 cumplido y el T0 hecho: 100 m en 21-23 s, con 60 s andando; una recta por debajo de 20 s es la última. 200 rápidos, desde el 16-2, si las tiradas de las semanas del 18-1 al 7-2 se hicieron enteras, el pulso medio de la de 33 min fue de 145 o menos y ninguna sesión del bloque 1 se cortó por una parada que cuente: en 0:44-0:46, pasando el 100 en 0:22-0:23; 2 min andando como mínimo y no sales hasta bajar de 130; un 200 por debajo de 0:42 es el último; el tercero, solo si la semana anterior hiciste 12 km o más de tu plan. Bloques, desde el 16-3, si la tirada de 42 min tuvo una deriva por debajo del 5 %, el T2 no fue peor que el T0 en más de 20 s por km, hubo tres martes de 200 sin que el cintillo se notara y ese día llevas banda: a 160-168 de pulso (162-170 el 30-3) y nunca más rápido de 5:55 /km; si el pulso llega a 172, aflojas a 165, y si pasa dos veces en un bloque, ese es el último. Si una condición falla, ese martes se queda como en el bloque anterior.",
+        "texto": "Rectas, desde el martes 2-2, con el criterio de la Fase 0 cumplido y el T0 hecho: 100 m en 21-23 s, con 60 s andando; una recta por debajo de 20 s es la última. 200 rápidos, desde el 16-2, si las tiradas de las semanas del 18-1 al 7-2 se hicieron enteras, el pulso medio de la de 33 min fue de 145 o menos y ninguna sesión del bloque 1 se cortó por una parada que cuente: en 0:44-0:46, pasando el 100 en 0:22-0:23; 2 min andando como mínimo y no sales hasta bajar de 130; un 200 por debajo de 0:42 es el último y, si en uno notas el cintillo, también; el tercero, solo si la semana anterior hiciste 12 km o más de tu plan. Bloques, desde el 16-3, si la tirada de 42 min tuvo una deriva por debajo del 5 %, el T2 no fue peor que el T0 en más de 20 s por km, hubo tres martes de 200 sin que el cintillo se notara y ese día llevas banda: a 160-168 de pulso (162-170 el 30-3) y nunca más rápido de 5:55 /km; si el pulso llega a 172, aflojas a 165, y si pasa dos veces en un bloque, ese es el último. Si una condición falla, ese martes se queda como en el bloque anterior.",
         "origen": "Plan del 28-12-2026."
       },
       {
@@ -4811,7 +4824,7 @@
       {
         "id": "gimnasio-progresion",
         "titulo": "Cuándo subir el peso",
-        "texto": "El mismo peso en todas las series de un ejercicio. Cuando todas salgan con las repeticiones de arriba del rango y la reserva de la fase, la próxima sesión subes un escalón: el salto más pequeño de esa máquina (la placa siguiente, el disco más pequeño por lado o la mancuerna siguiente). Si con el peso nuevo no llegas a las repeticiones de abajo, vuelves al anterior. Reserva es cuántas repeticiones más habrías podido hacer: 4 en la Fase 0; en la Fase 1, 3 en el bloque 1 y 2 en los bloques 2 y 3 (en curl, tríceps y laterales, 2 y 1). Nunca al fallo en las Fases 0 y 1. Si una repetición sale con trampa, la serie se acaba ahí. Dominadas y fondos van con las repeticiones de la prueba (una serie dejando 2): menos 2 en la Fase 0, menos 1 en el bloque 1 y, desde el bloque 2, las de la prueba y una más cada vez que salgan las tres series; el lastre entra con 3 × 10 dejando 2.",
+        "texto": "El mismo peso en todas las series de un ejercicio. Cuando todas salgan con las repeticiones de arriba del rango y la reserva de la fase, la próxima sesión subes un escalón: el salto más pequeño de esa máquina (la placa siguiente, el disco más pequeño por lado o la mancuerna siguiente). Si con el peso nuevo no llegas a las repeticiones de abajo, vuelves al anterior. Si el escalón es grande, como en el jalón, antes subes repeticiones hasta 15-16. Reserva es cuántas repeticiones más habrías podido hacer: 4 en la Fase 0; en la Fase 1, 3 en el bloque 1 y 2 en los bloques 2 y 3 (en curl, tríceps y laterales, 2 y 1). Nunca al fallo en las Fases 0 y 1. Si una repetición sale con trampa, la serie se acaba ahí. Dominadas y fondos van con las repeticiones de la prueba (una serie dejando 2): menos 2 en la Fase 0, menos 1 en el bloque 1 y, desde el bloque 2, las de la prueba y una más cada vez que salgan las tres series; el lastre entra con 3 × 10 dejando 2.",
         "origen": "Plan del 28-12-2026. Sustituye a la regla del 17-11 (1-2 en reserva en el primer ejercicio y 0-1 en las máquinas)."
       },
       {
@@ -4829,7 +4842,7 @@
       {
         "id": "grasa",
         "titulo": "La grasa: lo decide el dato de cada revisión",
-        "texto": "En cada descarga (semanas del 8-2, del 8-3 y del 5-4) se mira todo junto: la media semanal del peso, la cinta (ombligo y abdomen bajo), la fuerza de los 6 ejercicios principales, el test de base, el sueño y, cuando la haya, la Tanita con fotos. En la Fase 0 no se baja. Empezar a bajar se decide en la primera revisión con Tanita, si la fuerza y el test de base no han empeorado; lo decides tú con el dietista. Bajando, no más de un 0,5 % del peso por semana. Se para si la fuerza cae en 4 de los 6 principales en dos pruebas seguidas, si el músculo de la Tanita baja entre dos medidas o si el test de base empeora más de 20 s por km dos veces seguidas. La dieta la lleva el dietista: el entrenador solo te propone a ti ajustes pequeños. Peso, medidas y cargas no se publican.",
+        "texto": "En cada descarga (semanas del 8-2, del 8-3 y del 5-4) se mira todo junto: la media semanal del peso, la cinta (ombligo y abdomen bajo), la fuerza de los 6 ejercicios principales, el test de base, el sueño y, cuando la haya, la Tanita con fotos. En la Fase 0 no se baja. Empezar a bajar se decide en la primera revisión con Tanita y fotos nuevas, si la fuerza y el test de base no han empeorado y duermes entre semana más que en octubre; lo decides tú con el dietista. Bajando, no más de un 0,5 % del peso por semana. Se para si la fuerza cae en 4 de los 6 principales en dos pruebas seguidas, si el músculo de la Tanita baja entre dos medidas o si el test de base empeora más de 20 s por km dos veces seguidas. La dieta la lleva el dietista: el entrenador solo te propone a ti ajustes pequeños. Peso, medidas y cargas no se publican.",
         "origen": "Decisión de Daniel del 27-12-2026. Sustituye a «no se le sugiere perder peso» y a «la dieta no se modifica», que eran de la preparación del examen."
       },
       {
@@ -4847,7 +4860,7 @@
       {
         "id": "apuntar",
         "titulo": "Qué se apunta",
-        "texto": "Gimnasio: el número de la placa (no los kilos), los discos que cargas y si es por lado, los kilos por mano en las mancuernas y, en las barras, el total y qué barra; las repeticiones de cada serie y la reserva de la última; la posición del asiento, una vez. Carrera: minutos de trote, pulso medio y máximo, minutos por encima del techo, con banda o sin ella, ritmo medio, cintillo (nada, lo noto, me molesta), talón al levantarte y sueño. Peso: lunes, miércoles y viernes al levantarte, en la misma báscula; cuenta la media de la semana. Cinta, los lunes: ombligo, abdomen bajo (4 cm por debajo del ombligo) y cuello. Nada de esto se publica.",
+        "texto": "Gimnasio: el número de la placa (no los kilos), los discos que cargas y si es por lado, los kilos por mano en las mancuernas y, en las barras, el total y qué barra; las repeticiones de cada serie y la reserva de la última; la posición del asiento, una vez. Carrera: minutos de trote, pulso medio y máximo, minutos por encima del techo, con banda o sin ella, ritmo medio, cintillo (nada, lo noto, me molesta), talón al levantarte y sueño. Peso: lunes, miércoles y viernes al levantarte, en la misma báscula; cuenta la media de la semana. Cinta, los lunes: ombligo, abdomen bajo (4 cm por debajo del ombligo) y cuello. De las carreras se publican los minutos, el ritmo y el pulso, como siempre. Peso, medidas, cargas, resultados de los tests, molestias y sueño, no.",
         "origen": "Plan del 28-12-2026."
       }
     ],
@@ -4855,7 +4868,7 @@
       {
         "semana": "2027-02-15/2027-02-21",
         "titulo": "Fase 1 · Base · bloque 2 · semana 1 de 4",
-        "nota": "Los 200 del martes entran si las tiradas de las tres semanas del 18-1 al 7-2 se hicieron enteras, el pulso medio de la de 33 min fue de 145 o menos y ninguna sesión del bloque 1 se cortó por una parada que cuente. Los jueves ya van con techo 145. 88 min de trote.",
+        "nota": "Los 200 del martes entran si las tiradas de las tres semanas del 18-1 al 7-2 se hicieron enteras, el pulso medio de la de 33 min fue de 145 o menos y ninguna sesión del bloque 1 se cortó por una parada que cuente. Los jueves ya van con techo 145. 88 min de trote. Con Cristina, aparte, 45 en la semana como mucho.",
         "dias": [
           {
             "fecha": "2027-02-15",
@@ -4872,7 +4885,7 @@
             "dia": "Mar",
             "tipo": "carrera",
             "sesion": "Rectas y 200: 20 min suaves + 6 rectas + 2 × 200 m + 5 min suaves",
-            "objetivo": "Los 200 entran hoy solo si se cumple lo de la nota de la semana; si no, 25 min seguidos y 4 rectas, como el 2-2. Lo suave, con techo 145 (140 los 10 primeros min). Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Los 200: en 0:44-0:46, pasando el 100 en 0:22-0:23; entre uno y otro, 2 min andando como mínimo y no sales hasta bajar de 130; un 200 por debajo de 0:42 es el último. Antes y después, 5 min andando: no cuentan. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
+            "objetivo": "Los 200 entran hoy solo si se cumple lo de la nota de la semana; si no, 25 min seguidos y 4 rectas, como el 2-2. Lo suave, con techo 145 (140 los 10 primeros min). Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Los 200: en 0:44-0:46, pasando el 100 en 0:22-0:23; entre uno y otro, 2 min andando como mínimo y no sales hasta bajar de 130; un 200 por debajo de 0:42 es el último; si en uno notas el cintillo, también. Antes y después, 5 min andando: no cuentan. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
             "lugar": "Pista de Arucas"
           },
           {
@@ -4890,7 +4903,7 @@
             "dia": "Jue",
             "tipo": "carrera",
             "sesion": "Rodaje 24 min seguidos",
-            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
+            "objetivo": "Con agujetas fuertes de la pierna: 15 min de trote, o 30 andando. Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
             "lugar": "Fuera y en llano"
           },
           {
@@ -4922,7 +4935,7 @@
       {
         "semana": "2027-02-22/2027-02-28",
         "titulo": "Fase 1 · Base · bloque 2 · semana 2 de 4",
-        "nota": "91 min de trote.",
+        "nota": "91 min de trote. Con Cristina, aparte, 44 en la semana como mucho.",
         "dias": [
           {
             "fecha": "2027-02-22",
@@ -4939,7 +4952,7 @@
             "dia": "Mar",
             "tipo": "carrera",
             "sesion": "Rectas y 200: 20 min suaves + 6 rectas + 2 × 200 m + 5 min suaves",
-            "objetivo": "Lo suave, con techo 145 (140 los 10 primeros min). Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Los 200: en 0:44-0:46, pasando el 100 en 0:22-0:23; entre uno y otro, 2 min andando como mínimo y no sales hasta bajar de 130; un 200 por debajo de 0:42 es el último. Antes y después, 5 min andando: no cuentan. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
+            "objetivo": "Si los 200 aún no han entrado: 25 min seguidos y 4 rectas, como el 2-2. Lo suave, con techo 145 (140 los 10 primeros min). Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Los 200: en 0:44-0:46, pasando el 100 en 0:22-0:23; entre uno y otro, 2 min andando como mínimo y no sales hasta bajar de 130; un 200 por debajo de 0:42 es el último; si en uno notas el cintillo, también. Antes y después, 5 min andando: no cuentan. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
             "lugar": "Pista de Arucas"
           },
           {
@@ -4957,7 +4970,7 @@
             "dia": "Jue",
             "tipo": "carrera",
             "sesion": "Rodaje 24 min seguidos",
-            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
+            "objetivo": "Con agujetas fuertes de la pierna: 15 min de trote, o 30 andando. Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
             "lugar": "Fuera y en llano"
           },
           {
@@ -4989,7 +5002,7 @@
       {
         "semana": "2027-03-01/2027-03-07",
         "titulo": "Fase 1 · Base · bloque 2 · semana 3 de 4",
-        "nota": "98 min de trote. La tirada de 42 min del sábado es la primera que vale para medir la deriva.",
+        "nota": "98 min de trote. La tirada de 42 min del sábado es la primera que vale para medir la deriva. Con Cristina, aparte, 37 en la semana como mucho.",
         "dias": [
           {
             "fecha": "2027-03-01",
@@ -5006,7 +5019,7 @@
             "dia": "Mar",
             "tipo": "carrera",
             "sesion": "Rectas y 200: 22 min suaves + 6 rectas + 2 × 200 m (3 si cabe) + 5 min suaves",
-            "objetivo": "Lo suave, con techo 145 (140 los 10 primeros min). Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Los 200: en 0:44-0:46, pasando el 100 en 0:22-0:23; entre uno y otro, 2 min andando como mínimo y no sales hasta bajar de 130; un 200 por debajo de 0:42 es el último. El tercer 200, solo si la semana pasada hiciste 12 km o más de tu plan. Antes y después, 5 min andando: no cuentan. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
+            "objetivo": "Si los 200 aún no han entrado: 25 min seguidos y 4 rectas, como el 2-2. Lo suave, con techo 145 (140 los 10 primeros min). Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Los 200: en 0:44-0:46, pasando el 100 en 0:22-0:23; entre uno y otro, 2 min andando como mínimo y no sales hasta bajar de 130; un 200 por debajo de 0:42 es el último; si en uno notas el cintillo, también. El tercer 200, solo si la semana pasada hiciste 12 km o más de tu plan. Antes y después, 5 min andando: no cuentan. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
             "lugar": "Pista de Arucas"
           },
           {
@@ -5024,7 +5037,7 @@
             "dia": "Jue",
             "tipo": "carrera",
             "sesion": "Rodaje 26 min seguidos",
-            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
+            "objetivo": "Con agujetas fuertes de la pierna: 15 min de trote, o 30 andando. Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
             "lugar": "Fuera y en llano"
           },
           {
@@ -5056,7 +5069,7 @@
       {
         "semana": "2027-03-08/2027-03-14",
         "titulo": "Fase 1 · Base · bloque 2 · descarga",
-        "nota": "Descarga: 79 min de trote, test de base T2 y prueba corta de los 6 principales. Segunda revisión.",
+        "nota": "Descarga: 79 min de trote, test de base T2 y prueba corta de los 6 principales. Segunda revisión. Con Cristina, solo lo que quepa en tu sesión.",
         "dias": [
           {
             "fecha": "2027-03-08",
@@ -5064,7 +5077,7 @@
             "tipo": "fuerza",
             "sesion": "Torso A, descarga · gimnasio, con abdomen",
             "sesionTipo": "torsoAD",
-            "objetivo": "Descarga. Rampa corta en jalón y press inclinado: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "objetivo": "Descarga. Rampa corta en jalón y press inclinado: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
             "lugar": "Gimnasio del Arsenal",
             "hora": "15:00"
           },
@@ -5082,7 +5095,7 @@
             "tipo": "fuerza",
             "sesion": "Pierna, descarga · gimnasio, con abdomen",
             "sesionTipo": "piernaAD",
-            "objetivo": "Descarga. Rampa corta en sentadilla y rumano: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "objetivo": "Descarga. Rampa corta en sentadilla y rumano: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
             "lugar": "Gimnasio del Arsenal",
             "hora": "15:00"
           },
@@ -5091,7 +5104,7 @@
             "dia": "Jue",
             "tipo": "carrera",
             "sesion": "Rodaje 18 min seguidos",
-            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
+            "objetivo": "Con agujetas fuertes de la pierna: 15 min de trote, o 30 andando. Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
             "lugar": "Fuera y en llano"
           },
           {
@@ -5100,7 +5113,7 @@
             "tipo": "fuerza",
             "sesion": "Torso B, descarga · gimnasio, con abdomen",
             "sesionTipo": "torsoBD",
-            "objetivo": "Descarga. Rampa corta en press de banca y remo en T: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Dominadas y fondos: una serie dejando 2. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "objetivo": "Descarga. Rampa corta en press de banca y remo en T: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Dominadas y fondos: una serie dejando 2. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
             "lugar": "Gimnasio del Arsenal",
             "hora": "15:00"
           },
@@ -5123,7 +5136,7 @@
       {
         "semana": "2027-03-15/2027-03-21",
         "titulo": "Fase 1 · Base · bloque 3 · semana 1 de 4",
-        "nota": "Los bloques del martes entran si la tirada de 42 min tuvo una deriva por debajo del 5 %, el T2 no fue peor que el T0 en más de 20 s por km, hubo tres martes de 200 sin que el cintillo se notara y ese día llevas banda. 108 min de trote.",
+        "nota": "Los bloques del martes entran si la tirada de 42 min tuvo una deriva por debajo del 5 %, el T2 no fue peor que el T0 en más de 20 s por km, hubo tres martes de 200 sin que el cintillo se notara y ese día llevas banda. 108 min de trote. Con Cristina, aparte, 27 en la semana como mucho.",
         "dias": [
           {
             "fecha": "2027-03-15",
@@ -5140,7 +5153,7 @@
             "dia": "Mar",
             "tipo": "carrera",
             "sesion": "Bloques a 160-168: 15 min suaves + 4 rectas + 3 × 5 min, con 2 min andando entre bloques, + 5 min suaves",
-            "objetivo": "Los bloques entran hoy solo si se cumple lo de la nota de la semana; si no, rectas y 200 como el martes pasado. Solo con banda: los bloques, a 160-168 de pulso y nunca más rápido de 5:55 /km. Si el pulso llega a 172, aflojas hasta 165; si pasa dos veces en un bloque, ese es el último. Sin banda ese día: rectas y 200. Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Antes y después, 5 min andando: no cuentan. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
+            "objetivo": "Los bloques entran hoy solo si se cumple lo de la nota de la semana; si no, rectas y 200, como el 2-3. Solo con banda: los bloques, a 160-168 de pulso y nunca más rápido de 5:55 /km. Si el pulso llega a 172, aflojas hasta 165; si pasa dos veces en un bloque, ese es el último. Sin banda ese día: rectas y 200. Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Antes y después, 5 min andando: no cuentan. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
             "lugar": "Pista de Arucas"
           },
           {
@@ -5158,7 +5171,7 @@
             "dia": "Jue",
             "tipo": "carrera",
             "sesion": "Rodaje 26 min seguidos",
-            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
+            "objetivo": "Con agujetas fuertes de la pierna: 15 min de trote, o 30 andando. Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
             "lugar": "Fuera y en llano"
           },
           {
@@ -5190,7 +5203,7 @@
       {
         "semana": "2027-03-22/2027-03-28",
         "titulo": "Fase 1 · Base · bloque 3 · semana 2 de 4",
-        "nota": "106 min de trote.",
+        "nota": "106 min de trote. Con Cristina, aparte, 29 en la semana como mucho.",
         "dias": [
           {
             "fecha": "2027-03-22",
@@ -5207,7 +5220,7 @@
             "dia": "Mar",
             "tipo": "carrera",
             "sesion": "Rectas y 200: 20 min suaves + 6 rectas + 2 × 200 m (3 si cabe) + 5 min suaves",
-            "objetivo": "Lo suave, con techo 145 (140 los 10 primeros min). Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Los 200: en 0:44-0:46, pasando el 100 en 0:22-0:23; entre uno y otro, 2 min andando como mínimo y no sales hasta bajar de 130; un 200 por debajo de 0:42 es el último. El tercer 200, solo si la semana pasada hiciste 12 km o más de tu plan. Antes y después, 5 min andando: no cuentan. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
+            "objetivo": "Si los 200 aún no han entrado: 25 min seguidos y 4 rectas, como el 2-2. Lo suave, con techo 145 (140 los 10 primeros min). Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Los 200: en 0:44-0:46, pasando el 100 en 0:22-0:23; entre uno y otro, 2 min andando como mínimo y no sales hasta bajar de 130; un 200 por debajo de 0:42 es el último; si en uno notas el cintillo, también. El tercer 200, solo si la semana pasada hiciste 12 km o más de tu plan. Antes y después, 5 min andando: no cuentan. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
             "lugar": "Pista de Arucas"
           },
           {
@@ -5225,7 +5238,7 @@
             "dia": "Jue",
             "tipo": "carrera",
             "sesion": "Rodaje 28 min seguidos",
-            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
+            "objetivo": "Con agujetas fuertes de la pierna: 15 min de trote, o 30 andando. Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
             "lugar": "Fuera y en llano"
           },
           {
@@ -5257,7 +5270,7 @@
       {
         "semana": "2027-03-29/2027-04-04",
         "titulo": "Fase 1 · Base · bloque 3 · semana 3 de 4",
-        "nota": "122 min de trote. La tirada de 55 min del sábado es criterio de fase: entera, con pulso medio de 145 o menos y deriva por debajo del 5 %.",
+        "nota": "122 min de trote. La tirada de 55 min del sábado es criterio de fase: entera, con pulso medio de 145 o menos y deriva por debajo del 5 %. Con Cristina, aparte, 13 en la semana como mucho.",
         "dias": [
           {
             "fecha": "2027-03-29",
@@ -5274,7 +5287,7 @@
             "dia": "Mar",
             "tipo": "carrera",
             "sesion": "Bloques a 162-170: 15 min suaves + 4 rectas + 3 × 6 min, con 2 min andando entre bloques, + 5 min suaves",
-            "objetivo": "Solo con banda: los bloques, a 162-170 de pulso y nunca más rápido de 5:55 /km. Si el pulso llega a 172, aflojas hasta 165; si pasa dos veces en un bloque, ese es el último. Sin banda ese día: rectas y 200. Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Antes y después, 5 min andando: no cuentan. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
+            "objetivo": "Si los bloques aún no han entrado: rectas y 200, como el 23-3. Solo con banda: los bloques, a 162-170 de pulso y nunca más rápido de 5:55 /km. Si el pulso llega a 172, aflojas hasta 165; si pasa dos veces en un bloque, ese es el último. Sin banda ese día: rectas y 200. Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Antes y después, 5 min andando: no cuentan. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
             "lugar": "Pista de Arucas"
           },
           {
@@ -5292,7 +5305,7 @@
             "dia": "Jue",
             "tipo": "carrera",
             "sesion": "Rodaje 28 min seguidos",
-            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
+            "objetivo": "Con agujetas fuertes de la pierna: 15 min de trote, o 30 andando. Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
             "lugar": "Fuera y en llano"
           },
           {
@@ -5324,7 +5337,7 @@
       {
         "semana": "2027-04-05/2027-04-11",
         "titulo": "Fase 1 · Base · bloque 3 · descarga",
-        "nota": "Descarga: 89 min de trote, test de base T3 y prueba corta de los 6 principales. El domingo 11 se mira el criterio para pasar a la Fase 2.",
+        "nota": "Descarga: 89 min de trote, test de base T3 y prueba corta de los 6 principales. El domingo 11 se mira el criterio para pasar a la Fase 2. Con Cristina, solo lo que quepa en tu sesión.",
         "dias": [
           {
             "fecha": "2027-04-05",
@@ -5332,7 +5345,7 @@
             "tipo": "fuerza",
             "sesion": "Torso A, descarga · gimnasio, con abdomen",
             "sesionTipo": "torsoAD",
-            "objetivo": "Descarga. Rampa corta en jalón y press inclinado: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "objetivo": "Descarga. Rampa corta en jalón y press inclinado: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
             "lugar": "Gimnasio del Arsenal",
             "hora": "15:00"
           },
@@ -5350,7 +5363,7 @@
             "tipo": "fuerza",
             "sesion": "Pierna, descarga · gimnasio, con abdomen",
             "sesionTipo": "piernaAD",
-            "objetivo": "Descarga. Rampa corta en sentadilla y rumano: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "objetivo": "Descarga. Rampa corta en sentadilla y rumano: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
             "lugar": "Gimnasio del Arsenal",
             "hora": "15:00"
           },
@@ -5359,7 +5372,7 @@
             "dia": "Jue",
             "tipo": "carrera",
             "sesion": "Rodaje 20 min seguidos",
-            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
+            "objetivo": "Con agujetas fuertes de la pierna: 15 min de trote, o 30 andando. Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre.",
             "lugar": "Fuera y en llano"
           },
           {
@@ -5368,7 +5381,7 @@
             "tipo": "fuerza",
             "sesion": "Torso B, descarga · gimnasio, con abdomen",
             "sesionTipo": "torsoBD",
-            "objetivo": "Descarga. Rampa corta en press de banca y remo en T: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Dominadas y fondos: una serie dejando 2. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "objetivo": "Descarga. Rampa corta en press de banca y remo en T: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Dominadas y fondos: una serie dejando 2. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
             "lugar": "Gimnasio del Arsenal",
             "hora": "15:00"
           },

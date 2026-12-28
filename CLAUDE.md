@@ -94,7 +94,7 @@ Si falta la dependencia: `pip install fitdecode --break-system-packages`
 
 **Foco de carga del reloj:** antes de atribuir un cambio a una sesión, mirar las fechas de la ventana de cuatro semanas en la captura y listar con el historial qué sesiones ENTRARON y cuáles SALIERON. El 23-9 atribuí la caída de aeróbica alta (736 → 549) al umbral del 9-9, que seguía dentro; lo que salió fue el umbral del 26-8. La etiqueta «Equilibrado» puede cambiar por el calendario sin que la base haya mejorado: decirlo.
 
-**Composición corporal:** array `composicion` en historial.json. Solo es comparable la serie de la Tanita del dietista. No mezclar básculas.
+**Composición corporal:** array `composicion` en historial.json. Solo es comparable la serie de la Tanita del dietista. No mezclar básculas. **Desde el 28-12-2026 el peso, las medidas y la composición de Daniel van a la carpeta privada (`/Users/Shared/plan-cadiz-privado/daniel/`), no a `historial.json`.**
 
 El historial vive **solo** en `historial.json`. No copies sesiones, sueño, lecturas del Garmin ni la evolución de la estimación dentro de `plan.json`: una copia deja de estar al día y acaba contradiciendo al original.
 
@@ -135,7 +135,7 @@ Si cambias algo, **arrastra el cambio hasta el día de la prueba**, no solo a la
 | Llega | Se escribe en | Sale solo en la web |
 |---|---|---|
 | Sesión de carrera (FIT) | `historial.carrera`: `sesion` (con «N × D m» si son series), `objetivo`, `valida`, `valoracion`; si no se hizo, `hecho: false` y `motivo`. Las métricas van DENTRO de `resultado`: `tiemposS`, `parciales200` (una pareja [1.º, 2.º] por repetición; en un control del 1.000, `{"tramosS": […]}`), `fcMaxPorSerie`; en rodajes, `deriva.mitadesDesdeMin15`. Kilómetro partido: `tiemposS` en el orden corrido (600, 400, 600, 400) y `parciales200` con una lista por parte | Hoy (estado del día), Plan (celda), Marcas: registro y gráficas |
-| Fuerza o dominadas | `historial.dominadas`: `maximo` (serie máxima contada), `validas` (válidas en vídeo), `lastreKg` y `series` (lista) | Marcas, registro, Técnica (escalera del lastre), Hoy |
+| Fuerza o dominadas | `historial.dominadas`: `maximo` (serie máxima contada), `validas` (válidas en vídeo), `lastreKg` y `series` (lista). **Desde el 28-12-2026, de Daniel solo `fecha`, `sesion`, `hecho` y `valoracion` sin cifras; pesos, repeticiones y reserva, a la carpeta privada** | Marcas, registro, Técnica (escalera del lastre), Hoy |
 | Circuito | `historial.circuito`: `intentos` en orden, por ejemplo `[9.4, {"t": 9.6, "nulo": true, "motivo": "…"}, 9.3]`. La web toma como comparable el primero no nulo y como techo el mejor; con solo `segundos` lo pinta como supuesto. Si no se hizo, `hecho: false` y `motivo` | Marcas, Técnica, Hoy |
 | CSV de sueño | `historial.sueno` | Gráfica de sueño |
 | Captura del Garmin | `historial.garmin`: `anaerobica`, `aerobicaAlta`, `aerobicaBaja` (números), `focoCarga`, `ventanaFocoCarga` | Gráfica del foco de carga |
@@ -143,7 +143,7 @@ Si cambias algo, **arrastra el cambio hasta el día de la prueba**, no solo a la
 | Cambio de plan | `plan.calendario`. **La firma es del día ENTERO, incluido `hecho`:** si el día tiene entrada en `web/datos/web.json`, la construcción se para y hay que revisar esa entrada. El estado del día ya sale del historial, así que no hace falta escribir `hecho` | Hoy, Plan, Técnica › Reloj |
 | Pendiente | `plan.pendientes` (id, texto, desde, hasta) | Plan › pendientes y el recuento en Hoy |
 | Aviso con fecha, decisión, conflicto resuelto | `web/datos/web.json` (`avisos`, `decisiones`, `resueltos`), cada uno con `fuente` (ruta de plan o historial, o `html:ID`) y texto literal de ella | Hoy, Marcas y Plan (se oculta solo al caducar) |
-| Composición | `historial.composicion`; `bascula` tiene que decir «Tanita» o «dietista» para entrar en la serie comparable | Marcas › Cuerpo |
+| Composición | `historial.composicion`; `bascula` tiene que decir «Tanita» o «dietista» para entrar en la serie comparable. **Desde el 28-12-2026, la de Daniel es privada y no se escribe aquí** | Marcas › Cuerpo |
 
 **Después, siempre:**
 
@@ -237,7 +237,7 @@ Análisis primero, veredicto claro, y qué hacer mañana. Sin rodeos.
 
 **Gemelo derecho (22-10).** En un cuarto intento del circuito, uno más de los tres del protocolo, derribó la última valla y, al apoyar fuerte el pie derecho, dolor en la cara externa del gemelo derecho, parte alta; cojeó unos 5 min y quedó dolorido «como de golpe». **Fisio del viernes 23-10: inflamación de los peroneos de las dos piernas (ecografía); punción con corriente en los dos peroneos y en el isquiotibial izquierdo**; le permitía rodar el sábado y él prefirió descansar. Desde el 25-10: cada día, antes de correr, tres comprobaciones con las dos piernas (andar sin dolor, 10 elevaciones de talón con cada pierna sola y 10 saltitos con los dos pies, todo sin dolor); si falla una, no se corre ni se salta; una sesión se para si vuelve el dolor; urgencias si se hincha mucho, sale un moratón grande, no puede apoyar o el dolor va a más. El rodaje de 30 min del sábado 24 pasa al domingo 25 (sin barra, para no hacer dominadas tres días seguidos), y el lunes 26 depende de ese rodaje y de las comprobaciones del lunes. Detalle en `plan.json` → `lesiones.gemeloDerecho`.
 
-**Cintillo iliotibial izquierdo.** No se cambian sesiones por esto. No hay sesiones de umbral hasta la prueba; si vuelven, van *en* umbral (166-172), no por encima, que es lo que se lo despierta. Se compensa con glúteo medio los martes. **Regla de parada:** si pasa de «lo noto» a «me molesta al correr», esa sesión se acaba.
+**Cintillo iliotibial izquierdo.** Manda la regla `paradas` de `plan.plan2027.reglas`: si «lo noto», se sigue y se apunta; si «me molesta al correr», esa sesión se acaba, la siguiente carrera es la de la semana anterior y no hay rectas, 200 ni bloques hasta dos carreras limpias. Se compensa con abductor los miércoles y plancha lateral los viernes. Por encima de 155 de pulso no se entrena hasta el 16-3.
 
 **Pies planos y riesgo de fascitis.** Corre con una sola zapatilla; la segunda está aplazada por coste. Las elevaciones de talón a una pierna de los sábados son innegociables. Señal de alarma: dolor de talón en los primeros pasos de la mañana.
 
@@ -378,7 +378,8 @@ El proyecto vive en dos copias que publican en GitHub: una en el usuario de Dani
 **Ningún kilo viene escrito de antes: todo sale de la prueba de cargas** (semana del 28-12; prueba corta del 20 al 25-1 y, en cada descarga, en los seis ejercicios principales). De la prueba sale un índice para compararse consigo mismo, no un máximo real.
 
 **Decisiones de Daniel del 27 y el 28-12, que mandan:**
-- **Lo nuevo de su cuerpo es privado:** peso, medidas, cargas por máquina y resultados de las pruebas no van a `datos/*.json`, a este archivo ni a los mensajes de los commits. Se guardan en `/Users/Shared/plan-cadiz-privado/daniel/`. En público, de cada sesión de gimnasio: la fecha, qué era, si se hizo y una valoración sin cifras suyas; las carreras, como siempre (tiempos y pulso).
+- **Lo nuevo de su cuerpo es privado:** peso, medidas, cargas por máquina y resultados de las pruebas no van a `datos/*.json`, a este archivo ni a los mensajes de los commits. Se guardan en `/Users/Shared/plan-cadiz-privado/daniel/`. En público, de cada sesión de gimnasio: la fecha, qué era, si se hizo y una valoración sin cifras suyas; las carreras, como siempre (minutos, ritmo y pulso). Molestias, sueño y resultados de los tests de base, también en privado.
+- **Cada domingo:** sumar los minutos de trote de Daniel y los que corrió con Cristina, y darle la cifra con ella de la semana siguiente (el total no pasa de un 30 % sobre la semana más alta de las cuatro últimas ni de 135 min). El tope de cada semana va en su `nota` de `plan.calendario`.
 - **Dieta y grasa:** ver «REGLAS QUE NO SE TOCAN».
 - **Correr con Cristina va aparte:** no entra en su entrenamiento ni se cuenta, pero tiene topes para que no se lo estropee (regla `correr-con-cristina`).
 - **Corre con el Apple Watch de Cristina** (ella lleva el Garmin): sus carreras llegan dentro de la exportación de Salud de ella, que se lee en local y no se copia al proyecto. Los números de pulso del plan son de banda de pecho; si la banda enlaza con ese reloj está por comprobar (pendiente `banda-apple-watch`).
