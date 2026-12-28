@@ -85,7 +85,7 @@
     function vale(s) { return R.num(sin ? s.seg || s.r : s.p) || 0; }
     a.reverse().forEach(function (x) {
       var q = null; x.series.forEach(function (s) { if (s.u === u && vale(s) > 0 && (!q || vale(s) > vale(q) || (vale(s) === vale(q) && !sin && s.r > q.r))) q = s; });
-      if (q) pts.push({ f: x.f, v: vale(q), h: (u === 'placa' ? 'placa ' : '') + dato(coma(vale(q)), sin ? seg ? 'segundos' : 'repeticiones' : u === 'placa' ? '' : EJ.UNI[u], ['el ' + R.corto(x.f), R.serie(sin ? { rir: q.rir } : { r: q.r, seg: q.seg, seg2: q.seg2, rir: q.rir })].filter(Boolean).join(' · ')) });
+      if (q) pts.push({ f: x.h || x.f, v: vale(q), h: (u === 'placa' ? 'placa ' : '') + dato(coma(vale(q)), sin ? seg ? 'segundos' : 'repeticiones' : u === 'placa' ? '' : EJ.UNI[u], ['el ' + R.corto(x.h || x.f), R.serie(sin ? { rir: q.rir } : { r: q.r, seg: q.seg, seg2: q.seg2, rir: q.rir })].filter(Boolean).join(' · ')) });
     });
     if (ids.length) sel = '<label class="ej-campo">Ejercicio<select id="ej-g-ej">' + ids.map(function (id) { return [id, R.nombre(id)]; }).sort(function (x, y) { return x[1].localeCompare(y[1], 'es'); }).map(function (x) { return '<option value="' + esc(x[0]) + '"' + (x[0] === G.ej ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></label>' + chips('uni', us.map(function (k) { return [k, EJ.UNI[k]]; }), u, 'Cómo se cuenta el peso');
     tarjeta('ej-g-carga', 'Carga', sel, { pts: pts, min: sin && seg ? 5 : 1, nom: 'Lo máximo de cada día en ' + R.nombre(G.ej) }, vacio('Aquí verás lo máximo de cada día en cada máquina.', '🏋️ Apuntar una serie', 'cargas'));
@@ -97,7 +97,7 @@
     });
     c = a.filter(function (x) { if (x.tipo === 'base' || v[x.ej]) return false; v[x.ej] = 1; return true; });
     if (pts.some(function (p) { return p.no; })) pie = '<p class="ej-sub">Los puntos grises, con el borde a rayas, no cuentan. Toca uno y verás por qué.</p>';
-    if (c.length) pie += '<details class="ej-det"' + (pts.length ? '' : ' open') + '><summary>Pruebas de carga (' + c.length + ')</summary><ul class="ej-cp">' + c.map(function (x) { return '<li><b>' + esc(R.nombre(x.ej)) + '</b><span>' + esc(R.prueba(x)) + '</span><time datetime="' + x.f + '">' + R.corto(x.f) + '</time></li>'; }).join('') + '</ul></details>';
+    if (c.length) pie += '<details class="ej-det"' + (pts.length ? '' : ' open') + '><summary>Pruebas de carga (' + c.length + ')</summary><ul class="ej-cp">' + c.map(function (x) { return '<li><b>' + esc(R.nombre(x.ej)) + '</b><span>' + esc(R.prueba(x)) + '</span><time datetime="' + (x.h || x.f) + '">' + R.corto(x.h || x.f) + '</time></li>'; }).join('') + '</ul></details>';
     nada = pr ? pr.f === h ? 'Hoy toca el test de base ' + pr.t + '.' : 'El próximo test de base, ' + pr.t + ', es el <span class="nw">' + R.corto(pr.f) + '</span>.' : 'Aquí verás los metros por pulsación de cada test de base.';
     tarjeta('ej-g-tests', 'Tests', '', { pts: pts, min: 0.2, nom: 'Test de base, en metros por pulsación' }, c.length ? '<p class="ej-sub">' + nada + '</p>' : vacio(nada, '⏱️ Apuntar un test', 'tests'), pie);
   }

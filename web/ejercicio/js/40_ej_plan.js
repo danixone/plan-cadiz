@@ -45,11 +45,11 @@
   /* en fuerza el plan distingue «Torso A, prueba de cargas» de «Torso A, descarga»: manda ese nombre */
   function icono(d) { return (DD[d.iso] || {}).test ? ICO.me : ICO[d.k]; }
   function corto(d) { return d.k === 'fu' && d.sesion ? d.sesion.split(' · ')[0] : d.titulo; }
-  /* manda el historial; si aún no está, lo apuntado en el móvil (EJ.hecha) */
+  /* manda el «hecha» del historial; si dice que no o aún no está, lo apuntado en el móvil (EJ.hecha) */
   function estado(d) {
-    var m = EJ.registrada(d); if (m || d.k === 'de') return m;
-    m = EJ.hecha(d.iso);
-    return m === 'si' ? 'mo' : m === 'medias' ? 'md' : d.iso < PC.hoyIso() ? 'sr' : '';
+    var m = EJ.registrada(d), h; if (m === 'si' || d.k === 'de') return m;
+    h = EJ.hecha(d.iso);
+    return h === 'si' ? 'mo' : h === 'medias' ? 'md' : m || (d.iso < PC.hoyIso() ? 'sr' : '');
   }
 
   /* ---- dónde estás: las fases salen del texto de la regla «fases»; si cambia de forma, de los títulos de las semanas */

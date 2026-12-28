@@ -142,9 +142,10 @@
         else if (b.dataset.go) abrir(b.dataset.go);
       });
     },
-    /* al volver de otra pantalla al mismo día, sigue abierto el ejercicio que estabas mirando */
+    /* qué día se abre: el que pida la dirección; la primera vez, la sesión de otro día que está haciendo hoy, si fue lo último que tocó; al volver de otra pantalla, esa misma si
+       era la que miraba, y si no hoy: «Volver a hoy» se respeta. Y sigue abierto el ejercicio que estabas mirando */
     show: function (sub) {
-      var ab = S.ab, era = S.iso; S.iso = /^\d{4}-\d\d-\d\d$/.test(sub) && EJ.dia(sub) ? sub : (EJ.enCurso && EJ.enCurso()) || PC.hoyIso(); pintar();
+      var ab = S.ab, era = S.iso, c = EJ.enCurso; S.iso = /^\d{4}-\d\d-\d\d$/.test(sub) && EJ.dia(sub) ? sub : (c && (S.ya ? c(era) && era : c())) || PC.hoyIso(); S.ya = 1; pintar();
       if (ab && era === S.iso && $('#ej-x-' + ab)) abrir(ab, { fuerza: 1, ir: 1, ya: 1 });
     },
     repintar: pintar

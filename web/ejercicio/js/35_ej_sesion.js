@@ -5,13 +5,16 @@
 (function () {
   'use strict';
   var W = window, DOC = document, PC = W.PC, EJ = PC.EJ, H = EJ.hoy, $ = PC.$, $$ = PC.$$, esc = PC.esc, ms = PC.fmt.t, coma = EJ.coma, get = PC.store.get, set = PC.store.set;
-  var BOR = get('ej-borrador', null) || {}, CR = get('ej-crono', null), PL = get('ej-plancha', null), RUN = null, ED = {}, sonado = false, ultG = 0;
+  var BOR = get('ej-borrador', null) || {}, CR = get('ej-crono', null), PL = get('ej-plancha', null), RUN = null, ED = {}, sonado = false, ultG = 0, ultC = 0, DIA = PC.hoyIso(), ANT = null;
 
   function num(x) { if (x === '' || x == null) return null; var v = parseFloat(String(x).replace(',', '.')); return isFinite(v) && v >= 0 ? v : null; }
   function hoy() { return PC.hoyIso(); }
   /* ¿se hace hoy? La de hoy o la de otro día que ha pasado a hoy (g.en). ¿Y ahora? Si la apunta ya hecha (g.luego), no: ni descansos, ni pitidos, ni duración */
   function esHoy(iso, g) { return iso === hoy() || (g || EJ.leer(iso)).en === hoy(); }
   function vivo(iso, g) { g = g || EJ.leer(iso); return esHoy(iso, g) && !g.luego; }
+  /* lo de antes de empezar es del día en que la hace: el sueño y los síntomas de hoy, no los del día en que tocaba */
+  function diaDe(iso, g) { return (g || EJ.leer(iso)).en || iso; }
+  function antesDe(iso, g) { var q = diaDe(iso, g); return q === iso ? g.antes : EJ.leer(q).antes; }
   /* aún no ha llegado. La que adelantó otro día y ya tiene algo apuntado no es futura: se ve, se corrige y se copia */
   function futuro(iso) { return iso > hoy() && !esHoy(iso) && EJ.hecha(iso) === 'no'; }
   function despierta() { PC.audio.desbloquear(); if (!PC.wake.activo()) PC.wake.pedir(); }
@@ -23,6 +26,8 @@
   function bloque(d, id) { return EJ.bloques(d.st).filter(function (b) { return b.id === id; })[0]; }
   function serie(g, id) { return (g.ej[id] || {}).series || []; }
   function hecho(g, id) { return !!(g.ej[id] || {}).hecho; }
+  function algo(d, g) { return EJ.bloques(d.st).some(function (b) { return hecho(g, b.id) || serie(g, b.id).length; }); }
+  function falta1(d, g) { return EJ.bloques(d.st).filter(function (b) { return !hecho(g, b.id); })[0]; }
   function boton(at, txt, c) { return '<button type="button" class="ej-btn' + (c ? ' ' + c : '') + '" ' + at + '>' + txt + '</button>'; }
 
   /* ============ máquinas: unidad, barra, asiento y salto, recordados por ejercicio ============ */
@@ -53,13 +58,26 @@
   function rirT(r) { return r >= 5 ? '5 o más' : String(r); }
   /* qué toca después de la serie n, con los límites del objetivo de ESE día (d.rampa). Sin límites entendidos no se sugiere nada */
   function juicio(R, s, n) {
-    if (!R || !s || s.rir == null) return null;
-    if (s.rir <= R.para) return { fin: true, t: 'Serie de prueba: para aquí', a: 'esa era la serie de prueba' };
+    if (!R || !s) return null;
+    if (s.rir != null && s.rir <= R.para) return { fin: true, t: 'Serie de prueba: para aquí', a: 'esa era la serie de prueba' };
     if (n >= R.max) return { fin: true, t: 'Tope de ' + R.max + ' series: para aquí', a: R.max + ' series, el tope' };
+    if (s.rir == null) return null;
     return { t: R.dos && s.rir >= R.dos ? 'Sube dos escalones' : R.uno && s.rir >= 3 ? 'Sube un escalón' : 'Sube de peso' };
   }
   EJ.acabada = acabada;
   function acabada(b, d, S) { return b.modo === 'rampa' ? !!(juicio(d.rampa, S[S.length - 1], S.length) || {}).fin : S.length >= EJ.nSeries(b, d); }
+  /* la prueba de cargas apuntada de memoria a la que le falta la reserva de la última serie: sin ella no hay cuenta */
+  function sinReserva(b, d, g) { var S = serie(g, b.id), u = S[S.length - 1]; return b.modo === 'rampa' && !!d.rampa && !!u && u.rir == null; }
+  function pide(d, b, n) {
+    EJ.aviso('Falta la reserva de la última serie: ' + b.nombre + (n > 1 ? ' y ' + (n - 1) + ' más' : ''), { accion: 'Marcarla', alPulsar: function () {
+      var S = serie(EJ.leer(d.iso), b.id); if (H.iso() !== d.iso || !S.length) return; corrige(b, d, S.length - 1); repinta(b, d); H.abrir(b.id, { fuerza: 1, ir: 1 }); } });
+  }
+  /* pone una serie ya guardada en las casillas, para corregirla */
+  function corrige(b, d, n) {
+    var x = serie(EJ.leer(d.iso), b.id)[n]; ED = { id: b.id, n: n }; borr(d.iso, b);
+    BOR.e[b.id] = { p: x.p != null ? x.p : '', r: x.r || '', rir: x.rir != null ? x.rir : null, s1: x.seg || '', s2: x.seg2 || '' };
+    if (x.u && x.u !== unidad(b.id)) { EJ.ajustar(b.id, { u: x.u }); maq(b.id); }
+  }
   /* ese día, con ese ejercicio, fue la prueba de cargas */
   function fuePrueba(f, id) { var x = EJ.dia(f), b = x && x.st && bloque(x, id); return !!b && b.modo === 'rampa'; }
   function corto(b, s, sinU) {
@@ -92,12 +110,13 @@
       return '<li' + (nuevo && k === n - 1 ? ' class="nu"' : '') + '><button type="button" data-ed="' + k + '" data-e="' + id + '" aria-pressed="' + (k === ed) + '"><b>' + (k + 1) + '</b>' + esc(corto(b, s, una)) + '</button></li>'; }).join('') + '</ul>';
     /* el peso de la prueba no es el de hoy: se enseña, se dice y no se ofrece con un toque */
     var pr = ul && !R && fuePrueba(ul.f, id), con = ul && b.modo !== 'tiempo' && EJ.peso(ul.series[ul.series.length - 1]);
-    if (!n && ul) h += '<div class="ej-ult"><span><b>' + (pr ? 'La prueba, el ' : 'La última vez, el ') + PC.fmt.dia(ul.f, 'dm') + '</b>' + esc(ul.series.map(function (s) { return corto(b, s); }).join(' | ')) + (ul.series[0].u && !/^(cuerpo|placa)$/.test(ul.series[0].u) ? ' <small>' + EJ.UNI[ul.series[0].u] + '</small>' : '') +
+    if (!n && ul) h += '<div class="ej-ult"><span><b>' + (pr ? 'La prueba, el ' : 'La última vez, el ') + PC.fmt.dia(ul.h, 'dm') + '</b>' + esc(ul.series.map(function (s) { return corto(b, s); }).join(' | ')) + (ul.series[0].u && !/^(cuerpo|placa)$/.test(ul.series[0].u) ? ' <small>' + EJ.UNI[ul.series[0].u] + '</small>' : '') +
       (pr && con ? '<small class="pr">' + esc((/El peso te lo digo yo con tu prueba: [^.]*\./.exec(d.objetivo) || ['Hoy, el peso con el que te queden ' + (deja || 3) + '.'])[0]) + '</small>' : '') + '</span>' + (con && !pr ? boton('data-usar="' + id + '"', 'Usar') : '') + '</div>';
     if (!R && !fin && ed < 0 && deja != null) h += '<p class="ej-sig">Hoy, deja ' + deja + ' en reserva' + (!n && tope > 1 && b.modo === 'fijo' && u !== 'cuerpo' ? ', con el mismo peso en las ' + tope + ' series' : '') + '.</p>';
-    if (R && !vi && !fin && ed < 0) h += n ? '' : '<p class="ej-sig">Apúntalas en el orden en que las hiciste. En la última, la de prueba, marca cuántas te quedaban.</p>';
+    var sinR = ed < 0 && !vi && sinReserva(b, d, EJ.leer(iso)) ? '<p class="ej-sig">' + (fin ? 'Falta la reserva: toca la última serie y marca cuántas te quedaban.' : '¿La última fue la de prueba? Tócala y marca cuántas te quedaban.') + '</p>' : '';
+    if (R && !vi && !fin && ed < 0) h += n ? sinR : '<p class="ej-sig">Apúntalas en el orden en que las hiciste. En la última, la de prueba, marca cuántas te quedaban.</p>';
     else if (R && ed < 0) h += '<p class="ej-sig' + (fin ? ' ok' : '') + '">' + (n ? (j ? (fin ? '✔ ' : 'Te quedaban ' + rirT(S[n - 1].rir) + '. ') + j.t + '.' : '') : 'Series de ' + esc(b.reps) + ' subiendo. Para cuando te queden ' + R.para + ' o menos.') + '</p>';
-    if (fin) return h;
+    if (fin) return h + sinR;
     if (b.modo === 'tiempo' && ed < 0 && !x.mano && vi) {
       var seg = b.porLado && x.s1 !== '' ? 2 : 1, va = PL && PL.id === id && PL.f === iso;
       return h + '<div class="ej-plan' + (va ? ' en' : '') + '" id="ej-pl"><b id="ej-pl-t">0:00</b><p id="ej-pl-p">' + (va ? 'Toca aquí para parar.' : (b.porLado ? (seg === 1 ? 'Un lado. ' : 'Ahora, el otro lado. ') : '') + mayus(esc(b.reps)) + '. Tienes 5 s para colocarte.') + '</p>' + boton('data-plancha="' + id + '"', va ? '■ Parar' : '▶ Empezar', 'll an') + '</div>' +
@@ -129,10 +148,10 @@
   }
   function panel(b, d) {
     var par = pareja(b, d), sp = par ? '<p class="ej-par"><span aria-hidden="true">🔗</span><span>Superserie con el ' + par.n + ', ' + esc(par.nombre.charAt(0).toLowerCase() + par.nombre.slice(1)) + ': sin descanso del uno al otro; después, ' + minutos(b.descansoS || par.descansoS || 60) + '.</span></p>' : '';
-    if (futuro(d.iso)) { var u = EJ.ultima(b.id, d.iso); return sp + (u ? '<div class="ej-ult"><span><b>La última vez, el ' + PC.fmt.dia(u.f, 'dm') + '</b>' + esc(u.series.map(function (s) { return largo(b, s); }).join(' | ')) + '</span></div>' : ''); }
+    if (futuro(d.iso)) { var u = EJ.ultima(b.id, d.iso); return sp + (u ? '<div class="ej-ult"><span><b>La última vez, el ' + PC.fmt.dia(u.h, 'dm') + '</b>' + esc(u.series.map(function (s) { return largo(b, s); }).join(' | ')) + '</span></div>' : ''); }
     var s = b.descansoS || (par || {}).descansoS, otra = EJ.correr('detalleBloque', b, d.iso).join(''), a = '';
     if (b.id.indexOf('bloque-') && PC._reg.tecnica && !/#tecnica\/|visor/.test(otra)) a += '<a class="ej-btn" href="#tecnica/ej/' + b.id + '">🎬 Técnica</a>';
-    if (s && vivo(d.iso)) a += boton('data-crono="' + s + '"', '⏱ Descanso ' + minutos(s));
+    var g = EJ.leer(d.iso); if (g.luego && !g.fin && esHoy(d.iso, g)) a += boton('data-ahora', '▶ La hago ahora'); else if (s && vivo(d.iso, g)) a += boton('data-crono="' + s + '"', '⏱ Descanso ' + minutos(s));
     return (a ? '<div class="ej-acc">' + a + '</div>' : '') + sp + '<div class="ej-ser" id="ej-s-' + b.id + '">' + htmlSeries(b, d) + '</div>' + (b.modo === 'tiempo' ? '' : H.plegable('m-' + b.id, '⚙️ Máquina', '<div id="ej-mq-' + b.id + '">' + htmlMaq(b.id) + '</div>', { sub: txtMaq(b.id) }));
   }
   function resumen(b, d) {
@@ -172,13 +191,13 @@
     return m >= Math.max(1, n) ? m : 0;
   }
   function toda(d, g) { return EJ.bloques(d.st).every(function (x) { return hecho(g, x.id); }); }
-  /* corregir o borrar una serie puede acabar el ejercicio o volver a abrirlo. Lo que se marcó a mano con menos series no se toca, y lo cerrado con «Terminar aquí» sigue cerrado */
+  /* corregir o borrar una serie puede acabar el ejercicio o volver a abrirlo. Lo que se marcó a mano con menos series no se toca mientras quede alguna, y lo cerrado con «Terminar aquí» sigue cerrado */
   function revisa(b, d, antes) {
-    var g = EJ.leer(d.iso), S = serie(g, b.id), ya = S.length > 0 && acabada(b, d, S);
-    if (g.fin && !toda(d, g)) { if (ya && !hecho(g, b.id)) EJ.guardar(d.iso, function (g) { g.ej[b.id].hecho = true; }); repinta(b, d); return; }
-    if (ya && !hecho(g, b.id)) { repinta(b, d); marca(b.id, true, { serie: 1, sigue: 1 }); return; }
-    if (!ya && antes && hecho(g, b.id)) EJ.guardar(d.iso, function (g) { delete g.ej[b.id].hecho; if (esHoy(d.iso, g)) g.fin = null; });
-    repinta(b, d); titula(d);
+    var g = EJ.leer(d.iso), S = serie(g, b.id), ya = S.length > 0 && acabada(b, d, S), on = hecho(g, b.id), cerrada = g.fin && !toda(d, g);
+    if (ya && !on && !cerrada) { repinta(b, d); marca(b.id, true, { serie: 1, sigue: 1 }); return; }
+    if (ya && !on) EJ.guardar(d.iso, function (g) { g.ej[b.id].hecho = true; });
+    else if (!ya && on && (!S.length || (antes && !cerrada))) EJ.guardar(d.iso, function (g) { delete g.ej[b.id].hecho; if (!cerrada && esHoy(d.iso, g)) g.fin = null; });
+    repinta(b, d); if (!cerrada) titula(d);
   }
   function guardarSerie(id) {
     var iso = H.iso(), d = EJ.dia(iso), b = bloque(d, id), x = borr(iso, b), u = unidad(id), s = {}, p = num(x.p), r = num(x.r), ed = ED.id === id ? ED.n : -1, vi = vivo(iso), n, era, mal;
@@ -226,16 +245,20 @@
     });
     marcas(d); if (!on) { titula(d); return; }
     PC.vibrar(15); sig = tras(b, d, g);
-    if (todo) { quitaCrono(); PC.wake.soltar(); if (H.abierto()) H.abrir(H.abierto()); EJ.aviso('Sesión hecha: ' + B.length + ' de ' + B.length); H.ir($('#ej-fin')); return; }
+    if (todo) { if (es) { quitaCrono(); PC.wake.soltar(); } if (H.abierto()) H.abrir(H.abierto()); cierra(d, 'Sesión hecha: ' + B.length + ' de ' + B.length); H.ir($('#ej-fin')); return; }
     if (es && op.serie && !op.sigue) { var s = descanso(b, d); if (s) descansa(s, b, d); else quitaCrono(); } else titula(d);
     if (H.abierto() === id || op.serie) H.abrir(sig.id, { fuerza: 1, ir: 1 });
     S = serie(g, id);
     if (!op.serie && !(S.length && acabada(b, d, S))) EJ.aviso(S.length ? 'Cerrado con ' + S.length + (S.length === 1 ? ' serie' : ' series') : 'Marcado sin apuntar nada', { accion: 'Deshacer', alPulsar: function () { marca(id, false); H.abrir(id, { fuerza: 1, ir: 1 }); } });
   }
+  /* al cerrar: si a alguna prueba le falta la reserva, se pide; si no, el aviso normal */
+  function cierra(d, txt) {
+    var g = EJ.leer(d.iso), F = EJ.bloques(d.st).filter(function (b) { return sinReserva(b, d, g); }); if (F.length) pide(d, F[0], F.length); else EJ.aviso(txt);
+  }
   /* cerrar la sesión con ejercicios sin hacer: el día no siempre da para todos. Si se le olvida y lo toca tarde, vale la hora de lo último que apuntó */
   function termina(d) {
     EJ.guardar(d.iso, function (g) { var u = actividad(g), t = PC.ahora(); g.fin = t - u > 18e5 ? u : t; });
-    quitaCrono(); PC.wake.soltar(); if (H.abierto()) H.abrir(H.abierto()); marcas(d); EJ.aviso('Sesión terminada'); H.ir($('#ej-fin'));
+    if (esHoy(d.iso)) { quitaCrono(); PC.wake.soltar(); } if (H.abierto()) H.abrir(H.abierto()); marcas(d); cierra(d, 'Sesión terminada'); H.ir($('#ej-fin'));
   }
   function paso(id, c, q, suma) {
     var iso = H.iso(), b = bloque(EJ.dia(iso), id), x = borr(iso, b), el = $('#ej-i-' + id + '-' + c), v;
@@ -293,31 +316,48 @@
      ca = {f: texto de la sesión, est, i: tramo, t: cuándo empezó el tramo, pa: cuándo se paró, ac: s de los tramos anteriores, tr: s de trote, sal: tramos saltados, ok} */
   function trote(p) { return !!p.timer && !/^Anda/.test(p.t); }
   function carreraDe(d, g) { return g.ca && g.ca.f === d.sesion ? g.ca : null; }
+  /* hoy y los siete días de cada lado, del más cercano al más lejano */
+  function cerca() { var h = hoy(), L = [h], i; for (i = 1; i <= 7; i++) L.push(PC.sumarDias(h, -i), PC.sumarDias(h, i)); return L; }
+  /* la de ese día está en marcha. Al cambiar de día con la página abierta se suelta: queda a medias */
+  function vaRun(iso) {
+    if (RUN && DIA !== hoy() && !esHoy(RUN.iso)) { RUN = null; PC.wake.soltar(); } DIA = hoy();
+    return !!RUN && (!iso || RUN.iso === iso);
+  }
   function cargaRun() {
-    var h = hoy(), L = [h], i; for (i = 1; i <= 7; i++) L.push(PC.sumarDias(h, -i), PC.sumarDias(h, i)); RUN = null;
-    L.some(function (iso) {
+    RUN = null;
+    cerca().some(function (iso) {
       var d = EJ.dia(iso), g = d && d.pasos.length ? EJ.leer(iso) : null, c = g && esHoy(iso, g) ? carreraDe(d, g) : null;
       if (c && c.est !== 'fin') RUN = { iso: iso, d: d, P: d.pasos, ca: c, v: 0 }; return !!RUN;
     });
   }
-  /* la sesión de otro día que está haciendo hoy, o null: al volver a abrir la página se entra en ella */
-  EJ.enCurso = function () {
-    if (RUN) return RUN.iso; var h = hoy(), i, r = null;
-    function mira(iso) { var d = EJ.dia(iso), g = d && d.k === 'fu' ? EJ.leer(iso) : null; if (g && g.en === h && !toda(d, g) && !g.fin && (g.luego || (g.ini && PC.ahora() - actividad(g) < 72e5))) r = iso; }
-    for (i = 1; i <= 7 && !r; i++) { mira(PC.sumarDias(h, -i)); if (!r) mira(PC.sumarDias(h, i)); }
-    return r;
+  /* cuándo tocó por última vez una sesión de hoy sin acabar, o null. La que ha pasado a hoy cuenta desde que la mueve (0) y se deja al cabo de dos horas sin apuntar nada */
+  function activa(iso) {
+    var d = EJ.dia(iso), g, otra, t; if (!d || d.k === 'de') return null; if (vaRun(iso)) return RUN.ca.pa || RUN.ca.t;
+    g = EJ.leer(iso); otra = iso !== hoy(); if (!esHoy(iso, g) || g.fin || EJ.registrada(d) === 'si') return null;
+    if (d.k !== 'fu') return otra && EJ.hecha(iso) === 'no' ? 0 : null;
+    if (toda(d, g)) return null; if (!g.ini && !g.luego) return otra ? 0 : null;
+    t = actividad(g); return otra && g.ini && PC.ahora() - t > 72e5 ? null : t;
+  }
+  /* la sesión de otro día que está haciendo hoy, si es la última que tocó; si no, null: al abrir la página se entra en ella. Con un día: si es una de esas */
+  EJ.enCurso = function (una) {
+    var r = null, m = -1; if (una) return una !== hoy() && activa(una) !== null;
+    cerca().forEach(function (iso) { var t = activa(iso); if (t !== null && t > m) { m = t; r = iso; } });
+    return r === hoy() ? null : r;
   };
   function guardaRun() { EJ.guardar(RUN.iso, function (g) { g.ca = RUN.ca; if (!g.ini) g.ini = PC.ahora(); }); }
   function llevo(c) { return ((c.pa || PC.ahora()) - c.t) / 1000; }
-  function pasa(s) { var c = RUN.ca; c.ac += s; if (trote(RUN.P[c.i])) c.tr += s; c.t += s * 1000; c.i++; }
+  /* el último paso, si no lleva tiempo (las elevaciones de talón): lo que tarde en tocar «Hecho» no es carrera y no suma */
+  function cola(P, i) { return !P[i].timer && i === P.length - 1; }
+  function pasa(s) { var c = RUN.ca; if (!cola(RUN.P, c.i)) c.ac += s; if (trote(RUN.P[c.i])) c.tr += s; c.t += s * 1000; c.i++; }
   function empieza(d) {
+    if (vaRun() && !vaRun(d.iso)) { var q = RUN.iso; EJ.aviso('Tienes otra carrera en marcha', { accion: 'Verla', alPulsar: function () { PC.ir('hoy/' + q); } }); return; }
     despierta(); RUN = { iso: d.iso, d: d, P: d.pasos, v: PC.ahora(), ca: { f: d.sesion, est: 'va', i: 0, t: PC.ahora(), pa: null, ac: 0, tr: 0, sal: 0 } };
     guardaRun(); PC.vibrar(15); refresca(); H.ir($('#ej-hero')); oye();
   }
   function suma(g, c) { var m = Math.round(c.tr / 60); if (m && g.fue.min == null) g.fue.min = m; }
   /* duda: el reloj ha llegado al final con la página parada (móvil bloqueado o en otra cosa). No sabe si siguió corriendo: lo pregunta y no apunta los minutos */
   function acabaRun(ok, duda) {
-    var c = RUN.ca, iso = RUN.iso;
+    var c = RUN.ca, iso = RUN.iso; delete c.hueco;
     c.est = 'fin'; c.ok = !!ok && !c.sal; c.fin = c.t; c.pa = null; if (duda) c.duda = 1;
     EJ.guardar(iso, function (g) { g.ca = c; g.fin = PC.ahora(); if (!duda) suma(g, c); });
     RUN = null; PC.wake.soltar(); if (!duda) { avisa(); EJ.aviso(ok ? 'Carrera hecha' : 'Carrera terminada'); }
@@ -327,15 +367,16 @@
     var c = RUN.ca, P = RUN.P, i0 = c.i, ah = PC.ahora(), hueco = ah - RUN.v > 12e4; RUN.v = ah;
     if (c.pa == null) while (P[c.i] && P[c.i].timer && llevo(c) >= P[c.i].timer) pasa(P[c.i].timer);
     if (!P[c.i]) { acabaRun(true, hueco); return; }
+    if (hueco && c.i !== i0 && cola(P, c.i)) c.hueco = 1;   /* ha llegado al último paso, sin reloj, con la página parada: se pregunta al cerrarla */
     if (c.i !== i0) { guardaRun(); avisa(); refresca(); } else pintaRun();
   }
   function run(q) {
-    if (!RUN) return; var c = RUN.ca; despierta();
+    if (!vaRun(H.iso())) return; var c = RUN.ca; despierta();
     if (q === 'pausa') { if (c.pa == null) c.pa = PC.ahora(); else { c.t += PC.ahora() - c.pa; c.pa = null; } }
     else if (q === 'sigue' || q === 'salta') {
       if (q === 'salta' && trote(RUN.P[c.i])) c.sal++;
-      pasa(llevo(c)); if (!RUN.P[c.i]) { acabaRun(true); return; }
-    } else if (q === 'fin') { pasa(llevo(c)); acabaRun(!RUN.P[c.i]); return; }
+      pasa(llevo(c)); if (!RUN.P[c.i]) { acabaRun(true, c.hueco); return; }
+    } else if (q === 'fin') { pasa(llevo(c)); acabaRun(!RUN.P[c.i], c.hueco); return; }
     guardaRun(); refresca();
   }
   function trozos(p) { return String((p && p.d) || '').split(' · '); }
@@ -361,15 +402,16 @@
   }
   function pintaRun() {
     var n = $('#ej-run-t'), c = RUN.ca, p = RUN.P[c.i], l = llevo(c), T = total(RUN.P), h; if (!n || H.iso() !== RUN.iso) return;
-    n.textContent = ms(p.timer ? Math.ceil(p.timer - l) : Math.floor(l)); h = c.ac + l;
+    n.textContent = ms(p.timer ? Math.ceil(p.timer - l) : Math.floor(l)); h = c.ac + (cola(RUN.P, c.i) ? 0 : l);
     $('#ej-run-d').textContent = 'Paso ' + (c.i + 1) + ' de ' + RUN.P.length + ' · llevas ' + ms(Math.floor(h)) + (RUN.P.every(function (p) { return p.timer; }) ? ' de ' + ms(T) : ''); $('#ej-run-b').style.width = Math.min(100, h / T * 100) + '%';
   }
   /* cabecera y lista de tramos */
   function refresca() { if (RUN && H.iso() !== RUN.iso) return; H.cabecera(); lista(EJ.dia(H.iso())); if (RUN) pintaRun(); }
   function lista(d) {
-    var c = carreraDe(d, EJ.leer(d.iso)); if (RUN && RUN.iso === d.iso) c = RUN.ca;
+    var c = carreraDe(d, EJ.leer(d.iso)), t; if (vaRun(d.iso)) c = RUN.ca;
+    t = c && (c.est === 'fin' && c.i < d.pasos.length ? c.i - 1 : c.i);   /* «Terminar» a mitad de un tramo: ese no está hecho */
     $$('#ej-bl li').forEach(function (l) {
-      var i = +l.dataset.i, n = +l.dataset.n, z = i + +l.dataset.l, va = c && c.est !== 'fin' && c.i >= i && c.i < z, h = c && !c.mano && (c.i >= z || (c.est === 'fin' && c.ok));
+      var i = +l.dataset.i, n = +l.dataset.n, z = i + +l.dataset.l, va = c && c.est !== 'fin' && c.i >= i && c.i < z, h = c && !c.mano && !c.duda && !c.corto && (t >= z || (c.est === 'fin' && c.ok));
       l.classList.toggle('act', !!va); l.classList.toggle('on', !!h);
       $('.va', l).textContent = va && n > 1 ? 'vas por el ' + (Math.floor((c.i - i) / 2) + 1) + '.º de ' + n : h ? '✔ hecho' : '';
     });
@@ -377,42 +419,43 @@
 
   /* ============ la cabecera del día ============ */
   function bloqueo(d, g) {
-    var a = g.antes, r = d.k !== 'fu';
+    var a = antesDe(d.iso, g), r = d.k !== 'fu';
     if (a.sintomas === 'debajo') return 'Hoy no se entrena: síntomas por debajo del cuello.';
     if (r && a.talon === 'dolor') return 'Hoy no se corre: dolor de talón al levantarte.';
     if (r && ['andar', 'elevaciones', 'saltitos'].some(function (k) { return a[k] === 'duele'; })) return 'Hoy no se corre: ha fallado una comprobación de las piernas.';
     return '';
   }
   EJ.gancho('botonesDia', function (d) {
-    if (d.k === 'de') return '';
-    var g = EJ.leer(d.iso), es = esHoy(d.iso, g), no = bloqueo(d, g), h = '', n, B, sig, t, c, algo;
+    if (d.k === 'de') return ''; vaRun();
+    var g = EJ.leer(d.iso), es = esHoy(d.iso, g), no = es ? bloqueo(d, g) : '', h = '', n, B, sig, t, c, hay, va = vaRun(d.iso);
     var techo = d.k !== 'fu' && pulso(d), cond = d.cond ? '<p class="ej-cond"><span aria-hidden="true">⚠️</span><span>' + esc(d.cond) + '</span></p>' : '';
     techo = (techo ? '<p class="ej-techo">❤️ <span>' + techo + '</span></p>' : '') + cond;
     /* un festivo o un viaje cambian el día: la que falta de la última semana, o la de los dos días siguientes, se puede hacer hoy */
-    var dias = Math.round((PC.fecha(d.iso) - PC.fecha(hoy())) / 864e5), mueve = !es && dias >= -7 && dias <= 2 && EJ.hecha(d.iso) === 'no' && (d.k === 'fu' || d.pasos.length) ? '<button type="button" class="ej-hsec" data-mueve>▶ Hacerla hoy</button>' : '';
+    c = va ? RUN.ca : d.k === 'fu' ? null : carreraDe(d, g);
+    var dias = Math.round((PC.fecha(d.iso) - PC.fecha(hoy())) / 864e5), nada = EJ.hecha(d.iso) === 'no' || (d.k !== 'fu' && g.ca && g.ca.est !== 'fin' && !g.fue.min);   /* una carrera que se quedó a medias se puede hacer hoy, desde el principio */
+    var mueve = !es && dias >= -7 && dias <= 2 && nada && (d.k === 'fu' || d.pasos.length) ? '<button type="button" class="ej-hsec" data-mueve>▶ Hacerla hoy</button>' : '';
     var deja = es && d.iso !== hoy() ? '<button type="button" class="ej-hsec" data-nomueve>No la hago hoy</button>' : '';
     if (futuro(d.iso)) return techo + mueve;
     var copia = '<button type="button" class="ej-emp lg" data-copia>📋 Copiar para el entrenador</button>', aviso = no ? '<p class="ej-no">✋ ' + no + '</p><button type="button" class="ej-hsec" data-antes>Cambiar lo anotado</button>' : '';
     if (d.k === 'fu') {
-      B = EJ.bloques(d.st); n = B.filter(function (b) { return hecho(g, b.id); }).length; sig = B.filter(function (b) { return !hecho(g, b.id); })[0];
-      algo = n || B.some(function (b) { return serie(g, b.id).length; });
+      B = EJ.bloques(d.st); n = B.filter(function (b) { return hecho(g, b.id); }).length; sig = falta1(d, g); hay = algo(d, g);
       t = !es || !g.ini || g.luego ? '' : g.fin ? (dura(g) ? ' · has tardado ' + dura(g) + ' min' : '') : PC.ahora() - actividad(g) < 36e5 ? ' · llevas ' + Math.max(1, Math.round((PC.ahora() - g.ini) / 60000)) + ' min' : '';
-      if (n || g.ini) h = '<p class="ej-hdato">' + (!sig ? '✔ Sesión hecha' : (es && g.fin ? 'Terminada: ' : '') + n + ' de ' + B.length + ' hechos') + t + '</p><div class="ej-bar"><i style="width:' + Math.round(n / B.length * 100) + '%"></i></div>';
+      if (n || g.ini) h = '<p class="ej-hdato">' + (!sig ? '✔ Sesión hecha' : (g.fin ? 'Terminada: ' : '') + n + ' de ' + B.length + ' hechos') + t + '</p><div class="ej-bar"><i style="width:' + Math.round(n / B.length * 100) + '%"></i></div>';
       if (!sig) return h + copia;
-      if (!es) return h + (algo ? '' : cond) + mueve;
-      if (g.luego && !g.fin) return h + (algo ? '' : '<p class="ej-hdato">Solo apuntar: sin descansos ni duración.</p>') + '<button type="button" class="ej-emp lg" data-emp>✏️ Apuntar: ' + sig.n + ' · ' + esc(sig.nombre) + '</button>' +
-        (algo ? '<button type="button" class="ej-hsec" data-termina>■ Terminar aquí</button>' : '<button type="button" class="ej-hsec" data-ahora>▶ La hago ahora</button>');
+      var apunta = '✏️ Apuntar: ' + sig.n + ' · ' + esc(sig.nombre), fin = '<button type="button" class="ej-hsec" data-termina>■ Terminar aquí</button>', ahora = '<button type="button" class="ej-hsec" data-ahora>▶ La hago ahora</button>';
+      /* de un día pasado: la hizo y no la apuntó, o no la hizo y la hace hoy. Son dos botones, para que la fecha salga bien */
+      if (!es) return h + (hay ? '' : cond) + (g.fin && hay ? copia : dias > 0 || (hay && !g.luego) ? '' : '<button type="button" class="ej-emp lg" data-luego>' + (g.luego ? apunta : '✏️ Apuntar la de ese día') + '</button>' + (hay ? fin : '')) + mueve;
+      if (g.luego && !g.fin) return h + (hay ? '' : '<p class="ej-hdato">Solo apuntar: sin descansos ni duración.</p>') + '<button type="button" class="ej-emp lg" data-emp>' + apunta + '</button>' + (hay ? '<div class="ej-hrb">' + fin + ahora + '</div>' : ahora);
       if (g.fin && !no) return h + copia + '<button type="button" class="ej-hsec" data-emp>▶ Seguir con lo que falta</button>';
       t = n || g.ini ? '▶ Seguir: ' + sig.n + ' · ' + esc(sig.nombre) : '▶ Empezar';
-      var emp = '<button type="button" class="ej-emp' + (t.length > 24 ? ' lg' : '') + '" data-emp>' + t + '</button>';
-      return h + (algo || g.ini ? '' : cond) + (aviso || (algo ? emp + '<button type="button" class="ej-hsec" data-termina>■ Terminar aquí</button>' : '<div class="ej-dos">' + emp + '<button type="button" class="ej-hsec" data-luego>✔ Ya la he hecho</button></div>' + deja));
+      var emp = '<button type="button" class="ej-emp' + (t.length > 24 ? ' lg' : '') + '" data-emp>' + t + '</button>', ya = '<button type="button" class="ej-hsec" data-luego>✔ Ya la he hecho</button>';
+      return h + (hay || g.ini ? '' : cond) + (aviso ? aviso + deja : hay ? emp + fin : (g.ini ? emp + ya : '<div class="ej-dos">' + emp + ya + '</div>') + deja);
     }
-    c = RUN && RUN.iso === d.iso ? RUN.ca : carreraDe(d, g);
     if (c && c.est === 'fin' && c.duda) return '<p class="ej-hdato">El reloj ha llegado al final con la página parada. ¿La hiciste entera?</p><button type="button" class="ej-emp" data-duda="si">✔ Sí, entera</button><button type="button" class="ej-hsec" data-duda="no">No, la corté</button>';
     if (c && c.est === 'fin') return '<p class="ej-hdato">' + (c.corta ? '✔ Hecha, en la versión corta' : c.mano ? '✔ Hecha' : c.corto ? 'La cortaste' + (g.fue.min ? ': ' + coma(g.fue.min) + ' min de trote' : '. Apunta abajo los minutos de trote') : c.ok ? '✔ Hecha entera: ' + ms(Math.round(c.ac)) : 'Terminada a los ' + ms(Math.round(c.ac)) + ' de ' + ms(total(d.pasos))) + '</p>' + copia +
-      (!c.corta && (!c.ok || c.mano) && /agujetas|cargadas/.test(d.cond) ? '<button type="button" class="ej-hsec" data-corta>Era la versión corta, por las piernas</button>' : '') + '<button type="button" class="ej-hsec" data-rehaz>↺ Borrar y repetir</button>';
-    if (c && es) return htmlRun(d, c);
-    if (aviso) return aviso;
+      ((!c.ok || c.mano) && /agujetas|cargadas/.test(d.cond) ? '<button type="button" class="ej-hsec" data-corta>' + (c.corta ? 'No era la versión corta' : 'Era la versión corta, por las piernas') + '</button>' : '') + '<button type="button" class="ej-hsec" data-rehaz>↺ Borrar y repetir</button>';
+    if (va) return htmlRun(d, c);
+    if (aviso) return aviso + deja;
     if (g.fue.min) return '<p class="ej-hdato">✔ Hecha</p>' + copia;
     if (!es) return techo + (c ? '<p class="ej-hdato">Se quedó a medias.</p>' : '') + '<button type="button" class="ej-emp" data-ya>✔ Marcar hecha</button>' + mueve;
     return techo + (c ? '<p class="ej-hdato">Se quedó a medias.</p>' : '') + (d.pasos.length ? '<div class="ej-dos"><button type="button" class="ej-emp" data-emp>▶ Empezar</button><button type="button" class="ej-hsec" data-ya>✔ Ya la he hecho</button></div>' :
@@ -433,7 +476,7 @@
   /* lo que dice la regla «paradas» cuando marca justo eso: sale debajo de la pregunta y solo entonces */
   function si(ruta, v, val, txt) { return '<p class="an ej-si" data-si="' + ruta + ':' + val + '"' + (v === val ? '' : ' hidden') + '>' + txt + '</p>'; }
   function subAntes(d, g) {
-    var a = g.antes, t = [], no = bloqueo(d, g), P = d.k === 'fu' ? ['sintomas'] : ['sintomas', 'talon', 'cintillo', 'andar', 'elevaciones', 'saltitos'], f = P.filter(function (k) { return !a[k]; }).length;
+    var a = antesDe(d.iso, g), t = [], no = bloqueo(d, g), P = d.k === 'fu' ? ['sintomas'] : ['sintomas', 'talon', 'cintillo', 'andar', 'elevaciones', 'saltitos'], f = P.filter(function (k) { return !a[k]; }).length;
     if (no) return '✋ ' + (d.k === 'fu' || a.sintomas === 'debajo' ? 'no se entrena' : 'no se corre');
     if (a.sueno) t.push(PC.fmt.sueno(a.sueno) + ' de sueño');
     if (a.sintomas === 'encima') t.push('síntomas'); if (a.cintillo === 'noto' || a.cintillo === 'molesta') t.push('cintillo');
@@ -442,7 +485,7 @@
   }
   EJ.gancho('antesLista', function (d) {
     if (d.k === 'de' || futuro(d.iso)) return '';
-    var g = EJ.leer(d.iso), a = g.antes, h = boton('data-bien', '✔ Todo bien', 'an') + '<div class="ej-campos">' + dos('antes.sueno', 'Sueño', a.sueno, 'h', 'min') + ops('antes', 'sintomas', 'Síntomas', a.sintomas, [['ninguno', 'Ninguno'], ['encima', 'Por encima del cuello'], ['debajo', 'Por debajo']]) + '<p class="an">Por debajo: pecho cargado, tos, fiebre o dolor muscular de estar malo (las agujetas no cuentan). Ese día no se entrena.</p>';
+    var g = EJ.leer(d.iso), a = antesDe(d.iso, g), h = boton('data-bien', '✔ Todo bien', 'an') + '<div class="ej-campos">' + dos('antes.sueno', 'Sueño', a.sueno, 'h', 'min') + ops('antes', 'sintomas', 'Síntomas', a.sintomas, [['ninguno', 'Ninguno'], ['encima', 'Por encima del cuello'], ['debajo', 'Por debajo']]) + '<p class="an">Por debajo: pecho cargado, tos, fiebre o dolor muscular de estar malo (las agujetas no cuentan). Ese día no se entrena.</p>';
     if (d.k !== 'fu') h += ops('antes', 'talon', 'Talón, en los primeros pasos de la mañana', a.talon, NADA) + si('antes.talon', a.talon, 'dolor', 'Hoy no se corre. Si te pasa dos mañanas en una semana, dímelo: la tirada vuelve a la de dos semanas antes.') +
       ops('antes', 'cintillo', 'Cintillo', a.cintillo, CIN) + si('antes.cintillo', a.cintillo, 'noto', 'Puedes salir. Si te molesta corriendo, la sesión se acaba ahí.') + si('antes.cintillo', a.cintillo, 'molesta', 'Si te molesta corriendo, la sesión se acaba ahí.') + ops('antes', 'andar', '1. Andar', a.andar, BIEN) + ops('antes', 'elevaciones', '2. 10 elevaciones de talón con cada pierna', a.elevaciones, BIEN) +
       ops('antes', 'saltitos', '3. 10 saltitos con los dos pies', a.saltitos, BIEN) + '<p class="an">Si falla una de las tres, no se corre.</p>';
@@ -463,18 +506,18 @@
   });
   function pon(ruta, v) {
     var p = ruta.split('.'), iso = H.iso();
-    EJ.guardar(iso, function (g) { if (v === '' || v == null) delete g[p[0]][p[1]]; else g[p[0]][p[1]] = v; });
-    if (p[0] === 'antes') { var d = EJ.dia(iso), s = $('#ej-ps-antes'); if (s) s.textContent = subAntes(d, EJ.leer(iso)); if (!RUN) H.cabecera(); }
+    EJ.guardar(p[0] === 'antes' ? diaDe(iso) : iso, function (g) { if (v === '' || v == null) delete g[p[0]][p[1]]; else g[p[0]][p[1]] = v; });
+    if (p[0] === 'antes') { var d = EJ.dia(iso), s = $('#ej-ps-antes'); if (s) s.textContent = subAntes(d, EJ.leer(iso)); if (!vaRun(iso)) H.cabecera(); }
     if (ruta === 'fue.molestias') $('#ej-donde').hidden = v !== 'si';
     $$('[data-si^="' + ruta + ':"]').forEach(function (e) { e.hidden = e.dataset.si !== ruta + ':' + v; });
-    if (ruta === 'fue.min') { if (!RUN) H.cabecera(); H.semana(); }
+    if (ruta === 'fue.min') { if (!vaRun(iso)) H.cabecera(); H.semana(); }
   }
 
   /* ============ la copia para el entrenador ============
      PÚBLICO: solo fecha, sesión, si se hizo y, en carrera, minutos, ritmo y pulso. De un test de base, ni el ritmo ni el pulso. Todo lo demás es PRIVADO */
   function texto(iso) {
-    var d = EJ.dia(iso), g = EJ.leer(iso), a = g.antes, f = g.fue, e = EJ.hecha(iso), t = [], u = [], v = [], o = { nada: 'nada', noto: 'lo noto', molesta: 'me molesta', dolor: 'dolor', bien: 'bien', duele: 'duele', ninguno: 'ninguno', encima: 'por encima del cuello', debajo: 'por debajo del cuello' };
-    var w = EJ.viejo(iso), solo = w && e === 'no', c = g.ca, otro = g.en && g.en !== iso ? 'el ' + PC.fmt.dia(g.en, 'larga') : '', p = ['PÚBLICO', PC.fmt.dia(iso, 'larga') + ' (' + iso + ') · ' + d.sesion, e === 'si' ? 'Hecha' + (c && c.duda ? ', sin confirmar si entera' : c && c.corta ? ' en la versión corta' : '') + ' ' + otro + '.' : e === 'medias' ? 'Hecha a medias ' + otro + '.' : solo ? 'Apuntada en la página anterior.' : 'Sin hacer.'], q = ['PRIVADO: solo a la carpeta privada'];
+    var d = EJ.dia(iso), g = EJ.leer(iso), a = antesDe(iso, g), f = g.fue, e = EJ.hecha(iso), t = [], u = [], v = [], o = { nada: 'nada', noto: 'lo noto', molesta: 'me molesta', dolor: 'dolor', bien: 'bien', duele: 'duele', ninguno: 'ninguno', encima: 'por encima del cuello', debajo: 'por debajo del cuello' };
+    var w = EJ.viejo(iso), solo = w && e === 'no', c = g.ca, otro = g.en && g.en !== iso ? 'el ' + PC.fmt.dia(g.en, 'larga') : '', p = ['PÚBLICO', PC.fmt.dia(iso, 'larga') + ' (' + iso + ') · ' + d.sesion, e === 'si' ? 'Hecha' + (c && c.duda ? ', sin confirmar si entera' : '') + ' ' + otro + '.' : e === 'medias' ? 'Hecha a medias ' + otro + '.' : solo ? 'Apuntada en la página anterior.' : 'Sin hacer.'], q = ['PRIVADO: solo a la carpeta privada'];
     if (a.sueno) t.push('sueño ' + PC.fmt.sueno(a.sueno)); if (a.sintomas) t.push('síntomas: ' + o[a.sintomas]); if (a.talon) t.push('talón al levantarme: ' + o[a.talon]); if (a.cintillo) t.push('cintillo: ' + o[a.cintillo]);
     [['andar', 'andar'], ['elevaciones', 'elevaciones de talón'], ['saltitos', 'saltitos']].forEach(function (k) { if (a[k[0]]) t.push(k[1] + ': ' + o[a[k[0]]]); });
     if (t.length) q.push('Antes: ' + t.join(' · '));
@@ -483,7 +526,7 @@
       if (!solo) EJ.bloques(d.st).forEach(function (b) {
         var S = serie(g, b.id), aj = EJ.ajuste(b.id), x = [];
         if (aj.asiento) x.push(asiento(aj)); if (S.length && S[S.length - 1].b) x.push('barra: ' + S[S.length - 1].b);
-        q.push(b.n + '. ' + b.nombre + (S.length && x.length ? ' (' + x.join(', ') + ')' : '') + ': ' + (S.length ? S.map(function (s) { return largo(b, s); }).join(' | ') + (hecho(g, b.id) ? '' : ' | sin acabar') : hecho(g, b.id) ? 'hecho, sin apuntar' : 'sin hacer'));
+        q.push(b.n + '. ' + b.nombre + (S.length && x.length ? ' (' + x.join(', ') + ')' : '') + ': ' + (S.length ? S.map(function (s) { return largo(b, s); }).join(' | ') + (sinReserva(b, d, g) ? ' | falta la reserva de la última' : hecho(g, b.id) ? '' : ' | sin acabar') : hecho(g, b.id) ? 'hecho, sin apuntar' : 'sin hacer'));
       });
       if (dura(g)) q.push('Duración: ' + dura(g) + ' min'); if (g.luego) q.push('Apuntada después, de memoria');
     } else {
@@ -511,7 +554,7 @@
   EJ.gancho('resumenBloque', resumen); EJ.gancho('panelBloque', panel);
   /* en la ficha de Técnica, lo último apuntado con esa máquina */
   EJ.gancho('fichaTecnica', function (o) {
-    var u = EJ.ultima(o.id); return u ? '<p class="ej-tult"><b>La última vez, el ' + PC.fmt.dia(u.f, 'dm') + ':</b> ' + esc(u.series.map(function (s) { return largo(o.bloque || {}, s); }).join(' | ')) + '</p>' : '';
+    var u = EJ.ultima(o.id); return u ? '<p class="ej-tult"><b>La última vez, el ' + PC.fmt.dia(u.h, 'dm') + ':</b> ' + esc(u.series.map(function (s) { return largo(o.bloque || {}, s); }).join(' | ')) + '</p>' : '';
   });
   EJ.gancho('pintado', function (d) {
     ED = {};
@@ -519,6 +562,11 @@
       var g = EJ.leer(d.iso), sig = EJ.bloques(d.st).filter(function (b) { return !hecho(g, b.id); })[0]; marcas(d);
       if (PL && PL.f === d.iso) H.abrir(PL.id, { fuerza: 1 }); else if (esHoy(d.iso, g) && (g.luego || (g.ini && !bloqueo(d, g))) && !g.fin && sig) H.abrir(sig.id, { fuerza: 1 });
     } else { lista(d); if (RUN) pintaRun(); }
+  });
+
+  EJ.gancho('abreBloque', function (id, iso) {
+    var a = ANT, d, b; ANT = id ? { f: iso, id: id } : null; if (!a || a.f !== iso || a.id === id) return;
+    d = EJ.dia(iso); b = d && d.st && bloque(d, a.id); if (b && sinReserva(b, d, EJ.leer(iso))) pide(d, b, 1);
   });
 
   /* ============ toques ============ */
@@ -538,18 +586,22 @@
     if (PL && ev.target.closest('#ej-pl')) { paraPlancha(); return; }          /* con la plancha en marcha, toda la tarjeta para */
     var t = ev.target.closest('button'), D = t && t.dataset, iso = H.iso(), d, b, g, x; if (!t) return;
     d = EJ.dia(iso); b = D.e && d.st ? bloque(d, D.e) : null;
+    /* el segundo de un doble toque no pulsa lo que el primero acaba de poner en su sitio */
+    if (('rehaz' in D || 'corta' in D || D.duda) && Date.now() - ultC < 600) return; if (t.closest('#ej-h-acc')) ultC = Date.now();
     if ('emp' in D) {
       if (d.k !== 'fu') { empieza(d); return; }
-      g = EJ.leer(iso); x = !g.luego; if (x) { despierta(); g = EJ.guardar(iso, reanuda); } b = EJ.bloques(d.st).filter(function (b) { return !hecho(g, b.id); })[0];
+      g = EJ.leer(iso); x = !g.luego; if (x) { despierta(); g = EJ.guardar(iso, reanuda); } b = falta1(d, g);
       marcas(d); H.abrir(b.id, { fuerza: 1, ir: 1 }); if (x) oye();
     } else if ('luego' in D || 'ahora' in D) {
-      x = 'luego' in D; quitaCrono(); g = EJ.guardar(iso, function (g) { g.ini = g.fin = null; if (x) g.luego = 1; else delete g.luego; }); H.pintar();
-      if (x) H.abrir(EJ.bloques(d.st).filter(function (b) { return !hecho(g, b.id); })[0].id, { fuerza: 1, ir: 1 }); else H.ir($('#ej-hero'));
-    } else if ('mueve' in D || 'nomueve' in D) { EJ.guardar(iso, function (g) { if ('mueve' in D) g.en = hoy(); else { delete g.en; delete g.luego; g.ini = null; } }); H.pintar(); H.ir($('#ej-hero')); }
+      /* «La hago ahora» empieza en el momento si ya había apuntado algo o si lo toca dentro de un ejercicio; desde la cabecera, sin nada apuntado, vuelve a la elección del principio */
+      x = 'luego' in D; var ab = !x && H.abierto(), ya = !x && (algo(d, EJ.leer(iso)) || !t.closest('#ej-h-acc')); if (esHoy(iso)) quitaCrono(); if (ya) despierta();
+      g = EJ.guardar(iso, function (g) { g.ini = g.fin = null; if (x) g.luego = 1; else delete g.luego; if (ya) reanuda(g); }); H.pintar();
+      if (x || ya) H.abrir(ab || falta1(d, g).id, { fuerza: 1, ir: 1 }); else H.ir($('#ej-hero')); if (ya) oye();
+    } else if ('mueve' in D || 'nomueve' in D) { EJ.guardar(iso, function (g) { if ('mueve' in D) g.en = hoy(); else delete g.en; delete g.luego; g.ini = g.fin = null; if (g.ca && g.ca.est !== 'fin') g.ca = null; }); H.pintar(); H.ir($('#ej-hero')); }
     else if (D.duda) {
       EJ.guardar(iso, function (g) { delete g.ca.duda; if (D.duda === 'si') suma(g, g.ca); else { g.ca.ok = false; g.ca.corto = 1; } }); H.pintar();
       if (D.duda === 'no') { H.ir($('#ej-fin')); EJ.aviso('Apunta los minutos de trote que hiciste'); } else H.ir($('#ej-hero'));
-    } else if ('corta' in D) { EJ.guardar(iso, function (g) { g.ca.corta = 1; }); H.cabecera(); H.semana(); }
+    } else if ('corta' in D) { EJ.guardar(iso, function (g) { if (g.ca.corta) delete g.ca.corta; else g.ca.corta = 1; }); H.cabecera(); H.semana(); }
     else if ('termina' in D) termina(d);
     else if (D.chk) marca(D.chk);
     else if (D.st) { if (repHubo) repHubo = false; else paso(D.e, D.c, +D.st); }
@@ -557,7 +609,7 @@
     else if (D.rir) { borr(iso, b).rir = EJ.tocaReserva(t, +D.rir); guardaB(); }
     else if (D.guardar) { if (Date.now() - ultG > 600) guardarSerie(D.guardar); }   /* un doble toque no guarda dos series iguales */
     else if (D.ed) {
-      if (ED.id === D.e && ED.n === +D.ed) ED = {}; else { x = serie(EJ.leer(iso), D.e)[+D.ed]; ED = { id: D.e, n: +D.ed }; borr(iso, b); BOR.e[D.e] = { p: x.p != null ? x.p : '', r: x.r || '', rir: x.rir != null ? x.rir : null, s1: x.seg || '', s2: x.seg2 || '' }; if (x.u && x.u !== unidad(D.e)) { EJ.ajustar(D.e, { u: x.u }); maq(D.e); } }
+      if (ED.id === D.e && ED.n === +D.ed) ED = {}; else corrige(b, d, +D.ed);
       if (ED.id !== D.e) delete BOR.e[D.e]; repinta(b, d);
     } else if (D.cancela) { ED = {}; delete BOR.e[D.cancela]; repinta(bloque(d, D.cancela), d); }
     else if (D.borrar) {
@@ -571,12 +623,13 @@
     else if (D.u) { EJ.ajustar(D.e, { u: D.u, salto: null }); maq(D.e); repinta(b, d); }
     else if (D.run) run(D.run);
     else if ('ya' in D) { EJ.guardar(iso, function (g) { g.ca = { f: d.sesion, est: 'fin', ok: true, mano: 1, i: 0, ac: 0, tr: 0 }; }); H.pintar(); H.ir($('#ej-fin')); }
-    else if ('rehaz' in D) { var ant = EJ.leer(iso), m = ant.ca && Math.round(ant.ca.tr / 60); EJ.guardar(iso, function (g) { g.ca = null; g.fin = null; g.ini = null; if (m && g.fue.min === m) delete g.fue.min; }); H.pintar();
-      EJ.aviso('Carrera borrada', { accion: 'Recuperar', alPulsar: function () { PC.store.set('ej-dia-' + iso, ant); if (H.iso() === iso) H.pintar(); } }); }
+    else if ('rehaz' in D) { var ant = EJ.leer(iso); EJ.guardar(iso, function (g) { g.ca = null; g.fin = null; g.ini = null; delete g.fue.min; }); H.pintar();
+      /* recuperarla para también la que haya empezado entretanto: si no, al acabar pisaría a la buena */
+      EJ.aviso('Carrera borrada', { accion: 'Recuperar', alPulsar: function () { if (vaRun(iso)) { RUN = null; PC.wake.soltar(); } PC.store.set('ej-dia-' + iso, ant); if (H.iso() === iso) H.pintar(); } }); }
     else if ('antes' in D) { H.plega('antes', true); H.ir($('#ej-pl-antes')); }
     else if ('bien' in D) {
-      EJ.guardar(iso, function (g) { var a = g.antes; a.sintomas = 'ninguno'; if (d.k !== 'fu') { a.talon = a.cintillo = 'nada'; a.andar = a.elevaciones = a.saltitos = 'bien'; } });
-      g = EJ.leer(iso); $$('#ej-pl-antes [data-op]').forEach(function (o) { o.setAttribute('aria-pressed', g.antes[o.dataset.op.slice(6)] === o.dataset.v); }); $$('#ej-pl-antes [data-si]').forEach(function (o) { o.hidden = true; }); pon('antes.sintomas', 'ninguno'); if (g.antes.sueno) H.plega('antes', false);
+      EJ.guardar(diaDe(iso), function (g) { var a = g.antes; a.sintomas = 'ninguno'; if (d.k !== 'fu') { a.talon = a.cintillo = 'nada'; a.andar = a.elevaciones = a.saltitos = 'bien'; } });
+      x = antesDe(iso, EJ.leer(iso)); $$('#ej-pl-antes [data-op]').forEach(function (o) { o.setAttribute('aria-pressed', x[o.dataset.op.slice(6)] === o.dataset.v); }); $$('#ej-pl-antes [data-si]').forEach(function (o) { o.hidden = true; }); pon('antes.sintomas', 'ninguno'); if (x.sueno) H.plega('antes', false);
     } else if (D.op) { x = t.getAttribute('aria-pressed') !== 'true'; $$('[data-op="' + D.op + '"]', t.parentNode).forEach(function (o) { o.setAttribute('aria-pressed', x && o === t); }); pon(D.op, x ? D.v : null); }
     else if ('copia' in D) copia();
   });
@@ -590,7 +643,7 @@
     else if (D.dos) { a = $$('[data-dos]', t.parentNode).map(function (n) { return num(n.value); }); x = a[0] === null || (a[1] || 0) > 59 ? null : D.dos === 'antes.sueno' ? a[0] * 60 + (a[1] || 0) : a[1] === null ? null : a[0] + ':' + ('0' + a[1]).slice(-2); pon(D.dos, x); }
   });
 
-  function tic() { if (CR) pintaCrono(); if (PL) pintaPlancha(); if (RUN) ticRun(); }
+  function tic() { if (CR) pintaCrono(); if (PL) pintaPlancha(); if (vaRun()) ticRun(); }
   cargaRun();
   if (PL && (!esHoy(PL.f) || PC.ahora() - PL.t0 > 130000)) { PL = null; PC.store.del('ej-plancha'); }
   if (CR) pintaCrono(true);

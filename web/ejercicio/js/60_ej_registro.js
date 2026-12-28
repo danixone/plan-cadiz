@@ -22,6 +22,8 @@
   function entero(v) { v = String(v === null || v === undefined ? '' : v).replace(/\s/g, ''); v = num(/^\d{1,3}(\.\d{3})+$/.test(v) ? v.replace(/\./g, '') : v); return v === null ? null : Math.round(v); }
   function miles(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   /* «28-12»; con el año solo si han pasado más de once meses */
+  /* el día en que lo hizo. x.f es el día del plan, la clave con la que se guarda, se corrige y se borra; x.h solo está si la sesión pasó a otro día */
+  function real(x) { return x.h || x.f; }
   function corto(f) { return PC.fmt.dia(f, 'dm') + (PC.dias(f, PC.hoyIso()) > 330 ? '-' + f.slice(2, 4) : ''); }
   function obj(x) { return !!x && typeof x === 'object'; }
   var CAT = null;
@@ -50,7 +52,7 @@
   }
   /* todo lo que dice a está igual en b (b puede traer más, como lo que calcula el entrenador) */
   function cabe(a, b) { return Object.keys(a).every(function (k) { return k === 't' || k === 'o' || a[k] === null || a[k] === undefined || a[k] === '' || firma(a[k]) === firma(b[k]); }); }
-  function orden(m) { return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return a.f < b.f ? 1 : a.f > b.f ? -1 : (b.t || 0) - (a.t || 0); }); }
+  function orden(m) { return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { var p = real(a), q = real(b); return p < q ? 1 : p > q ? -1 : (b.t || 0) - (a.t || 0); }); }
   var CLAVE = {
     peso: function (x) { return x.f + (x.bascula || 'casa'); },
     medidas: function (x) { return x.f; },
@@ -106,14 +108,14 @@
   function cargas(id) {
     var s = sello(), m = {};
     guardado('cargas').forEach(function (x) {
-      m[x.f + x.ej] = { f: x.f, ej: x.ej, sesion: x.sesion, asiento: x.asiento, nota: x.nota, o: 'a', series: (x.series || []).filter(obj).map(function (q) { return serieDe(q, x.ej); }) };
+      m[x.f + x.ej] = { f: x.f, h: x.hecha, ej: x.ej, sesion: x.sesion, asiento: x.asiento, nota: x.nota, o: 'a', series: (x.series || []).filter(obj).map(function (q) { return serieDe(q, x.ej); }) };
     });
     PC.store.claves('ej-dia-').forEach(function (k) {
-      var f = k.slice(-10), g = FE.test(f) ? EJ.leer(f).ej || {} : {};
+      var f = k.slice(-10), dd = FE.test(f) ? EJ.leer(f) : {}, g = dd.ej || {}, h = dd.en && dd.en !== f ? dd.en : undefined;
       Object.keys(g).forEach(function (ej) {
         var q = ((g[ej] || {}).series || []).filter(obj), y = m[f + ej], z; if (!q.length) return;
-        if (!y) { m[f + ej] = { f: f, ej: ej, o: 'm', series: q }; return; }
-        z = conGuardado(q, y.series, s);
+        if (!y) { m[f + ej] = { f: f, h: h, ej: ej, o: 'm', series: q }; return; }
+        y.h = h || y.h; z = conGuardado(q, y.series, s);
         if (z.map(sig).join() !== y.series.map(sig).join()) y.o = 'm';
         y.series = z;
       });
@@ -126,9 +128,9 @@
     cargas().forEach(function (x) {
       var b = bloque(x.f, x.ej), s = x.series[x.series.length - 1], z;
       if (!b || b.modo !== 'rampa' || !s.r) return;
-      z = { f: x.f, tipo: 'carga', ej: x.ej, p: s.p, u: s.u, r: s.r, rir: s.rir, masDe5: s.rir >= 5, o: 'd' }; m[cl(z)] = z;
+      z = { f: x.f, h: x.h, tipo: 'carga', ej: x.ej, p: s.p, u: s.u, r: s.r, rir: s.rir, masDe5: s.rir >= 5, o: 'd' }; m[cl(z)] = z;
     });
-    junta('tests', guardado('pruebas').map(function (x) { return x.tipo === 'base' ? x : Object.assign({}, x, { u: DE[x.u] || x.u }); })).forEach(function (x) { m[cl(x)] = x; });
+    junta('tests', guardado('pruebas').map(function (x) { return x.tipo === 'base' ? x : Object.assign({}, x, { u: DE[x.u] || x.u, h: x.hecha }); })).forEach(function (x) { m[cl(x)] = x; });
     return orden(m);
   }
 
@@ -160,12 +162,12 @@
   function enSesion(f, id) { var d = EJ.dia(f), b = d && d.st && EJ.bloques(d.st).filter(function (x) { return x.id === id; })[0]; return b ? { b: b, d: d } : null; }
   /* ese día, con esa máquina, toca la prueba de cargas */
   function esPrueba() { var q = S.tab === 'cargas' && enSesion(S.B.f, S.B.ej); return !!q && q.b.modo === 'rampa'; }
-  /* cambia lo de una máquina un día y devuelve cómo deshacerlo. Lo que se apunta de un día pasado ya está hecho; lo de hoy, cuando lo está en Hoy: con sus series o con la de prueba */
+  /* cambia lo de una máquina un día y devuelve cómo deshacerlo. Lo que se apunta de un día pasado ya está hecho; lo de hoy, o lo de una sesión que ha pasado a hoy, cuando lo está en Hoy: con sus series o con la de prueba. Sin series, no está hecho */
   function cambiaEj(f, id, fn) {
-    var ant = null, pasado = f < PC.hoyIso(), q = enSesion(f, id);
+    var ant = null, pasado = (EJ.leer(f).en || f) < PC.hoyIso(), q = enSesion(f, id);
     EJ.guardar(f, function (g) {
       var e = g.ej[id], n, era; if (e) ant = JSON.stringify(e); e = g.ej[id] = e || {}; era = q && (e.series || []).length > 0 && EJ.acabada(q.b, q.d, e.series); fn(e); n = (e.series || []).length;
-      if (!n) delete e.series; if (pasado) { if (n) e.hecho = true; else delete e.hecho; } else if (n && q && EJ.acabada(q.b, q.d, e.series)) e.hecho = true; else if (era) delete e.hecho; if (!Object.keys(e).length) delete g.ej[id];
+      if (!n) delete e.series; if (pasado) { if (n) e.hecho = true; else delete e.hecho; } else if (n && q && EJ.acabada(q.b, q.d, e.series)) e.hecho = true; else if (era || !n) delete e.hecho; if (!Object.keys(e).length) delete g.ej[id];
     });
     return function () { EJ.guardar(f, function (g) { if (ant) g.ej[id] = JSON.parse(ant); else delete g.ej[id]; }); };
   }
@@ -327,8 +329,8 @@
   function pintaLista() {
     var a = S.filas = filas(), v = S.todo ? a : a.slice(0, 8);
     $('#ej-r-lista').innerHTML = '<h2>Apuntado · ' + TABS[S.tab][1] + '</h2>' + (a.length ? '<ul class="ej-nl">' + v.map(function (r, i) {
-      return '<li><time datetime="' + r.x.f + '">' + corto(r.x.f) + '</time><span>' + esc(r.t) + (r.l || []).map(function (l) { return '<small>' + esc(l) + '</small>'; }).join('') + (r.s ? '<small class="no">' + esc(r.s) + '</small>' : '') + '</span>' +
-        (r.x.o === 'm' ? '<button type="button" data-ra="borra" data-rv="' + i + '" aria-label="Borrar lo del ' + corto(r.x.f) + ': ' + esc(r.t) + '">Borrar</button>' : r.x.o === 'a' ? '<i class="ej-tag gr">guardado</i>' : '') + '</li>';
+      return '<li><time datetime="' + real(r.x) + '">' + corto(real(r.x)) + '</time><span>' + esc(r.t) + (r.l || []).map(function (l) { return '<small>' + esc(l) + '</small>'; }).join('') + (r.s ? '<small class="no">' + esc(r.s) + '</small>' : '') + '</span>' +
+        (r.x.o === 'm' ? '<button type="button" data-ra="borra" data-rv="' + i + '" aria-label="Borrar lo del ' + corto(real(r.x)) + ': ' + esc(r.t) + '">Borrar</button>' : r.x.o === 'a' ? '<i class="ej-tag gr">guardado</i>' : '') + '</li>';
     }).join('') + '</ul>' + (a.length > v.length ? '<button type="button" class="ej-lk" data-ra="todo">Ver los ' + a.length + '</button>' : '') : '<p class="ej-vacio">Todavía no hay nada apuntado.</p>') +
       '<button type="button" class="ej-btn an" data-ra="entrenador">📋 Copiar para el entrenador</button>';
   }
@@ -341,17 +343,17 @@
   /* ------------------------------------------------------------------ para el entrenador: lo que el móvil tiene y la página aún no, con el formato del registro privado */
   function paraEntrenador() {
     var mio = function (x) { return x.o !== 'a'; }, nada = function (v) { return v === undefined || v === '' ? null : v; }, o = { v: 1 }, L = [];
-    function linea(t, a, f) { if (a.length) L.push('', t + ':', a.map(function (x) { return corto(x.f) + ' · ' + f(x); }).join('\n')); }
+    function linea(t, a, f) { if (a.length) L.push('', t + ':', a.map(function (x) { return corto(real(x)) + ' · ' + f(x); }).join('\n')); }
     var p = peso().filter(mio), m = medidas().filter(mio), c = cargas().filter(mio), q = pruebas().filter(mio);
     o.peso = p.map(function (x) { return { f: x.f, kg: x.kg, bascula: x.bascula }; });
     o.medidas = m.map(function (x) { return { f: x.f, cm: x.cm }; });
     o.cargas = c.map(function (x) {
       var d = EJ.dia(x.f), n = [x.nota].concat(x.series.map(function (s, i) { return [s.b ? 'serie ' + (i + 1) + ', barra: ' + s.b : '', s.seg2 ? 'serie ' + (i + 1) + ', el otro lado ' + s.seg2 + ' s' : ''].filter(Boolean).join('; '); })).filter(Boolean).join('; ');
-      return { f: x.f, sesion: x.sesion || (d && d.st) || '', ej: x.ej, asiento: x.asiento || EJ.ajuste(x.ej).asiento || '', nota: n, series: x.series.map(function (s) { return { p: s.u === 'cuerpo' ? 0 : nada(s.p), u: A[s.u] || nada(s.u), r: nada(s.seg || s.r), rir: nada(s.rir) }; }) };
+      return { f: x.f, hecha: x.h, sesion: x.sesion || (d && d.st) || '', ej: x.ej, asiento: x.asiento || EJ.ajuste(x.ej).asiento || '', nota: n, series: x.series.map(function (s) { return { p: s.u === 'cuerpo' ? 0 : nada(s.p), u: A[s.u] || nada(s.u), r: nada(s.seg || s.r), rir: nada(s.rir) }; }) };
     });
     o.pruebas = q.map(function (x) {
       if (x.tipo === 'base') return { f: x.f, tipo: 'base', test: x.test, metros: nada(x.metros), metros10a: nada(x.metros10a), metros10b: nada(x.metros10b), fcMedia: nada(x.fcMedia), banda: nada(x.banda), metrosPorPulsacion: base(x).v, hora: x.hora || '', viento: x.viento || '', sueno: x.sueno || '' };
-      return { f: x.f, tipo: 'carga', ej: x.ej, p: x.u === 'cuerpo' ? 0 : nada(x.p), u: A[x.u] || nada(x.u), r: nada(x.r), rir: nada(x.rir), masDe5: !!x.masDe5, indice: nada(x.indice), trabajo: nada(x.trabajo) };
+      return { f: x.f, hecha: x.h, tipo: 'carga', ej: x.ej, p: x.u === 'cuerpo' ? 0 : nada(x.p), u: A[x.u] || nada(x.u), r: nada(x.r), rir: nada(x.rir), masDe5: !!x.masDe5, indice: nada(x.indice), trabajo: nada(x.trabajo) };
     });
     linea('Peso', p, function (x) { return coma(x.kg) + ' kg · ' + (BASC[x.bascula] || x.bascula || ''); });
     linea('Medidas (cm)', m, function (x) { return MED.filter(function (k) { return x.cm[k[0]]; }).map(function (k) { return k[1].toLowerCase() + ' ' + coma(x.cm[k[0]]); }).join(' · '); });

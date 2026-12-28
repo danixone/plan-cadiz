@@ -80,14 +80,16 @@
 
   /* ---- la forma de lo guardado en pc-ej-dia-FECHA (lo escriben 35_ej_sesion.js y, para las series, 60_ej_registro.js):
      ini, fin   hora de empezar y de acabar la sesión (ms)
-     en         el día en que hace de verdad la sesión de otro día («Hacerla hoy»). luego: 1 si la apunta ya hecha, de memoria: sin descansos ni duración
+     en         el día en que hace de verdad la sesión de otro día («Hacerla hoy»); la clave sigue siendo el día del plan. luego: 1 si la apunta ya hecha, de memoria:
+                sin descansos ni duración
      ej[id]     {series: [serie…], hecho: true}. Una serie es {p, u, b, r, rir, seg, seg2, t, c}: p, peso o número de placa; u, unidad (ver UNI); b, qué barra;
                 r, repeticiones; rir, las que quedaban (5 = «5 o más»); seg, segundos de una plancha (seg2, el otro lado); t, cuándo se apuntó (la identifica); c, cuándo
                 se corrigió. Lo que no se apunta no está
      ca         la carrera: {f: texto de la sesión, est: 'va'|'fin', i, t, pa, ac, tr, sal, ok, mano}. est 'fin' y ok: hecha entera; ac, segundos en total; tr, de trote;
-                mano: marcada a mano, sin reloj; duda: el reloj acabó con la página parada y no ha dicho si la hizo entera; corto: dijo que no; corta: hizo la versión corta
-                que el día da para las piernas cargadas, que cuenta como hecha
-     antes      {sueno (min), sintomas: ninguno|encima|debajo, talon: nada|dolor, cintillo: nada|noto|molesta, andar, elevaciones, saltitos: bien|duele}
+                mano: marcada a mano, sin reloj; hueco: el último tramo con tiempo pasó con la página parada (al cerrarla se pregunta); duda: el reloj acabó con la página
+                parada y no ha dicho si la hizo entera; corto: dijo que no; corta: hizo la versión corta que el día da para las piernas cargadas, que cuenta como hecha
+     antes      {sueno (min), sintomas: ninguno|encima|debajo, talon: nada|dolor, cintillo: nada|noto|molesta, andar, elevaciones, saltitos: bien|duele}. Es de la mañana en que
+                la hace: una sesión que pasa a otro día lee y escribe el de ese día
      fue        {min, ritmo ('m:ss'), fcm, fcx, sobre (min por encima del techo), con: banda|muneca, cintillo, talon, molestias: no|si, donde, nota}
      pc-ej-ajustes: {id: {u, barra, asiento, salto}}, lo que se recuerda de cada máquina */
   var UNI = { placa: 'placa n.º', lado: 'kg por lado', barra: 'kg con la barra', mano: 'kg por mano', disco: 'kg en discos', lastre: 'kg de lastre', cuerpo: 'sin peso' };
@@ -108,12 +110,13 @@
     Object.keys(o).forEach(function (k) { if (o[k] === '' || o[k] == null) delete x[k]; else x[k] = o[k]; });
     PC.store.set('ej-ajustes', a); return x;
   }
-  /* las series de una máquina en todos los días, de la más antigua a la más nueva: [{f, series}] */
+  /* las series de una máquina en todos los días, de la más antigua a la más nueva: [{f, h, series}]. f, el día del plan (la clave con la que se guarda); h, el día en que las hizo:
+     solo se distinguen en una sesión que pasó a otro día. «Antes de» esta sesión se mira por el día en que se hace */
   function cargas(id) {
-    return PC.store.claves(CL).map(function (k) { var f = k.slice(-10), e = leer(f).ej[id]; return { f: f, series: (e && e.series) || [] }; })
-      .filter(function (x) { return x.series.length; });
+    return PC.store.claves(CL).map(function (k) { var f = k.slice(-10), g = leer(f), e = g.ej[id]; return { f: f, h: g.en || f, series: (e && e.series) || [] }; })
+      .filter(function (x) { return x.series.length; }).sort(function (a, b) { return a.h < b.h ? -1 : a.h > b.h ? 1 : 0; });
   }
-  function ultima(id, antes) { var a = cargas(id).filter(function (x) { return !antes || x.f < antes; }); return a.length ? a[a.length - 1] : null; }
+  function ultima(id, antes) { var q = antes && (leer(antes).en || antes), a = cargas(id).filter(function (x) { return !q || x.h < q; }); return a.length ? a[a.length - 1] : null; }
   /* un número imposible es un dedo mal puesto: [campo, aviso] o null */
   function raro(s) {
     if (s.p > (s.u === 'placa' ? 200 : 400)) return ['p', (s.u === 'placa' ? 'Revisa la placa: ' : 'Revisa el peso: ') + coma(s.p)];
@@ -127,10 +130,10 @@
     var h = d.k === 'de' ? [] : (d.hist || []).filter(function (x) { return d.k === 'fu' ? x.arr === 'dominadas' : x.arr !== 'dominadas' && (!/^correr con cristina/i.test(x.resumen) || /cristina/i.test(d.sesion)); });
     return !h.length ? '' : h.some(function (x) { return x.hecho !== false; }) ? 'si' : 'no';
   }
-  /* 'si', 'medias' o 'no'. Manda el historial; si aún no está, lo apuntado en el móvil */
+  /* 'si', 'medias' o 'no'. Manda el «hecha» del historial. Si el historial dice que no, o aún no dice nada, manda el móvil: pudo hacerla después de que se apuntara la falta */
   function hecha(iso) {
     var d = dia(iso), g = leer(iso); if (!d || d.k === 'de') return 'no';
-    if (registrada(d)) return registrada(d);
+    if (registrada(d) === 'si') return 'si';
     if (d.k === 'fu') {
       var B = bloques(d.st), n = B.filter(function (b) { return (g.ej[b.id] || {}).hecho; }).length;
       if (n && n === B.length) return 'si';

@@ -101,8 +101,7 @@
 #ej-v-hoy .ej-techo b,#ej-v-hoy .ej-hrun .ej-techo b{font-size:1.25rem;font-weight:800;color:inherit;margin-right:4px}
 #ej-v-hoy .ej-hrb{display:flex;gap:8px;margin-top:10px}
 #ej-v-hoy .ej-hrb .ej-hsec{flex:1;justify-content:center;margin-top:0;padding:6px 10px}
-#ej-v-hoy .ej-hsec+.ej-hsec{margin-left:8px}
-#ej-v-hoy .ej-hrb .ej-hsec+.ej-hsec{margin-left:0}
+#ej-h-acc>.ej-hsec:not(:last-child){margin-right:8px}
 #v-hoy .ej-cond,.ej-ph .ej-cond{display:flex;gap:8px;margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#FFF1C9;color:#4A3200;font-size:.875rem;font-weight:600;line-height:1.4;text-align:left}
 .ej-ph .ej-cond{margin:0}
 #ej-v-hoy .ej-no{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#fff;color:#8C1D13;font-size:1rem;font-weight:800;line-height:1.35}
