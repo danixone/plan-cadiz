@@ -12,8 +12,8 @@
   /* ¿se hace hoy? La de hoy o la de otro día que ha pasado a hoy (g.en). ¿Y ahora? Si la apunta ya hecha (g.luego), no: ni descansos, ni pitidos, ni duración */
   function esHoy(iso, g) { return iso === hoy() || (g || EJ.leer(iso)).en === hoy(); }
   function vivo(iso, g) { g = g || EJ.leer(iso); return esHoy(iso, g) && !g.luego; }
-  /* lo de antes de empezar es del día en que la hace: el sueño y los síntomas de hoy, no los del día en que tocaba */
-  function diaDe(iso, g) { return (g || EJ.leer(iso)).en || iso; }
+  /* lo de antes de empezar es del día en que la hace: el sueño y los síntomas de hoy, no los del día en que tocaba. La que adelantó y dejó a medias, cuando llega su fecha, ya es de su fecha */
+  function diaDe(iso, g) { g = g || EJ.leer(iso); return g.en && (iso !== hoy() || g.fin || g.luego || EJ.hecha(iso) === 'si') ? g.en : iso; }
   function antesDe(iso, g) { var q = diaDe(iso, g); return q === iso ? g.antes : EJ.leer(q).antes; }
   /* aún no ha llegado. La que adelantó otro día y ya tiene algo apuntado no es futura: se ve, se corrige y se copia */
   function futuro(iso) { return iso > hoy() && !esHoy(iso) && EJ.hecha(iso) === 'no'; }
@@ -182,6 +182,7 @@
   /* lo que estuvo parada no cuenta en la duración: ni lo de después de «Terminar aquí» ni más de una hora sin apuntar nada */
   function actividad(g) { var t = g.ini || 0; Object.keys(g.ej).forEach(function (k) { serie(g, k).forEach(function (s) { t = Math.max(t, s.t || 0); }); }); return t; }
   function reanuda(g) {
+    if (g.en && H.iso() === hoy()) delete g.en;   /* la adelantó, la dejó a medias y la sigue en su día: es de su día */
     var t = PC.ahora(), u = g.fin || actividad(g); if (!g.ini) g.ini = t; else if (g.fin || t - u > 36e5) g.ini += t - u;
     g.fin = null;
   }
@@ -351,6 +352,7 @@
   function pasa(s) { var c = RUN.ca; if (!cola(RUN.P, c.i)) c.ac += s; if (trote(RUN.P[c.i])) c.tr += s; c.t += s * 1000; c.i++; }
   function empieza(d) {
     if (vaRun() && !vaRun(d.iso)) { var q = RUN.iso; EJ.aviso('Tienes otra carrera en marcha', { accion: 'Verla', alPulsar: function () { PC.ir('hoy/' + q); } }); return; }
+    if (d.iso === hoy()) EJ.guardar(d.iso, function (g) { delete g.en; });
     despierta(); RUN = { iso: d.iso, d: d, P: d.pasos, v: PC.ahora(), ca: { f: d.sesion, est: 'va', i: 0, t: PC.ahora(), pa: null, ac: 0, tr: 0, sal: 0 } };
     guardaRun(); PC.vibrar(15); refresca(); H.ir($('#ej-hero')); oye();
   }
@@ -489,7 +491,8 @@
     if (d.k !== 'fu') h += ops('antes', 'talon', 'Talón, en los primeros pasos de la mañana', a.talon, NADA) + si('antes.talon', a.talon, 'dolor', 'Hoy no se corre. Si te pasa dos mañanas en una semana, dímelo: la tirada vuelve a la de dos semanas antes.') +
       ops('antes', 'cintillo', 'Cintillo', a.cintillo, CIN) + si('antes.cintillo', a.cintillo, 'noto', 'Puedes salir. Si te molesta corriendo, la sesión se acaba ahí.') + si('antes.cintillo', a.cintillo, 'molesta', 'Si te molesta corriendo, la sesión se acaba ahí.') + ops('antes', 'andar', '1. Andar', a.andar, BIEN) + ops('antes', 'elevaciones', '2. 10 elevaciones de talón con cada pierna', a.elevaciones, BIEN) +
       ops('antes', 'saltitos', '3. 10 saltitos con los dos pies', a.saltitos, BIEN) + '<p class="an">Si falla una de las tres, no se corre.</p>';
-    return H.plegable('antes', 'Antes de empezar', h + '</div>', { sub: subAntes(d, g) });
+    var q = diaDe(d.iso, g);   /* la que hizo otro día enseña lo de ese día: se dice cuál, para que no lo cambie creyendo que es lo de hoy */
+    return H.plegable('antes', 'Antes de empezar' + (q !== d.iso && q !== hoy() ? ', el ' + PC.fmt.dia(q, 'dm') : ''), h + '</div>', { sub: subAntes(d, g) });
   });
   /* lo que escribió ese día en la página anterior, a la vista: que no parezca perdido */
   EJ.gancho('antesLista', function (d) {
@@ -516,7 +519,7 @@
   /* ============ la copia para el entrenador ============
      PÚBLICO: solo fecha, sesión, si se hizo y, en carrera, minutos, ritmo y pulso. De un test de base, ni el ritmo ni el pulso. Todo lo demás es PRIVADO */
   function texto(iso) {
-    var d = EJ.dia(iso), g = EJ.leer(iso), a = antesDe(iso, g), f = g.fue, e = EJ.hecha(iso), t = [], u = [], v = [], o = { nada: 'nada', noto: 'lo noto', molesta: 'me molesta', dolor: 'dolor', bien: 'bien', duele: 'duele', ninguno: 'ninguno', encima: 'por encima del cuello', debajo: 'por debajo del cuello' };
+    var d = EJ.dia(iso), g = EJ.leer(iso), a = EJ.leer(g.en || iso).antes, f = g.fue, e = EJ.hecha(iso), t = [], u = [], v = [], o = { nada: 'nada', noto: 'lo noto', molesta: 'me molesta', dolor: 'dolor', bien: 'bien', duele: 'duele', ninguno: 'ninguno', encima: 'por encima del cuello', debajo: 'por debajo del cuello' };
     var w = EJ.viejo(iso), solo = w && e === 'no', c = g.ca, otro = g.en && g.en !== iso ? 'el ' + PC.fmt.dia(g.en, 'larga') : '', p = ['PÚBLICO', PC.fmt.dia(iso, 'larga') + ' (' + iso + ') · ' + d.sesion, e === 'si' ? 'Hecha' + (c && c.duda ? ', sin confirmar si entera' : '') + ' ' + otro + '.' : e === 'medias' ? 'Hecha a medias ' + otro + '.' : solo ? 'Apuntada en la página anterior.' : 'Sin hacer.'], q = ['PRIVADO: solo a la carpeta privada'];
     if (a.sueno) t.push('sueño ' + PC.fmt.sueno(a.sueno)); if (a.sintomas) t.push('síntomas: ' + o[a.sintomas]); if (a.talon) t.push('talón al levantarme: ' + o[a.talon]); if (a.cintillo) t.push('cintillo: ' + o[a.cintillo]);
     [['andar', 'andar'], ['elevaciones', 'elevaciones de talón'], ['saltitos', 'saltitos']].forEach(function (k) { if (a[k[0]]) t.push(k[1] + ': ' + o[a[k[0]]]); });
