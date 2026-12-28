@@ -1563,7 +1563,7 @@
           "tipo": "suave",
           "titulo": "20 min suave + 4 rectas",
           "min": 20,
-          "detalle": "Hoy iba el 4 × 5 min a umbral, pero con lo que corriste la semana pasada esta solo admite unos 47 min en total. Repites los 20 min con rectas del martes 22, que no se hicieron; el umbral no se recupera. Con el freno de la regla «Cinta»: si pasas de 150, andas 1 min. Al final, 4 rectas."
+          "detalle": "Hoy iba el 4 × 5 min a umbral, pero vienes de dos semanas corriendo poco: esta suma unos 45 min, algo más que la del 14-12 (unos 40). Repites los 20 min con rectas del martes 22, que no se hicieron; el umbral no se recupera. Con el freno de la regla «Cinta»: si pasas de 150, andas 1 min. Al final, 4 rectas."
         },
         {
           "fecha": "2026-12-30",
@@ -1628,7 +1628,7 @@
           "dia": "Vie",
           "tipo": "otro",
           "titulo": "Descanso",
-          "objetivo": "Descanso (dicho por ti el 26-12). La agilidad y la barra C no se recuperan."
+          "objetivo": "Descanso (dicho por ti el 26-12). La agilidad y la barra C pasan al domingo 3 (pedido por ti el 28-12)."
         },
         {
           "fecha": "2027-01-02",
@@ -1636,14 +1636,32 @@
           "tipo": "suave",
           "titulo": "25 min suave",
           "min": 25,
-          "detalle": "La larga: suave de principio a fin, por debajo de 150. Al acabar, 3 × 15 elevaciones de talón a una pierna. (Bajada el 28-12 de 36 a 25: esta semana corres como mucho un 30 % más que la pasada.)"
+          "detalle": "La larga: suave de principio a fin, por debajo de 150. Al acabar, 3 × 15 elevaciones de talón a una pierna. (Bajada el 28-12 de 36 a 25: con los 20 del martes, la semana suma unos 45 min, algo más que la del 14-12.)"
         },
         {
           "fecha": "2027-01-03",
           "dia": "Dom",
           "tipo": "otro",
-          "titulo": "Descanso",
-          "objetivo": "Descanso. Si ayer no pudiste correr la larga, hoy."
+          "titulo": "Barra C (corta)",
+          "objetivo": "Agilidad sin vallas (10 min, mientras no llegue el kit) · Barra C (10 min): hombros 5 min · 2 series de la mitad de tu último test en la postura del examen, 2 min entre series. Sin bajadas. Si ayer no pudiste correr la larga, hoy primero la larga y después esto. Si cerrar la mano o apretar la barra duele, hoy sin barra.",
+          "barra": [
+            {
+              "t": "Agilidad sin vallas",
+              "seg": 600,
+              "d": "Antes de la barra, mientras no llegue el kit: 5 min de trote suave y movilidad de tobillo, y después, con 4-5 marcas en el suelo (conos o cajones), 4-6 pasadas rápidas de slalom, cambios de dirección de 5-10 m y salidas de pie a la voz, 1 min entre ellas, sin saltos, al 80-90 %, no a tope. Con dolor de 3 o más en gemelos, Aquiles o talón, se acaba."
+            },
+            {
+              "t": "Hombros",
+              "seg": 300
+            },
+            {
+              "t": "Postura del examen",
+              "n": 2,
+              "seg": "mitad",
+              "rec": 120,
+              "d": "La barra C, pasada desde el viernes: corta y en la postura del examen; si una se rompe, ahí se acaba. Solo 2 series, porque mañana toca la barra A."
+            }
+          ]
         }
       ]
     },
@@ -8109,7 +8127,7 @@
     },
     {
       "id": "tope-30-dic",
-      "texto": "Del 21-12 al 10-1, cada semana corre como mucho un 30 % más que la anterior de verdad (la del 14-12: unos 40 min; la del 28-12, ya recortada: 20 el martes y 25 el sábado). El domingo se recalcula la siguiente con lo corrido: primero se recorta el jueves (sin cuestas ni 6 × 200), y la calidad del martes y la larga van más cortas. Desde la descarga del 11-1, lo escrito ya cabe. El 31-12, el 1-1 y el 6-1 son descanso (dicho por ella el 26-12): el recálculo cuenta con ellos, y lo de esos días no se reparte en los demás.",
+      "texto": "Del 21-12 al 10-1, cada semana corre como mucho un 30 % más que la anterior de verdad (la del 14-12: unos 40 min; la del 28-12, ya recortada: 20 el martes y 25 el sábado; si la anterior fue muy corta, como la del 21-12, cuenta la del 14-12). El domingo se recalcula la siguiente con lo corrido: primero se recorta el jueves (sin cuestas ni 6 × 200), y la calidad del martes y la larga van más cortas. Desde la descarga del 11-1, lo escrito ya cabe. El 31-12, el 1-1 y el 6-1 son descanso (dicho por ella el 26-12): el recálculo cuenta con ellos, y lo de esos días no se reparte en los demás, salvo la agilidad y la barra C del viernes 1, que pasan al domingo 3 (pedido por ella el 28-12).",
       "desde": "2026-12-20",
       "hasta": "2027-01-10"
     }
