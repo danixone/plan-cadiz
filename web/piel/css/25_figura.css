@@ -1,0 +1,37 @@
+/* 25_figura.css · la figura en 3D de un ejercicio (piel/js/30_figura.js). El color de los botones es el del grupo (--k) y, donde no hay, el de los títulos. */
+.ej-tfigs{--fk:var(--k,var(--tit));margin-top:12px}
+.ej-tfigs[hidden],.ej-fmini[hidden]{display:none}
+.ej-tfigs button{font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* en el móvil, una vista a todo el ancho y un botón para la otra; en ancho, las dos a la vez */
+.ej-tvis{display:flex;gap:6px;margin:0 0 8px}
+.ej-vistas+.ej-tvis{margin:8px 0 0}
+.ej-tvis button{flex:1;min-width:0;min-height:44px;padding:4px 12px;border:0;border-radius:999px;background:var(--surface-3);color:var(--text);font-size:.875rem;font-weight:700;line-height:1.2}
+.ej-tvis button[aria-pressed="true"]{background:var(--fk);color:var(--surface)}
+.ej-vistas figure{margin:0}
+.ej-vistas figure:not(.on){display:none}
+.ej-vistas figcaption{display:none;margin-top:4px;font-size:.875rem;font-weight:700;color:var(--text-2);text-align:center}
+.ej-vista{position:relative;aspect-ratio:1;max-height:54vh;margin:0 auto;border-radius:14px;overflow:hidden;background:var(--surface-2)}
+.ej-vista img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ej-des{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin:6px 0;font-size:.875rem;font-weight:700;color:var(--text-2)}
+.ej-rg{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none}
+.ej-rg::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--fk) calc(var(--pos,0)*1%),var(--surface-3) 0)}
+.ej-rg::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--surface);border:4px solid var(--fk);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.ej-rg::-moz-range-track{height:10px;border-radius:999px;background:var(--surface-3)}
+.ej-rg::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--surface);border:4px solid var(--fk)}
+.ej-mov{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 16px;border:2px solid var(--fk);border-radius:999px;background:var(--surface);color:var(--fk);font-size:1rem;font-weight:700;line-height:1.2}
+.ej-mus{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;padding:0}
+.ej-mus li{position:relative;padding-left:18px;font-size:1rem;font-weight:600;line-height:1.4}
+.ej-mus li::before{content:"";position:absolute;left:0;top:.4em;width:10px;height:10px;border-radius:50%;background:#9179D3}
+.ej-mus li.p{font-weight:800}
+.ej-mus li.p::before{background:#C8362B}
+/* las dos posturas en pequeño, con enlace a la ficha */
+.ej-fmini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0;text-decoration:none}
+.ej-fmini span{display:block;min-width:0;padding:4px;border-radius:12px;background:var(--surface);text-align:center}
+.ej-fmini img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain}
+.ej-fmini small{display:block;font-size:.75rem;font-weight:700;line-height:1.3;color:var(--text-2)}
+@media (min-width:900px){
+.ej-vistas:has(figure+figure){display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.ej-tvis:has(+.ej-vistas){display:none}
+.ej-vistas figure:not(.on),.ej-vistas figcaption{display:block}
+.ej-fmini{max-width:320px}
+}

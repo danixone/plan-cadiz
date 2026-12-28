@@ -44,7 +44,7 @@ SRC_C = os.path.join(AQUI, 'src')                              # fuentes de Cris
 SALIDA = os.path.join(RAIZ, 'docs', 'cristina', 'index.html')
 VISTAS = ['hoy', 'plan', 'marcas', 'tecnica']
 MOD_DE = {'hoy': '20_hoy.js', 'plan': '30_plan.js', 'marcas': '40_marcas.js', 'tecnica': '50_tecnica.js'}
-PIEL = ['10_tokens.css', '20_armazon.css', '30_cristina.css']   # de web/piel/css, en este orden
+PIEL = ['10_tokens.css', '20_armazon.css', '25_figura.css', '30_cristina.css']   # de web/piel/css, en este orden
 DOW = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
 TECHO = {'suave': None}     # plan.pulso.techoSuave (desde el 26-10): lo pone construir()
 LIMITE_GZIP = 320 * 1024   # 270 → 310 KB el 16-12-2026 («Estudio», pedido por Daniel); 310 → 320 el 17-12 (pedido por Cristina: 310,1 con el test de barra del 14-12)
@@ -907,7 +907,7 @@ def pasos_web(P):
             G = GUIAS[g]
             desc = G['descanso'].replace('{rec}', x['desc']) if '{rec}' in G['descanso'] and x.get('desc') else (
                 G['descanso'] if '{rec}' not in G['descanso'] else 'El que marque la sesión.')
-            o['guia'] = {'como': G['como'], 'descanso': desc[0].upper() + desc[1:], 'truco': G['truco']}
+            o['guia'] = {'id': g, 'como': G['como'], 'descanso': desc[0].upper() + desc[1:], 'truco': G['truco']}
         if x.get('seg'):
             o['timer'] = x['seg']
             if x.get('dist'):
@@ -1014,7 +1014,8 @@ def ensamblar(datos, B, modulos):
     if hay_estudio:
         core = sustituir(core, "var VISTAS = ['hoy', 'plan', 'marcas', 'tecnica'];", "var VISTAS = ['hoy', 'plan', 'marcas', 'tecnica', 'estudio'];", '00_core.js', veces=1)
     # detrás del núcleo, los ajustes de Cristina (10_cristina.js); después TODOS los módulos de Daniel, sin copiarlos
-    archivos = [('00_core.js', core), ('10_cristina.js', leer(os.path.join(SRC_C, 'js', '10_cristina.js')))]
+    archivos = [('00_core.js', core), ('10_cristina.js', leer(os.path.join(SRC_C, 'js', '10_cristina.js'))),
+                ('30_figura.js', leer(os.path.join(WEB, 'piel', 'js', '30_figura.js')))]          # la figura en 3D, común con la de Daniel
     djs = os.path.join(SRC_D, 'js')
     for f in sorted(x for x in os.listdir(djs) if x.endswith('.js') and x != '00_core.js'):
         vista = {v: k for k, v in MOD_DE.items()}.get(f)
