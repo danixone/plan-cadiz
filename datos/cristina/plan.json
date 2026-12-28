@@ -1905,7 +1905,7 @@
           "tipo": "suave",
           "titulo": "30 min suave",
           "min": 30,
-          "detalle": "Suave de principio a fin, más corta que la larga de la semana pasada: el martes, el control en Arucas. Al acabar, 3 × 15 elevaciones de talón a una pierna. (Bajado el 10-12: vuelves tras tres semanas sin correr, y la carga sube poco a poco.)"
+          "detalle": "Suave de principio a fin, más corta que la larga de la semana pasada: el jueves, el control en Arucas. Al acabar, 3 × 15 elevaciones de talón a una pierna. (Bajado el 10-12: vuelves tras tres semanas sin correr, y la carga sube poco a poco.)"
         },
         {
           "fecha": "2027-01-17",
@@ -1957,17 +1957,17 @@
         {
           "fecha": "2027-01-19",
           "dia": "Mar",
-          "tipo": "control",
-          "titulo": "Control de 1.000 m (3.º)",
-          "detalle": "El martes, en la pista de Arucas, a la misma hora que los demás controles. Calentamiento: 15 min suave + movilidad + 4 rectas. 1.000 m a tope con el reparto más regular posible: el primer 200 al mismo ritmo que los demás, no a sprint. Después, 10 min muy suave. Apunta el tiempo y, si puedes, los cinco parciales de 200.",
-          "objetivo": "Con este control y el anterior se fija el ritmo K del bloque siguiente (el mejor de los dos)."
+          "tipo": "suave",
+          "titulo": "30 min suave + 4 rectas",
+          "min": 30,
+          "detalle": "El control de hoy pasa al jueves 21, en Arucas, para correrlo con Daniel (pedido por Daniel el 27-12); hasta entonces, K sigue en 5:13. Hoy, suave, en la cinta, con el freno de la regla «Cinta». Al final, 4 rectas. Al acabar, 3 × 15 elevaciones de talón a una pierna. Las cuestas del jueves no se recuperan."
         },
         {
           "fecha": "2027-01-20",
           "dia": "Mié",
           "tipo": "otro",
           "titulo": "Barra B (la del examen)",
-          "objetivo": "Barra B, la del examen (unos 22 min): hombros 5 min · 5 series de la mitad de tu último test en la postura del examen (agarre supino, barbilla por encima de la barra, cuerpo recto y quieto), 2 min entre series; si las cinco salen limpias, la semana siguiente 2 s más · 2 × 30 s colgada con los brazos estirados, 1 min entre las dos. Al final, 3 × 3 bajadas lentas de 5 s, 1 min 30 s entre series (desde el 10-12, para llegar a 95 s).",
+          "objetivo": "Barra B, la del examen (unos 22 min): hombros 5 min · 5 series de la mitad de tu último test en la postura del examen (agarre supino, barbilla por encima de la barra, cuerpo recto y quieto), 2 min entre series; si las cinco salen limpias, la semana siguiente 2 s más · 2 × 30 s colgada con los brazos estirados, 1 min entre las dos. Al final, 3 × 3 bajadas lentas de 5 s, 1 min 30 s entre series (desde el 10-12, para llegar a 95 s). Mañana es el control en Arucas, así que hoy solo la barra, sin piernas ni saltos.",
           "barra": [
             {
               "t": "Hombros",
@@ -1992,34 +1992,15 @@
               "rec": 90,
               "d": "Después de la B, 3 bajadas lentas de 5 s por serie: para llegar a 95 s hace falta más fuerza, no solo aguantar."
             }
-          ],
-          "circuito": {
-            "titulo": "Circuito (rápido)",
-            "texto": "Circuito, rápido (antes de la barra): calentamiento 12 min · 5 pasadas enteras a tope, 2 min 30 s entre pasadas; la primera es la que se apunta, porque en el examen hay un solo intento. Si un tiempo sube 3 décimas sobre el mejor del día, se acabó el circuito.",
-            "pasos": [
-              {
-                "t": "Calentamiento",
-                "seg": 720
-              },
-              {
-                "t": "Circuito entero",
-                "n": 5,
-                "rec": 150,
-                "cuanto": "a tope",
-                "unidad": "pasadas",
-                "d": "La primera es la que se apunta: en el examen hay un solo intento. Cronometrada por otra persona."
-              }
-            ],
-            "despues": false
-          }
+          ]
         },
         {
           "fecha": "2027-01-21",
           "dia": "Jue",
-          "tipo": "suave",
-          "titulo": "40 min suave + 8 cuestas de 20 s",
-          "min": 40,
-          "detalle": "Suave y, al final, 8 cuestas: en una subida del 5 al 8 %, 20 s subiendo fuerte sin llegar a tope; bajas andando. Al acabar, 3 × 15 elevaciones de talón a una pierna."
+          "tipo": "control",
+          "titulo": "Control de 1.000 m (3.º)",
+          "detalle": "El jueves, en la pista de Arucas, a la misma hora que los demás controles. Movido desde el martes 19 para correrlo con Daniel (pedido por Daniel el 27-12). Calentamiento: 15 min suave + movilidad + 4 rectas. 1.000 m a tope con el reparto más regular posible: el primer 200 al mismo ritmo que los demás, no a sprint. Después, 10 min muy suave. Apunta el tiempo y, si puedes, los cinco parciales de 200.",
+          "objetivo": "Con este control y el anterior se fija el ritmo K del bloque siguiente (el mejor de los dos)."
         },
         {
           "fecha": "2027-01-22",
@@ -8107,7 +8088,7 @@
     },
     {
       "id": "control-21-11",
-      "texto": "Control de 1.000 m: el del lunes 23-11 no se hizo (dicho por ella el 25-11) y el del martes 22-12 se aplaza a cuando Daniel pueda correrlo con ella (dicho por ella el 22-12): si no puede antes, el siguiente es el del 19-1 en Arucas. Ninguno se recupera aparte. Hasta un control en condiciones, K sigue en 5:13.",
+      "texto": "Control de 1.000 m: el del lunes 23-11 no se hizo (dicho por ella el 25-11) y el del martes 22-12 se aplaza a cuando Daniel pueda correrlo con ella (dicho por ella el 22-12): si no puede antes, el siguiente es el del jueves 21-1 en Arucas, con Daniel de liebre (movido desde el martes 19, pedido por Daniel el 27-12). Ninguno se recupera aparte. Hasta un control en condiciones, K sigue en 5:13.",
       "desde": "2026-10-26"
     },
     {
