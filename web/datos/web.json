@@ -1582,6 +1582,10 @@
           "t": "Anda 5 min",
           "d": "Para acabar.",
           "timer": 300
+        },
+        {
+          "t": "Elevación de talón a una pierna",
+          "d": "En un escalón: 2 × 10-12 con cada una, 2 s abajo y 1 arriba."
         }
       ]
     },
@@ -1967,7 +1971,6 @@
       ]
     },
     "R8": "En estas oposiciones puede haber control, y los suplementos son la vía habitual de positivos por contaminación cruzada. Ninguno de los que tomas contiene nada prohibido, pero comprueba que los productos de HSN lleven certificación externa tipo Informed Sport o NSF. Es mirar la etiqueta. Nada de lo que tomas es tu factor limitante. Tus dos limitantes son la base aeróbica y el sueño, y los dos se arreglan corriendo despacio y acostándote pronto, que sale gratis.",
-    "S10garmin": "En Garmin es «Sentadilla con barra», NO «Sentadilla frontal»: esa lleva la barra delante y es otro ejercicio",
     "diag19": {
       "salida": "Saliste en 0:40 con un reparto que pedía 0:45. Pero ese reparto estaba calculado sobre una estimación de 3:52 que falló por 14 a 22 segundos. Corriste a tu ritmo real: el número equivocado era el del plan.",
       "debil": "El estado no lo explica. El sueño previo fue el mejor de la serie: 7h59, VFC de 66 ms y pulso en reposo de 45. Lo que sí está medido: al mismo ritmo de trote ibas a 157–161 ppm frente a 143 el día 16. Son 14 a 18 pulsaciones más. Corriste a las 13:01 y el sensor del reloj marcó 3 °C más que en el rodaje nocturno del día 16. Lo que no puedo afirmar: la temperatura que hacía. Ese sensor es de muñeca, no un termómetro. La hora y el calor son la causa más probable, pero es una inferencia, no una medición.",

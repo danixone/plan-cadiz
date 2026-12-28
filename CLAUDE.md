@@ -375,7 +375,7 @@ El proyecto vive en dos copias que publican en GitHub: una en el usuario de Dani
 
 **Semana tipo:** lunes torso A, miércoles pierna y viernes torso B, a las 15:00 en el Arsenal (come a las 13:00), cada sesión con tres ejercicios de abdomen; martes (pista de Arucas), jueves y sábado (fuera y en llano; evita la cinta), carrera; domingo, descanso. Minutos de trote de cada semana, desde la del 28-12: 62 · 70 · 68 · 52 · 80 · 81 · 70 · 88 · 91 · 98 · 79 · 108 · 106 · 122 · 89. Todo suave hasta febrero: rectas desde el 2-2, 200 rápidos desde el 16-2 y bloques a 160-168 de pulso desde el 16-3, cada cosa con su condición (regla `puertas`). Test de base (T0 a T3) el 26-1, el 9-2, el 9-3 y el 6-4.
 
-**Ningún kilo viene escrito de antes: todo sale de la prueba de cargas** (semana del 28-12; prueba corta en la del 18-1 y, en cada descarga, en los seis ejercicios principales). De la prueba sale un índice para compararse consigo mismo, no un máximo real.
+**Ningún kilo viene escrito de antes: todo sale de la prueba de cargas** (semana del 28-12; prueba corta del 20 al 25-1 y, en cada descarga, en los seis ejercicios principales). De la prueba sale un índice para compararse consigo mismo, no un máximo real.
 
 **Decisiones de Daniel del 27 y el 28-12, que mandan:**
 - **Lo nuevo de su cuerpo es privado:** peso, medidas, cargas por máquina y resultados de las pruebas no van a `datos/*.json`, a este archivo ni a los mensajes de los commits. Se guardan en `/Users/Shared/plan-cadiz-privado/daniel/`. En público, de cada sesión de gimnasio: la fecha, qué era, si se hizo y una valoración sin cifras suyas; las carreras, como siempre (tiempos y pulso).
