@@ -1368,6 +1368,270 @@
         "plan.calendario[2026-11-03].sesion",
         "plan.calendario[2026-11-03].objetivo"
       ]
+    },
+    "2026-12-29": {
+      "firma": "bd5494758859",
+      "plantilla": "cr",
+      "numeros": [
+        {
+          "v": "6 × 3 min",
+          "l": "de trote"
+        },
+        {
+          "v": "1 min",
+          "l": "andando entre tramos"
+        },
+        {
+          "v": "techo 145",
+          "l": "los 10 primeros min, 140"
+        }
+      ],
+      "pasos": [
+        {
+          "t": "Anda 5 min",
+          "d": "A paso vivo. No cuenta como trote.",
+          "timer": 300
+        },
+        {
+          "t": "Trota 3 min",
+          "d": "Tramo 1 de 6 · techo 145; los 10 primeros min, 140",
+          "timer": 180
+        },
+        {
+          "t": "Anda 1 min",
+          "timer": 60
+        },
+        {
+          "t": "Trota 3 min",
+          "d": "Tramo 2 de 6",
+          "timer": 180
+        },
+        {
+          "t": "Anda 1 min",
+          "timer": 60
+        },
+        {
+          "t": "Trota 3 min",
+          "d": "Tramo 3 de 6",
+          "timer": 180
+        },
+        {
+          "t": "Anda 1 min",
+          "timer": 60
+        },
+        {
+          "t": "Trota 3 min",
+          "d": "Tramo 4 de 6 · cambia de sentido",
+          "timer": 180
+        },
+        {
+          "t": "Anda 1 min",
+          "timer": 60
+        },
+        {
+          "t": "Trota 3 min",
+          "d": "Tramo 5 de 6",
+          "timer": 180
+        },
+        {
+          "t": "Anda 1 min",
+          "timer": 60
+        },
+        {
+          "t": "Trota 3 min",
+          "d": "Tramo 6 de 6",
+          "timer": 180
+        },
+        {
+          "t": "Anda 1 min",
+          "timer": 60
+        },
+        {
+          "t": "Anda 5 min",
+          "d": "Para acabar.",
+          "timer": 300
+        }
+      ]
+    },
+    "2026-12-31": {
+      "firma": "86c1a91d928b",
+      "plantilla": "cr",
+      "numeros": [
+        {
+          "v": "5 × 4 min",
+          "l": "de trote"
+        },
+        {
+          "v": "1 min",
+          "l": "andando entre tramos"
+        },
+        {
+          "v": "techo 145",
+          "l": "los 10 primeros min, 140"
+        }
+      ],
+      "pasos": [
+        {
+          "t": "Anda 5 min",
+          "d": "A paso vivo. No cuenta como trote.",
+          "timer": 300
+        },
+        {
+          "t": "Trota 4 min",
+          "d": "Tramo 1 de 5 · techo 145; los 10 primeros min, 140",
+          "timer": 240
+        },
+        {
+          "t": "Anda 1 min",
+          "timer": 60
+        },
+        {
+          "t": "Trota 4 min",
+          "d": "Tramo 2 de 5",
+          "timer": 240
+        },
+        {
+          "t": "Anda 1 min",
+          "timer": 60
+        },
+        {
+          "t": "Trota 4 min",
+          "d": "Tramo 3 de 5",
+          "timer": 240
+        },
+        {
+          "t": "Anda 1 min",
+          "timer": 60
+        },
+        {
+          "t": "Trota 4 min",
+          "d": "Tramo 4 de 5",
+          "timer": 240
+        },
+        {
+          "t": "Anda 1 min",
+          "timer": 60
+        },
+        {
+          "t": "Trota 4 min",
+          "d": "Tramo 5 de 5",
+          "timer": 240
+        },
+        {
+          "t": "Anda 1 min",
+          "timer": 60
+        },
+        {
+          "t": "Anda 5 min",
+          "d": "Para acabar.",
+          "timer": 300
+        }
+      ]
+    },
+    "2027-01-02": {
+      "firma": "13b3eda2c812",
+      "plantilla": "cr",
+      "numeros": [
+        {
+          "v": "3 × 8 min",
+          "l": "de trote"
+        },
+        {
+          "v": "1 min",
+          "l": "andando entre tramos"
+        },
+        {
+          "v": "techo 145",
+          "l": "los 10 primeros min, 140"
+        }
+      ],
+      "pasos": [
+        {
+          "t": "Anda 5 min",
+          "d": "A paso vivo. No cuenta como trote.",
+          "timer": 300
+        },
+        {
+          "t": "Trota 8 min",
+          "d": "Tramo 1 de 3 · techo 145; los 10 primeros min, 140",
+          "timer": 480
+        },
+        {
+          "t": "Anda 1 min",
+          "timer": 60
+        },
+        {
+          "t": "Trota 8 min",
+          "d": "Tramo 2 de 3",
+          "timer": 480
+        },
+        {
+          "t": "Anda 1 min",
+          "timer": 60
+        },
+        {
+          "t": "Trota 8 min",
+          "d": "Tramo 3 de 3",
+          "timer": 480
+        },
+        {
+          "t": "Anda 1 min",
+          "timer": 60
+        },
+        {
+          "t": "Anda 5 min",
+          "d": "Para acabar.",
+          "timer": 300
+        }
+      ]
+    },
+    "2027-01-05": {
+      "firma": "7f9f5bd04bc8",
+      "plantilla": "cr",
+      "numeros": [
+        {
+          "v": "2 × 12 min",
+          "l": "de trote"
+        },
+        {
+          "v": "1 min",
+          "l": "andando entre tramos"
+        },
+        {
+          "v": "techo 145",
+          "l": "los 10 primeros min, 140"
+        }
+      ],
+      "pasos": [
+        {
+          "t": "Anda 5 min",
+          "d": "A paso vivo. No cuenta como trote.",
+          "timer": 300
+        },
+        {
+          "t": "Trota 12 min",
+          "d": "Tramo 1 de 2 · techo 145; los 10 primeros min, 140",
+          "timer": 720
+        },
+        {
+          "t": "Anda 1 min",
+          "timer": 60
+        },
+        {
+          "t": "Trota 12 min",
+          "d": "Tramo 2 de 2 · cambia de sentido",
+          "timer": 720
+        },
+        {
+          "t": "Anda 1 min",
+          "timer": 60
+        },
+        {
+          "t": "Anda 5 min",
+          "d": "Para acabar.",
+          "timer": 300
+        }
+      ]
     }
   },
   "condiciones": {

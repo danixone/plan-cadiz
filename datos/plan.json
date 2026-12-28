@@ -12,12 +12,12 @@
     "fcMaximaMedidaEl": "2026-09-28",
     "fcReposo": 45,
     "vo2maxEstimadoGarmin": 53.4,
-    "reloj": "Garmin Forerunner 265",
+    "reloj": "Apple Watch Series 10 de Cristina desde el 28-12-2026 (ella corre con el Garmin Forerunner 265)",
     "zapatillas": "Asics Magic Speed 5 para todo, con plantillas 3D de ICOT dentro. Sin segunda zapatilla por coste",
     "ubicacion": "Gran Canaria",
     "lastreDisponible": "Chaleco lastrado Decathlon; cinturón de lastre en el gimnasio del Arsenal",
     "estaturaCm": 172,
-    "edad": 24,
+    "edad": 25,
     "fechaNacimiento": "2001-11-06",
     "composicion": {
       "fecha": "2026-09-23",
@@ -37,10 +37,9 @@
       "avisoBasculas": "El 11-9 otra báscula dio 67,4 kg y 14,3 % de grasa. No es comparable con esta serie. Para seguimiento se usa solo la del dietista."
     },
     "banda": "Garmin HRM 200, comprada el 11/09/2026, confirmada activa en los FIT desde el 12/09",
-    "horario": "Trabajo de 7:30 a 14:30 de lunes a viernes desde el 28-9. Se levanta a las 6:00 (dato del 29-9): luz apagada a las 22:15 entre semana. Sesiones de carrera y del Arsenal entre semana a las 18:00; el Arsenal abre hasta las 22:00. Circuito los jueves a las 21:30.",
+    "horario": "Trabajo de 7:30 a 14:30 de lunes a viernes. Se levanta a las 6:00: luz apagada a las 22:15 entre semana. Desde el 28-12-2026: gimnasio del Arsenal a las 15:00 lunes, miércoles y viernes, y carrera martes, jueves y sábado.",
     "gimnasios": [
-      "Arsenal de Las Palmas (martes)",
-      "Gimnasio del preparador (jueves, circuito)"
+      "Arsenal de Las Palmas (lunes, miércoles y viernes)"
     ],
     "pista": "Desde el 28-9, pista de atletismo del complejo deportivo Tonono (Arucas), compatible con 400 m reglamentaria según OpenStreetMap, homologación sin confirmar. Antes: parque San Cristóbal, bucle no homologado con perímetro sin medir (392-400 m). Actualizado el 29-9 (K8).",
     "fcMaximaNota": "≥203 con banda en la sexta serie de 6 × 400 el 28-9 (antes ≥202 el 19-9). Es un suelo. Las zonas por FCR se dejan como el 19-9 (124-139 / 139-155 / 155-171 / 171-186 / 186-203): con 203 se moverían menos de 1 ppm, y el techo de la zona 5 es la máxima.",
@@ -311,7 +310,7 @@
         "zona": 3,
         "min": 155,
         "max": 171,
-        "uso": "Tierra de nadie: no se entrena aquí a propósito"
+        "uso": "Hasta el 16-3 no se entrena aquí a propósito. Desde el 16-3, los bloques de los martes a 160-170, solo con banda y nunca más rápido de 5:55 /km"
       },
       {
         "zona": 4,
@@ -330,7 +329,7 @@
       {
         "nombre": "Ritmo a 145 ppm en rodaje",
         "normal": "7:40-8:00 /km medido con banda el 12, 14 y 16 de septiembre",
-        "alarma": "Si a 145 ppm va a más de 8:30, ese día no está recuperado"
+        "alarma": "Hasta el test de base del 26-1 no hay alarma por ritmo: volviendo de la pausa se espera ir a 8:00-9:15 /km"
       },
       {
         "nombre": "Deriva cardíaca",
@@ -356,7 +355,7 @@
         135,
         140
       ],
-      "ritmoEsperado": "6:45-7:30 /km, el que salga",
+      "ritmoEsperado": "8:00-9:15 /km, supuesto hasta el test de base del 26-1",
       "aplicaTambienA": "El trote del calentamiento. ANTES iba prescrito a 5:45-6:15 /km, que es más rápido de lo que rueda y lo ponía por encima del techo antes de empezar. Corregido el 19-9.",
       "reglaDeSalida": "Los diez primeros minutos con techo 140, no 145. Patrón medido el 12, 16 y 23 de septiembre: sale a 7:10 los cinco primeros minutos, el pulso se planta en 143-144 y a partir del minuto 10 el ritmo se cae de golpe. Con salida a 7:50 el pulso sube despacio y la deriva se mide de verdad."
     },
@@ -426,52 +425,50 @@
   "estructuraSemanal": [
     {
       "dia": "Lunes",
-      "tipo": "carrera",
-      "contenido": "Correr con Cristina: su sesión de calidad, a su ritmo; le haces de liebre",
-      "hora": "la de Cristina"
+      "tipo": "fuerza",
+      "sesionTipo": "torsoA",
+      "contenido": "Torso A, con abdomen (unos 67 min)",
+      "hora": "15:00",
+      "nota": "Gimnasio del Arsenal al salir del trabajo. Al levantarte, peso y cinta."
     },
     {
       "dia": "Martes",
-      "tipo": "fuerza",
-      "sesionTipo": "torsoA",
-      "contenido": "Torso A: pecho y espalda, con abdomen (unos 70 min)",
-      "hora": "15:00-16:15",
-      "nota": "Gimnasio del Arsenal al salir del trabajo"
+      "tipo": "carrera",
+      "contenido": "Carrera en la pista de Arucas: el día de los tests de base y, cuando entren, de las rectas, los 200 y los bloques",
+      "nota": "Si la pista está cerrada, San Cristóbal. En la pista, cambia de sentido a mitad."
     },
     {
       "dia": "Miércoles",
-      "tipo": "carrera",
-      "contenido": "Correr con Cristina: su suave",
-      "hora": "la de Cristina"
+      "tipo": "fuerza",
+      "sesionTipo": "piernaA",
+      "contenido": "Pierna, con abdomen (unos 66 min)",
+      "hora": "15:00",
+      "nota": "La pierna va corta a propósito: la carrera está subiendo y el jueves se corre."
     },
     {
       "dia": "Jueves",
-      "tipo": "fuerza",
-      "sesionTipo": "piernaA",
-      "contenido": "Pierna A: sentadilla y rumano, con abdomen (unos 70 min)",
-      "hora": "15:00-16:15",
-      "nota": "Gimnasio del Arsenal al salir del trabajo"
+      "tipo": "carrera",
+      "contenido": "Carrera suave y corta, fuera y en llano",
+      "nota": "Va 24 h después de la pierna: del 7-1 al 11-2, con techo 140."
     },
     {
       "dia": "Viernes",
       "tipo": "fuerza",
       "sesionTipo": "torsoB",
-      "contenido": "Torso B: dominadas, hombro y brazos, con abdomen (unos 70 min)",
-      "hora": "15:00-16:15",
-      "nota": "Gimnasio del Arsenal al salir del trabajo"
+      "contenido": "Torso B, con abdomen (unos 73 min)",
+      "hora": "15:00",
+      "nota": "Sin pierna: el sábado toca la carrera más larga."
     },
     {
       "dia": "Sábado",
       "tipo": "carrera",
-      "contenido": "Correr con Cristina: su larga",
-      "hora": "la de Cristina"
+      "contenido": "La carrera más larga de la semana, fuera y en llano. Después, elevaciones de talón a una pierna",
+      "nota": "San Cristóbal, cambiando de sentido cada 10 min, hasta que haya una ruta llana mejor. Evita la cinta."
     },
     {
       "dia": "Domingo",
-      "tipo": "fuerza",
-      "sesionTipo": "piernaB",
-      "contenido": "Pierna B: peso muerto y glúteo, con abdomen (unos 70 min)",
-      "nota": "Gimnasio del Arsenal, a la hora que te venga bien (abre los domingos, dicho por ti el 17-11)"
+      "tipo": "descanso",
+      "contenido": "Descanso completo: nada, tampoco con Cristina"
     }
   ],
   "sesionesTipo": {
@@ -688,58 +685,49 @@
     "gimnasio": {
       "torsoA": {
         "lugar": "Gimnasio del Arsenal",
-        "duracionMin": 70,
-        "calentamiento": "5-8 min de remo o bici suave + 2 series de aproximación del primer ejercicio con poco peso",
-        "prioridad": "Si falta tiempo: el primer ejercicio, los dos siguientes y el abdomen, y a casa.",
-        "titulo": "Torso A: pecho y espalda",
+        "duracionMin": 67,
+        "calentamiento": "5-8 min de remo o bici suave y 2 series de aproximación del primer ejercicio con poco peso.",
+        "prioridad": "Si falta tiempo: jalón, press inclinado y rodillas en la silla romana; después, el resto.",
+        "titulo": "Torso A: espalda, pecho, hombro y brazos",
         "bloques": [
           {
             "clave": "A",
-            "ejercicio": "Press de banca con barra",
-            "series": 4,
-            "reps": "6-10",
-            "descanso": "2–3 min",
-            "detalle": "Agarre algo más ancho que los hombros; omóplatos juntos y bajados; la barra baja a la parte baja del pecho y sube sin rebotar.",
-            "ej": "press-banca"
-          },
-          {
-            "clave": "B",
-            "ejercicio": "Remo en T con apoyo de pecho",
-            "series": 4,
-            "reps": "8-12",
-            "descanso": "2 min",
-            "detalle": "Pecho pegado al apoyo; tira con los codos hacia atrás y aprieta la espalda un segundo arriba.",
-            "ej": "remo-t"
-          },
-          {
-            "clave": "C",
-            "ejercicio": "Press inclinado con mancuernas",
-            "series": 3,
-            "reps": "8-12",
-            "descanso": "2 min",
-            "detalle": "Banco a unos 30°; las mancuernas bajan a la altura del pecho, con los codos a unos 45° del cuerpo.",
-            "ej": "press-inclinado-mancuernas"
-          },
-          {
-            "clave": "D",
             "ejercicio": "Jalón al pecho",
             "series": 3,
-            "reps": "10-12",
-            "descanso": "90 s",
+            "reps": "8-12",
+            "descanso": "2 min",
             "detalle": "Agarre algo más ancho que los hombros; la barra va a la parte alta del pecho, sin echarte atrás.",
             "ej": "jalon"
           },
           {
-            "clave": "E",
-            "ejercicio": "Elevaciones laterales con mancuernas",
+            "clave": "B",
+            "ejercicio": "Press de banca inclinado en máquina",
             "series": 3,
-            "reps": "12-20",
-            "descanso": "60 s",
-            "detalle": "Codos un poco doblados; sube hasta la altura de los hombros, sin impulso.",
-            "ej": "elevaciones-laterales"
+            "reps": "8-12",
+            "descanso": "2 min",
+            "detalle": "Asiento a la altura que deje los agarres a la altura del pecho; espalda pegada y baja controlado.",
+            "ej": "press-inclinado-maquina"
           },
           {
-            "clave": "F",
+            "clave": "C",
+            "ejercicio": "Remo en polea baja",
+            "series": 3,
+            "reps": "8-12",
+            "descanso": "2 min",
+            "detalle": "Espalda recta y quieta; lleva el agarre al ombligo y junta los omóplatos.",
+            "ej": "remo-polea-baja"
+          },
+          {
+            "clave": "D",
+            "ejercicio": "Press militar en máquina",
+            "series": 3,
+            "reps": "8-12",
+            "descanso": "2 min",
+            "detalle": "Espalda pegada al respaldo; empuja hasta casi estirar los brazos, sin bloquear.",
+            "ej": "press-militar"
+          },
+          {
+            "clave": "E",
             "ejercicio": "Curl en el banco Scott",
             "series": 3,
             "reps": "10-15",
@@ -747,30 +735,307 @@
             "ej": "curl-scott"
           },
           {
-            "clave": "G",
-            "ejercicio": "Extensión de tríceps en polea con cuerda",
+            "clave": "F",
+            "ejercicio": "Tríceps en polea con cuerda",
             "series": 3,
             "reps": "10-15",
-            "descanso": "90 s",
+            "descanso": "1 min",
             "detalle": "Codos pegados al cuerpo y quietos; abre la cuerda al final.",
             "ej": "triceps-cuerda"
           },
           {
-            "clave": "H",
+            "clave": "G",
             "ejercicio": "Elevación de rodillas en la silla romana",
             "series": 3,
-            "reps": "10-15",
-            "detalle": "Antebrazos apoyados; sube las rodillas metiendo la pelvis y baja despacio, sin balanceo.",
+            "reps": "8-15",
+            "descanso": "1 min",
+            "detalle": "Abdomen bajo. Antebrazos apoyados; sube las rodillas metiendo la pelvis y baja despacio, sin balanceo. De 8 a 15 limpias; con 3 × 15, piernas rectas.",
             "ej": "rodillas-silla"
+          },
+          {
+            "clave": "H",
+            "ejercicio": "Pallof en polea",
+            "series": 3,
+            "reps": "10-12 por lado",
+            "descanso": "1 min",
+            "detalle": "De lado a la polea, con los brazos estirados delante del pecho: aguanta sin que el tronco gire. Después, un pie delante del otro; después, una placa más.",
+            "ej": "pallof"
+          },
+          {
+            "clave": "I",
+            "ejercicio": "Plancha frontal",
+            "series": 3,
+            "reps": "30-60 s",
+            "descanso": "1 min",
+            "detalle": "Cuerpo en línea de la cabeza a los talones, sin hundir la cadera. De 30 a 60 s; después, con los codos más adelantados."
+          }
+        ],
+        "orden": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ],
+          [
+            "E",
+            "F"
+          ],
+          [
+            "G"
+          ],
+          [
+            "H"
+          ],
+          [
+            "I"
+          ]
+        ],
+        "superseries": {
+          "pares": [
+            {
+              "par": "E + F",
+              "descanso": "1 min"
+            }
+          ]
+        }
+      },
+      "piernaA": {
+        "lugar": "Gimnasio del Arsenal",
+        "duracionMin": 66,
+        "calentamiento": "5-8 min de remo o bici suave y 2 series de aproximación del primer ejercicio con poco peso.",
+        "prioridad": "Si falta tiempo: sentadilla, rumano, crunch inverso, abductor y talón; después, el resto.",
+        "titulo": "Pierna: cuádriceps, isquios, glúteo medio y gemelo",
+        "bloques": [
+          {
+            "clave": "A",
+            "ejercicio": "Sentadilla en la máquina de palanca",
+            "series": 3,
+            "reps": "8-10",
+            "descanso": "2:30",
+            "detalle": "Pies a la anchura de los hombros; baja hasta que los muslos queden al menos paralelos, con las rodillas en la línea de los pies.",
+            "ej": "sentadilla-palanca"
+          },
+          {
+            "clave": "B",
+            "ejercicio": "Peso muerto rumano con barra",
+            "series": 3,
+            "reps": "8-10",
+            "descanso": "2:30",
+            "detalle": "Rodillas un poco dobladas y fijas; la barra baja pegada a las piernas echando la cadera atrás, con la espalda recta, hasta notar los isquios. Apunta qué barra usas.",
+            "ej": "peso-muerto-rumano"
+          },
+          {
+            "clave": "C",
+            "ejercicio": "Extensión de cuádriceps",
+            "series": 3,
+            "reps": "10-15",
+            "detalle": "Rodilla alineada con el eje de la máquina; arriba, un segundo con el muslo apretado.",
+            "ej": "extension-cuadriceps"
+          },
+          {
+            "clave": "D",
+            "ejercicio": "Curl femoral tumbado",
+            "series": 3,
+            "reps": "10-15",
+            "descanso": "1 min",
+            "detalle": "Cadera pegada al banco; sube y baja despacio.",
+            "ej": "curl-femoral"
+          },
+          {
+            "clave": "E",
+            "ejercicio": "Abductor en máquina",
+            "series": 3,
+            "reps": "10-15",
+            "detalle": "Abre las piernas contra los cojines y vuelve despacio: es el glúteo medio, el que protege el cintillo.",
+            "ej": "abductor"
+          },
+          {
+            "clave": "F",
+            "ejercicio": "Gemelo sentado",
+            "series": 3,
+            "reps": "10-15",
+            "descanso": "1 min",
+            "detalle": "Baja el talón todo lo posible, con 1 s de pausa abajo, y sube hasta la punta; un segundo arriba.",
+            "ej": "gemelo-sentado"
+          },
+          {
+            "clave": "G",
+            "ejercicio": "Elevación de talón a una pierna",
+            "series": 2,
+            "reps": "10-15 por pierna",
+            "descanso": "1 min",
+            "detalle": "En un escalón y con la plantilla puesta: por tus pies planos. 2 s abajo y 1 arriba. Con 2 × 15 limpias, una mancuerna en la mano de ese lado.",
+            "ej": "talon-una-pierna"
+          },
+          {
+            "clave": "H",
+            "ejercicio": "Crunch inverso en el banco declinado",
+            "series": 3,
+            "reps": "8-15",
+            "descanso": "1 min",
+            "detalle": "Abdomen bajo. Cogido a los rodillos del banco; cada repetición acaba despegando la pelvis. De 8 a 15; después, un pasador más de inclinación."
+          },
+          {
+            "clave": "I",
+            "ejercicio": "Leñador en polea",
+            "series": 3,
+            "reps": "10-12 por lado",
+            "descanso": "1 min",
+            "detalle": "Polea alta; baja en diagonal hasta la cadera contraria girando el tronco, con los brazos estirados y sin que gire la cadera. Después, una placa más.",
+            "ej": "lenador"
+          },
+          {
+            "clave": "J",
+            "ejercicio": "Crunch en el banco declinado",
+            "series": 3,
+            "reps": "10-15",
+            "descanso": "1 min",
+            "detalle": "Sin disco hasta que salgan 3 × 15; después, el disco más pequeño al pecho. Sube enrollando la espalda, sin llegar a sentarte del todo.",
+            "ej": "crunch-declinado"
+          }
+        ],
+        "orden": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C",
+            "D"
+          ],
+          [
+            "E",
+            "F"
+          ],
+          [
+            "G"
+          ],
+          [
+            "H"
+          ],
+          [
+            "I"
+          ],
+          [
+            "J"
+          ]
+        ],
+        "superseries": {
+          "pares": [
+            {
+              "par": "C + D",
+              "descanso": "1 min"
+            },
+            {
+              "par": "E + F",
+              "descanso": "1 min"
+            }
+          ]
+        }
+      },
+      "torsoB": {
+        "lugar": "Gimnasio del Arsenal",
+        "duracionMin": 73,
+        "calentamiento": "5-8 min de remo o bici suave y 2 series de aproximación del primer ejercicio con poco peso. Antes de colgarte de la barra, tu prep-hombro de siempre.",
+        "prioridad": "Si falta tiempo: dominadas, press de banca y rodillas colgado; después, el resto.",
+        "titulo": "Torso B: dominadas, banca, remo y fondos",
+        "bloques": [
+          {
+            "clave": "A",
+            "ejercicio": "Dominadas",
+            "series": 3,
+            "reps": "según la prueba",
+            "descanso": "2 min",
+            "detalle": "Sin lastre y con la misma técnica que en el examen. El lastre entra cuando salgan 3 × 10 dejando 2. Con el codo o el hombro en 3 o más de 10, ese día sin dominadas.",
+            "ej": "dominadas-lastradas"
+          },
+          {
+            "clave": "B",
+            "ejercicio": "Press de banca con barra",
+            "series": 3,
+            "reps": "8-12",
+            "descanso": "2 min",
+            "detalle": "Agarre algo más ancho que los hombros; omóplatos juntos y bajados; la barra baja a la parte baja del pecho y sube sin rebotar. Si entrenas solo, nunca menos de 2 en reserva.",
+            "ej": "press-banca"
+          },
+          {
+            "clave": "C",
+            "ejercicio": "Remo en T con apoyo de pecho",
+            "series": 3,
+            "reps": "8-12",
+            "descanso": "2 min",
+            "detalle": "Pecho pegado al apoyo; tira con los codos hacia atrás y aprieta la espalda un segundo arriba.",
+            "ej": "remo-t"
+          },
+          {
+            "clave": "D",
+            "ejercicio": "Fondos en paralelas",
+            "series": 3,
+            "reps": "según la prueba",
+            "descanso": "2 min",
+            "detalle": "Cuerpo un poco inclinado adelante; baja hasta que los hombros queden a la altura de los codos. Con más de 12, con lastre.",
+            "ej": "fondos"
+          },
+          {
+            "clave": "E",
+            "ejercicio": "Elevaciones laterales con mancuernas",
+            "series": 3,
+            "reps": "10-15",
+            "descanso": "1:15",
+            "detalle": "Codos un poco doblados; sube hasta la altura de los hombros, sin impulso.",
+            "ej": "elevaciones-laterales"
+          },
+          {
+            "clave": "F",
+            "ejercicio": "Curl inclinado con mancuernas",
+            "series": 3,
+            "reps": "10-15",
+            "detalle": "Banco a 45-60°; brazos colgando y codos quietos.",
+            "ej": "curl-inclinado"
+          },
+          {
+            "clave": "G",
+            "ejercicio": "Tríceps sobre la cabeza en polea",
+            "series": 3,
+            "reps": "10-15",
+            "descanso": "1 min",
+            "detalle": "De espaldas a la polea, con los codos arriba y quietos; estira del todo.",
+            "ej": "triceps-sobre-cabeza"
+          },
+          {
+            "clave": "H",
+            "ejercicio": "Elevación de rodillas colgado de la barra",
+            "series": 3,
+            "reps": "8-12",
+            "descanso": "1 min",
+            "detalle": "Abdomen bajo. Con las rodillas dobladas y sin balanceo; sube metiendo la pelvis. De 8 a 12; con 3 × 12, piernas rectas.",
+            "ej": "piernas-colgado"
           },
           {
             "clave": "I",
             "ejercicio": "Crunch en la máquina de abdominales",
             "series": 3,
             "reps": "10-15",
-            "descanso": "60 s",
+            "descanso": "1 min",
             "detalle": "Enrolla la espalda llevando el pecho hacia la cadera; no tires con los brazos.",
             "ej": "crunch-maquina"
+          },
+          {
+            "clave": "J",
+            "ejercicio": "Plancha lateral",
+            "series": 3,
+            "reps": "20-45 s por lado",
+            "descanso": "1 min",
+            "detalle": "Cuerpo en línea, sin que baje la cadera. De 20 a 45 s por lado; después, con la pierna de arriba levantada."
           }
         ],
         "orden": [
@@ -794,109 +1059,230 @@
             "G"
           ],
           [
-            "H",
+            "H"
+          ],
+          [
             "I"
+          ],
+          [
+            "J"
           ]
         ],
         "superseries": {
           "pares": [
             {
               "par": "F + G",
-              "descanso": "90 s"
-            },
-            {
-              "par": "H + I",
-              "descanso": "60 s"
+              "descanso": "1 min"
             }
           ]
         }
       },
-      "piernaA": {
+      "torsoA0": {
         "lugar": "Gimnasio del Arsenal",
-        "duracionMin": 70,
-        "calentamiento": "5-8 min de remo o bici suave + 2 series de aproximación del primer ejercicio con poco peso",
-        "prioridad": "Si falta tiempo: el primer ejercicio, los dos siguientes y el abdomen, y a casa.",
-        "titulo": "Pierna A: sentadilla y rumano",
+        "duracionMin": 48,
+        "calentamiento": "5-8 min de remo o bici suave y 2 series de aproximación del primer ejercicio con poco peso.",
+        "prioridad": "Si falta tiempo: jalón, press inclinado y rodillas en la silla romana; después, el resto.",
         "bloques": [
           {
             "clave": "A",
-            "ejercicio": "Sentadilla en la máquina de palanca",
-            "series": 4,
-            "reps": "6-10",
-            "descanso": "2–3 min",
-            "detalle": "Pies a la anchura de los hombros; baja hasta que los muslos queden al menos paralelos, con las rodillas en la línea de los pies.",
-            "ej": "sentadilla-palanca"
+            "ejercicio": "Jalón al pecho",
+            "series": 2,
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Agarre algo más ancho que los hombros; la barra va a la parte alta del pecho, sin echarte atrás.",
+            "ej": "jalon"
           },
           {
             "clave": "B",
-            "ejercicio": "Peso muerto rumano con barra",
-            "series": 3,
-            "reps": "8-10",
+            "ejercicio": "Press de banca inclinado en máquina",
+            "series": 2,
+            "reps": "10",
             "descanso": "2 min",
-            "detalle": "Rodillas un poco dobladas y fijas; la barra baja pegada a las piernas echando la cadera atrás, con la espalda recta, hasta notar los isquios.",
-            "ej": "peso-muerto-rumano"
+            "detalle": "Asiento a la altura que deje los agarres a la altura del pecho; espalda pegada y baja controlado.",
+            "ej": "press-inclinado-maquina"
           },
           {
             "clave": "C",
-            "ejercicio": "Zancada búlgara con mancuernas",
-            "series": 3,
-            "reps": "8-12 por pierna",
-            "descanso": "90 s",
-            "detalle": "Pie de atrás sobre el banco; baja recto hasta que la rodilla de atrás casi toque el suelo.",
-            "ej": "bulgara"
+            "ejercicio": "Remo en polea baja",
+            "series": 2,
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Espalda recta y quieta; lleva el agarre al ombligo y junta los omóplatos.",
+            "ej": "remo-polea-baja"
           },
           {
             "clave": "D",
-            "ejercicio": "Extensión de cuádriceps",
-            "series": 3,
-            "reps": "12-15",
-            "descanso": "60 s",
-            "detalle": "Rodilla alineada con el eje de la máquina; arriba, un segundo con el muslo apretado.",
-            "ej": "extension-cuadriceps"
+            "ejercicio": "Press militar en máquina",
+            "series": 2,
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Espalda pegada al respaldo; empuja hasta casi estirar los brazos, sin bloquear.",
+            "ej": "press-militar"
           },
           {
             "clave": "E",
-            "ejercicio": "Curl femoral tumbado",
-            "series": 3,
-            "reps": "10-15",
-            "descanso": "60 s",
-            "detalle": "Cadera pegada al banco; sube y baja despacio.",
-            "ej": "curl-femoral"
+            "ejercicio": "Curl en el banco Scott",
+            "series": 2,
+            "reps": "10-12",
+            "detalle": "Brazos apoyados en el cojín; baja casi hasta estirar, sin soltar abajo.",
+            "ej": "curl-scott"
           },
           {
             "clave": "F",
-            "ejercicio": "Gemelo sentado",
-            "series": 3,
-            "reps": "12-15",
-            "descanso": "60 s",
-            "detalle": "Baja el talón todo lo posible y sube hasta la punta; un segundo arriba.",
-            "ej": "gemelo-sentado"
+            "ejercicio": "Tríceps en polea con cuerda",
+            "series": 2,
+            "reps": "10-12",
+            "descanso": "1 min",
+            "detalle": "Codos pegados al cuerpo y quietos; abre la cuerda al final.",
+            "ej": "triceps-cuerda"
           },
           {
             "clave": "G",
-            "ejercicio": "Elevación de talón a una pierna",
+            "ejercicio": "Elevación de rodillas en la silla romana",
             "series": 2,
-            "reps": "15",
-            "descanso": "45 s",
-            "detalle": "En un escalón y con la plantilla puesta: por tus pies planos.",
-            "ej": "talon-una-pierna"
+            "reps": "8-15",
+            "descanso": "1 min",
+            "detalle": "Abdomen bajo. Antebrazos apoyados; sube las rodillas metiendo la pelvis y baja despacio, sin balanceo. De 8 a 15 limpias; con 3 × 15, piernas rectas.",
+            "ej": "rodillas-silla"
           },
           {
             "clave": "H",
-            "ejercicio": "Crunch en la máquina de abdominales",
-            "series": 3,
-            "reps": "10-15",
-            "detalle": "Enrolla la espalda llevando el pecho hacia la cadera; no tires con los brazos.",
-            "ej": "crunch-maquina"
+            "ejercicio": "Pallof en polea",
+            "series": 2,
+            "reps": "10-12 por lado",
+            "descanso": "1 min",
+            "detalle": "De lado a la polea, con los brazos estirados delante del pecho: aguanta sin que el tronco gire. Después, un pie delante del otro; después, una placa más.",
+            "ej": "pallof"
           },
           {
             "clave": "I",
+            "ejercicio": "Plancha frontal",
+            "series": 2,
+            "reps": "30-60 s",
+            "descanso": "1 min",
+            "detalle": "Cuerpo en línea de la cabeza a los talones, sin hundir la cadera. De 30 a 60 s; después, con los codos más adelantados."
+          }
+        ],
+        "orden": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ],
+          [
+            "E",
+            "F"
+          ],
+          [
+            "G"
+          ],
+          [
+            "H"
+          ],
+          [
+            "I"
+          ]
+        ],
+        "superseries": {
+          "pares": [
+            {
+              "par": "E + F",
+              "descanso": "1 min"
+            }
+          ]
+        }
+      },
+      "torsoAT": {
+        "lugar": "Gimnasio del Arsenal",
+        "calentamiento": "5-8 min de remo o bici suave y 2 series de aproximación del primer ejercicio con poco peso.",
+        "prioridad": "Si falta tiempo: jalón, press inclinado y rodillas en la silla romana; después, el resto.",
+        "bloques": [
+          {
+            "clave": "A",
+            "ejercicio": "Jalón al pecho",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Agarre algo más ancho que los hombros; la barra va a la parte alta del pecho, sin echarte atrás.",
+            "ej": "jalon"
+          },
+          {
+            "clave": "B",
+            "ejercicio": "Press de banca inclinado en máquina",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Asiento a la altura que deje los agarres a la altura del pecho; espalda pegada y baja controlado.",
+            "ej": "press-inclinado-maquina"
+          },
+          {
+            "clave": "C",
+            "ejercicio": "Remo en polea baja",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Espalda recta y quieta; lleva el agarre al ombligo y junta los omóplatos.",
+            "ej": "remo-polea-baja"
+          },
+          {
+            "clave": "D",
+            "ejercicio": "Press militar en máquina",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Espalda pegada al respaldo; empuja hasta casi estirar los brazos, sin bloquear.",
+            "ej": "press-militar"
+          },
+          {
+            "clave": "E",
+            "ejercicio": "Curl en el banco Scott",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Brazos apoyados en el cojín; baja casi hasta estirar, sin soltar abajo.",
+            "ej": "curl-scott"
+          },
+          {
+            "clave": "F",
+            "ejercicio": "Tríceps en polea con cuerda",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Codos pegados al cuerpo y quietos; abre la cuerda al final.",
+            "ej": "triceps-cuerda"
+          },
+          {
+            "clave": "G",
+            "ejercicio": "Elevación de rodillas en la silla romana",
+            "series": 2,
+            "reps": "8-15",
+            "descanso": "1 min",
+            "detalle": "Abdomen bajo. Antebrazos apoyados; sube las rodillas metiendo la pelvis y baja despacio, sin balanceo. De 8 a 15 limpias; con 3 × 15, piernas rectas.",
+            "ej": "rodillas-silla"
+          },
+          {
+            "clave": "H",
             "ejercicio": "Pallof en polea",
-            "series": 3,
-            "reps": "10 por lado",
-            "descanso": "60 s",
-            "detalle": "De lado a la polea, con los brazos estirados delante del pecho: aguanta sin que el tronco gire.",
+            "series": 2,
+            "reps": "10-12 por lado",
+            "descanso": "1 min",
+            "detalle": "De lado a la polea, con los brazos estirados delante del pecho: aguanta sin que el tronco gire. Después, un pie delante del otro; después, una placa más.",
             "ej": "pallof"
+          },
+          {
+            "clave": "I",
+            "ejercicio": "Plancha frontal",
+            "series": 2,
+            "reps": "30-60 s",
+            "descanso": "1 min",
+            "detalle": "Cuerpo en línea de la cabeza a los talones, sin hundir la cadera. De 30 a 60 s; después, con los codos más adelantados."
           }
         ],
         "orden": [
@@ -922,105 +1308,97 @@
             "G"
           ],
           [
-            "H",
+            "H"
+          ],
+          [
             "I"
           ]
-        ],
-        "superseries": {
-          "pares": [
-            {
-              "par": "H + I",
-              "descanso": "60 s"
-            }
-          ]
-        }
+        ]
       },
-      "torsoB": {
+      "torsoAD": {
         "lugar": "Gimnasio del Arsenal",
-        "duracionMin": 70,
-        "calentamiento": "5-8 min de remo o bici suave + 2 series de aproximación del primer ejercicio con poco peso",
-        "prioridad": "Si falta tiempo: el primer ejercicio, los dos siguientes y el abdomen, y a casa.",
-        "titulo": "Torso B: dominadas, hombro y brazos",
+        "duracionMin": 54,
+        "calentamiento": "5-8 min de remo o bici suave y 2 series de aproximación del primer ejercicio con poco peso.",
+        "prioridad": "Si falta tiempo: jalón, press inclinado y rodillas en la silla romana; después, el resto.",
         "bloques": [
           {
             "clave": "A",
-            "ejercicio": "Dominadas lastradas",
-            "series": 4,
-            "reps": "5-8",
-            "descanso": "2–3 min",
-            "detalle": "Con el cinturón de lastre, el peso que deje 1-2 repeticiones en reserva; la misma técnica que en el examen.",
-            "ej": "dominadas-lastradas"
+            "ejercicio": "Jalón al pecho",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Agarre algo más ancho que los hombros; la barra va a la parte alta del pecho, sin echarte atrás.",
+            "ej": "jalon"
           },
           {
             "clave": "B",
-            "ejercicio": "Press militar en la máquina de palanca",
-            "series": 3,
-            "reps": "8-12",
+            "ejercicio": "Press de banca inclinado en máquina",
+            "series": "rampa",
+            "reps": "10",
             "descanso": "2 min",
-            "detalle": "Espalda pegada al respaldo; empuja hasta casi estirar los brazos, sin bloquear.",
-            "ej": "press-militar"
+            "detalle": "Asiento a la altura que deje los agarres a la altura del pecho; espalda pegada y baja controlado.",
+            "ej": "press-inclinado-maquina"
           },
           {
             "clave": "C",
             "ejercicio": "Remo en polea baja",
-            "series": 3,
-            "reps": "10-12",
-            "descanso": "90 s",
+            "series": 2,
+            "reps": "10",
+            "descanso": "2 min",
             "detalle": "Espalda recta y quieta; lleva el agarre al ombligo y junta los omóplatos.",
             "ej": "remo-polea-baja"
           },
           {
             "clave": "D",
-            "ejercicio": "Press de banca inclinado en máquina",
-            "series": 3,
-            "reps": "8-12",
-            "descanso": "90 s",
-            "detalle": "Asiento a la altura que deje los agarres a la altura del pecho; espalda pegada y baja controlado.",
-            "ej": "press-inclinado-maquina"
+            "ejercicio": "Press militar en máquina",
+            "series": 2,
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Espalda pegada al respaldo; empuja hasta casi estirar los brazos, sin bloquear.",
+            "ej": "press-militar"
           },
           {
             "clave": "E",
-            "ejercicio": "Fondos en paralelas",
-            "series": 3,
-            "reps": "8-12",
-            "descanso": "90 s",
-            "detalle": "Cuerpo un poco inclinado adelante; baja hasta que los hombros queden a la altura de los codos. Con más de 12, con lastre.",
-            "ej": "fondos"
+            "ejercicio": "Curl en el banco Scott",
+            "series": 2,
+            "reps": "10-12",
+            "detalle": "Brazos apoyados en el cojín; baja casi hasta estirar, sin soltar abajo.",
+            "ej": "curl-scott"
           },
           {
             "clave": "F",
-            "ejercicio": "Face pull en polea con cuerda",
-            "series": 3,
-            "reps": "12-20",
-            "descanso": "60 s",
-            "detalle": "Polea a la altura de la cara; tira hacia la frente abriendo la cuerda y separando los codos.",
-            "ej": "face-pull"
+            "ejercicio": "Tríceps en polea con cuerda",
+            "series": 2,
+            "reps": "10-12",
+            "descanso": "1 min",
+            "detalle": "Codos pegados al cuerpo y quietos; abre la cuerda al final.",
+            "ej": "triceps-cuerda"
           },
           {
             "clave": "G",
-            "ejercicio": "Curl inclinado con mancuernas",
-            "series": 3,
-            "reps": "10-12",
-            "detalle": "Banco a 45-60°; brazos colgando y codos quietos.",
-            "ej": "curl-inclinado"
+            "ejercicio": "Elevación de rodillas en la silla romana",
+            "series": 2,
+            "reps": "8-15",
+            "descanso": "1 min",
+            "detalle": "Abdomen bajo. Antebrazos apoyados; sube las rodillas metiendo la pelvis y baja despacio, sin balanceo. De 8 a 15 limpias; con 3 × 15, piernas rectas.",
+            "ej": "rodillas-silla"
           },
           {
             "clave": "H",
-            "ejercicio": "Extensión de tríceps sobre la cabeza en polea",
-            "series": 3,
-            "reps": "10-12",
-            "descanso": "90 s",
-            "detalle": "De espaldas a la polea, con los codos arriba y quietos; estira del todo.",
-            "ej": "triceps-sobre-cabeza"
+            "ejercicio": "Pallof en polea",
+            "series": 2,
+            "reps": "10-12 por lado",
+            "descanso": "1 min",
+            "detalle": "De lado a la polea, con los brazos estirados delante del pecho: aguanta sin que el tronco gire. Después, un pie delante del otro; después, una placa más.",
+            "ej": "pallof"
           },
           {
             "clave": "I",
-            "ejercicio": "Elevación de piernas colgado de la barra",
-            "series": 3,
-            "reps": "8-15",
-            "descanso": "60 s",
-            "detalle": "Sin balanceo; sube las piernas metiendo la pelvis. Si no salen 8 con las piernas estiradas, con las rodillas dobladas.",
-            "ej": "piernas-colgado"
+            "ejercicio": "Plancha frontal",
+            "series": 2,
+            "reps": "30-60 s",
+            "descanso": "1 min",
+            "detalle": "Cuerpo en línea de la cabeza a los talones, sin hundir la cadera. De 30 a 60 s; después, con los codos más adelantados."
           }
         ],
         "orden": [
@@ -1037,13 +1415,13 @@
             "D"
           ],
           [
-            "E"
-          ],
-          [
+            "E",
             "F"
           ],
           [
-            "G",
+            "G"
+          ],
+          [
             "H"
           ],
           [
@@ -1053,97 +1431,239 @@
         "superseries": {
           "pares": [
             {
-              "par": "G + H",
-              "descanso": "90 s"
+              "par": "E + F",
+              "descanso": "1 min"
             }
           ]
         }
       },
-      "piernaB": {
+      "piernaA0": {
         "lugar": "Gimnasio del Arsenal",
-        "duracionMin": 70,
-        "calentamiento": "5-8 min de remo o bici suave + 2 series de aproximación del primer ejercicio con poco peso",
-        "prioridad": "Si falta tiempo: el primer ejercicio, los dos siguientes y el abdomen, y a casa.",
-        "titulo": "Pierna B: peso muerto y glúteo",
+        "duracionMin": 50,
+        "calentamiento": "5-8 min de remo o bici suave y 2 series de aproximación del primer ejercicio con poco peso.",
+        "prioridad": "Si falta tiempo: sentadilla, rumano, crunch inverso, abductor y talón; después, el resto.",
         "bloques": [
           {
             "clave": "A",
-            "ejercicio": "Peso muerto con barra hexagonal",
-            "series": 4,
-            "reps": "5-8",
-            "descanso": "2–3 min",
-            "detalle": "Dentro de la barra y con los agarres en el centro; espalda recta, empuja el suelo con las piernas y termina de pie sin echarte atrás.",
-            "ej": "peso-muerto-hexagonal"
+            "ejercicio": "Sentadilla en la máquina de palanca",
+            "series": 2,
+            "reps": "10",
+            "descanso": "2:30",
+            "detalle": "Pies a la anchura de los hombros; baja hasta que los muslos queden al menos paralelos, con las rodillas en la línea de los pies.",
+            "ej": "sentadilla-palanca"
           },
           {
             "clave": "B",
-            "ejercicio": "Hip thrust con barra",
-            "series": 3,
-            "reps": "8-12",
-            "descanso": "2 min",
-            "detalle": "Espalda alta apoyada en el banco y la barra sobre la cadera con almohadilla; sube hasta que el cuerpo quede recto y aprieta el glúteo.",
-            "ej": "hip-thrust"
+            "ejercicio": "Peso muerto rumano con barra",
+            "series": 2,
+            "reps": "10",
+            "descanso": "2:30",
+            "detalle": "Rodillas un poco dobladas y fijas; la barra baja pegada a las piernas echando la cadera atrás, con la espalda recta, hasta notar los isquios. Apunta qué barra usas.",
+            "ej": "peso-muerto-rumano"
           },
           {
             "clave": "C",
-            "ejercicio": "Sentadilla hack en la máquina de trineo",
-            "series": 3,
-            "reps": "10-15",
-            "descanso": "2 min",
-            "detalle": "Hombros bajo las hombreras y espalda pegada; baja hasta que los muslos queden paralelos a la plataforma, sin despegar la cadera.",
-            "ej": "sentadilla-hack"
+            "ejercicio": "Extensión de cuádriceps",
+            "series": 2,
+            "reps": "10-12",
+            "detalle": "Rodilla alineada con el eje de la máquina; arriba, un segundo con el muslo apretado.",
+            "ej": "extension-cuadriceps"
           },
           {
             "clave": "D",
-            "ejercicio": "Sentadilla sissy en su máquina",
+            "ejercicio": "Curl femoral tumbado",
             "series": 2,
-            "reps": "10-15",
-            "descanso": "90 s",
-            "detalle": "Talones sujetos; baja llevando las rodillas adelante, con el cuerpo recto de las rodillas a los hombros.",
-            "ej": "sissy"
+            "reps": "10-12",
+            "descanso": "1 min",
+            "detalle": "Cadera pegada al banco; sube y baja despacio.",
+            "ej": "curl-femoral"
           },
           {
             "clave": "E",
-            "ejercicio": "Extensión lumbar en el banco de 45°",
-            "series": 3,
-            "reps": "10-15",
-            "descanso": "60 s",
-            "detalle": "Baja con la espalda recta y sube hasta que el cuerpo quede en línea, sin pasarte.",
-            "ej": "extension-lumbar"
-          },
-          {
-            "clave": "F",
             "ejercicio": "Abductor en máquina",
-            "series": 3,
-            "reps": "12-15",
-            "descanso": "60 s",
+            "series": 2,
+            "reps": "10-12",
             "detalle": "Abre las piernas contra los cojines y vuelve despacio: es el glúteo medio, el que protege el cintillo.",
             "ej": "abductor"
           },
           {
+            "clave": "F",
+            "ejercicio": "Gemelo sentado",
+            "series": 2,
+            "reps": "10-12",
+            "descanso": "1 min",
+            "detalle": "Baja el talón todo lo posible, con 1 s de pausa abajo, y sube hasta la punta; un segundo arriba.",
+            "ej": "gemelo-sentado"
+          },
+          {
             "clave": "G",
             "ejercicio": "Elevación de talón a una pierna",
-            "series": 3,
-            "reps": "12-15",
-            "descanso": "45 s",
-            "detalle": "En un escalón y con la plantilla puesta.",
+            "series": 2,
+            "reps": "10-12 por pierna",
+            "descanso": "1 min",
+            "detalle": "En un escalón y con la plantilla puesta: por tus pies planos. 2 s abajo y 1 arriba. Con 2 × 15 limpias, una mancuerna en la mano de ese lado.",
             "ej": "talon-una-pierna"
           },
           {
             "clave": "H",
-            "ejercicio": "Leñador en polea",
-            "series": 3,
-            "reps": "12 por lado",
-            "detalle": "Polea alta; baja en diagonal hasta la cadera contraria girando el tronco, con los brazos estirados.",
-            "ej": "lenador"
+            "ejercicio": "Crunch inverso en el banco declinado",
+            "series": 2,
+            "reps": "8-15",
+            "descanso": "1 min",
+            "detalle": "Abdomen bajo. Cogido a los rodillos del banco; cada repetición acaba despegando la pelvis. De 8 a 15; después, un pasador más de inclinación."
           },
           {
             "clave": "I",
-            "ejercicio": "Crunch en el banco declinado con disco",
-            "series": 3,
+            "ejercicio": "Leñador en polea",
+            "series": 2,
+            "reps": "10-12 por lado",
+            "descanso": "1 min",
+            "detalle": "Polea alta; baja en diagonal hasta la cadera contraria girando el tronco, con los brazos estirados y sin que gire la cadera. Después, una placa más.",
+            "ej": "lenador"
+          },
+          {
+            "clave": "J",
+            "ejercicio": "Crunch en el banco declinado",
+            "series": 2,
             "reps": "10-15",
-            "descanso": "60 s",
-            "detalle": "Disco sobre el pecho; sube enrollando la espalda, sin llegar a sentarte del todo.",
+            "descanso": "1 min",
+            "detalle": "Sin disco hasta que salgan 3 × 15; después, el disco más pequeño al pecho. Sube enrollando la espalda, sin llegar a sentarte del todo.",
+            "ej": "crunch-declinado"
+          }
+        ],
+        "orden": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C",
+            "D"
+          ],
+          [
+            "E",
+            "F"
+          ],
+          [
+            "G"
+          ],
+          [
+            "H"
+          ],
+          [
+            "I"
+          ],
+          [
+            "J"
+          ]
+        ],
+        "superseries": {
+          "pares": [
+            {
+              "par": "C + D",
+              "descanso": "1 min"
+            },
+            {
+              "par": "E + F",
+              "descanso": "1 min"
+            }
+          ]
+        }
+      },
+      "piernaAT": {
+        "lugar": "Gimnasio del Arsenal",
+        "calentamiento": "5-8 min de remo o bici suave y 2 series de aproximación del primer ejercicio con poco peso.",
+        "prioridad": "Si falta tiempo: sentadilla, rumano, crunch inverso, abductor y talón; después, el resto.",
+        "bloques": [
+          {
+            "clave": "A",
+            "ejercicio": "Sentadilla en la máquina de palanca",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Pies a la anchura de los hombros; baja hasta que los muslos queden al menos paralelos, con las rodillas en la línea de los pies.",
+            "ej": "sentadilla-palanca"
+          },
+          {
+            "clave": "B",
+            "ejercicio": "Peso muerto rumano con barra",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Rodillas un poco dobladas y fijas; la barra baja pegada a las piernas echando la cadera atrás, con la espalda recta, hasta notar los isquios. Apunta qué barra usas.",
+            "ej": "peso-muerto-rumano"
+          },
+          {
+            "clave": "C",
+            "ejercicio": "Extensión de cuádriceps",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Rodilla alineada con el eje de la máquina; arriba, un segundo con el muslo apretado.",
+            "ej": "extension-cuadriceps"
+          },
+          {
+            "clave": "D",
+            "ejercicio": "Curl femoral tumbado",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Cadera pegada al banco; sube y baja despacio.",
+            "ej": "curl-femoral"
+          },
+          {
+            "clave": "E",
+            "ejercicio": "Abductor en máquina",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Abre las piernas contra los cojines y vuelve despacio: es el glúteo medio, el que protege el cintillo.",
+            "ej": "abductor"
+          },
+          {
+            "clave": "F",
+            "ejercicio": "Gemelo sentado",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Baja el talón todo lo posible, con 1 s de pausa abajo, y sube hasta la punta; un segundo arriba.",
+            "ej": "gemelo-sentado"
+          },
+          {
+            "clave": "G",
+            "ejercicio": "Elevación de talón a una pierna",
+            "series": 2,
+            "reps": "10-12 por pierna",
+            "descanso": "1 min",
+            "detalle": "En un escalón y con la plantilla puesta: por tus pies planos. 2 s abajo y 1 arriba. Con 2 × 15 limpias, una mancuerna en la mano de ese lado.",
+            "ej": "talon-una-pierna"
+          },
+          {
+            "clave": "H",
+            "ejercicio": "Crunch inverso en el banco declinado",
+            "series": 2,
+            "reps": "8-15",
+            "descanso": "1 min",
+            "detalle": "Abdomen bajo. Cogido a los rodillos del banco; cada repetición acaba despegando la pelvis. De 8 a 15; después, un pasador más de inclinación."
+          },
+          {
+            "clave": "I",
+            "ejercicio": "Leñador en polea",
+            "series": 2,
+            "reps": "10-12 por lado",
+            "descanso": "1 min",
+            "detalle": "Polea alta; baja en diagonal hasta la cadera contraria girando el tronco, con los brazos estirados y sin que gire la cadera. Después, una placa más.",
+            "ej": "lenador"
+          },
+          {
+            "clave": "J",
+            "ejercicio": "Crunch en el banco declinado",
+            "series": 2,
+            "reps": "10-15",
+            "descanso": "1 min",
+            "detalle": "Sin disco hasta que salgan 3 × 15; después, el disco más pequeño al pecho. Sube enrollando la espalda, sin llegar a sentarte del todo.",
             "ej": "crunch-declinado"
           }
         ],
@@ -1170,15 +1690,543 @@
             "G"
           ],
           [
-            "H",
+            "H"
+          ],
+          [
             "I"
+          ],
+          [
+            "J"
+          ]
+        ]
+      },
+      "piernaAD": {
+        "lugar": "Gimnasio del Arsenal",
+        "duracionMin": 56,
+        "calentamiento": "5-8 min de remo o bici suave y 2 series de aproximación del primer ejercicio con poco peso.",
+        "prioridad": "Si falta tiempo: sentadilla, rumano, crunch inverso, abductor y talón; después, el resto.",
+        "bloques": [
+          {
+            "clave": "A",
+            "ejercicio": "Sentadilla en la máquina de palanca",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2:30",
+            "detalle": "Pies a la anchura de los hombros; baja hasta que los muslos queden al menos paralelos, con las rodillas en la línea de los pies.",
+            "ej": "sentadilla-palanca"
+          },
+          {
+            "clave": "B",
+            "ejercicio": "Peso muerto rumano con barra",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2:30",
+            "detalle": "Rodillas un poco dobladas y fijas; la barra baja pegada a las piernas echando la cadera atrás, con la espalda recta, hasta notar los isquios. Apunta qué barra usas.",
+            "ej": "peso-muerto-rumano"
+          },
+          {
+            "clave": "C",
+            "ejercicio": "Extensión de cuádriceps",
+            "series": 2,
+            "reps": "10-12",
+            "detalle": "Rodilla alineada con el eje de la máquina; arriba, un segundo con el muslo apretado.",
+            "ej": "extension-cuadriceps"
+          },
+          {
+            "clave": "D",
+            "ejercicio": "Curl femoral tumbado",
+            "series": 2,
+            "reps": "10-12",
+            "descanso": "1 min",
+            "detalle": "Cadera pegada al banco; sube y baja despacio.",
+            "ej": "curl-femoral"
+          },
+          {
+            "clave": "E",
+            "ejercicio": "Abductor en máquina",
+            "series": 2,
+            "reps": "10-12",
+            "detalle": "Abre las piernas contra los cojines y vuelve despacio: es el glúteo medio, el que protege el cintillo.",
+            "ej": "abductor"
+          },
+          {
+            "clave": "F",
+            "ejercicio": "Gemelo sentado",
+            "series": 2,
+            "reps": "10-12",
+            "descanso": "1 min",
+            "detalle": "Baja el talón todo lo posible, con 1 s de pausa abajo, y sube hasta la punta; un segundo arriba.",
+            "ej": "gemelo-sentado"
+          },
+          {
+            "clave": "G",
+            "ejercicio": "Elevación de talón a una pierna",
+            "series": 2,
+            "reps": "10-12 por pierna",
+            "descanso": "1 min",
+            "detalle": "En un escalón y con la plantilla puesta: por tus pies planos. 2 s abajo y 1 arriba. Con 2 × 15 limpias, una mancuerna en la mano de ese lado.",
+            "ej": "talon-una-pierna"
+          },
+          {
+            "clave": "H",
+            "ejercicio": "Crunch inverso en el banco declinado",
+            "series": 2,
+            "reps": "8-15",
+            "descanso": "1 min",
+            "detalle": "Abdomen bajo. Cogido a los rodillos del banco; cada repetición acaba despegando la pelvis. De 8 a 15; después, un pasador más de inclinación."
+          },
+          {
+            "clave": "I",
+            "ejercicio": "Leñador en polea",
+            "series": 2,
+            "reps": "10-12 por lado",
+            "descanso": "1 min",
+            "detalle": "Polea alta; baja en diagonal hasta la cadera contraria girando el tronco, con los brazos estirados y sin que gire la cadera. Después, una placa más.",
+            "ej": "lenador"
+          },
+          {
+            "clave": "J",
+            "ejercicio": "Crunch en el banco declinado",
+            "series": 2,
+            "reps": "10-15",
+            "descanso": "1 min",
+            "detalle": "Sin disco hasta que salgan 3 × 15; después, el disco más pequeño al pecho. Sube enrollando la espalda, sin llegar a sentarte del todo.",
+            "ej": "crunch-declinado"
+          }
+        ],
+        "orden": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C",
+            "D"
+          ],
+          [
+            "E",
+            "F"
+          ],
+          [
+            "G"
+          ],
+          [
+            "H"
+          ],
+          [
+            "I"
+          ],
+          [
+            "J"
           ]
         ],
         "superseries": {
           "pares": [
             {
-              "par": "H + I",
-              "descanso": "60 s"
+              "par": "C + D",
+              "descanso": "1 min"
+            },
+            {
+              "par": "E + F",
+              "descanso": "1 min"
+            }
+          ]
+        }
+      },
+      "torsoB0": {
+        "lugar": "Gimnasio del Arsenal",
+        "duracionMin": 53,
+        "calentamiento": "5-8 min de remo o bici suave y 2 series de aproximación del primer ejercicio con poco peso. Antes de colgarte de la barra, tu prep-hombro de siempre.",
+        "prioridad": "Si falta tiempo: dominadas, press de banca y rodillas colgado; después, el resto.",
+        "bloques": [
+          {
+            "clave": "A",
+            "ejercicio": "Dominadas",
+            "series": 2,
+            "reps": "las de la prueba − 2",
+            "descanso": "2 min",
+            "detalle": "Sin lastre y con la misma técnica que en el examen. El lastre entra cuando salgan 3 × 10 dejando 2. Con el codo o el hombro en 3 o más de 10, ese día sin dominadas.",
+            "ej": "dominadas-lastradas"
+          },
+          {
+            "clave": "B",
+            "ejercicio": "Press de banca con barra",
+            "series": 2,
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Agarre algo más ancho que los hombros; omóplatos juntos y bajados; la barra baja a la parte baja del pecho y sube sin rebotar. Si entrenas solo, nunca menos de 2 en reserva.",
+            "ej": "press-banca"
+          },
+          {
+            "clave": "C",
+            "ejercicio": "Remo en T con apoyo de pecho",
+            "series": 2,
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Pecho pegado al apoyo; tira con los codos hacia atrás y aprieta la espalda un segundo arriba.",
+            "ej": "remo-t"
+          },
+          {
+            "clave": "D",
+            "ejercicio": "Fondos en paralelas",
+            "series": 2,
+            "reps": "las de la prueba − 2",
+            "descanso": "2 min",
+            "detalle": "Cuerpo un poco inclinado adelante; baja hasta que los hombros queden a la altura de los codos. Con más de 12, con lastre.",
+            "ej": "fondos"
+          },
+          {
+            "clave": "E",
+            "ejercicio": "Elevaciones laterales con mancuernas",
+            "series": 2,
+            "reps": "10-12",
+            "descanso": "1:15",
+            "detalle": "Codos un poco doblados; sube hasta la altura de los hombros, sin impulso.",
+            "ej": "elevaciones-laterales"
+          },
+          {
+            "clave": "F",
+            "ejercicio": "Curl inclinado con mancuernas",
+            "series": 2,
+            "reps": "10-12",
+            "detalle": "Banco a 45-60°; brazos colgando y codos quietos.",
+            "ej": "curl-inclinado"
+          },
+          {
+            "clave": "G",
+            "ejercicio": "Tríceps sobre la cabeza en polea",
+            "series": 2,
+            "reps": "10-12",
+            "descanso": "1 min",
+            "detalle": "De espaldas a la polea, con los codos arriba y quietos; estira del todo.",
+            "ej": "triceps-sobre-cabeza"
+          },
+          {
+            "clave": "H",
+            "ejercicio": "Elevación de rodillas colgado de la barra",
+            "series": 2,
+            "reps": "8-12",
+            "descanso": "1 min",
+            "detalle": "Abdomen bajo. Con las rodillas dobladas y sin balanceo; sube metiendo la pelvis. De 8 a 12; con 3 × 12, piernas rectas.",
+            "ej": "piernas-colgado"
+          },
+          {
+            "clave": "I",
+            "ejercicio": "Crunch en la máquina de abdominales",
+            "series": 2,
+            "reps": "10-15",
+            "descanso": "1 min",
+            "detalle": "Enrolla la espalda llevando el pecho hacia la cadera; no tires con los brazos.",
+            "ej": "crunch-maquina"
+          },
+          {
+            "clave": "J",
+            "ejercicio": "Plancha lateral",
+            "series": 2,
+            "reps": "20-45 s por lado",
+            "descanso": "1 min",
+            "detalle": "Cuerpo en línea, sin que baje la cadera. De 20 a 45 s por lado; después, con la pierna de arriba levantada."
+          }
+        ],
+        "orden": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ],
+          [
+            "E"
+          ],
+          [
+            "F",
+            "G"
+          ],
+          [
+            "H"
+          ],
+          [
+            "I"
+          ],
+          [
+            "J"
+          ]
+        ],
+        "superseries": {
+          "pares": [
+            {
+              "par": "F + G",
+              "descanso": "1 min"
+            }
+          ]
+        }
+      },
+      "torsoBT": {
+        "lugar": "Gimnasio del Arsenal",
+        "calentamiento": "5-8 min de remo o bici suave y 2 series de aproximación del primer ejercicio con poco peso. Antes de colgarte de la barra, tu prep-hombro de siempre.",
+        "prioridad": "Si falta tiempo: dominadas, press de banca y rodillas colgado; después, el resto.",
+        "bloques": [
+          {
+            "clave": "A",
+            "ejercicio": "Dominadas",
+            "series": 1,
+            "reps": "dejando 2",
+            "descanso": "2 min",
+            "detalle": "Sin lastre y con la misma técnica que en el examen. El lastre entra cuando salgan 3 × 10 dejando 2. Con el codo o el hombro en 3 o más de 10, ese día sin dominadas.",
+            "ej": "dominadas-lastradas"
+          },
+          {
+            "clave": "B",
+            "ejercicio": "Press de banca con barra",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Agarre algo más ancho que los hombros; omóplatos juntos y bajados; la barra baja a la parte baja del pecho y sube sin rebotar. Si entrenas solo, nunca menos de 2 en reserva.",
+            "ej": "press-banca"
+          },
+          {
+            "clave": "C",
+            "ejercicio": "Remo en T con apoyo de pecho",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Pecho pegado al apoyo; tira con los codos hacia atrás y aprieta la espalda un segundo arriba.",
+            "ej": "remo-t"
+          },
+          {
+            "clave": "D",
+            "ejercicio": "Fondos en paralelas",
+            "series": 1,
+            "reps": "dejando 2",
+            "descanso": "2 min",
+            "detalle": "Cuerpo un poco inclinado adelante; baja hasta que los hombros queden a la altura de los codos. Con más de 12, con lastre.",
+            "ej": "fondos"
+          },
+          {
+            "clave": "E",
+            "ejercicio": "Elevaciones laterales con mancuernas",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Codos un poco doblados; sube hasta la altura de los hombros, sin impulso.",
+            "ej": "elevaciones-laterales"
+          },
+          {
+            "clave": "F",
+            "ejercicio": "Curl inclinado con mancuernas",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Banco a 45-60°; brazos colgando y codos quietos.",
+            "ej": "curl-inclinado"
+          },
+          {
+            "clave": "G",
+            "ejercicio": "Tríceps sobre la cabeza en polea",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "De espaldas a la polea, con los codos arriba y quietos; estira del todo.",
+            "ej": "triceps-sobre-cabeza"
+          },
+          {
+            "clave": "H",
+            "ejercicio": "Elevación de rodillas colgado de la barra",
+            "series": 2,
+            "reps": "8-12",
+            "descanso": "1 min",
+            "detalle": "Abdomen bajo. Con las rodillas dobladas y sin balanceo; sube metiendo la pelvis. De 8 a 12; con 3 × 12, piernas rectas.",
+            "ej": "piernas-colgado"
+          },
+          {
+            "clave": "I",
+            "ejercicio": "Crunch en la máquina de abdominales",
+            "series": 2,
+            "reps": "10-15",
+            "descanso": "1 min",
+            "detalle": "Enrolla la espalda llevando el pecho hacia la cadera; no tires con los brazos.",
+            "ej": "crunch-maquina"
+          },
+          {
+            "clave": "J",
+            "ejercicio": "Plancha lateral",
+            "series": 2,
+            "reps": "20-45 s por lado",
+            "descanso": "1 min",
+            "detalle": "Cuerpo en línea, sin que baje la cadera. De 20 a 45 s por lado; después, con la pierna de arriba levantada."
+          }
+        ],
+        "orden": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ],
+          [
+            "E"
+          ],
+          [
+            "F"
+          ],
+          [
+            "G"
+          ],
+          [
+            "H"
+          ],
+          [
+            "I"
+          ],
+          [
+            "J"
+          ]
+        ]
+      },
+      "torsoBD": {
+        "lugar": "Gimnasio del Arsenal",
+        "duracionMin": 53,
+        "calentamiento": "5-8 min de remo o bici suave y 2 series de aproximación del primer ejercicio con poco peso. Antes de colgarte de la barra, tu prep-hombro de siempre.",
+        "prioridad": "Si falta tiempo: dominadas, press de banca y rodillas colgado; después, el resto.",
+        "bloques": [
+          {
+            "clave": "A",
+            "ejercicio": "Dominadas",
+            "series": 1,
+            "reps": "dejando 2",
+            "descanso": "2 min",
+            "detalle": "Sin lastre y con la misma técnica que en el examen. El lastre entra cuando salgan 3 × 10 dejando 2. Con el codo o el hombro en 3 o más de 10, ese día sin dominadas.",
+            "ej": "dominadas-lastradas"
+          },
+          {
+            "clave": "B",
+            "ejercicio": "Press de banca con barra",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Agarre algo más ancho que los hombros; omóplatos juntos y bajados; la barra baja a la parte baja del pecho y sube sin rebotar. Si entrenas solo, nunca menos de 2 en reserva.",
+            "ej": "press-banca"
+          },
+          {
+            "clave": "C",
+            "ejercicio": "Remo en T con apoyo de pecho",
+            "series": "rampa",
+            "reps": "10",
+            "descanso": "2 min",
+            "detalle": "Pecho pegado al apoyo; tira con los codos hacia atrás y aprieta la espalda un segundo arriba.",
+            "ej": "remo-t"
+          },
+          {
+            "clave": "D",
+            "ejercicio": "Fondos en paralelas",
+            "series": 1,
+            "reps": "dejando 2",
+            "descanso": "2 min",
+            "detalle": "Cuerpo un poco inclinado adelante; baja hasta que los hombros queden a la altura de los codos. Con más de 12, con lastre.",
+            "ej": "fondos"
+          },
+          {
+            "clave": "E",
+            "ejercicio": "Elevaciones laterales con mancuernas",
+            "series": 2,
+            "reps": "10-12",
+            "descanso": "1:15",
+            "detalle": "Codos un poco doblados; sube hasta la altura de los hombros, sin impulso.",
+            "ej": "elevaciones-laterales"
+          },
+          {
+            "clave": "F",
+            "ejercicio": "Curl inclinado con mancuernas",
+            "series": 2,
+            "reps": "10-12",
+            "detalle": "Banco a 45-60°; brazos colgando y codos quietos.",
+            "ej": "curl-inclinado"
+          },
+          {
+            "clave": "G",
+            "ejercicio": "Tríceps sobre la cabeza en polea",
+            "series": 2,
+            "reps": "10-12",
+            "descanso": "1 min",
+            "detalle": "De espaldas a la polea, con los codos arriba y quietos; estira del todo.",
+            "ej": "triceps-sobre-cabeza"
+          },
+          {
+            "clave": "H",
+            "ejercicio": "Elevación de rodillas colgado de la barra",
+            "series": 2,
+            "reps": "8-12",
+            "descanso": "1 min",
+            "detalle": "Abdomen bajo. Con las rodillas dobladas y sin balanceo; sube metiendo la pelvis. De 8 a 12; con 3 × 12, piernas rectas.",
+            "ej": "piernas-colgado"
+          },
+          {
+            "clave": "I",
+            "ejercicio": "Crunch en la máquina de abdominales",
+            "series": 2,
+            "reps": "10-15",
+            "descanso": "1 min",
+            "detalle": "Enrolla la espalda llevando el pecho hacia la cadera; no tires con los brazos.",
+            "ej": "crunch-maquina"
+          },
+          {
+            "clave": "J",
+            "ejercicio": "Plancha lateral",
+            "series": 2,
+            "reps": "20-45 s por lado",
+            "descanso": "1 min",
+            "detalle": "Cuerpo en línea, sin que baje la cadera. De 20 a 45 s por lado; después, con la pierna de arriba levantada."
+          }
+        ],
+        "orden": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ],
+          [
+            "E"
+          ],
+          [
+            "F",
+            "G"
+          ],
+          [
+            "H"
+          ],
+          [
+            "I"
+          ],
+          [
+            "J"
+          ]
+        ],
+        "superseries": {
+          "pares": [
+            {
+              "par": "F + G",
+              "descanso": "1 min"
             }
           ]
         }
@@ -2439,148 +3487,464 @@
     },
     {
       "semana": "2026-12-28/2027-01-03",
-      "titulo": "En pausa",
-      "nota": "Entreno en pausa hasta nuevo aviso. Al volver, el plan de gimnasio se rehace desde la adaptación.",
+      "titulo": "Fase 0 · Readaptación · semana 1 de 3",
+      "nota": "Pruebas de carga en el gimnasio y trote con pausas: 62 min de trote. Con Cristina, lo que corras con ella sale de tu sesión.",
       "dias": [
         {
           "fecha": "2026-12-28",
           "dia": "Lun",
-          "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "tipo": "fuerza",
+          "sesion": "Torso A, prueba de cargas · gimnasio, con abdomen",
+          "sesionTipo": "torsoAT",
+          "objetivo": "Prueba de cargas en rampa: en cada ejercicio con peso, series de 10 subiendo, con 2 min de descanso. Con 5 o más repeticiones en reserva subes dos escalones; con 3 o 4, uno. La serie que te deje 2 o menos es la de prueba y ahí paras. 5 series como mucho; si la quinta aún deja 5 o más, apuntas «5+». Abdomen: 2 series limpias; en el Pallof, la placa con la que salen 10 por lado. Apunta placa o discos, repeticiones de cada serie y reserva de la última.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
         },
         {
           "fecha": "2026-12-29",
           "dia": "Mar",
-          "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "tipo": "carrera",
+          "sesion": "Trote con pausas: 34 min: 5 andando + 6 × (3 trote + 1 andando) + 5 andando",
+          "objetivo": "Son 18 min de trote. Techo 145; los 10 primeros min, 140. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Mientras no esté comparada la banda con la muñeca: no más rápido de 8:00 /km y poder hablar con frases enteras. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre. Cambia de sentido a mitad. Antes de salir, mira si la banda enlaza con el reloj. Con Cristina: lo que corras con ella sale de estos minutos, no se suma (5 min más como mucho), y sus rectas y sus series no las haces.",
+          "lugar": "Pista de Arucas"
         },
         {
           "fecha": "2026-12-30",
           "dia": "Mié",
-          "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "tipo": "fuerza",
+          "sesion": "Pierna, prueba de cargas · gimnasio, con abdomen",
+          "sesionTipo": "piernaAT",
+          "objetivo": "Prueba de cargas en rampa: series de 10 subiendo, con 2 min de descanso; la primera, muy fácil (que sobren 5 o más). Con 5 o más en reserva subes dos escalones. En cuanto una serie te deje 4 o menos, esa es la de prueba y paras. 4 series como mucho; si la cuarta aún deja 5 o más, apuntas «5+». El rumano empieza con la barra sola. Talón a una pierna: 2 × 10 con cada una. Abdomen: 2 series limpias; en el leñador, la placa con la que salen 10 por lado; el crunch declinado, sin disco. Dura hasta unos 93 min; lo normal, menos. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Y la posición de hombreras, asiento y rodillos.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
         },
         {
           "fecha": "2026-12-31",
           "dia": "Jue",
-          "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "tipo": "carrera",
+          "sesion": "Trote con pausas: 35 min: 5 andando + 5 × (4 trote + 1 andando) + 5 andando",
+          "objetivo": "Son 20 min de trote. Techo 145; los 10 primeros min, 140. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Mientras no esté comparada la banda con la muñeca: no más rápido de 8:00 /km y poder hablar con frases enteras. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre. Con agujetas fuertes de la pierna: 15 min de trote, o 30 andando.",
+          "lugar": "Fuera y en llano"
         },
         {
           "fecha": "2027-01-01",
           "dia": "Vie",
-          "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "tipo": "fuerza",
+          "sesion": "Torso B, prueba de cargas · gimnasio, con abdomen",
+          "sesionTipo": "torsoBT",
+          "objetivo": "Dominadas y fondos: una sola serie de cada, dejando 2. En los otros cinco: prueba de cargas en rampa: en cada ejercicio con peso, series de 10 subiendo, con 2 min de descanso. Con 5 o más repeticiones en reserva subes dos escalones; con 3 o 4, uno. La serie que te deje 2 o menos es la de prueba y ahí paras. 5 series como mucho; si la quinta aún deja 5 o más, apuntas «5+». El press de banca empieza con la barra sola; si estás solo, quédate en 2 justas. Abdomen: 2 series limpias; la plancha lateral, una vez por lado. Dura hasta unos 96 min; lo normal, menos. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Si el Arsenal cierra por el festivo: el sábado 2 por la tarde, después de correr; si tampoco abre, el viernes 8.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
         },
         {
           "fecha": "2027-01-02",
           "dia": "Sáb",
-          "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "tipo": "carrera",
+          "sesion": "Trote con pausas: 37 min: 5 andando + 3 × (8 trote + 1 andando) + 5 andando",
+          "objetivo": "Son 24 min de trote. Techo 145; los 10 primeros min, 140. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Mientras no esté comparada la banda con la muñeca: no más rápido de 8:00 /km y poder hablar con frases enteras. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre. Con Cristina: lo que corras con ella sale de estos minutos, no se suma (5 min más como mucho), y sus rectas y sus series no las haces. Después, en un escalón: elevación de talón a una pierna, 2 × 10-12 con cada una, 2 s abajo y 1 arriba.",
+          "lugar": "Fuera y en llano"
         },
         {
           "fecha": "2027-01-03",
           "dia": "Dom",
           "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "sesion": "Descanso completo"
         }
       ]
     },
     {
       "semana": "2027-01-04/2027-01-10",
-      "titulo": "En pausa",
-      "nota": "Entreno en pausa hasta nuevo aviso. Al volver, el plan de gimnasio se rehace desde la adaptación.",
+      "titulo": "Fase 0 · Readaptación · semana 2 de 3",
+      "nota": "2 series con 4 en reserva y los primeros trotes seguidos: 70 min de trote.",
       "dias": [
         {
           "fecha": "2027-01-04",
           "dia": "Lun",
-          "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "tipo": "fuerza",
+          "sesion": "Torso A · gimnasio, con abdomen",
+          "sesionTipo": "torsoA0",
+          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva, con el peso que salió de la prueba. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
         },
         {
           "fecha": "2027-01-05",
           "dia": "Mar",
-          "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "tipo": "carrera",
+          "sesion": "Trote con pausas: 36 min: 5 andando + 2 × (12 trote + 1 andando) + 5 andando",
+          "objetivo": "Son 24 min de trote. Techo 145; los 10 primeros min, 140. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Mientras no esté comparada la banda con la muñeca: no más rápido de 8:00 /km y poder hablar con frases enteras. Antes de salir, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos, sin dolor; si falla una, no se corre. Cambia de sentido a mitad.",
+          "lugar": "Pista de Arucas"
         },
         {
           "fecha": "2027-01-06",
           "dia": "Mié",
-          "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "tipo": "fuerza",
+          "sesion": "Pierna · gimnasio, con abdomen",
+          "sesionTipo": "piernaA0",
+          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva, con el peso que salió de la prueba. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Si el Arsenal cierra por el festivo: la pierna pasa al jueves 7 y la carrera del jueves, al miércoles 6.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
         },
         {
           "fecha": "2027-01-07",
           "dia": "Jue",
-          "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "tipo": "carrera",
+          "sesion": "Trote suave 20 min seguidos, techo 140",
+          "objetivo": "El primer trote seguido. Antes y después, 5 min andando: no cuentan. Techo 140 todo el rato: es el día después de la pierna. Con agujetas fuertes de la pierna: 15 min de trote, o 30 andando. Antes de salir, las tres comprobaciones.",
+          "lugar": "Fuera y en llano"
         },
         {
           "fecha": "2027-01-08",
           "dia": "Vie",
-          "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "tipo": "fuerza",
+          "sesion": "Torso B · gimnasio, con abdomen",
+          "sesionTipo": "torsoB0",
+          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva, con el peso que salió de la prueba. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Dominadas y fondos: las repeticiones de la prueba menos 2. Si la prueba de cargas de torso B no se pudo hacer el 1 ni el 2, es hoy.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
         },
         {
           "fecha": "2027-01-09",
           "dia": "Sáb",
-          "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "tipo": "carrera",
+          "sesion": "Rodaje 26 min seguidos",
+          "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones. Después, en un escalón: elevación de talón a una pierna, 2 × 10-12 con cada una, 2 s abajo y 1 arriba.",
+          "lugar": "Fuera y en llano"
         },
         {
           "fecha": "2027-01-10",
           "dia": "Dom",
           "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "sesion": "Descanso"
         }
       ]
     },
     {
       "semana": "2027-01-11/2027-01-17",
-      "titulo": "En pausa",
-      "nota": "Entreno en pausa hasta nuevo aviso. Al volver, el plan de gimnasio se rehace desde la adaptación.",
+      "titulo": "Fase 0 · Readaptación · semana 3 de 3",
+      "nota": "Semana suave: 68 min de trote. El domingo 17 se mira el criterio para pasar a la Fase 1.",
       "dias": [
         {
           "fecha": "2027-01-11",
           "dia": "Lun",
-          "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "tipo": "fuerza",
+          "sesion": "Torso A · gimnasio, con abdomen",
+          "sesionTipo": "torsoA0",
+          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva, con el peso que salió de la prueba. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
         },
         {
           "fecha": "2027-01-12",
           "dia": "Mar",
-          "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "tipo": "carrera",
+          "sesion": "Rodaje 28 min seguidos",
+          "objetivo": "Es la carrera que cuenta para pasar de fase: una pausa andando como mucho. Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones.",
+          "lugar": "Pista de Arucas"
         },
         {
           "fecha": "2027-01-13",
           "dia": "Mié",
-          "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "tipo": "fuerza",
+          "sesion": "Pierna · gimnasio, con abdomen",
+          "sesionTipo": "piernaA0",
+          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva, con el peso que salió de la prueba. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
         },
         {
           "fecha": "2027-01-14",
           "dia": "Jue",
-          "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "tipo": "carrera",
+          "sesion": "Trote suave 20 min seguidos, techo 140",
+          "objetivo": "Antes y después, 5 min andando: no cuentan. Techo 140 todo el rato: es el día después de la pierna. Con agujetas fuertes de la pierna: 15 min de trote, o 30 andando. Antes de salir, las tres comprobaciones.",
+          "lugar": "Fuera y en llano"
         },
         {
           "fecha": "2027-01-15",
           "dia": "Vie",
-          "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "tipo": "fuerza",
+          "sesion": "Torso B · gimnasio, con abdomen",
+          "sesionTipo": "torsoB0",
+          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva, con el peso que salió de la prueba. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Dominadas y fondos: las repeticiones de la prueba menos 2.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
         },
         {
           "fecha": "2027-01-16",
           "dia": "Sáb",
-          "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "tipo": "carrera",
+          "sesion": "Rodaje 20 min seguidos, corto",
+          "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones. Después, en un escalón: elevación de talón a una pierna, 2 × 10-12 con cada una, 2 s abajo y 1 arriba.",
+          "lugar": "Fuera y en llano"
         },
         {
           "fecha": "2027-01-17",
           "dia": "Dom",
           "tipo": "descanso",
-          "sesion": "Pausa: sin gimnasio ni carrera hasta nuevo aviso"
+          "sesion": "Descanso"
+        }
+      ]
+    },
+    {
+      "semana": "2027-01-18/2027-01-24",
+      "titulo": "Fase 1 · Base · bloque 1 · semana 1 de 4",
+      "nota": "Lunes y martes, descanso. Pruebas cortas de carga y 52 min de trote. Si el domingo 17 falló algún criterio de la Fase 0: jueves y sábado, 20 min, y todo se corre una semana.",
+      "dias": [
+        {
+          "fecha": "2027-01-18",
+          "dia": "Lun",
+          "tipo": "descanso",
+          "sesion": "Descanso"
+        },
+        {
+          "fecha": "2027-01-19",
+          "dia": "Mar",
+          "tipo": "descanso",
+          "sesion": "Descanso"
+        },
+        {
+          "fecha": "2027-01-20",
+          "dia": "Mié",
+          "tipo": "fuerza",
+          "sesion": "Pierna, prueba corta de cargas · gimnasio, con abdomen",
+          "sesionTipo": "piernaAT",
+          "objetivo": "Rampa corta en todos los ejercicios con peso: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba; si la tercera aún deja 3 o más, paras y apuntas la reserva. Abdomen y talón: 2 series, como la semana pasada. Mismo orden, misma máquina y mismo asiento que en la primera prueba.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
+        },
+        {
+          "fecha": "2027-01-21",
+          "dia": "Jue",
+          "tipo": "carrera",
+          "sesion": "Trote suave 22 min seguidos, techo 140",
+          "objetivo": "Hoy es el control de 1.000 m de Cristina en Arucas: le marcas el primer 200 a su ritmo y le cronometras el resto. Tus 22 min salen de lo suave que trotes con ella. Antes y después, 5 min andando: no cuentan. Techo 140 todo el rato: es el día después de la pierna. Con agujetas fuertes de la pierna: 15 min de trote, o 30 andando. Antes de salir, las tres comprobaciones.",
+          "lugar": "Pista de Arucas"
+        },
+        {
+          "fecha": "2027-01-22",
+          "dia": "Vie",
+          "tipo": "fuerza",
+          "sesion": "Torso B, prueba corta de cargas · gimnasio, con abdomen",
+          "sesionTipo": "torsoBT",
+          "objetivo": "Rampa corta en todos los ejercicios con peso: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba; si la tercera aún deja 3 o más, paras y apuntas la reserva. Abdomen: 2 series, como la semana pasada. Mismo orden, misma máquina y mismo asiento que en la primera prueba. Dominadas y fondos: una serie dejando 2.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
+        },
+        {
+          "fecha": "2027-01-23",
+          "dia": "Sáb",
+          "tipo": "carrera",
+          "sesion": "Rodaje 30 min seguidos",
+          "objetivo": "Si las piernas siguen cargadas de la prueba del miércoles: 26 min. Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones. Después, en un escalón: elevación de talón a una pierna, 2 × 10-12 con cada una, 2 s abajo y 1 arriba.",
+          "lugar": "Fuera y en llano"
+        },
+        {
+          "fecha": "2027-01-24",
+          "dia": "Dom",
+          "tipo": "descanso",
+          "sesion": "Descanso"
+        }
+      ]
+    },
+    {
+      "semana": "2027-01-25/2027-01-31",
+      "titulo": "Fase 1 · Base · bloque 1 · semana 2 de 4",
+      "nota": "Test de base T0 el martes y primeras sesiones de 3 series: 80 min de trote.",
+      "dias": [
+        {
+          "fecha": "2027-01-25",
+          "dia": "Lun",
+          "tipo": "fuerza",
+          "sesion": "Torso A, prueba corta de cargas · gimnasio, con abdomen",
+          "sesionTipo": "torsoAT",
+          "objetivo": "Rampa corta en todos los ejercicios con peso: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba; si la tercera aún deja 3 o más, paras y apuntas la reserva. Abdomen: 2 series, como la semana pasada. Mismo orden, misma máquina y mismo asiento que en la primera prueba.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
+        },
+        {
+          "fecha": "2027-01-26",
+          "dia": "Mar",
+          "tipo": "carrera",
+          "sesion": "Test de base (T0): 10 min de trote por debajo de 140 + 20 min a 140-145",
+          "objetivo": "En la calle 1 y con banda. 5 min andando, 10 min de trote por debajo de 140, 20 min seguidos a 140-145 y 5 min andando. Apunta los metros de los 20 min, los de los 10 primeros y los 10 últimos, el pulso medio, la hora, el viento y el sueño. Vale si el pulso medio de los 20 min queda entre 141 y 144. Hoy, lo tuyo primero y solo: si trotas antes con Cristina, deja de compararse. Antes de salir, las tres comprobaciones.",
+          "lugar": "Pista de Arucas"
+        },
+        {
+          "fecha": "2027-01-27",
+          "dia": "Mié",
+          "tipo": "fuerza",
+          "sesion": "Pierna · gimnasio, con abdomen",
+          "sesionTipo": "piernaA",
+          "objetivo": "Desde hoy, 3 series. Sentadilla y rumano, de 8-10; las cuatro máquinas, de 10-15; todo dejando 3 en reserva. Talón, 2 series. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
+        },
+        {
+          "fecha": "2027-01-28",
+          "dia": "Jue",
+          "tipo": "carrera",
+          "sesion": "Trote suave 20 min seguidos, techo 140",
+          "objetivo": "Antes y después, 5 min andando: no cuentan. Techo 140 todo el rato: es el día después de la pierna. Con agujetas fuertes de la pierna: 15 min de trote, o 30 andando. Antes de salir, las tres comprobaciones.",
+          "lugar": "Fuera y en llano"
+        },
+        {
+          "fecha": "2027-01-29",
+          "dia": "Vie",
+          "tipo": "fuerza",
+          "sesion": "Torso B · gimnasio, con abdomen",
+          "sesionTipo": "torsoB",
+          "objetivo": "Desde hoy, 3 series. Press de banca y remo, de 8-12 dejando 3 en reserva; laterales, curl y tríceps, de 10-15 dejando 2. Dominadas y fondos: las repeticiones de la prueba menos 1, dejando 3. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
+        },
+        {
+          "fecha": "2027-01-30",
+          "dia": "Sáb",
+          "tipo": "carrera",
+          "sesion": "Rodaje 30 min seguidos",
+          "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones. Después, en un escalón: elevación de talón a una pierna, 2 × 10-12 con cada una, 2 s abajo y 1 arriba.",
+          "lugar": "Fuera y en llano"
+        },
+        {
+          "fecha": "2027-01-31",
+          "dia": "Dom",
+          "tipo": "descanso",
+          "sesion": "Descanso"
+        }
+      ]
+    },
+    {
+      "semana": "2027-02-01/2027-02-07",
+      "titulo": "Fase 1 · Base · bloque 1 · semana 3 de 4",
+      "nota": "Primeras rectas el martes, si se cumplió el criterio de la Fase 0 y el T0 está hecho: 81 min de trote.",
+      "dias": [
+        {
+          "fecha": "2027-02-01",
+          "dia": "Lun",
+          "tipo": "fuerza",
+          "sesion": "Torso A · gimnasio, con abdomen",
+          "sesionTipo": "torsoA",
+          "objetivo": "Desde hoy, 3 series. Los cuatro primeros, de 8-12 dejando 3 en reserva; curl y tríceps, de 10-15 dejando 2. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
+        },
+        {
+          "fecha": "2027-02-02",
+          "dia": "Mar",
+          "tipo": "carrera",
+          "sesion": "Rodaje 25 min seguidos + 4 rectas",
+          "objetivo": "Las rectas, al final y solo si se cumplió el criterio de la Fase 0 y el T0 está hecho. Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones.",
+          "lugar": "Pista de Arucas"
+        },
+        {
+          "fecha": "2027-02-03",
+          "dia": "Mié",
+          "tipo": "fuerza",
+          "sesion": "Pierna · gimnasio, con abdomen",
+          "sesionTipo": "piernaA",
+          "objetivo": "3 series. Sentadilla y rumano, de 8-10; las cuatro máquinas, de 10-15; todo dejando 3 en reserva. Talón, 2 series. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
+        },
+        {
+          "fecha": "2027-02-04",
+          "dia": "Jue",
+          "tipo": "carrera",
+          "sesion": "Trote suave 22 min seguidos, techo 140",
+          "objetivo": "Antes y después, 5 min andando: no cuentan. Techo 140 todo el rato: es el día después de la pierna. Con agujetas fuertes de la pierna: 15 min de trote, o 30 andando. Antes de salir, las tres comprobaciones.",
+          "lugar": "Fuera y en llano"
+        },
+        {
+          "fecha": "2027-02-05",
+          "dia": "Vie",
+          "tipo": "fuerza",
+          "sesion": "Torso B · gimnasio, con abdomen",
+          "sesionTipo": "torsoB",
+          "objetivo": "3 series. Press de banca y remo, de 8-12 dejando 3 en reserva; laterales, curl y tríceps, de 10-15 dejando 2. Dominadas y fondos: las repeticiones de la prueba menos 1, dejando 3. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
+        },
+        {
+          "fecha": "2027-02-06",
+          "dia": "Sáb",
+          "tipo": "carrera",
+          "sesion": "Rodaje 33 min seguidos",
+          "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones. Después, en un escalón: elevación de talón a una pierna, 2 × 10-12 con cada una, 2 s abajo y 1 arriba.",
+          "lugar": "Fuera y en llano"
+        },
+        {
+          "fecha": "2027-02-07",
+          "dia": "Dom",
+          "tipo": "descanso",
+          "sesion": "Descanso"
+        }
+      ]
+    },
+    {
+      "semana": "2027-02-08/2027-02-14",
+      "titulo": "Fase 1 · Base · bloque 1 · descarga",
+      "nota": "Descarga: 70 min de trote, test de base T1 y prueba corta de los 6 ejercicios principales. Primera revisión de peso, medidas y fuerza. Las semanas del 15-2 al 11-4 ya están hechas: se cargan aquí más adelante.",
+      "dias": [
+        {
+          "fecha": "2027-02-08",
+          "dia": "Lun",
+          "tipo": "fuerza",
+          "sesion": "Torso A, descarga · gimnasio, con abdomen",
+          "sesionTipo": "torsoAD",
+          "objetivo": "Descarga. Rampa corta en jalón y press inclinado: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
+        },
+        {
+          "fecha": "2027-02-09",
+          "dia": "Mar",
+          "tipo": "carrera",
+          "sesion": "Test de base (T1): 10 min de trote por debajo de 140 + 20 min a 140-145 + 4 rectas",
+          "objetivo": "En la calle 1 y con banda. 5 min andando, 10 min de trote por debajo de 140, 20 min seguidos a 140-145 y 5 min andando. Después, 4 rectas. Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Apunta los metros de los 20 min, los de los 10 primeros y los 10 últimos, el pulso medio, la hora, el viento y el sueño. Vale si el pulso medio de los 20 min queda entre 141 y 144. Hoy, lo tuyo primero y solo: si trotas antes con Cristina, deja de compararse. Antes de salir, las tres comprobaciones.",
+          "lugar": "Pista de Arucas"
+        },
+        {
+          "fecha": "2027-02-10",
+          "dia": "Mié",
+          "tipo": "fuerza",
+          "sesion": "Pierna, descarga · gimnasio, con abdomen",
+          "sesionTipo": "piernaAD",
+          "objetivo": "Descarga. Rampa corta en sentadilla y rumano: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
+        },
+        {
+          "fecha": "2027-02-11",
+          "dia": "Jue",
+          "tipo": "carrera",
+          "sesion": "Trote suave 15 min seguidos, techo 140",
+          "objetivo": "Antes y después, 5 min andando: no cuentan. Techo 140 todo el rato: es el día después de la pierna. Con agujetas fuertes de la pierna: 15 min de trote, o 30 andando. Antes de salir, las tres comprobaciones.",
+          "lugar": "Fuera y en llano"
+        },
+        {
+          "fecha": "2027-02-12",
+          "dia": "Vie",
+          "tipo": "fuerza",
+          "sesion": "Torso B, descarga · gimnasio, con abdomen",
+          "sesionTipo": "torsoBD",
+          "objetivo": "Descarga. Rampa corta en press de banca y remo en T: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Dominadas y fondos: una serie dejando 2. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+          "lugar": "Gimnasio del Arsenal",
+          "hora": "15:00"
+        },
+        {
+          "fecha": "2027-02-13",
+          "dia": "Sáb",
+          "tipo": "carrera",
+          "sesion": "Rodaje 24 min seguidos",
+          "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones. Después, en un escalón: elevación de talón a una pierna, 2 × 10-12 con cada una, 2 s abajo y 1 arriba.",
+          "lugar": "Fuera y en llano"
+        },
+        {
+          "fecha": "2027-02-14",
+          "dia": "Dom",
+          "tipo": "descanso",
+          "sesion": "Descanso"
         }
       ]
     }
@@ -2702,13 +4066,14 @@
     {
       "id": "dormir",
       "titulo": "Dormir",
-      "texto": "Luz apagada a las 22:15 entre semana (7h45 antes de levantarse a las 6:00), para que el Garmin marque unas 7 h. Cena terminada al menos 2 h antes de apagar la luz: la noche del 28 se acostó lleno justo después de cenar y con los nervios de la vuelta al trabajo, y durmió 2h14. El fin de semana, como mucho 1 h de diferencia. Sin cafeína después de las 14:00 los días de entreno por la tarde. Siesta solo tras una noche de menos de 6h30: 20-30 min (hasta 60-90 si fue de menos de 5h00), acabada antes de las 16:30. Los jueves, del circuito a la cama.",
+      "texto": "Luz apagada a las 22:15 entre semana (7h45 antes de levantarse a las 6:00), para que el Garmin marque unas 7 h. Cena terminada al menos 2 h antes de apagar la luz: la noche del 28 se acostó lleno justo después de cenar y con los nervios de la vuelta al trabajo, y durmió 2h14. El fin de semana, como mucho 1 h de diferencia. Sin cafeína después de las 14:00 los días de entreno por la tarde. Siesta solo tras una noche de menos de 6h30: 20-30 min (hasta 60-90 si fue de menos de 5h00), acabada antes de las 16:30.",
       "origen": "Del 25 al 31 de agosto durmió una media de 4h14 frente a una necesidad de 8h50. Desde el 3 de septiembre, tres noches por encima de 6h30 y la VFC de 7 días volvió a equilibrio. Sustituye el 28-9 a «acostarse antes de las 00:30»: entrando a trabajar a las 7:30, eso no da ni 7 h en la cama. La primera noche con horario laboral fueron 2h14."
     },
     {
       "id": "no-testear",
       "titulo": "No testear de más",
-      "texto": "Solo los controles marcados: el simulacro del 19 de octubre y la prueba. Antes de la prueba no hay más tests: el 31 de octubre es de viaje y el domingo 1 solo lleva 3 × 4 dominadas muy suaves. Testear cada semana desgasta y no informa. Actualizado el 29-9 (K6) el 2-10 (la prueba pasa a noviembre) y el 28-10 (convocatoria: martes 3)."
+      "texto": "Solo los tests marcados: la prueba de cargas de la semana del 28-12, la prueba corta de la semana del 18-1 y la de cada descarga, y el test de base (T0 el 26-1, T1 el 9-2, T2 el 9-3 y T3 el 6-4). Nada de máximos de una repetición ni de 1.000 a tope: testear de más desgasta y no informa.",
+      "origen": "Plan del 28-12-2026."
     },
     {
       "id": "dos-repeticiones",
@@ -2720,30 +4085,6 @@
       "titulo": "Medir las distancias con el reloj",
       "texto": "La pista del parque tiene rectas largas y curvas cortas, sin marcas fiables. Programar las sesiones en Garmin Connect con las repeticiones por distancia y desactivar el Auto Lap.",
       "origen": "Los 41 segundos del 24/08 eran en realidad unos 175 metros, no 200."
-    },
-    {
-      "id": "gimnasio-progresion",
-      "titulo": "Cuándo subir el peso",
-      "texto": "El mismo peso en todas las series de un ejercicio. Cuando completes TODAS las series con las repeticiones de arriba del rango (por ejemplo, press de banca 4 × 10 en un rango de 6-10), la próxima vez que toque ese ejercicio (la semana siguiente) subes: 2,5 kg en barras y máquinas de discos, el siguiente par de mancuernas o una placa en las máquinas de placas. Con el peso nuevo saldrán menos repeticiones (por ejemplo, 4 × 7) y las vuelves a subir semana a semana. Dentro de la misma sesión no se sube. Si una serie se queda por debajo del número de abajo del rango, el peso es demasiado: bájalo. Deja 1-2 repeticiones en reserva en el primer ejercicio de cada día; en las máquinas y los de brazos y abdomen, la última serie puede quedarse en 0-1. Apunta el peso de cada ejercicio.",
-      "origen": "Pregunta de Daniel del 17-11-2026: si se sube al completar una serie o al completar todas. Se sube cuando salen todas, y la sesión siguiente."
-    },
-    {
-      "id": "abdomen",
-      "titulo": "El abdomen",
-      "texto": "Dos ejercicios de abdomen en cada sesión de gimnasio, con peso que sube como el resto: cuando salgan todas las series en el número de arriba, más peso o la variante más difícil. Las elevaciones de rodillas y de piernas trabajan más la parte baja si metes la pelvis al subir, sin balancearte. Los abdominales hacen crecer el músculo; no quitan la grasa que hay encima. Eso depende de la grasa total, que lleva el dietista.",
-      "origen": "Objetivo de Daniel desde el 17-11-2026: definir, sobre todo la parte baja del abdomen. Tanita del 23-9: de 7,3 kg de grasa, 4,5 están en el tronco."
-    },
-    {
-      "id": "correr-con-cristina",
-      "titulo": "Correr con Cristina",
-      "texto": "Lunes, miércoles y sábado corres con Cristina su sesión, a su ritmo: la tienes en su página. Para ti es suave, así que no hace falta calentamiento ni vuelta a la calma aparte. En sus series y controles le haces de liebre con el reloj, a su ritmo. Si ella no corre, tú tampoco hace falta: no se recupera. No mantiene tu 1.000: si algún día lo necesitas, habrá que volver a meter series.",
-      "origen": "Decidido el 17-11-2026: su suave (9:30-10:00 /km) va muy por debajo del tuyo (7:36-8:26 con 137-145 de pulso), y sus series a 1:02,5 cada 200 son un trote para ti. Te sirve como cardio suave que no le quita nada al gimnasio, no para correr más rápido."
-    },
-    {
-      "id": "comidas-gimnasio",
-      "titulo": "Comidas y gimnasio",
-      "texto": "La dieta es la del dietista y no se cambia; solo el momento. Los días de gimnasio a las 15:00, la media mañana hacia las 12:00 y la comida al salir; los domingos, una comida 2-3 h antes. La merienda, antes de correr con Cristina. Sin gluten: el pan, la pasta, la avena y los picatostes, en su versión sin gluten.",
-      "origen": "Dieta nueva del 17-11-2026, la misma que la de Cristina; Daniel sigue sin gluten (dicho por él el 17-11)."
     }
   ],
   "contextoDelUsuario": {
@@ -2865,9 +4206,30 @@
   },
   "pendientes": [
     {
+      "id": "escalones-maquinas",
+      "texto": "En la primera semana, apuntar de cuánto en cuánto sube cada máquina: qué pone en cada placa, cuál es el disco más pequeño, de cuánto en cuánto van las mancuernas y cuánto pesan las barras.",
+      "desde": "2026-12-28"
+    },
+    {
+      "id": "ruta-llana",
+      "texto": "Decirme un paseo llano para los jueves y los sábados. Hasta entonces, San Cristóbal cambiando de sentido cada 10 min.",
+      "desde": "2026-12-28"
+    },
+    {
+      "id": "arsenal-festivos",
+      "texto": "Mirar el cartel del Arsenal: si abre el viernes 1-1 y el miércoles 6-1.",
+      "desde": "2026-12-28"
+    },
+    {
+      "id": "banda-apple-watch",
+      "texto": "Probar si la banda de pecho enlaza con el Apple Watch (martes 29-12) y decírmelo. Si enlaza, banda siempre; los días que corras al lado de Cristina, quítala de los sensores del Garmin que lleva ella. Si no enlaza, el jueves 31 corres con los dos relojes.",
+      "desde": "2026-12-28"
+    },
+    {
       "id": "pausa-27-11",
-      "texto": "Entreno en pausa desde el viernes 27-11, al menos hasta el 26-12 (dicho el 29-11). Antes de volver, que lo autorice quien lo lleva. Al volver, el plan de gimnasio se rehace desde la adaptación: no ha llegado a hacer ninguna sesión. Del 4 al 10-12, en Jerez.",
-      "desde": "2026-11-29"
+      "texto": "Entreno en pausa del viernes 27-11 al domingo 27-12. Vuelta el lunes 28-12 con el plan nuevo, desde la readaptación.",
+      "desde": "2026-11-29",
+      "hasta": "2026-12-28"
     },
     {
       "id": "gemelo-derecho",
@@ -2948,26 +4310,6 @@
       ],
       "ojo": [
         "No despegues el pecho del apoyo para tirar con impulso."
-      ]
-    },
-    {
-      "id": "press-inclinado-mancuernas",
-      "nombre": "Press inclinado con mancuernas",
-      "foto": "img/tecnica/banco-inclinado.jpg",
-      "ancho": 468,
-      "alto": 610,
-      "marcas": [
-        "Respaldo: a unos 30°, pocas muescas por encima de plano.",
-        "Asiento: un punto subido para no resbalar.",
-        "Aquí se cambia la inclinación."
-      ],
-      "como": [
-        "Túmbate con las mancuernas apoyadas en los muslos y súbelas al pecho.",
-        "Bájalas hasta la altura del pecho, con los codos a unos 45° del cuerpo.",
-        "Empuja hasta casi estirar, sin chocarlas arriba."
-      ],
-      "ojo": [
-        "Con el respaldo muy vertical trabaja sobre todo el hombro."
       ]
     },
     {
@@ -3118,18 +4460,6 @@
       "ojo": [
         "La espalda no se redondea.",
         "No es una sentadilla: las rodillas casi no se doblan más."
-      ]
-    },
-    {
-      "id": "bulgara",
-      "nombre": "Zancada búlgara con mancuernas",
-      "como": [
-        "De espaldas a un banco, con el empeine del pie de atrás encima.",
-        "Baja recto hasta que la rodilla de atrás casi toque el suelo.",
-        "Sube empujando con el pie de delante."
-      ],
-      "ojo": [
-        "La rodilla de delante, en la línea del pie."
       ]
     },
     {
@@ -3325,25 +4655,6 @@
       ]
     },
     {
-      "id": "face-pull",
-      "nombre": "Face pull en polea con cuerda",
-      "foto": "img/tecnica/polea.jpg",
-      "ancho": 618,
-      "alto": 940,
-      "marcas": [
-        "Polea: a la altura de la cara.",
-        "Aquí se engancha la cuerda."
-      ],
-      "como": [
-        "Coge la cuerda con las palmas hacia dentro y da un paso atrás.",
-        "Tira hacia la frente separando las manos y los codos.",
-        "Aguanta un segundo y vuelve despacio."
-      ],
-      "ojo": [
-        "Los codos, altos, a la altura de los hombros."
-      ]
-    },
-    {
       "id": "curl-inclinado",
       "nombre": "Curl inclinado con mancuernas",
       "foto": "img/tecnica/banco-inclinado.jpg",
@@ -3398,100 +4709,6 @@
       ],
       "ojo": [
         "Si empiezas a balancearte, para y vuelve a empezar desde quieto."
-      ]
-    },
-    {
-      "id": "peso-muerto-hexagonal",
-      "nombre": "Peso muerto con barra hexagonal",
-      "foto": "img/tecnica/hexagonal.jpg",
-      "ancho": 230,
-      "alto": 630,
-      "marcas": [
-        "Agarres: en el centro, dentro de la barra."
-      ],
-      "como": [
-        "Ponte dentro de la barra, con los pies a la anchura de la cadera.",
-        "Baja con la espalda recta, coge los agarres y saca el pecho.",
-        "Empuja el suelo con las piernas hasta quedar de pie, y baja igual."
-      ],
-      "ojo": [
-        "La espalda no se redondea.",
-        "Arriba, de pie: sin echarte atrás."
-      ]
-    },
-    {
-      "id": "hip-thrust",
-      "nombre": "Hip thrust con barra",
-      "como": [
-        "Espalda alta apoyada en el borde de un banco y la barra sobre la cadera, con una almohadilla.",
-        "Pies apoyados, a la anchura de la cadera.",
-        "Sube hasta que el cuerpo quede recto de rodillas a hombros y aprieta el glúteo un segundo."
-      ],
-      "ojo": [
-        "Barbilla hacia el pecho: no arquees la zona lumbar arriba."
-      ]
-    },
-    {
-      "id": "sentadilla-hack",
-      "nombre": "Sentadilla hack en la máquina de trineo",
-      "foto": "img/tecnica/hack.jpg",
-      "ancho": 458,
-      "alto": 740,
-      "marcas": [
-        "Hombreras: debajo de ellas, ajustadas.",
-        "Respaldo: la espalda pegada.",
-        "Plataforma: pies a la anchura de los hombros."
-      ],
-      "como": [
-        "Suelta el seguro con la espalda ya apoyada.",
-        "Baja hasta que los muslos queden paralelos a la plataforma.",
-        "Sube empujando con toda la planta."
-      ],
-      "ojo": [
-        "La cadera no se despega del respaldo abajo.",
-        "Las rodillas, en la línea de los pies."
-      ]
-    },
-    {
-      "id": "sissy",
-      "nombre": "Sentadilla sissy en su máquina",
-      "foto": "img/tecnica/sissy.jpg",
-      "ancho": 480,
-      "alto": 470,
-      "marcas": [
-        "Rodillos de abajo: sujetan los tobillos, con los pies en las placas.",
-        "Rodillos de arriba: la parte alta de las pantorrillas.",
-        "Pomo amarillo: la altura.",
-        "Agarres."
-      ],
-      "como": [
-        "Cógete a los agarres.",
-        "Baja llevando las rodillas adelante, con el cuerpo recto de las rodillas a los hombros.",
-        "Sube hasta quedar de pie."
-      ],
-      "ojo": [
-        "Empieza con poco recorrido; si molesta la rodilla, menos."
-      ]
-    },
-    {
-      "id": "extension-lumbar",
-      "nombre": "Extensión lumbar en el banco de 45°",
-      "foto": "img/tecnica/lumbar.jpg",
-      "ancho": 570,
-      "alto": 500,
-      "marcas": [
-        "Almohadillas: el borde, a la altura de la cadera, por debajo del ombligo.",
-        "Rodillos: los talones debajo.",
-        "Plataforma: los pies.",
-        "Pasador amarillo: la altura de las almohadillas."
-      ],
-      "como": [
-        "Brazos cruzados sobre el pecho, o un disco para cargar.",
-        "Baja con la espalda recta hasta notar estirar los isquios.",
-        "Sube hasta que el cuerpo quede en línea con las piernas."
-      ],
-      "ojo": [
-        "Arriba, sin pasarte arqueando la espalda."
       ]
     },
     {
@@ -3555,5 +4772,768 @@
         "No tires del cuello."
       ]
     }
-  ]
+  ],
+  "plan2027": {
+    "desde": "2026-12-28",
+    "nota": "Plan de Daniel desde el 28-12-2026: motor aeróbico, perder grasa (sobre todo en el abdomen bajo) y después ganar masa. Esta clave no sale en la página (campos.json: interno). Guarda las reglas del plan, que la web todavía no pinta; las semanas que no caben en el límite de tamaño de la página (cuando quepan, pasan tal cual a plan.calendario); y las fichas de los ejercicios que esperan a la Fase 2 (vuelven tal cual a plan.tecnicaGimnasio). Lo que la página sí enseña está en calendario, sesionesTipo.gimnasio, tecnicaGimnasio, estructuraSemanal y pendientes.",
+    "reglas": [
+      {
+        "id": "fases",
+        "titulo": "Las fases del plan",
+        "texto": "Fase 0 · Readaptación, del 28-12 al 19-1: pruebas de carga, trote con pausas y primeros trotes seguidos. Fase 1 · Base aeróbica, del 20-1 al 11-4: tres bloques de cuatro semanas, la cuarta de descarga (semanas del 8-2, del 8-3 y del 5-4). Fase 2 · Ganar masa, y el tramo final: solo en esquema; se cierran el 11-4. De la 0 a la 1 (se mira el domingo 17-1) hacen falta las cuatro: 5 de las 6 carreras de las semanas del 4-1 y del 11-1 sin una parada que cuente; los 28 min del 12-1 con una pausa andando como mucho (con banda, pulso medio de 142 o menos; sin banda, a 8:00 /km o más lento y hablando con frases); las pruebas de carga hechas y apuntadas en todos los ejercicios; y sin dolor de talón al levantarte en los 7 días anteriores, con las tres comprobaciones pasadas. Si falla una, la semana del 18-1 se queda en 20 y 20 min, se repite la del 11-1 del 25 al 31-1 y todo se corre una semana. De la 1 a la 2 (domingo 11-4): fondo (los 55 min del 3-4 enteros, con pulso medio de 145 o menos y deriva por debajo del 5 %), motor (T2 y T3 mejores que el T0 en metros por pulsación), volumen (8 de las 9 carreras de las semanas del 15-3 al 4-4 y las tres tiradas enteras, sin paradas que cuenten) y fuerza (el índice de la semana del 5-4, igual o mejor que el de la del 18-1 en 5 de los 6 ejercicios principales). La grasa no bloquea. Si fallan, cuatro semanas más de base, del 12-4 al 9-5; qué pasa si solo falla la fuerza se cierra antes del 11-4.",
+        "origen": "Plan del 28-12-2026."
+      },
+      {
+        "id": "carrera",
+        "titulo": "Reglas de todas las carreras",
+        "texto": "Los números de pulso son de banda de pecho. Cada sesión empieza y acaba con 5 min andando, que no cuentan. Suave es techo 145, con los 10 primeros min a 140; los jueves del 7-1 al 11-2, techo 140 todo el rato, porque van 24 h después de la pierna. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Nada sostenido por encima de 172. Mientras no esté comparada la banda con la muñeca: no más rápido de 8:00 /km y poder hablar con frases enteras. Ninguna sesión pasa en más de un 10 % de la más larga de los 30 días anteriores, y ninguna semana, en más de un 30 % de la más alta hecha de verdad en las cuatro últimas. Lo que no se hace no se recupera; si se pierde una semana entera, se repite la anterior. En la pista, cambia de sentido a mitad. Pasos cortos y sin cruzar los pies. Evita la cinta.",
+        "origen": "Plan del 28-12-2026."
+      },
+      {
+        "id": "paradas",
+        "titulo": "Reglas de parada",
+        "texto": "Antes de cada carrera, las tres comprobaciones: andar, 10 elevaciones de talón con cada pierna y 10 saltitos con los dos pies, todo sin dolor; si falla una, no se corre (cuenta). Cintillo: si «lo noto», sigues y lo apuntas; si «me molesta al correr», la sesión se acaba, la siguiente carrera es la de la semana pasada y no hay rectas, 200 ni bloques hasta dos carreras limpias (cuenta). Dolor de talón en los primeros pasos de la mañana: ese día no se corre (cuenta). Síntomas por debajo del cuello: no se entrena (cuenta). Orina oscura, o dolor o hinchazón desproporcionados entre 1 y 4 días después del gimnasio: a urgencias (cuenta). Pulso por encima del techo: andas hasta 135 (no cuenta). Agujetas fuertes de pierna el jueves: 15 min de trote, o 30 andando (no cuenta). Tres carreras seguidas cortadas por lo mismo: se para y se rehace el plan de carrera.",
+        "origen": "Plan del 28-12-2026."
+      },
+      {
+        "id": "puertas",
+        "titulo": "Rectas, 200 y bloques: cuándo entran",
+        "texto": "Rectas, desde el martes 2-2, con el criterio de la Fase 0 cumplido y el T0 hecho: 100 m en 21-23 s, con 60 s andando; una recta por debajo de 20 s es la última. 200 rápidos, desde el 16-2, si las tiradas de las semanas del 18-1 al 7-2 se hicieron enteras, el pulso medio de la de 33 min fue de 145 o menos y ninguna sesión del bloque 1 se cortó por una parada que cuente: en 0:44-0:46, pasando el 100 en 0:22-0:23; 2 min andando como mínimo y no sales hasta bajar de 130; un 200 por debajo de 0:42 es el último; el tercero, solo si la semana anterior hiciste 12 km o más de tu plan. Bloques, desde el 16-3, si la tirada de 42 min tuvo una deriva por debajo del 5 %, el T2 no fue peor que el T0 en más de 20 s por km, hubo tres martes de 200 sin que el cintillo se notara y ese día llevas banda: a 160-168 de pulso (162-170 el 30-3) y nunca más rápido de 5:55 /km; si el pulso llega a 172, aflojas a 165, y si pasa dos veces en un bloque, ese es el último. Si una condición falla, ese martes se queda como en el bloque anterior.",
+        "origen": "Plan del 28-12-2026."
+      },
+      {
+        "id": "test-base",
+        "titulo": "El test de base",
+        "texto": "T0 el martes 26-1, T1 el 9-2, T2 el 9-3 y T3 el 6-4, en la calle 1 de la pista de Arucas y con banda: 5 min andando, 10 min de trote por debajo de 140, 20 min a 140-145 (desde el T1, después 4 rectas) y 5 min andando. Se apuntan los metros de los 20 min, los de los 10 primeros y los 10 últimos, el pulso medio, la hora, el viento y el sueño. El resultado son los metros por pulsación: metros entre pulso medio. Solo vale con el pulso medio entre 141 y 144, y con banda o con la diferencia entre banda y muñeca medida.",
+        "origen": "Plan del 28-12-2026."
+      },
+      {
+        "id": "gimnasio-progresion",
+        "titulo": "Cuándo subir el peso",
+        "texto": "El mismo peso en todas las series de un ejercicio. Cuando todas salgan con las repeticiones de arriba del rango y la reserva de la fase, la próxima sesión subes un escalón: el salto más pequeño de esa máquina (la placa siguiente, el disco más pequeño por lado o la mancuerna siguiente). Si con el peso nuevo no llegas a las repeticiones de abajo, vuelves al anterior. Reserva es cuántas repeticiones más habrías podido hacer: 4 en la Fase 0; en la Fase 1, 3 en el bloque 1 y 2 en los bloques 2 y 3 (en curl, tríceps y laterales, 2 y 1). Nunca al fallo en las Fases 0 y 1. Si una repetición sale con trampa, la serie se acaba ahí. Dominadas y fondos van con las repeticiones de la prueba (una serie dejando 2): menos 2 en la Fase 0, menos 1 en el bloque 1 y, desde el bloque 2, las de la prueba y una más cada vez que salgan las tres series; el lastre entra con 3 × 10 dejando 2.",
+        "origen": "Plan del 28-12-2026. Sustituye a la regla del 17-11 (1-2 en reserva en el primer ejercicio y 0-1 en las máquinas)."
+      },
+      {
+        "id": "prueba-cargas",
+        "titulo": "La prueba de cargas",
+        "texto": "Ningún kilo viene escrito de antes: todo sale de la prueba. Torso, semana del 28-12: series de 10 subiendo, con 2 min; con 5 o más en reserva, dos escalones; con 3 o 4, uno; la serie que deje 2 o menos es la de prueba; 5 series como mucho. Pierna, esa semana: paras en la primera serie que deje 4 o menos; 4 series como mucho. Prueba corta, en la semana del 18-1 en todos los ejercicios con peso y en cada descarga solo en los 6 principales (jalón y press inclinado; sentadilla y rumano; press de banca y remo en T): una serie de 10 con el peso de la semana anterior y subir hasta la serie de 10 que deje 2; 3 series como mucho. De la prueba sale un índice para compararte contigo, no tu máximo; el de referencia es el de la semana del 18-1. Los resultados no se publican.",
+        "origen": "Plan del 28-12-2026."
+      },
+      {
+        "id": "abdomen",
+        "titulo": "El abdomen",
+        "texto": "Tres ejercicios de abdomen en cada sesión. Uno es de abdomen bajo y no se salta aunque falte tiempo: rodillas en la silla romana el lunes, crunch inverso el miércoles y rodillas colgado el viernes. En esos tres, cada repetición acaba despegando la pelvis y redondeando la zona lumbar; si solo suben los muslos, trabaja el flexor de la cadera. Los abdominales hacen crecer el músculo; no quitan la grasa de encima: que se vea depende de la grasa total.",
+        "origen": "Objetivo de Daniel del 27-12-2026: motor aeróbico, perder grasa (sobre todo en el abdomen bajo) y después ganar masa. La regla del 17-11 pedía dos ejercicios."
+      },
+      {
+        "id": "grasa",
+        "titulo": "La grasa: lo decide el dato de cada revisión",
+        "texto": "En cada descarga (semanas del 8-2, del 8-3 y del 5-4) se mira todo junto: la media semanal del peso, la cinta (ombligo y abdomen bajo), la fuerza de los 6 ejercicios principales, el test de base, el sueño y, cuando la haya, la Tanita con fotos. En la Fase 0 no se baja. Empezar a bajar se decide en la primera revisión con Tanita, si la fuerza y el test de base no han empeorado; lo decides tú con el dietista. Bajando, no más de un 0,5 % del peso por semana. Se para si la fuerza cae en 4 de los 6 principales en dos pruebas seguidas, si el músculo de la Tanita baja entre dos medidas o si el test de base empeora más de 20 s por km dos veces seguidas. La dieta la lleva el dietista: el entrenador solo te propone a ti ajustes pequeños. Peso, medidas y cargas no se publican.",
+        "origen": "Decisión de Daniel del 27-12-2026. Sustituye a «no se le sugiere perder peso» y a «la dieta no se modifica», que eran de la preparación del examen."
+      },
+      {
+        "id": "comidas-gimnasio",
+        "titulo": "Comidas y gimnasio",
+        "texto": "La dieta es la del dietista y es sin gluten. Los días de gimnasio comes a las 13:00 y entrenas a las 15:00. Las raciones, sin pesar gramos. Los ajustes pequeños que te proponga el entrenador van en raciones caseras y los decides tú con el dietista.",
+        "origen": "Dicho por Daniel el 27-12-2026. Sustituye a «la dieta no se cambia; solo el momento» del 17-11."
+      },
+      {
+        "id": "correr-con-cristina",
+        "titulo": "Correr con Cristina",
+        "texto": "Tu plan de carrera es tuyo. Lo que corras con Cristina va aparte: no entra en tu entrenamiento ni se cuenta, pero tiene tope para que no te lo estropee. Semana del 28-12: lo que corras con ella sale de tu sesión, no se suma (5 min más como mucho). Desde el 4-1: tu sesión más 15 min al día y 135 min por semana entre los dos; el sábado 16-1, 30 min en total; en la semana del 18-1 y en las descargas, solo lo que quepa en tu sesión. El total de la semana tampoco pasa de un 30 % sobre tu semana más alta de las cuatro últimas. Los domingos, nada. Con ella vale tu techo de pulso del día. Nada rápido con ella hasta el 16-3, salvo marcarle el primer 200 de su control del 21-1 y cronometrarle el resto; desde el 16-3, solo lo que dure 2 min o más sin pasar de 172, con banda y no en tus días de bloques. Los jueves, con ella solo suave y en llano. Tus tests de base y las tiradas del 6-3 y del 3-4 van primero y solo.",
+        "origen": "Decisión de Daniel del 27-12-2026 (correr con ella sin meterlo en su entrenamiento ni contarlo) y topes del entrenador del 28-12."
+      },
+      {
+        "id": "apuntar",
+        "titulo": "Qué se apunta",
+        "texto": "Gimnasio: el número de la placa (no los kilos), los discos que cargas y si es por lado, los kilos por mano en las mancuernas y, en las barras, el total y qué barra; las repeticiones de cada serie y la reserva de la última; la posición del asiento, una vez. Carrera: minutos de trote, pulso medio y máximo, minutos por encima del techo, con banda o sin ella, ritmo medio, cintillo (nada, lo noto, me molesta), talón al levantarte y sueño. Peso: lunes, miércoles y viernes al levantarte, en la misma báscula; cuenta la media de la semana. Cinta, los lunes: ombligo, abdomen bajo (4 cm por debajo del ombligo) y cuello. Nada de esto se publica.",
+        "origen": "Plan del 28-12-2026."
+      }
+    ],
+    "semanasSiguientes": [
+      {
+        "semana": "2027-02-15/2027-02-21",
+        "titulo": "Fase 1 · Base · bloque 2 · semana 1 de 4",
+        "nota": "Los 200 del martes entran si las tiradas de las tres semanas del 18-1 al 7-2 se hicieron enteras, el pulso medio de la de 33 min fue de 145 o menos y ninguna sesión del bloque 1 se cortó por una parada que cuente. Los jueves ya van con techo 145. 88 min de trote.",
+        "dias": [
+          {
+            "fecha": "2027-02-15",
+            "dia": "Lun",
+            "tipo": "fuerza",
+            "sesion": "Torso A · gimnasio, con abdomen",
+            "sesionTipo": "torsoA",
+            "objetivo": "3 series. Los cuatro primeros, de 8-12 dejando 2 en reserva; curl y tríceps, de 10-15 dejando 1. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-02-16",
+            "dia": "Mar",
+            "tipo": "carrera",
+            "sesion": "Rectas y 200: 20 min suaves + 6 rectas + 2 × 200 m + 5 min suaves",
+            "objetivo": "Los 200 entran hoy solo si se cumple lo de la nota de la semana; si no, 25 min seguidos y 4 rectas, como el 2-2. Lo suave, con techo 145 (140 los 10 primeros min). Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Los 200: en 0:44-0:46, pasando el 100 en 0:22-0:23; entre uno y otro, 2 min andando como mínimo y no sales hasta bajar de 130; un 200 por debajo de 0:42 es el último. Antes y después, 5 min andando: no cuentan. Antes de salir, las tres comprobaciones.",
+            "lugar": "Pista de Arucas"
+          },
+          {
+            "fecha": "2027-02-17",
+            "dia": "Mié",
+            "tipo": "fuerza",
+            "sesion": "Pierna · gimnasio, con abdomen",
+            "sesionTipo": "piernaA",
+            "objetivo": "3 series. Sentadilla y rumano, de 8-10; las cuatro máquinas, de 10-15; todo dejando 2 en reserva. Talón, 2 series. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-02-18",
+            "dia": "Jue",
+            "tipo": "carrera",
+            "sesion": "Rodaje 24 min seguidos",
+            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones.",
+            "lugar": "Fuera y en llano"
+          },
+          {
+            "fecha": "2027-02-19",
+            "dia": "Vie",
+            "tipo": "fuerza",
+            "sesion": "Torso B · gimnasio, con abdomen",
+            "sesionTipo": "torsoB",
+            "objetivo": "3 series. Press de banca y remo, de 8-12 dejando 2 en reserva; laterales, curl y tríceps, de 10-15 dejando 1. Dominadas y fondos: las repeticiones de la prueba, dejando 2; cuando salgan las tres series, una más. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-02-20",
+            "dia": "Sáb",
+            "tipo": "carrera",
+            "sesion": "Rodaje 36 min seguidos",
+            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones. Después, en un escalón: elevación de talón a una pierna, 2 × 10-12 con cada una, 2 s abajo y 1 arriba.",
+            "lugar": "Fuera y en llano"
+          },
+          {
+            "fecha": "2027-02-21",
+            "dia": "Dom",
+            "tipo": "descanso",
+            "sesion": "Descanso"
+          }
+        ]
+      },
+      {
+        "semana": "2027-02-22/2027-02-28",
+        "titulo": "Fase 1 · Base · bloque 2 · semana 2 de 4",
+        "nota": "91 min de trote.",
+        "dias": [
+          {
+            "fecha": "2027-02-22",
+            "dia": "Lun",
+            "tipo": "fuerza",
+            "sesion": "Torso A · gimnasio, con abdomen",
+            "sesionTipo": "torsoA",
+            "objetivo": "3 series. Los cuatro primeros, de 8-12 dejando 2 en reserva; curl y tríceps, de 10-15 dejando 1. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-02-23",
+            "dia": "Mar",
+            "tipo": "carrera",
+            "sesion": "Rectas y 200: 20 min suaves + 6 rectas + 2 × 200 m + 5 min suaves",
+            "objetivo": "Lo suave, con techo 145 (140 los 10 primeros min). Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Los 200: en 0:44-0:46, pasando el 100 en 0:22-0:23; entre uno y otro, 2 min andando como mínimo y no sales hasta bajar de 130; un 200 por debajo de 0:42 es el último. Antes y después, 5 min andando: no cuentan. Antes de salir, las tres comprobaciones.",
+            "lugar": "Pista de Arucas"
+          },
+          {
+            "fecha": "2027-02-24",
+            "dia": "Mié",
+            "tipo": "fuerza",
+            "sesion": "Pierna · gimnasio, con abdomen",
+            "sesionTipo": "piernaA",
+            "objetivo": "3 series. Sentadilla y rumano, de 8-10; las cuatro máquinas, de 10-15; todo dejando 2 en reserva. Talón, 2 series. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-02-25",
+            "dia": "Jue",
+            "tipo": "carrera",
+            "sesion": "Rodaje 24 min seguidos",
+            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones.",
+            "lugar": "Fuera y en llano"
+          },
+          {
+            "fecha": "2027-02-26",
+            "dia": "Vie",
+            "tipo": "fuerza",
+            "sesion": "Torso B · gimnasio, con abdomen",
+            "sesionTipo": "torsoB",
+            "objetivo": "3 series. Press de banca y remo, de 8-12 dejando 2 en reserva; laterales, curl y tríceps, de 10-15 dejando 1. Dominadas y fondos: las repeticiones de la prueba, dejando 2; cuando salgan las tres series, una más. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-02-27",
+            "dia": "Sáb",
+            "tipo": "carrera",
+            "sesion": "Rodaje 39 min seguidos",
+            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones. Después, en un escalón: elevación de talón a una pierna, 2 × 10-12 con cada una, 2 s abajo y 1 arriba.",
+            "lugar": "Fuera y en llano"
+          },
+          {
+            "fecha": "2027-02-28",
+            "dia": "Dom",
+            "tipo": "descanso",
+            "sesion": "Descanso"
+          }
+        ]
+      },
+      {
+        "semana": "2027-03-01/2027-03-07",
+        "titulo": "Fase 1 · Base · bloque 2 · semana 3 de 4",
+        "nota": "98 min de trote. La tirada de 42 min del sábado es la primera que vale para medir la deriva.",
+        "dias": [
+          {
+            "fecha": "2027-03-01",
+            "dia": "Lun",
+            "tipo": "fuerza",
+            "sesion": "Torso A · gimnasio, con abdomen",
+            "sesionTipo": "torsoA",
+            "objetivo": "3 series. Los cuatro primeros, de 8-12 dejando 2 en reserva; curl y tríceps, de 10-15 dejando 1. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-03-02",
+            "dia": "Mar",
+            "tipo": "carrera",
+            "sesion": "Rectas y 200: 22 min suaves + 6 rectas + 2 × 200 m (3 si cabe) + 5 min suaves",
+            "objetivo": "Lo suave, con techo 145 (140 los 10 primeros min). Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Los 200: en 0:44-0:46, pasando el 100 en 0:22-0:23; entre uno y otro, 2 min andando como mínimo y no sales hasta bajar de 130; un 200 por debajo de 0:42 es el último. El tercer 200, solo si la semana pasada hiciste 12 km o más de tu plan. Antes y después, 5 min andando: no cuentan. Antes de salir, las tres comprobaciones.",
+            "lugar": "Pista de Arucas"
+          },
+          {
+            "fecha": "2027-03-03",
+            "dia": "Mié",
+            "tipo": "fuerza",
+            "sesion": "Pierna · gimnasio, con abdomen",
+            "sesionTipo": "piernaA",
+            "objetivo": "3 series. Sentadilla y rumano, de 8-10; las cuatro máquinas, de 10-15; todo dejando 2 en reserva. Talón, 2 series. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-03-04",
+            "dia": "Jue",
+            "tipo": "carrera",
+            "sesion": "Rodaje 26 min seguidos",
+            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones.",
+            "lugar": "Fuera y en llano"
+          },
+          {
+            "fecha": "2027-03-05",
+            "dia": "Vie",
+            "tipo": "fuerza",
+            "sesion": "Torso B · gimnasio, con abdomen",
+            "sesionTipo": "torsoB",
+            "objetivo": "3 series. Press de banca y remo, de 8-12 dejando 2 en reserva; laterales, curl y tríceps, de 10-15 dejando 1. Dominadas y fondos: las repeticiones de la prueba, dejando 2; cuando salgan las tres series, una más. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-03-06",
+            "dia": "Sáb",
+            "tipo": "carrera",
+            "sesion": "Rodaje 42 min seguidos",
+            "objetivo": "Hoy, lo tuyo primero y solo: si trotas antes con Cristina, deja de compararse. Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones. Después, en un escalón: elevación de talón a una pierna, 2 × 10-12 con cada una, 2 s abajo y 1 arriba.",
+            "lugar": "Fuera y en llano"
+          },
+          {
+            "fecha": "2027-03-07",
+            "dia": "Dom",
+            "tipo": "descanso",
+            "sesion": "Descanso"
+          }
+        ]
+      },
+      {
+        "semana": "2027-03-08/2027-03-14",
+        "titulo": "Fase 1 · Base · bloque 2 · descarga",
+        "nota": "Descarga: 79 min de trote, test de base T2 y prueba corta de los 6 principales. Segunda revisión.",
+        "dias": [
+          {
+            "fecha": "2027-03-08",
+            "dia": "Lun",
+            "tipo": "fuerza",
+            "sesion": "Torso A, descarga · gimnasio, con abdomen",
+            "sesionTipo": "torsoAD",
+            "objetivo": "Descarga. Rampa corta en jalón y press inclinado: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-03-09",
+            "dia": "Mar",
+            "tipo": "carrera",
+            "sesion": "Test de base (T2): 10 min de trote por debajo de 140 + 20 min a 140-145 + 4 rectas",
+            "objetivo": "En la calle 1 y con banda. 5 min andando, 10 min de trote por debajo de 140, 20 min seguidos a 140-145 y 5 min andando. Después, 4 rectas. Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Apunta los metros de los 20 min, los de los 10 primeros y los 10 últimos, el pulso medio, la hora, el viento y el sueño. Vale si el pulso medio de los 20 min queda entre 141 y 144. Hoy, lo tuyo primero y solo: si trotas antes con Cristina, deja de compararse. Antes de salir, las tres comprobaciones.",
+            "lugar": "Pista de Arucas"
+          },
+          {
+            "fecha": "2027-03-10",
+            "dia": "Mié",
+            "tipo": "fuerza",
+            "sesion": "Pierna, descarga · gimnasio, con abdomen",
+            "sesionTipo": "piernaAD",
+            "objetivo": "Descarga. Rampa corta en sentadilla y rumano: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-03-11",
+            "dia": "Jue",
+            "tipo": "carrera",
+            "sesion": "Rodaje 18 min seguidos",
+            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones.",
+            "lugar": "Fuera y en llano"
+          },
+          {
+            "fecha": "2027-03-12",
+            "dia": "Vie",
+            "tipo": "fuerza",
+            "sesion": "Torso B, descarga · gimnasio, con abdomen",
+            "sesionTipo": "torsoBD",
+            "objetivo": "Descarga. Rampa corta en press de banca y remo en T: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Dominadas y fondos: una serie dejando 2. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-03-13",
+            "dia": "Sáb",
+            "tipo": "carrera",
+            "sesion": "Rodaje 30 min seguidos",
+            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones. Después, en un escalón: elevación de talón a una pierna, 2 × 10-12 con cada una, 2 s abajo y 1 arriba.",
+            "lugar": "Fuera y en llano"
+          },
+          {
+            "fecha": "2027-03-14",
+            "dia": "Dom",
+            "tipo": "descanso",
+            "sesion": "Descanso"
+          }
+        ]
+      },
+      {
+        "semana": "2027-03-15/2027-03-21",
+        "titulo": "Fase 1 · Base · bloque 3 · semana 1 de 4",
+        "nota": "Los bloques del martes entran si la tirada de 42 min tuvo una deriva por debajo del 5 %, el T2 no fue peor que el T0 en más de 20 s por km, hubo tres martes de 200 sin que el cintillo se notara y ese día llevas banda. 108 min de trote.",
+        "dias": [
+          {
+            "fecha": "2027-03-15",
+            "dia": "Lun",
+            "tipo": "fuerza",
+            "sesion": "Torso A · gimnasio, con abdomen",
+            "sesionTipo": "torsoA",
+            "objetivo": "3 series. Los cuatro primeros, de 8-12 dejando 2 en reserva; curl y tríceps, de 10-15 dejando 1. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-03-16",
+            "dia": "Mar",
+            "tipo": "carrera",
+            "sesion": "Bloques a 160-168: 15 min suaves + 4 rectas + 3 × 5 min, con 2 min andando entre bloques, + 5 min suaves",
+            "objetivo": "Los bloques entran hoy solo si se cumple lo de la nota de la semana; si no, rectas y 200 como el martes pasado. Solo con banda: los bloques, a 160-168 de pulso y nunca más rápido de 5:55 /km. Si el pulso llega a 172, aflojas hasta 165; si pasa dos veces en un bloque, ese es el último. Sin banda ese día: rectas y 200. Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Antes y después, 5 min andando: no cuentan. Antes de salir, las tres comprobaciones.",
+            "lugar": "Pista de Arucas"
+          },
+          {
+            "fecha": "2027-03-17",
+            "dia": "Mié",
+            "tipo": "fuerza",
+            "sesion": "Pierna · gimnasio, con abdomen",
+            "sesionTipo": "piernaA",
+            "objetivo": "3 series. Sentadilla y rumano, de 8-10; las cuatro máquinas, de 10-15; todo dejando 2 en reserva. Talón, 2 series. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-03-18",
+            "dia": "Jue",
+            "tipo": "carrera",
+            "sesion": "Rodaje 26 min seguidos",
+            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones.",
+            "lugar": "Fuera y en llano"
+          },
+          {
+            "fecha": "2027-03-19",
+            "dia": "Vie",
+            "tipo": "fuerza",
+            "sesion": "Torso B · gimnasio, con abdomen",
+            "sesionTipo": "torsoB",
+            "objetivo": "3 series. Press de banca y remo, de 8-12 dejando 2 en reserva; laterales, curl y tríceps, de 10-15 dejando 1. Dominadas y fondos: las repeticiones de la prueba, dejando 2; cuando salgan las tres series, una más. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-03-20",
+            "dia": "Sáb",
+            "tipo": "carrera",
+            "sesion": "Rodaje 46 min seguidos",
+            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones. Después, en un escalón: elevación de talón a una pierna, 2 × 10-12 con cada una, 2 s abajo y 1 arriba.",
+            "lugar": "Fuera y en llano"
+          },
+          {
+            "fecha": "2027-03-21",
+            "dia": "Dom",
+            "tipo": "descanso",
+            "sesion": "Descanso"
+          }
+        ]
+      },
+      {
+        "semana": "2027-03-22/2027-03-28",
+        "titulo": "Fase 1 · Base · bloque 3 · semana 2 de 4",
+        "nota": "106 min de trote.",
+        "dias": [
+          {
+            "fecha": "2027-03-22",
+            "dia": "Lun",
+            "tipo": "fuerza",
+            "sesion": "Torso A · gimnasio, con abdomen",
+            "sesionTipo": "torsoA",
+            "objetivo": "3 series. Los cuatro primeros, de 8-12 dejando 2 en reserva; curl y tríceps, de 10-15 dejando 1. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-03-23",
+            "dia": "Mar",
+            "tipo": "carrera",
+            "sesion": "Rectas y 200: 20 min suaves + 6 rectas + 2 × 200 m (3 si cabe) + 5 min suaves",
+            "objetivo": "Lo suave, con techo 145 (140 los 10 primeros min). Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Los 200: en 0:44-0:46, pasando el 100 en 0:22-0:23; entre uno y otro, 2 min andando como mínimo y no sales hasta bajar de 130; un 200 por debajo de 0:42 es el último. El tercer 200, solo si la semana pasada hiciste 12 km o más de tu plan. Antes y después, 5 min andando: no cuentan. Antes de salir, las tres comprobaciones.",
+            "lugar": "Pista de Arucas"
+          },
+          {
+            "fecha": "2027-03-24",
+            "dia": "Mié",
+            "tipo": "fuerza",
+            "sesion": "Pierna · gimnasio, con abdomen",
+            "sesionTipo": "piernaA",
+            "objetivo": "3 series. Sentadilla y rumano, de 8-10; las cuatro máquinas, de 10-15; todo dejando 2 en reserva. Talón, 2 series. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-03-25",
+            "dia": "Jue",
+            "tipo": "carrera",
+            "sesion": "Rodaje 28 min seguidos",
+            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones.",
+            "lugar": "Fuera y en llano"
+          },
+          {
+            "fecha": "2027-03-26",
+            "dia": "Vie",
+            "tipo": "fuerza",
+            "sesion": "Torso B · gimnasio, con abdomen",
+            "sesionTipo": "torsoB",
+            "objetivo": "3 series. Press de banca y remo, de 8-12 dejando 2 en reserva; laterales, curl y tríceps, de 10-15 dejando 1. Dominadas y fondos: las repeticiones de la prueba, dejando 2; cuando salgan las tres series, una más. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior. Si el Arsenal cierra por el festivo: el sábado 27 por la tarde.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-03-27",
+            "dia": "Sáb",
+            "tipo": "carrera",
+            "sesion": "Rodaje 50 min seguidos",
+            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones. Después, en un escalón: elevación de talón a una pierna, 2 × 10-12 con cada una, 2 s abajo y 1 arriba.",
+            "lugar": "Fuera y en llano"
+          },
+          {
+            "fecha": "2027-03-28",
+            "dia": "Dom",
+            "tipo": "descanso",
+            "sesion": "Descanso"
+          }
+        ]
+      },
+      {
+        "semana": "2027-03-29/2027-04-04",
+        "titulo": "Fase 1 · Base · bloque 3 · semana 3 de 4",
+        "nota": "122 min de trote. La tirada de 55 min del sábado es criterio de fase: entera, con pulso medio de 145 o menos y deriva por debajo del 5 %.",
+        "dias": [
+          {
+            "fecha": "2027-03-29",
+            "dia": "Lun",
+            "tipo": "fuerza",
+            "sesion": "Torso A · gimnasio, con abdomen",
+            "sesionTipo": "torsoA",
+            "objetivo": "3 series. Los cuatro primeros, de 8-12 dejando 2 en reserva; curl y tríceps, de 10-15 dejando 1. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-03-30",
+            "dia": "Mar",
+            "tipo": "carrera",
+            "sesion": "Bloques a 162-170: 15 min suaves + 4 rectas + 3 × 6 min, con 2 min andando entre bloques, + 5 min suaves",
+            "objetivo": "Solo con banda: los bloques, a 162-170 de pulso y nunca más rápido de 5:55 /km. Si el pulso llega a 172, aflojas hasta 165; si pasa dos veces en un bloque, ese es el último. Sin banda ese día: rectas y 200. Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Antes y después, 5 min andando: no cuentan. Antes de salir, las tres comprobaciones.",
+            "lugar": "Pista de Arucas"
+          },
+          {
+            "fecha": "2027-03-31",
+            "dia": "Mié",
+            "tipo": "fuerza",
+            "sesion": "Pierna · gimnasio, con abdomen",
+            "sesionTipo": "piernaA",
+            "objetivo": "3 series. Sentadilla y rumano, de 8-10; las cuatro máquinas, de 10-15; todo dejando 2 en reserva. Talón, 2 series. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-04-01",
+            "dia": "Jue",
+            "tipo": "carrera",
+            "sesion": "Rodaje 28 min seguidos",
+            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones.",
+            "lugar": "Fuera y en llano"
+          },
+          {
+            "fecha": "2027-04-02",
+            "dia": "Vie",
+            "tipo": "fuerza",
+            "sesion": "Torso B · gimnasio, con abdomen",
+            "sesionTipo": "torsoB",
+            "objetivo": "3 series. Press de banca y remo, de 8-12 dejando 2 en reserva; laterales, curl y tríceps, de 10-15 dejando 1. Dominadas y fondos: las repeticiones de la prueba, dejando 2; cuando salgan las tres series, una más. Cuando todas las series salgan con las repeticiones de arriba y esa reserva, la próxima sesión subes un escalón; si con el peso nuevo no llegas a las de abajo, vuelves al anterior.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-04-03",
+            "dia": "Sáb",
+            "tipo": "carrera",
+            "sesion": "Rodaje 55 min seguidos",
+            "objetivo": "Hoy, lo tuyo primero y solo: si trotas antes con Cristina, deja de compararse. Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones. Después, en un escalón: elevación de talón a una pierna, 2 × 10-12 con cada una, 2 s abajo y 1 arriba.",
+            "lugar": "Fuera y en llano"
+          },
+          {
+            "fecha": "2027-04-04",
+            "dia": "Dom",
+            "tipo": "descanso",
+            "sesion": "Descanso"
+          }
+        ]
+      },
+      {
+        "semana": "2027-04-05/2027-04-11",
+        "titulo": "Fase 1 · Base · bloque 3 · descarga",
+        "nota": "Descarga: 89 min de trote, test de base T3 y prueba corta de los 6 principales. El domingo 11 se mira el criterio para pasar a la Fase 2.",
+        "dias": [
+          {
+            "fecha": "2027-04-05",
+            "dia": "Lun",
+            "tipo": "fuerza",
+            "sesion": "Torso A, descarga · gimnasio, con abdomen",
+            "sesionTipo": "torsoAD",
+            "objetivo": "Descarga. Rampa corta en jalón y press inclinado: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-04-06",
+            "dia": "Mar",
+            "tipo": "carrera",
+            "sesion": "Test de base (T3): 10 min de trote por debajo de 140 + 20 min a 140-145 + 4 rectas",
+            "objetivo": "En la calle 1 y con banda. 5 min andando, 10 min de trote por debajo de 140, 20 min seguidos a 140-145 y 5 min andando. Después, 4 rectas. Las rectas: 100 m en 21-23 s, con 60 s andando entre una y otra; una recta por debajo de 20 s es la última. Apunta los metros de los 20 min, los de los 10 primeros y los 10 últimos, el pulso medio, la hora, el viento y el sueño. Vale si el pulso medio de los 20 min queda entre 141 y 144. Hoy, lo tuyo primero y solo: si trotas antes con Cristina, deja de compararse. Antes de salir, las tres comprobaciones.",
+            "lugar": "Pista de Arucas"
+          },
+          {
+            "fecha": "2027-04-07",
+            "dia": "Mié",
+            "tipo": "fuerza",
+            "sesion": "Pierna, descarga · gimnasio, con abdomen",
+            "sesionTipo": "piernaAD",
+            "objetivo": "Descarga. Rampa corta en sentadilla y rumano: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-04-08",
+            "dia": "Jue",
+            "tipo": "carrera",
+            "sesion": "Rodaje 20 min seguidos",
+            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones.",
+            "lugar": "Fuera y en llano"
+          },
+          {
+            "fecha": "2027-04-09",
+            "dia": "Vie",
+            "tipo": "fuerza",
+            "sesion": "Torso B, descarga · gimnasio, con abdomen",
+            "sesionTipo": "torsoBD",
+            "objetivo": "Descarga. Rampa corta en press de banca y remo en T: una serie de 10 con el peso de la semana pasada y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Dominadas y fondos: una serie dejando 2. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "lugar": "Gimnasio del Arsenal",
+            "hora": "15:00"
+          },
+          {
+            "fecha": "2027-04-10",
+            "dia": "Sáb",
+            "tipo": "carrera",
+            "sesion": "Rodaje 38 min seguidos",
+            "objetivo": "Antes y después, 5 min andando: no cuentan. Si el pulso pasa del techo 1 min, andas hasta bajar a 135. Antes de salir, las tres comprobaciones. Después, en un escalón: elevación de talón a una pierna, 2 × 10-12 con cada una, 2 s abajo y 1 arriba.",
+            "lugar": "Fuera y en llano"
+          },
+          {
+            "fecha": "2027-04-11",
+            "dia": "Dom",
+            "tipo": "descanso",
+            "sesion": "Descanso"
+          }
+        ]
+      }
+    ],
+    "fichasEnEspera": [
+      {
+        "id": "press-inclinado-mancuernas",
+        "nombre": "Press inclinado con mancuernas",
+        "foto": "img/tecnica/banco-inclinado.jpg",
+        "ancho": 468,
+        "alto": 610,
+        "marcas": [
+          "Respaldo: a unos 30°, pocas muescas por encima de plano.",
+          "Asiento: un punto subido para no resbalar.",
+          "Aquí se cambia la inclinación."
+        ],
+        "como": [
+          "Túmbate con las mancuernas apoyadas en los muslos y súbelas al pecho.",
+          "Bájalas hasta la altura del pecho, con los codos a unos 45° del cuerpo.",
+          "Empuja hasta casi estirar, sin chocarlas arriba."
+        ],
+        "ojo": [
+          "Con el respaldo muy vertical trabaja sobre todo el hombro."
+        ]
+      },
+      {
+        "id": "bulgara",
+        "nombre": "Zancada búlgara con mancuernas",
+        "como": [
+          "De espaldas a un banco, con el empeine del pie de atrás encima.",
+          "Baja recto hasta que la rodilla de atrás casi toque el suelo.",
+          "Sube empujando con el pie de delante."
+        ],
+        "ojo": [
+          "La rodilla de delante, en la línea del pie."
+        ]
+      },
+      {
+        "id": "face-pull",
+        "nombre": "Face pull en polea con cuerda",
+        "foto": "img/tecnica/polea.jpg",
+        "ancho": 618,
+        "alto": 940,
+        "marcas": [
+          "Polea: a la altura de la cara.",
+          "Aquí se engancha la cuerda."
+        ],
+        "como": [
+          "Coge la cuerda con las palmas hacia dentro y da un paso atrás.",
+          "Tira hacia la frente separando las manos y los codos.",
+          "Aguanta un segundo y vuelve despacio."
+        ],
+        "ojo": [
+          "Los codos, altos, a la altura de los hombros."
+        ]
+      },
+      {
+        "id": "peso-muerto-hexagonal",
+        "nombre": "Peso muerto con barra hexagonal",
+        "foto": "img/tecnica/hexagonal.jpg",
+        "ancho": 230,
+        "alto": 630,
+        "marcas": [
+          "Agarres: en el centro, dentro de la barra."
+        ],
+        "como": [
+          "Ponte dentro de la barra, con los pies a la anchura de la cadera.",
+          "Baja con la espalda recta, coge los agarres y saca el pecho.",
+          "Empuja el suelo con las piernas hasta quedar de pie, y baja igual."
+        ],
+        "ojo": [
+          "La espalda no se redondea.",
+          "Arriba, de pie: sin echarte atrás."
+        ]
+      },
+      {
+        "id": "hip-thrust",
+        "nombre": "Hip thrust con barra",
+        "como": [
+          "Espalda alta apoyada en el borde de un banco y la barra sobre la cadera, con una almohadilla.",
+          "Pies apoyados, a la anchura de la cadera.",
+          "Sube hasta que el cuerpo quede recto de rodillas a hombros y aprieta el glúteo un segundo."
+        ],
+        "ojo": [
+          "Barbilla hacia el pecho: no arquees la zona lumbar arriba."
+        ]
+      },
+      {
+        "id": "sentadilla-hack",
+        "nombre": "Sentadilla hack en la máquina de trineo",
+        "foto": "img/tecnica/hack.jpg",
+        "ancho": 458,
+        "alto": 740,
+        "marcas": [
+          "Hombreras: debajo de ellas, ajustadas.",
+          "Respaldo: la espalda pegada.",
+          "Plataforma: pies a la anchura de los hombros."
+        ],
+        "como": [
+          "Suelta el seguro con la espalda ya apoyada.",
+          "Baja hasta que los muslos queden paralelos a la plataforma.",
+          "Sube empujando con toda la planta."
+        ],
+        "ojo": [
+          "La cadera no se despega del respaldo abajo.",
+          "Las rodillas, en la línea de los pies."
+        ]
+      },
+      {
+        "id": "sissy",
+        "nombre": "Sentadilla sissy en su máquina",
+        "foto": "img/tecnica/sissy.jpg",
+        "ancho": 480,
+        "alto": 470,
+        "marcas": [
+          "Rodillos de abajo: sujetan los tobillos, con los pies en las placas.",
+          "Rodillos de arriba: la parte alta de las pantorrillas.",
+          "Pomo amarillo: la altura.",
+          "Agarres."
+        ],
+        "como": [
+          "Cógete a los agarres.",
+          "Baja llevando las rodillas adelante, con el cuerpo recto de las rodillas a los hombros.",
+          "Sube hasta quedar de pie."
+        ],
+        "ojo": [
+          "Empieza con poco recorrido; si molesta la rodilla, menos."
+        ]
+      },
+      {
+        "id": "extension-lumbar",
+        "nombre": "Extensión lumbar en el banco de 45°",
+        "foto": "img/tecnica/lumbar.jpg",
+        "ancho": 570,
+        "alto": 500,
+        "marcas": [
+          "Almohadillas: el borde, a la altura de la cadera, por debajo del ombligo.",
+          "Rodillos: los talones debajo.",
+          "Plataforma: los pies.",
+          "Pasador amarillo: la altura de las almohadillas."
+        ],
+        "como": [
+          "Brazos cruzados sobre el pecho, o un disco para cargar.",
+          "Baja con la espalda recta hasta notar estirar los isquios.",
+          "Sube hasta que el cuerpo quede en línea con las piernas."
+        ],
+        "ojo": [
+          "Arriba, sin pasarte arqueando la espalda."
+        ]
+      }
+    ]
+  }
 }
