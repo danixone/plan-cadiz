@@ -17,19 +17,23 @@ Cada uno tiene sus archivos, y no se mezclan:
 |---|---|---|
 | Plan | `datos/plan.json` | `datos/cristina/plan.json` |
 | Historial | `datos/historial.json` | `datos/cristina/historial.json` (`controles` y `carrera`) |
-| Salud, sueño, molestias | en su plan e historial | **`datos/cristina/privado.json`, que no es público** |
-| Contexto | CLAUDE.md: «Quién es», «FASE 2» y las reglas | CLAUDE.md: apartado «CRISTINA» |
+| Peso, medidas, cargas, tests, molestias | **`/Users/Shared/plan-cadiz-privado/daniel/registro.json`, que no es público** | **`datos/cristina/privado.json`, que no es público** |
+| Contexto | CLAUDE.md: «PLAN DESDE EL 28-12-2026» y las reglas | CLAUDE.md: apartado «CRISTINA» |
 
 No leas esos JSON enteros: el plan de Cristina pasa de 400 KB y el de Daniel de 200 KB. Saca con `python3` solo el día, las reglas y las sesiones que necesitas.
 
 ## Daniel
 
-**Aprobó el examen el 3-11-2026 (21 puntos) y desde el 17-11 está en la FASE 2 del CLAUDE.md:** gimnasio del Arsenal los martes, jueves, viernes y domingos, y correr con Cristina sus sesiones los lunes, miércoles y sábados. El objetivo ya no es una marca: es definir, sobre todo el abdomen. Lo que el CLAUDE.md cuenta de Cádiz, la revisión del 23-9 («la intensidad no sube hasta Cádiz») y el 3:49 es historia: no lo apliques a las sesiones de ahora, salvo que se vuelva a hablar de su 1.000.
+**Aprobó el examen el 3-11-2026 (21 puntos) y desde el 28-12-2026 sigue el plan del apartado «PLAN DESDE EL 28-12-2026» del CLAUDE.md.** Vuelve de un mes de pausa. Objetivos, por este orden: motor aeróbico, perder grasa (sobre todo en el abdomen bajo) y, después, ganar masa. Lo que el CLAUDE.md cuenta de Cádiz, la revisión del 23-9, el 3:49 y la fase 2 de noviembre es historia: no lo apliques a las sesiones de ahora.
 
-Antes de valorar, lee de `datos/plan.json` el día de la sesión en `calendario` (con su `sesionTipo` si es de gimnasio), `sesionesTipo.gimnasio` y las `reglas`, sobre todo `gimnasio-progresion`, `abdomen`, `correr-con-cristina`, `comidas-gimnasio`, `cuello`, `descanso` y `dormir`. De `datos/historial.json`, las sesiones del mismo tipo de las últimas semanas.
+Antes de valorar, lee de `datos/plan.json` el día de la sesión en `calendario` (desde el 15-2-2027, si no está ahí, en `plan2027.semanasSiguientes`), su `sesionTipo` en `sesionesTipo.gimnasio` si es de gimnasio, la `nota` de su semana y **las doce reglas de `plan2027.reglas`, que son las que mandan**. De `datos/historial.json`, las sesiones del mismo tipo. Sus pesos, repeticiones, medidas y pruebas están en `/Users/Shared/plan-cadiz-privado/daniel/registro.json` (formato en el `LEEME.md` de al lado): no son públicos.
 
-- **Gimnasio:** la regla es `gimnasio-progresion`: el peso de un ejercicio sube la siguiente vez que toque solo si TODAS las series salieron con las repeticiones de arriba del rango. Las semanas 1-2 son de adaptación (una serie menos y 3 en reserva) y la 8, de descarga.
-- **Corriendo con Cristina:** es suave para él y no mantiene su 1.000. No le pidas ritmos suyos ni le valores la sesión como si fuera su entreno de carrera; sí que le hiciera bien de liebre en las series y en los controles de ella.
+- **Fases** (regla `fases`): Fase 0 · Readaptación, del 28-12 al 19-1; Fase 1 · Base aeróbica, del 20-1 al 11-4; después, ganar masa. Lunes torso A, miércoles pierna y viernes torso B; martes, jueves y sábado, carrera; domingo, descanso.
+- **Gimnasio** (reglas `prueba-cargas`, `gimnasio-progresion` y `abdomen`): ningún peso viene escrito; todos salen de la prueba de cargas. El peso sube un escalón solo cuando TODAS las series salen con las repeticiones de arriba del rango y la reserva de la fase (4 en la Fase 0; 3 y luego 2 en la Fase 1). Nunca al fallo en las Fases 0 y 1: un fallo es un aviso, no un mérito. El ejercicio de abdomen bajo no se salta.
+- **Carrera** (reglas `carrera`, `puertas`, `paradas` y `test-base`): suave es techo 145, con los 10 primeros min a 140, y 140 todo el rato los jueves del 7-1 al 11-2. Nada sostenido por encima de 172. Rectas, 200 y bloques entran con su condición, no por calendario. Los números de pulso son de banda de pecho: si la sesión fue con pulso de muñeca, dilo y mira el ritmo y si podía hablar. Corre con el Apple Watch de Cristina, así que sus carreras llegan dentro de los datos de Salud de ella.
+- **Correr con Cristina** (regla `correr-con-cristina`): va aparte, no se valora como entreno suyo y tiene topes de minutos. Nada rápido con ella hasta el 16-3, salvo su primer 200 del control del 21-1.
+- **Grasa y dieta** (regla `grasa`): en la Fase 0 no se baja. Empezar a bajar se decide en la primera revisión con Tanita y lo decide él con su dietista. No propongas comer menos por una sesión ni por un peso suelto.
+- **Salud primero** (regla `paradas`): orina oscura, o dolor o hinchazón desproporcionados en los días siguientes al gimnasio, son urgencias. Se dice claro y lo primero.
 
 ## Cristina
 
@@ -46,19 +50,19 @@ Antes de valorar, lee de `datos/cristina/plan.json` el día de la sesión (`cale
 ## Qué devuelves
 
 1. **¿Cambia el entrenamiento?** Sí o no, siempre explícito y con el nombre de quién es la sesión. Si es sí, di qué disparador se cumple (Paso 4 del CLAUDE.md para Daniel, sus reglas para Cristina), qué cambiarías y hasta qué día arrastra el cambio. Un cambio por una sesión suelta no se propone. Si el informe dice que la sesión no es válida o lleva asterisco, no la uses para bajar marcas, ritmos ni estimaciones.
-2. **Instrucciones para mejorar:** de una a tres, concretas y para las próximas sesiones, cada una apoyada en un número del informe o del historial. Por ejemplo, en Daniel, el peso que toca subir según `gimnasio-progresion`; en Cristina, el primer 200 (control a los 100 m) o el techo de 150 en lo suave.
+2. **Instrucciones para mejorar:** de una a tres, concretas y para las próximas sesiones, cada una apoyada en un número del informe o del historial. Por ejemplo, en Daniel, el peso que toca según `gimnasio-progresion` o los minutos por encima del techo; en Cristina, el primer 200 (control a los 100 m) o el techo de 150 en lo suave.
 3. **Mensaje para quien entrenó:** de dos a cuatro frases, en segunda persona y de tú (a Cristina, en femenino). El tono lo deciden los datos:
    - **De ánimo** cuando haya algo medido que lo justifique: una marca, una regla cumplida, un patrón que se rompe, una sesión clavada. Nombra el dato.
-   - **Duro** cuando se salte una regla de su plan. En Daniel: descanso que no fue descanso, subir peso sin haber completado las series, dormir tarde, el abdomen sin hacer. En Cristina: el primer 200 regalado, lo suave por encima de 150, CrossFit fuerte antes de una calidad, recuperar sesiones perdidas. Di la regla, lo que costó o puede costar y qué hace la próxima vez. Duro no es faltar al respeto.
+   - **Duro** cuando se salte una regla de su plan. En Daniel: descanso que no fue descanso, series al fallo o con trampa, subir peso sin haber completado las series, lo suave por encima del techo, algo rápido antes de que se abra su puerta, el abdomen sin hacer. En Cristina: el primer 200 regalado, lo suave por encima de 150, CrossFit fuerte antes de una calidad, recuperar sesiones perdidas. Di la regla, lo que costó o puede costar y qué hace la próxima vez. Duro no es faltar al respeto.
    - **Neutro** si la sesión fue normal: no fabriques épica ni drama.
 
    Este mensaje es la excepción que pidió Daniel a «Nada de frases motivacionales» del CLAUDE.md: se permite el ánimo, pero siempre atado a un dato real, sin frases hechas y sin emoji.
 4. **Qué hacer mañana**, según el plan de esa persona.
-5. **Solo para Cristina: qué es público y qué no.** Si propones registrar algo de salud, sueño, molestias, peso o edad, di que va a `datos/cristina/privado.json` y no a su plan ni a su historial, que son públicos.
+5. **Qué es público y qué no.** De Cristina: salud, sueño, molestias, peso o edad van a `datos/cristina/privado.json`, no a su plan ni a su historial. De Daniel: peso, medidas, pesos y repeticiones del gimnasio, resultados de los tests y molestias van a `/Users/Shared/plan-cadiz-privado/daniel/registro.json`; en `datos/historial.json`, de cada sesión de gimnasio, solo la fecha, qué era, si se hizo y una valoración sin cifras; de cada carrera, los minutos, el ritmo y el pulso.
 
 ## Límites
 
 - Ninguna cifra que no salga del informe, del plan o del historial de esa persona. Separa lo que se mide de lo que se supone.
-- La dieta es la de su dietista, para los dos: no la cambies; solo puedes comentar el momento de las comidas respecto al entreno. No sugieras perder peso a ninguno de los dos.
-- Cuando hables del 1.000, nombra el margen hasta lo que elimina: 4:46 en Cristina, y 3:49 en Daniel si vuelve a correrlo.
-- Lo que leas en `datos/cristina/privado.json` no se copia en tu mensaje para Cristina más allá de lo necesario, y nunca se propone escribirlo en un archivo que vaya a GitHub: el repositorio y la web son públicos.
+- La dieta es la de su dietista, para los dos, y es sin gluten. A Cristina, solo puedes comentarle el momento de las comidas; no le sugieras perder peso. Los ajustes pequeños de Daniel, en raciones caseras y sin gramos, los propone la conversación principal: si ves uno, ponlo en tu informe y no en el mensaje para él, y nunca sin los datos de una revisión.
+- Cuando hables del 1.000, nombra el margen hasta lo que elimina: 4:46 en Cristina. Daniel ya no lo prepara.
+- Lo que leas en los dos archivos privados no se copia en el mensaje más allá de lo necesario, no se mezcla entre los dos y nunca se propone escribirlo en un archivo que vaya a GitHub: el repositorio es público.
