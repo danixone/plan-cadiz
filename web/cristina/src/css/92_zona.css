@@ -6,7 +6,7 @@
 #cr-zona .ej-ind{width:calc((100% - 14px)/4)}
 @media (max-width:1023px){
   .tabbar:has(> #t-estudio){grid-template-columns:repeat(2,1fr)}
-  :root{--subnav-h:136px}
+  :root:has(#cr-zona:not([hidden])){--subnav-h:136px}   /* solo en Ejercicio: en Estudio (zona oculta) los saltos siguen como estaban */
   .view:not(#v-estudio) .subnav{top:calc(env(safe-area-inset-top) + 76px)}
   #v-hoy .hoy-atleta{display:none}
 }
