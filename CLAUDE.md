@@ -187,7 +187,7 @@ Esa es la de la página de Daniel: recorre los casos de `web/ejercicio/qa/casos/
 - **El 3:49** está en todo lo que pinta un tiempo del 1.000 en la página del examen (`data-umbral="229"`), y la QA lo comprueba.
 - **Láminas técnicas (página del examen):** si cambian los textos de técnica de `plan.json` (`ejercicios[].tecnica`, `protocoloDominadas.tecnicaExamen`), hay que regenerar los dibujos con `python3 web/herramientas/ilus/exportar.py` (se para si una marca del dibujo ya no casa con su texto) y después `sh web/instalar.sh`, que NO comprueba las láminas por su cuenta.
 - **Dieta: retirada de la web el 5-10-2026 a petición suya, para ahorrar espacio** (23,9 KB con gzip). La copia y los pasos para reintegrarla están en `web/archivo/dieta/README.md`; la referencia de paridad es `docs/anterior/index.html`, que por eso no se borra y donde la dieta sigue visible (/plan-cadiz/anterior/). Desde el mismo día el constructor minifica también el HTML (`--sin-minificar` para depurar).
-- **Tamaño:** límite de 270 KB con gzip desde el 23-10 (decisión suya). La página nueva de Daniel pesa menos de 200.
+- **Tamaño:** límite de 270 KB con gzip desde el 23-10 (decisión suya). La página nueva de Daniel pesa unos 200.
 - **Node hace falta para no pasarse del límite:** acorta los nombres del JS (263,6 KB; sin él, 272,5 y la construcción se para, y la página de Cristina cambia entera). Está en `~/.local/node/bin` en los dos usuarios del Mac. Desde el 18-11 `web/build.py` (y con él `web/cristina/construir.py`), `validar_web.py` y `qa.py` lo buscan también ahí cuando la sesión arrancó sin él en el PATH: no hace falta ningún `export`.
 
 ## Paso 6 · Publicar

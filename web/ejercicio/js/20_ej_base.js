@@ -68,8 +68,9 @@
   function leer(iso) {
     var g = PC.store.get(CL + iso, null);
     if (!g || g.v !== 1) return { v: 1, ini: null, fin: null, ej: {}, ca: null, antes: {}, fue: {} };
-    /* la pasó a un día que ya se fue y no apuntó nada: vuelve a ser la de su fecha */
-    if (g.en && g.en < PC.hoyIso() && !g.ca && !Object.keys(g.ej).some(function (k) { return g.ej[k].hecho || (g.ej[k].series || []).length; })) { delete g.en; delete g.luego; g.ini = null; }
+    /* la pasó a un día que ya se fue y no apuntó nada (ni una serie ni los números de la carrera): vuelve a ser la de su fecha */
+    var f = g.fue || {};
+    if (g.en && g.en < PC.hoyIso() && !g.ca && !(f.min || f.ritmo || f.fcm || f.fcx) && !Object.keys(g.ej).some(function (k) { return g.ej[k].hecho || (g.ej[k].series || []).length; })) { delete g.en; delete g.luego; g.ini = null; }
     return g;
   }
   function guardar(iso, fn) {
