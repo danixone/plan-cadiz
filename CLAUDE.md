@@ -437,6 +437,7 @@ Cristina es la pareja de Daniel. Se presenta a las pruebas físicas de la convoc
 - **La piel común** está en `web/piel/css/` (`10_tokens.css`, `20_armazon.css`, `30_cristina.css`), en su propia capa. El orden de las capas es `sistema, modulos, piel, cristina`: Estudio va en la última y gana siempre. En la piel no se escribe `!important`, `@layer` ni `@import` (la construcción se para), y sus reglas excluyen `#v-estudio`.
 - **Antes de publicar un cambio de la piel,** se compara Estudio con la versión publicada, a 390 y a 1280 px: tiene que salir igual. Las variables globales (`--subnav-h`) solo se cambian con la zona a la vista.
 - Los días de descanso llevan una luna (`PC.CR.icono`), no una pesa.
+- **Figuras de técnica:** el módulo es común a las dos páginas (`web/piel/js/30_figura.js` y `web/piel/css/25_figura.css`). En la suya salen en Técnica › Barra, en la ficha de las elevaciones de talón y, en pequeño, en la guía de cada ejercicio de Hoy (`64_figuras.js`); los textos son los de `plan.guias`. Los datos (`63_figuras_datos.js`) y las imágenes (`docs/cristina/img/tecnica3d/`, públicas) los escribe `integrar.py`, de la carpeta privada: no se editan a mano, y sin figuras no se pinta nada.
 
 **Su flujo, cuando mande un entreno:** el mismo espíritu que el de Daniel (analizar, decidir si mide, registrar, valorar si cambia el plan, reconstruir su página, responder), con sus diferencias:
 - Pulso de muñeca: va con retraso en las series cortas, así que en ellas manda el ritmo, no el pulso.
