@@ -3514,7 +3514,7 @@
           "tipo": "fuerza",
           "sesion": "Pierna, prueba de cargas · gimnasio, con abdomen",
           "sesionTipo": "piernaAT",
-          "objetivo": "Prueba de cargas en rampa: series de 10 subiendo, con 2 min de descanso; la primera, muy fácil (que sobren 5 o más). Con 5 o más en reserva subes dos escalones. En cuanto una serie te deje 4 o menos, esa es la de prueba y paras. 4 series como mucho; si la cuarta aún deja 5 o más, apuntas «5+». El rumano empieza con la barra sola. Talón a una pierna: 2 × 10-12 con cada una. Abdomen: 2 series limpias; en el leñador, la placa con la que salen 10 por lado; el crunch declinado, sin disco. Dura hasta unos 93 min; lo normal, menos. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Y la posición de hombreras, asiento y rodillos.",
+          "objetivo": "Prueba de cargas en rampa: series de 10 subiendo, con 2 min de descanso; la primera, muy fácil (que sobren 5 o más). Con 5 o más en reserva subes un escalón: la placa siguiente o el disco más pequeño por lado. Con barra o discos, si te sobran 10 o más, dos. En cuanto una serie te deje 4 o menos, esa es la de prueba y paras: corta cuando te queden 4, aunque no llegues a 10, y apunta las que llevas. 4 series como mucho; si la cuarta aún deja 5 o más, apuntas «5+». El rumano empieza con la barra sola. Talón a una pierna: 2 × 10-12 con cada una. Abdomen: 2 series limpias; en el leñador, la placa con la que salen 10 por lado; el crunch declinado, sin disco. Dura hasta unos 93 min; lo normal, menos. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Y la posición de hombreras, asiento y rodillos.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -3532,7 +3532,7 @@
           "tipo": "fuerza",
           "sesion": "Torso B, prueba de cargas · gimnasio, con abdomen",
           "sesionTipo": "torsoBT",
-          "objetivo": "Dominadas y fondos: una sola serie de cada, dejando 2. En los otros cinco: prueba de cargas en rampa: en cada ejercicio con peso, series de 10 subiendo, con 2 min de descanso. Con 5 o más repeticiones en reserva subes dos escalones; con 3 o 4, uno. La serie que te deje 2 o menos es la de prueba y ahí paras. 5 series como mucho; si la quinta aún deja 5 o más, apuntas «5+». El press de banca empieza con la barra sola; si estás solo, quédate en 2 justas. Abdomen: 2 series limpias; la plancha lateral, una vez por lado. Dura hasta unos 96 min; lo normal, menos. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Si el Arsenal cierra por el festivo: el sábado 2 por la tarde, después de correr; si tampoco abre, el viernes 8.",
+          "objetivo": "Dominadas y fondos: una sola serie de cada, dejando 2. En los otros cinco: prueba de cargas en rampa: en cada ejercicio con peso, series de 10 subiendo, con 2 min de descanso. Con 3 o más en reserva subes un escalón: la placa o la mancuerna siguiente, o el disco más pequeño por lado. Con barra o discos, si te sobran 10 o más, dos. La serie que te deje 2 o menos es la de prueba y ahí paras: corta cuando te queden 2, aunque no llegues a 10, y apunta las que llevas. 5 series como mucho; si la quinta aún deja 5 o más, apuntas «5+». El press de banca empieza con la barra sola; si estás solo, quédate en 2 justas. Abdomen: 2 series limpias; la plancha lateral, una vez por lado. Dura hasta unos 96 min; lo normal, menos. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Si el Arsenal cierra por el festivo: el sábado 2 por la tarde, después de correr; si tampoco abre, el viernes 8.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -3709,7 +3709,7 @@
           "tipo": "fuerza",
           "sesion": "Pierna, prueba corta de cargas · gimnasio, con abdomen",
           "sesionTipo": "piernaAT",
-          "objetivo": "Rampa corta en todos los ejercicios con peso: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba; si la tercera aún deja 3 o más, paras y apuntas la reserva. Abdomen y talón: 2 series, como la semana pasada. Mismo orden, misma máquina y mismo asiento que en la primera prueba.",
+          "objetivo": "Rampa corta en todos los ejercicios con peso: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba; si la tercera aún deja 3 o más, paras y apuntas la reserva. Corta cada serie cuando te queden 2, aunque no llegues a 10, y apunta las que llevas. Abdomen y talón: 2 series, como la semana pasada. Mismo orden, misma máquina y mismo asiento que en la primera prueba.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -3727,7 +3727,7 @@
           "tipo": "fuerza",
           "sesion": "Torso B, prueba corta de cargas · gimnasio, con abdomen",
           "sesionTipo": "torsoBT",
-          "objetivo": "Rampa corta en todos los ejercicios con peso: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba; si la tercera aún deja 3 o más, paras y apuntas la reserva. Abdomen: 2 series, como la semana pasada. Mismo orden, misma máquina y mismo asiento que en la primera prueba. Dominadas y fondos: una serie dejando 2.",
+          "objetivo": "Rampa corta en todos los ejercicios con peso: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba; si la tercera aún deja 3 o más, paras y apuntas la reserva. Corta cada serie cuando te queden 2, aunque no llegues a 10, y apunta las que llevas. Abdomen: 2 series, como la semana pasada. Mismo orden, misma máquina y mismo asiento que en la primera prueba. Dominadas y fondos: una serie dejando 2.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -3758,7 +3758,7 @@
           "tipo": "fuerza",
           "sesion": "Torso A, prueba corta de cargas · gimnasio, con abdomen",
           "sesionTipo": "torsoAT",
-          "objetivo": "Rampa corta en todos los ejercicios con peso: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba; si la tercera aún deja 3 o más, paras y apuntas la reserva. Abdomen: 2 series, como la semana pasada. Mismo orden, misma máquina y mismo asiento que en la primera prueba.",
+          "objetivo": "Rampa corta en todos los ejercicios con peso: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba; si la tercera aún deja 3 o más, paras y apuntas la reserva. Corta cada serie cuando te queden 2, aunque no llegues a 10, y apunta las que llevas. Abdomen: 2 series, como la semana pasada. Mismo orden, misma máquina y mismo asiento que en la primera prueba.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -4754,8 +4754,8 @@
       {
         "id": "prueba-cargas",
         "titulo": "La prueba de cargas",
-        "texto": "Ningún kilo viene escrito de antes: todo sale de la prueba. Torso, semana del 28-12: series de 10 subiendo, con 2 min; con 5 o más en reserva, dos escalones; con 3 o 4, uno; la serie que deje 2 o menos es la de prueba; 5 series como mucho. Pierna, esa semana: paras en la primera serie que deje 4 o menos; 4 series como mucho. Prueba corta, del 20 al 25-1 en todos los ejercicios con peso (pierna el 20, torso B el 22 y torso A el 25) y en cada descarga solo en los 6 principales (jalón y press inclinado; sentadilla y rumano; press de banca y remo en T): una serie de 10 con el último peso que usaste y subir hasta la serie de 10 que deje 2; 3 series como mucho. De la prueba sale un índice para compararte contigo, no tu máximo; el de referencia es el de la prueba corta del 20 al 25-1. Los resultados no se publican.",
-        "origen": "Plan del 28-12-2026."
+        "texto": "Ningún kilo viene escrito de antes: todo sale de la prueba. Torso, semana del 28-12: series de 10 subiendo de escalón en escalón, con 2 min; la serie que deje 2 o menos es la de prueba; 5 series como mucho. Pierna, esa semana: paras en la primera serie que deje 4 o menos; 4 series como mucho. Dos escalones de golpe, solo con barra o discos y si te sobran 10 o más. La serie se corta cuando queden esas, aunque no llegues a 10, y apuntas las que salgan: nunca al fallo. Prueba corta, del 20 al 25-1 en todos los ejercicios con peso (pierna el 20, torso B el 22 y torso A el 25) y en cada descarga solo en los 6 principales (jalón y press inclinado; sentadilla y rumano; press de banca y remo en T): una serie de 10 con el último peso que usaste y subir hasta la serie de 10 que deje 2; 3 series como mucho. De la prueba sale un índice para compararte contigo, no tu máximo; el de referencia es el de la prueba corta del 20 al 25-1. Los resultados no se publican.",
+        "origen": "Plan del 28-12-2026. Cambiada esa noche, tras la primera prueba: decía que con 5 o más en reserva subieras dos escalones, y en las máquinas de placas eso es demasiado (la placa siguiente pesa casi un 20 % más)."
       },
       {
         "id": "abdomen",

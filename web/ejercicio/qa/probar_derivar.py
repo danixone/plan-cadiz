@@ -60,10 +60,10 @@ for d in car:
     if B:
         ok(B[0][0] == 'B' and B[-1][0] == 'B' and len(B) == 5, d['fecha'] + ': se anda solo entre bloques')
 # 4. protocolo de las rampas
-ESPERA = {'2026-12-28': (5, 2, 5, True), '2026-12-30': (4, 4, 5, False), '2027-01-01': (5, 2, 5, True)}
+ESPERA = {'2026-12-28': (5, 2, 5, True, False), '2026-12-30': (4, 4, None, True, True), '2027-01-01': (5, 2, None, True, True)}   # desde el 30-12, de escalón en escalón
 for f, e in ESPERA.items():
     r = (x[f][0] or {}).get('rampa') or {}
-    ok((r.get('max'), r.get('para'), r.get('dos'), r.get('uno')) == e, '%s: rampa %s' % (f, r))
+    ok((r.get('max'), r.get('para'), r.get('dos'), r.get('uno'), r.get('diez')) == e, '%s: rampa %s' % (f, r))
 for f in ('2027-01-20', '2027-01-22', '2027-01-25', '2027-02-08', '2027-02-10', '2027-02-12'):
     r = (x[f][0] or {}).get('rampa') or {}
     ok((r.get('max'), r.get('para')) == (3, 2), '%s: rampa corta %s' % (f, r))

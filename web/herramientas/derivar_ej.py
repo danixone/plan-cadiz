@@ -3,7 +3,7 @@
 
 Lee `sesion`, `objetivo` y la regla «carrera» de plan2027 y saca, por día:
   carrera → {forma, min, trote, techo, numeros, pasos, cond}
-  fuerza  → {rampa: {max, para, dos, uno}, deja: {clave: repeticiones en reserva}, series: {clave: n}, cond}
+  fuerza  → {rampa: {max, para, dos, uno, diez}, deja: {clave: repeticiones en reserva}, series: {clave: n}, cond}
 Regla: una forma que no conoce no rompe nada. Devuelve None, `aplicar` deja un AVISO y la página enseña el texto del plan.
 El error solo salta en ejercicio/qa/probar_derivar.py.
 """
@@ -233,7 +233,7 @@ def rampa(dia, bloques):
     if not mx or not pa:
         return None
     return {'max': mx[0], 'para': pa[0], 'dos': 5 if re.search(r'Con 5 o más (?:repeticiones )?en reserva subes dos escalones', t) else None,
-            'uno': bool(re.search(r'con 3 o 4, uno', t))}
+            'uno': bool(re.search(r'con 3 o 4, uno|subes un escalón', t)), 'diez': 'Con barra o discos, si te sobran 10 o más, dos' in t}
 
 
 def id_ejercicio(b):
