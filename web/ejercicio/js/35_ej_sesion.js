@@ -12,7 +12,11 @@
   /* ¿se hace hoy? La de hoy o la de otro día que ha pasado a hoy (g.en). ¿Y ahora? Si la apunta ya hecha (g.luego), no: ni descansos, ni pitidos, ni duración */
   function esHoy(iso, g) { return iso === hoy() || (g || EJ.leer(iso)).en === hoy(); }
   /* la que adelantó y cerró otro día no está en marcha cuando llega su fecha: lo que toque ahí es corregirla, y sigue siendo del día en que la hizo */
-  function vivo(iso, g) { g = g || EJ.leer(iso); return diaDe(iso, g) === hoy() && !g.luego; }
+  function vivo(iso, g) { g = g || EJ.leer(iso); return diaDe(iso, g) === hoy() && !g.luego && !contada(EJ.dia(iso), g); }
+  /* la contó por el chat y ya consta en el historial, y en el móvil no hay nada apuntado (aunque tocara «Empezar»): lo que escriba es de memoria */
+  function consta(d) { return !!d && EJ.registrada(d) === 'si'; }
+  function contada(d, g) { return consta(d) && d.k === 'fu' && !algo(d, g); }
+  function deMemoria(d, g) { if (contada(d, g)) { g.luego = 1; g.ini = g.fin = null; } }
   /* lo de antes de empezar es del día en que la hace: el sueño y los síntomas de hoy, no los del día en que tocaba. La que adelantó y dejó a medias, cuando llega su fecha, ya es de su fecha */
   function diaDe(iso, g) { g = g || EJ.leer(iso); return g.en && (iso !== hoy() || g.fin || g.luego || EJ.hecha(iso) === 'si') ? g.en : iso; }
   function antesDe(iso, g) { var q = diaDe(iso, g); return q === iso ? g.antes : EJ.leer(q).antes; }
@@ -152,7 +156,7 @@
     if (futuro(d.iso)) { var u = EJ.ultima(b.id, d.iso); return sp + (u ? '<div class="ej-ult"><span><b>La última vez, el ' + PC.fmt.dia(u.h, 'dm') + '</b>' + esc(u.series.map(function (s) { return largo(b, s); }).join(' | ')) + '</span></div>' : ''); }
     var s = b.descansoS || (par || {}).descansoS, otra = EJ.correr('detalleBloque', b, d.iso).join(''), a = '';
     if (b.id.indexOf('bloque-') && PC._reg.tecnica && !/#tecnica\/|visor/.test(otra)) a += '<a class="ej-btn" href="#tecnica/ej/' + b.id + '">🎬 Técnica</a>';
-    var g = EJ.leer(d.iso); if (g.luego && !g.fin && esHoy(d.iso, g)) a += boton('data-ahora', '▶ La hago ahora'); else if (s && vivo(d.iso, g)) a += boton('data-crono="' + s + '"', '⏱ Descanso ' + minutos(s));
+    var g = EJ.leer(d.iso); if (g.luego && !g.fin && esHoy(d.iso, g) && !consta(d)) a += boton('data-ahora', '▶ La hago ahora'); else if (s && vivo(d.iso, g)) a += boton('data-crono="' + s + '"', '⏱ Descanso ' + minutos(s));
     return (a ? '<div class="ej-acc">' + a + '</div>' : '') + sp + '<div class="ej-ser" id="ej-s-' + b.id + '">' + htmlSeries(b, d) + '</div>' + (b.modo === 'tiempo' ? '' : H.plegable('m-' + b.id, '⚙️ Máquina', '<div id="ej-mq-' + b.id + '">' + htmlMaq(b.id) + '</div>', { sub: txtMaq(b.id) }));
   }
   function resumen(b, d) {
@@ -215,7 +219,7 @@
     }
     mal = EJ.raro(s); if (mal) return falta(id, { seg: 's1', seg2: 's2' }[mal[0]] || mal[0], mal[1]);
     EJ.guardar(iso, function (g) {
-      var e = g.ej[id] = g.ej[id] || {}, S = e.series = e.series || []; era = S.length > 0 && acabada(b, d, S);
+      deMemoria(d, g); var e = g.ej[id] = g.ej[id] || {}, S = e.series = e.series || []; era = S.length > 0 && acabada(b, d, S);
       if (ed < 0 && vi) reanuda(g);
       if (ed >= 0 && S[ed]) { s.t = S[ed].t; s.c = PC.ahora(); if (S[ed].b && s.u === 'barra' && !s.b) s.b = S[ed].b; S[ed] = s; } else { s.t = PC.ahora(); S.push(s); }
       n = S.length;
@@ -239,7 +243,7 @@
   function marca(id, v, op) {
     var iso = H.iso(), d = EJ.dia(iso), B = EJ.bloques(d.st), b = bloque(d, id), es = vivo(iso), g, todo, sig, on, S; op = op || {};
     g = EJ.guardar(iso, function (g) {
-      var e = g.ej[id] = g.ej[id] || {}; on = v == null ? !e.hecho : v;
+      deMemoria(d, g); var e = g.ej[id] = g.ej[id] || {}; on = v == null ? !e.hecho : v;
       if (on) e.hecho = true; else delete e.hecho;
       todo = B.every(function (x) { return hecho(g, x.id); });
       if (on && es) reanuda(g);
@@ -446,9 +450,8 @@
     if (r && ['andar', 'elevaciones', 'saltitos'].some(function (k) { return a[k] === 'duele'; })) return 'Hoy no se corre: ha fallado una comprobación de las piernas.';
     return '';
   }
-  /* la contó por el chat y ya consta en el historial, sin nada en el móvil: no se le ofrece empezarla otra vez */
+  /* no se le ofrece empezar otra vez una que ya consta */
   var CONSTA = '<p class="ej-hdato">✔ Hecha: ya está en tu historial.</p>';
-  function consta(d) { return EJ.registrada(d) === 'si'; }
   EJ.gancho('botonesDia', function (d) {
     if (d.k === 'de') return ''; vaRun();
     var g = EJ.leer(d.iso), es = esHoy(d.iso, g), no = es ? bloqueo(d, g) : '', h = '', n, B, sig, t, c, hay, va = vaRun(d.iso);
@@ -466,8 +469,8 @@
       t = !es || !g.ini || g.luego ? '' : g.fin ? (dura(g) ? ' · has tardado ' + dura(g) + ' min' : '') : PC.ahora() - actividad(g) < 36e5 ? ' · llevas ' + Math.max(1, Math.round((PC.ahora() - g.ini) / 60000)) + ' min' : '';
       if (n || g.ini) h = '<p class="ej-hdato">' + (!sig ? '✔ Sesión hecha' : (g.fin ? 'Terminada: ' : '') + n + ' de ' + B.length + ' hechos') + t + '</p><div class="ej-bar"><i style="width:' + Math.round(n / B.length * 100) + '%"></i></div>';
       if (!sig) return h + copia;
-      if (!hay && !g.ini && !g.luego && consta(d)) return CONSTA + '<button type="button" class="ej-hsec" data-luego>✏️ Apuntar los pesos en el móvil</button>';
-      var apunta = '✏️ Apuntar: ' + sig.n + ' · ' + esc(sig.nombre), fin = '<button type="button" class="ej-hsec" data-termina>■ Terminar aquí</button>', ahora = '<button type="button" class="ej-hsec" data-ahora>▶ La hago ahora</button>';
+      var apunta = '✏️ Apuntar: ' + sig.n + ' · ' + esc(sig.nombre), fin = '<button type="button" class="ej-hsec" data-termina>■ Terminar aquí</button>', ahora = consta(d) ? '' : '<button type="button" class="ej-hsec" data-ahora>▶ La hago ahora</button>';
+      if (contada(d, g)) return CONSTA + '<button type="button" class="ej-hsec" data-luego>' + (g.luego ? apunta : '✏️ Apuntar los pesos en el móvil') + '</button>';
       /* de un día pasado: la hizo y no la apuntó, o no la hizo y la hace hoy. Son dos botones, para que la fecha salga bien */
       if (!es) return h + (hay ? '' : cond) + (g.fin && hay ? copia : dias > 0 || (hay && !g.luego) ? '' : '<button type="button" class="ej-emp lg" data-luego>' + (g.luego ? apunta : '✏️ Apuntar la de ese día') + '</button>' + (hay ? fin : '')) + mueve;
       if (g.luego && !g.fin) return h + (hay ? '' : '<p class="ej-hdato">Solo apuntar: sin descansos ni duración.</p>') + '<button type="button" class="ej-emp lg" data-emp>' + apunta + '</button>' + (hay ? '<div class="ej-hrb">' + fin + ahora + '</div>' : ahora);
@@ -480,7 +483,7 @@
     if (c && c.est === 'fin') { var me = menos(d); return '<p class="ej-hdato">' + (c.corta ? '✔ Hecha, ' + (me ? me[1] : 'en la versión corta') : c.resto && c.ok ? '✔ Hecha: ' + ms(Math.round(c.ac)) + '. Sin marcar el último paso' : c.mano ? '✔ Hecha' : c.corto ? 'La cortaste' + (g.fue.min ? ': ' + coma(g.fue.min) + ' min de trote' : '. Apunta abajo los minutos de trote') : c.ok ? '✔ Hecha entera: ' + ms(Math.round(c.ac)) : 'Terminada a los ' + ms(Math.round(c.ac)) + ' de ' + ms(total(d.pasos))) + '</p>' + copia +
       ((!c.ok || c.mano) && me ? '<button type="button" class="ej-hsec" data-corta>' + (c.corta ? me[3] : me[0]) + '</button>' : '') + '<button type="button" class="ej-hsec" data-rehaz>↺ Borrar y repetir</button>'; }
     if (va) return htmlRun(d, c);
-    if (!c && !g.fue.min && consta(d)) return CONSTA + '<button type="button" class="ej-hsec" data-ya>✏️ Apuntar cómo fue</button>';
+    if ((!c || c.est !== 'fin') && !g.fue.min && consta(d)) return CONSTA + '<button type="button" class="ej-hsec" data-ya>✏️ Apuntar cómo fue</button>';
     if (aviso) return aviso + deja;
     if (g.fue.min) return '<p class="ej-hdato">✔ Hecha</p>' + copia;
     if (!es) return techo + (c ? '<p class="ej-hdato">Se quedó a medias.</p>' : '') + '<button type="button" class="ej-emp" data-ya>✔ Marcar hecha</button>' + mueve;
