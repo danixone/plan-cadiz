@@ -21,7 +21,8 @@ from rig import (figure, figure_front, AG, CORRE, CORRE_ESTELAS, CELEBRA_F, DEPI
 import laminas as LM
 
 IMPL = os.path.abspath(os.path.join(AQUI, '..', '..'))
-PLAN = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.environ.get('PLAN_RAIZ', os.path.dirname(IMPL)), 'datos', 'plan.json')
+_RUTA = [a for a in sys.argv[1:] if not a.startswith('--')]
+PLAN = _RUTA[0] if _RUTA else os.path.join(os.environ.get('PLAN_RAIZ', os.path.dirname(IMPL)), 'datos', 'plan.json')
 SALIDA = os.path.join(IMPL, 'src', 'js', '15_ilus_datos.js')
 
 # ------------------------------------------------------------------ medidas
@@ -209,6 +210,9 @@ def main():
     lams['dominada']['consejos'] = {k: v[0] for k, v in CONSEJOS_DOM.items()}
     assert '@' not in json.dumps(poses) + json.dumps(lams), 'arroba en los dibujos'
     textos = [v[k] for v in poses.values() for k in ('cuerpo',)] + [p['svg'] for v in lams.values() for p in v['paneles']]
+    if '--con-laminas' not in sys.argv:   # desde el rediseño ninguna página las pinta: se exportan solo si se piden
+        lams = {}
+        textos = [v['cuerpo'] for v in poses.values()]
     dic = diccionario(textos)
     for v in poses.values():
         v['cuerpo'] = aplicar(v['cuerpo'], dic)

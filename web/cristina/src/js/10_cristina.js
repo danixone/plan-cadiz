@@ -119,7 +119,7 @@
     },
     icono: function (dia) {
       if (!dia) return 'descanso';
-      if (dia.tipo === 'otro') { var sb = (dia.plan && dia.plan.sub) || (dia.der && dia.der.sub); return sb === 'crossfit' ? 'fuerza' : sb === 'otro' ? 'descanso' : 'circuito'; }
+      if (dia.tipo === 'otro') { var sb = (dia.plan && dia.plan.sub) || (dia.der && dia.der.sub); return sb === 'otro' ? 'descanso' : 'fuerza'; }
       if (dia.tipo === 'control') return 'control';
       if (dia.tipo === 'prueba') return 'prueba';
       return 'carrera';
