@@ -1790,6 +1790,12 @@
   ],
   "dominadas": [
     {
+      "fecha": "2026-12-28",
+      "sesion": "Torso A, prueba de cargas · gimnasio, con abdomen",
+      "hecho": true,
+      "valoracion": "Primera sesión del plan nuevo, hecha: prueba de cargas de los ejercicios con peso. La próxima, sin llegar al fallo en ninguno."
+    },
+    {
       "fecha": "2026-11-27",
       "sesion": "Torso B, dominadas, hombro y brazos · gimnasio, con abdomen",
       "hecho": false,
