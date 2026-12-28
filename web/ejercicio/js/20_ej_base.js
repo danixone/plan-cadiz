@@ -77,11 +77,13 @@
 
   /* ---- la forma de lo guardado en pc-ej-dia-FECHA (lo escriben 35_ej_sesion.js y, para las series, 60_ej_registro.js):
      ini, fin   hora de empezar y de acabar la sesión (ms)
+     en         el día en que hace de verdad la sesión de otro día («Hacerla hoy»). luego: 1 si la apunta ya hecha, de memoria: sin descansos ni duración
      ej[id]     {series: [serie…], hecho: true}. Una serie es {p, u, b, r, rir, seg, seg2, t, c}: p, peso o número de placa; u, unidad (ver UNI); b, qué barra;
                 r, repeticiones; rir, las que quedaban (5 = «5 o más»); seg, segundos de una plancha (seg2, el otro lado); t, cuándo se apuntó (la identifica); c, cuándo
                 se corrigió. Lo que no se apunta no está
      ca         la carrera: {f: texto de la sesión, est: 'va'|'fin', i, t, pa, ac, tr, sal, ok, mano}. est 'fin' y ok: hecha entera; ac, segundos en total; tr, de trote;
-                mano: marcada a mano, sin reloj
+                mano: marcada a mano, sin reloj; duda: el reloj acabó con la página parada y no ha dicho si la hizo entera; corto: dijo que no; corta: hizo la versión corta
+                que el día da para las piernas cargadas, que cuenta como hecha
      antes      {sueno (min), sintomas: ninguno|encima|debajo, talon: nada|dolor, cintillo: nada|noto|molesta, andar, elevaciones, saltitos: bien|duele}
      fue        {min, ritmo ('m:ss'), fcm, fcx, sobre (min por encima del techo), con: banda|muneca, cintillo, talon, molestias: no|si, donde, nota}
      pc-ej-ajustes: {id: {u, barra, asiento, salto}}, lo que se recuerda de cada máquina */
@@ -130,7 +132,7 @@
       var B = bloques(d.st), n = B.filter(function (b) { return (g.ej[b.id] || {}).hecho; }).length;
       if (n && n === B.length) return 'si';
       if (n || B.some(function (b) { return ((g.ej[b.id] || {}).series || []).length; })) return 'medias';
-    } else if (g.ca && g.ca.est === 'fin') return g.ca.ok ? 'si' : 'medias';
+    } else if (g.ca && g.ca.est === 'fin') return g.ca.ok || g.ca.corta ? 'si' : 'medias';
     else if (g.ca) return 'medias';
     else if (g.fue.min) return 'si';
     return 'no';

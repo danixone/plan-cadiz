@@ -156,12 +156,16 @@
     a.push(x); if (!PC.store.set('ej-' + k, a)) noCabe(); return v;
   }
   function saca(k, x) { var c = CLAVE[k](x); PC.store.set('ej-' + k, lista(k).filter(function (y) { return CLAVE[k](y) !== c; })); }
-  /* cambia lo de una máquina un día y devuelve cómo deshacerlo. Lo que se apunta de un día pasado ya está hecho; lo de hoy lo marca Hoy */
+  /* el ejercicio en la sesión de ese día, si le toca */
+  function enSesion(f, id) { var d = EJ.dia(f), b = d && d.st && EJ.bloques(d.st).filter(function (x) { return x.id === id; })[0]; return b ? { b: b, d: d } : null; }
+  /* ese día, con esa máquina, toca la prueba de cargas */
+  function esPrueba() { var q = S.tab === 'cargas' && enSesion(S.B.f, S.B.ej); return !!q && q.b.modo === 'rampa'; }
+  /* cambia lo de una máquina un día y devuelve cómo deshacerlo. Lo que se apunta de un día pasado ya está hecho; lo de hoy, cuando lo está en Hoy: con sus series o con la de prueba */
   function cambiaEj(f, id, fn) {
-    var ant = null, pasado = f < PC.hoyIso();
+    var ant = null, pasado = f < PC.hoyIso(), q = enSesion(f, id);
     EJ.guardar(f, function (g) {
-      var e = g.ej[id], n; if (e) ant = JSON.stringify(e); e = g.ej[id] = e || {}; fn(e); n = (e.series || []).length;
-      if (!n) delete e.series; if (pasado) { if (n) e.hecho = true; else delete e.hecho; } if (!Object.keys(e).length) delete g.ej[id];
+      var e = g.ej[id], n, era; if (e) ant = JSON.stringify(e); e = g.ej[id] = e || {}; era = q && (e.series || []).length > 0 && EJ.acabada(q.b, q.d, e.series); fn(e); n = (e.series || []).length;
+      if (!n) delete e.series; if (pasado) { if (n) e.hecho = true; else delete e.hecho; } else if (n && q && EJ.acabada(q.b, q.d, e.series)) e.hecho = true; else if (era) delete e.hecho; if (!Object.keys(e).length) delete g.ej[id];
     });
     return function () { EJ.guardar(f, function (g) { if (ant) g.ej[id] = JSON.parse(ant); else delete g.ej[id]; }); };
   }
@@ -179,7 +183,7 @@
       (o.mas ? '<div class="ej-rap" role="group" aria-label="Sumar al peso">' + o.mas.map(function (n) { return '<button type="button" data-ra="suma" data-rc="' + c + '" data-rv="' + n + '" aria-label="Sumar ' + coma(n) + ' kilos">+' + coma(n) + '</button>'; }).join('') + '</div>' : '') + '</div>';
   }
   function filaRir() {
-    return EJ.reserva('ej-r-rirl', S.B.rir, 'las que te quedaban', function (n) { return 'data-ra="rir" data-rv="' + n + '"'; });
+    return EJ.reserva('ej-r-rirl', S.B.rir, esPrueba() ? 'hace falta en la de prueba' : 'las que te quedaban', function (n) { return 'data-ra="rir" data-rv="' + n + '"'; });
   }
   function campo(c, nom, o) {
     o = o || {}; var v = S.B[c];
@@ -300,7 +304,7 @@
       v = { f: B.f, tipo: 'carga', ej: id, p: B.u === 'cuerpo' ? 0 : B.p, u: B.u, r: s.r || s.seg, rir: B.rir, masDe5: B.rir >= 5, indice: null, trabajo: null, t: s.t };
       var ant = mete('tests', v); return hecho(ant ? 'Prueba cambiada' : 'Prueba apuntada', function () { if (ant) mete('tests', ant); else saca('tests', v); });
     }
-    hecho('Serie apuntada', cambiaEj(B.f, id, function (e) { e.series = (e.series || []).concat([s]); }), true);
+    hecho(esPrueba() && s.rir == null ? 'Serie apuntada. En la de prueba, marca cuántas te quedaban' : 'Serie apuntada', cambiaEj(B.f, id, function (e) { e.series = (e.series || []).concat([s]); }), true);
   }
   function hecho(txt, deshacer, serie) {
     var t = S.tab;

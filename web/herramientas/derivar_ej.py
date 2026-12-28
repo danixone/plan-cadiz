@@ -63,7 +63,7 @@ def _suaves(techo):
     return [{'v': 'techo %d' % techo[0], 'l': 'en lo suave; los %d primeros min, %d' % (techo[1], techo[2])}] if techo else []
 
 
-_COND = re.compile(r'solo si se cumpl|aún no han entrado|^Sin banda ese día|^Con agujetas fuertes|^Si las piernas siguen cargadas')
+_COND = re.compile(r'solo si se cumpl|aún no han entrado|^Sin banda ese día|^Con agujetas fuertes|^Si las piernas siguen cargadas|^Si el Arsenal cierra|^El tercer 200, solo si')
 
 
 def _cond(obj):
@@ -96,7 +96,7 @@ def _rapidos(n, extra, obj):
     if not m:
         return None
     t, t1, a, fc = m.group(1), m.group(2), int(m.group(3)), m.group(4)
-    lim = _limite(r'un 200 por debajo de (\d:\d\d) es el último', obj, 'si baja de %s, es el último')
+    lim = _limite(r'un 200 por debajo de (\d:\d\d) es el último', obj, 'si baja de %s' + (' o notas el cintillo' if 'si en uno notas el cintillo, también' in obj else '') + ', es el último')
     out = [{'t': 'Anda %d min' % a, 'd': 'Como mínimo: no salgas hasta bajar de %s' % fc, 'timer': a * 60}]
     total = extra or n
     for i in range(1, total + 1):
@@ -193,7 +193,8 @@ def carrera(dia, plan):
         p1, p2, a, r, n, t, p, z = m
         rec = _rectas(r, obj)
         if rec:
-            blo, lim = [], _limite(r'Si el pulso llega a (\d+), aflojas hasta (\d+)', obj, 'si llega a %s, afloja hasta %s')
+            blo, lim = [], _limite(r'nunca más rápido de (\d:\d\d) /km', obj, 'no más rápido de %s /km') + _limite(r'Si el pulso llega a (\d+), aflojas hasta (\d+)', obj, 'si llega a %s, afloja hasta %s') + \
+                _limite(r'si pasa (dos veces) en un bloque, ese es el último', obj, 'si pasa %s, es el último')
             for i in range(1, n + 1):
                 blo.append({'t': 'Bloque de %d min' % t, 'd': 'Bloque %d de %d · pulso %d-%d' % (i, n, p1, p2) + lim, 'timer': t * 60})
                 if i < n:
@@ -284,7 +285,7 @@ def dia_ej(dia, plan):
         elif r is None and any(b.get('series') == 'rampa' for b in pl.get('bloques') or []):
             av = '%s: hay rampas y el objetivo no dice el máximo de series o cuándo parar: la página no sugiere nada' % f
         out = {'rampa': r} if r else {}
-        for k, v in (('deja', reserva(dia, pl.get('bloques') or [])), ('series', series_dia(dia, pl.get('bloques') or []))):
+        for k, v in (('deja', reserva(dia, pl.get('bloques') or [])), ('series', series_dia(dia, pl.get('bloques') or [])), ('cond', _cond(dia.get('objetivo') or ''))):
             if v:
                 out[k] = v
         return out, av

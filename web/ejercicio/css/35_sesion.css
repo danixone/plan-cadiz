@@ -136,6 +136,7 @@
 #ej-hero{grid-area:hero}#ej-sem{grid-area:sem}#ej-previo{grid-area:previo}#ej-lcard{grid-area:lista}#ej-fin{grid-area:fin}#ej-lado{grid-column:1/-1}
 #ej-v-hoy .ej-hero{padding:20px 22px 22px}
 #ej-v-hoy .ej-emp{width:auto;min-width:280px}
+#ej-v-hoy .ej-dos .ej-emp{flex:0 1 auto}
 #ej-v-hoy .ej-hrun+*{text-align:center}
 #ej-v-hoy .ej-hrun~.ej-emp{width:100%}
 }

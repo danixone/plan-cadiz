@@ -53,7 +53,7 @@ for d in car:
     t = c.get('cond', '')
     ok(t.startswith(e) and all(p in d['objetivo'] for p in re.split(r'(?<=\.)\s+', t)), d['fecha'] + ': lleva su condición, literal') if e else t and ok(False, d['fecha'] + ': condición sin esperar: ' + t)
     for p in c.get('pasos', []):
-        for a, b in ((r'^Recta \d', 'si baja de 20 s, es la última'), (r'^Rápido \d', 'si baja de 0:42, es el último'), (r'^Bloque \d', 'si llega a 172, afloja hasta 165')):
+        for a, b in ((r'^Recta \d', 'si baja de 20 s, es la última'), (r'^Rápido \d', 'si baja de 0:42 o notas el cintillo, es el último'), (r'^Bloque \d', 'no más rápido de 5:55 /km · si llega a 172, afloja hasta 165 · si pasa dos veces, es el último')):
             if re.search(a, p.get('d', '')) and b not in p['d']:
                 ok(False, '%s: paso sin su límite: %s' % (d['fecha'], p['d']))
     B = [p['t'] for p in c.get('pasos', []) if re.match(r'Bloque de|Anda 2 min', p['t'])] if c.get('forma') == 'bloques' else None
@@ -67,6 +67,7 @@ for f, e in ESPERA.items():
 for f in ('2027-01-20', '2027-01-22', '2027-01-25', '2027-02-08', '2027-02-10', '2027-02-12'):
     r = (x[f][0] or {}).get('rampa') or {}
     ok((r.get('max'), r.get('para')) == (3, 2), '%s: rampa corta %s' % (f, r))
+ok({f for f in (d['fecha'] for d in fue) if (x[f][0] or {}).get('cond')} == {'2027-01-01', '2027-01-06', '2027-03-26'}, 'el aviso de «Si el Arsenal cierra», en los tres festivos')
 # 4b. la reserva: en cada día de fuerza, todos los ejercicios con peso que no van en rampa llevan la suya, y es una cifra del objetivo
 G = plan['sesionesTipo']['gimnasio']
 for d in fue:

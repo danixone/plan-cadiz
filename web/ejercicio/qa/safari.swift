@@ -2,6 +2,21 @@
 // Con el Mac muy cargado, el motor deja a veces de cargar páginas: si pasa con dos, sale con lo que tenga y qa_safari.py repite el resto con otro proceso.
 import Cocoa
 import WebKit
+// Sin sonido de verdad: cada AudioContext abría la salida de audio del Mac y, al cerrarse el proceso de golpe, el sistema se la quedaba encendida
+// (28-12-2026: 42 abiertas y coreaudiod al 220 % sin sonar nada). La página cree que suena; los pitidos se cuentan con PC.audio._llamadas().
+let MUDO = """
+(function () {
+  function P() { return { value: 0, setValueAtTime: n, linearRampToValueAtTime: n, exponentialRampToValueAtTime: n, setTargetAtTime: n, cancelScheduledValues: n }; }
+  function n() {}
+  function N() { return { connect: function (x) { return x; }, disconnect: n, start: n, stop: n, addEventListener: n, frequency: P(), detune: P(), gain: P(), Q: P(), playbackRate: P(), type: '', buffer: null, onended: null }; }
+  function A() { this.state = 'running'; this.sampleRate = 44100; this.destination = {}; this.t0 = Date.now(); }
+  A.prototype = { get currentTime() { return (Date.now() - this.t0) / 1000; }, createOscillator: N, createGain: N, createBufferSource: N, createBiquadFilter: N,
+    createBuffer: function (c, l) { return { length: l, getChannelData: function () { return new Float32Array(l); } }; } };
+  ['resume', 'suspend', 'close'].forEach(function (k) { A.prototype[k] = function () { return Promise.resolve(); }; });
+  window.AudioContext = window.webkitAudioContext = A;
+  if (window.HTMLMediaElement) HTMLMediaElement.prototype.play = function () { return Promise.resolve(); };
+})();
+"""
 struct Item: Codable { let id: String; let url: String; let w: Int; let h: Int; let png: String }
 final class Vista: NSObject, WKNavigationDelegate {
   let it: Item; let web: WKWebView; let win: NSWindow; let fin: (String) -> Void; var t0 = Date(); var listo = false, visto = false
@@ -9,6 +24,7 @@ final class Vista: NSObject, WKNavigationDelegate {
     self.it = it; self.fin = fin
     let c = WKWebViewConfiguration(); c.websiteDataStore = .nonPersistent(); c.preferences.inactiveSchedulingPolicy = .none
     c.mediaTypesRequiringUserActionForPlayback = []
+    c.userContentController.addUserScript(WKUserScript(source: MUDO, injectionTime: .atDocumentStart, forMainFrameOnly: false))
     let r = NSRect(x: 0, y: 0, width: it.w, height: it.h)
     web = WKWebView(frame: r, configuration: c)
     web.customUserAgent = it.w < 700 ? "Mozilla/5.0 (iPhone; CPU iPhone OS 26_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Mobile/15E148 Safari/604.1" : nil

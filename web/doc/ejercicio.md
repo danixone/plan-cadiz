@@ -101,7 +101,10 @@ Todo con `PC.store`, que pone solo el prefijo `pc-` (`00_core.js:112`). **Ningun
 
 | Rama | Campos |
 |---|---|
-| `ini`, `fin` | Hora de empezar y de acabar, en milisegundos. `fin` lo pone el último ejercicio o «Terminar aquí», que deja el día a medias. Al seguir después, o tras más de una hora sin apuntar nada, `ini` se corre lo que duró la pausa: la duración es la de entrenar |
+| `ini`, `fin` | Hora de empezar y de acabar, en milisegundos. `fin` lo pone el último ejercicio o «Terminar aquí», que deja el día a medias. Al seguir después, o tras más de una hora sin apuntar nada, `ini` se corre lo que duró la pausa: la duración es la de entrenar. Si salen menos minutos que series, lo medido es el rato de escribirlas y no se dice. Corregir una serie después de «Terminar aquí» no reabre la sesión |
+| `luego` | `1` si la apunta ya hecha («Ya la he hecho», en fuerza): sin descansos, sin pitidos y sin duración, y la copia lo dice. En una prueba de cargas, de memoria basta la reserva de la última serie |
+| `en` | El día en que hace de verdad la sesión de otro («Hacerla hoy»): sale en las que faltan de la última semana y en las de los dos días siguientes. Desde ahí todo va como si fuera la de hoy, y la copia dice el día. Al abrir la página se entra en ella mientras esté en marcha (`PC.EJ.enCurso()`) |
+| `ca.duda`, `ca.corto`, `ca.corta` | `duda`: el reloj llegó al final con la página parada (más de 2 min sin latir) y se le pregunta si la hizo entera; hasta que conteste no se apuntan los minutos. `corto`: dijo que no. `corta`: hizo la versión corta que da el objetivo para las piernas cargadas; cuenta como hecha |
 | `ej.<id>` | `{series: [{p, u, b, r, rir, seg, seg2, t, c}], hecho}`. `p`, peso o número de la placa; `u`, unidad; `b`, qué barra; `r`, repeticiones; `rir`, reserva (5 = «5 o más»); `seg` y `seg2`, segundos de una plancha, por lado; `t`, cuándo se apuntó, que además la identifica; `c`, cuándo se corrigió. Corregir o borrar una serie vuelve a mirar si el ejercicio está acabado |
 | `ca` | La carrera en marcha: `{f, est: 'va' o 'fin', i, …, ok}` |
 | `antes` | `{sueno (minutos), sintomas: ninguno, encima o debajo, talon, cintillo, andar, elevaciones, saltitos}` |
@@ -151,7 +154,9 @@ El validador da **error** con `pc-tab` fuera del borrado, con `FIG`, `FOTOS` o `
 ### 2.8 Vídeos y figuras
 
 - `EJ.VIDEOS[id] = {url, canal, idioma, nota}`, en `48_ej_videos.js`. Solo enlaces `https` a la página original. `idioma`: `es`, `en` u otro texto. `nota`: lo que el vídeo hace distinto de la ficha, que es la que manda.
-- `EJ.FIGURAS[id] = {ancho, alto, vistas: [{nombre, fotos: [inicio, …, final]}], mini}`. Con dos imágenes por vista se funden; con más, pasa de una a otra. Sin datos no se pinta nada.
+- `EJ.FIGURAS[id] = {vistas: [{nombre, ancho, alto, fotos: [inicio, …, final]}], musculos: {principales, ayudan}, mini}`, en `js/49_ej_figuras.js`. Con dos imágenes por vista se funden; con más, pasa de una a otra. Sin datos no se pinta nada.
+- **La primera vista es la que mejor enseña el músculo principal:** es la que sale en el móvil, a todo el ancho y con un botón para la otra, y la del mosaico. Desde 900 px salen las dos a la vez. `musculos` es la leyenda de lo que va pintado: rojo, el que manda; violeta, los que ayudan.
+- Las imágenes están en `docs/img/tecnica3d/<id>/` (WebP con transparencia, 46 KB como mucho cada una, sin metadatos): no van cifradas, así que en ellas no puede salir nada de Daniel ni del gimnasio, tampoco un letrero. `49_ej_figuras.js` **no se edita a mano**: lo escribe `integrar.py`, que está con lo que las dibuja (Blender, cuerpo de MakeHuman con licencia CC0, máquinas propias) en la carpeta privada, `trabajo-28-12/figuras/`.
 
 ## 3. Lo apuntado y la privacidad
 
@@ -180,7 +185,7 @@ La llama el validador (`instalar.sh` no publica si hay una fuga) y se pasa otra 
 
 ## 4. Probarla
 
-Desde `web/`. **Nada en Chrome, tampoco sin ventana** (Daniel, 28-12-2026): todo con el motor de Safari de este Mac (WebKit, el del iPhone). Compila `safari.swift` la primera vez y sirve la página en `127.0.0.1` mientras dura la prueba; no abre ventanas.
+Desde `web/`. **Nada en Chrome, tampoco sin ventana** (Daniel, 28-12-2026): todo con el motor de Safari de este Mac (WebKit, el del iPhone). Compila `safari.swift` la primera vez y sirve la página en `127.0.0.1` mientras dura la prueba; no abre ventanas ni la salida de sonido: `safari.swift` cambia `AudioContext` por uno mudo antes de cargar la página. Sin eso, cada caso dejaba abierta una salida de audio del Mac y `coreaudiod` se quedaba al 200 % hasta reiniciarlo.
 
 ```bash
 python3 build.py | tail -1

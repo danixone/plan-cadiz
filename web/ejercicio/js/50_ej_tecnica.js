@@ -4,8 +4,9 @@
    Sin fotos desde el 28-12-2026 (decisión de Daniel): la única imagen de un ejercicio es su figura en 3D; mientras no la tenga, texto y vídeo.
    Huecos sin datos todavía, y por eso invisibles:
      EJ.VIDEOS[id]  = {url: 'https://…', canal, idioma: 'es', 'en' u otro texto, nota}  (48_ej_videos.js)
-     EJ.FIGURAS[id] = {ancho, alto, vistas: [{nombre: 'De lado', fotos: [inicio, …, final]}, {nombre: 'De frente', fotos: […]}]}
-     ficha.musculos = {principales: […], ayudan: […]}
+     EJ.FIGURAS[id] = {ancho, alto, vistas: [{nombre: 'De lado', fotos: [inicio, …, final]}, {nombre: 'De frente', fotos: […], ancho, alto}]}
+       La primera vista es la que mejor enseña el músculo principal: sale la primera en el móvil, donde se ve una a todo el ancho, y en el mosaico.
+     EJ.FIGURAS[id].musculos = {principales: […], ayudan: […]}: los que van pintados en la figura (49_ej_figuras.js, que se escribe solo)
    Gancho que ofrece: EJ.gancho('fichaTecnica', function ({id, nombre, ficha, bloque, iso}) → HTML), que sale debajo de la pauta. */
 (function () {
   'use strict';
@@ -13,7 +14,7 @@
   var ICO = { torsoA: '💪', piernaA: '🦵', torsoB: '🏋️' }, ESP = 'espera', S = { ses: null, en: null, viejo: null, de: null, y: 0, ult: null, irA: null }, DIAS = {}, raf = 0;
   EJ.VIDEOS = EJ.VIDEOS || {}; EJ.FIGURAS = EJ.FIGURAS || {};
   /* la miniatura del mosaico: la posición final de la última vista (tres cuartos) */
-  function mini(id) { var F = EJ.FIGURAS[id] || {}, v = (F.vistas || []).slice(-1)[0], l = v && v.fotos || []; return F.mini || l[l.length - 1] || ''; }
+  function mini(id) { var F = EJ.FIGURAS[id] || {}, v = (F.vistas || [])[0], l = v && v.fotos || []; return F.mini || l[l.length - 1] || ''; }
 
   /* ---- las listas: una por sesión y, detrás, las fichas que ninguna sesión usa */
   var SES = Object.keys(GIM).filter(function (k) { return GIM[k].titulo; }), LIS = {}, REG = {};
@@ -81,11 +82,21 @@
   }
   function figuras(id) {
     var F = EJ.FIGURAS[id] || {}, v = (F.vistas || []).filter(function (x) { return (x.fotos || []).length > 1; }); if (!v.length) return '';
-    return '<div class="ej-tfigs"><div class="ej-vistas">' + v.map(function (x) {
-      return '<figure><div class="ej-vista" role="img" aria-label="' + esc(x.nombre) + '"' + (F.ancho ? ' style="aspect-ratio:' + F.ancho + '/' + F.alto + '"' : '') + '>' +
+    return '<div class="ej-tfigs">' + (v.length > 1 ? '<div class="ej-chips ej-tvis" role="group" aria-label="Desde dónde se ve">' + v.map(function (x, i) { return '<button type="button" data-vis="' + i + '" aria-pressed="' + !i + '">' + esc(x.nombre) + '</button>'; }).join('') + '</div>' : '') + '<div class="ej-vistas">' + v.map(function (x, i) {
+      var an = x.ancho || F.ancho, al = x.alto || F.alto;
+      return '<figure' + (i ? '' : ' class="on"') + '><div class="ej-vista" role="img" aria-label="' + esc(x.nombre) + '"' + (an ? ' style="aspect-ratio:' + an + '/' + al + '"' : '') + '>' +
         x.fotos.map(function (s) { return '<img src="' + esc(s) + '" alt="" decoding="async">'; }).join('') + '</div><figcaption>' + esc(x.nombre) + '</figcaption></figure>';
     }).join('') + '</div><div class="ej-des"><span>Inicio</span><input class="ej-rg" id="ej-t-rg" type="range" min="0" max="100" step="1" value="0" aria-label="Movimiento, de inicio a final"><span>Final</span></div>' +
-      '<button type="button" class="ej-btn" data-mov>▶ Ver el movimiento</button></div>';
+      '<button type="button" class="ej-btn" data-mov>▶ Ver el movimiento</button>' + musculos(F.musculos) + '</div>';
+  }
+  /* la leyenda de los colores: rojo, el que manda; violeta, los que ayudan */
+  function musculos(mu) {
+    var f = function (l, c) { return (l || []).map(function (x) { return '<li' + (c ? ' class="p"' : '') + '>' + esc(x) + '</li>'; }).join(''); }, h = mu ? f(mu.principales, 1) + f(mu.ayudan) : '';
+    return h && '<ul class="ej-mus" aria-label="Músculos">' + h + '</ul>';
+  }
+  function cambiaVista(b) {
+    PC.$$('#ej-t-ficha [data-vis]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    PC.$$('#ej-t-ficha .ej-vistas figure').forEach(function (x, i) { x.classList.toggle('on', i === +b.dataset.vis); });
   }
   /* v: de 0 (inicio) a 100 (final). Con dos imágenes se funden; con más, se enseña la que toca */
   function mover(v) {
@@ -102,20 +113,18 @@
     raf = W.requestAnimationFrame(function f(t) { t0 = t0 === null ? t : t0; var p = (t - t0) / 2600; mover(p >= 1 ? 0 : 100 * (p < .5 ? p * 2 : 2 - p * 2)); if (p < 1) raf = W.requestAnimationFrame(f); });
   }
   function pintarFicha(e) {
-    var f = e.f || {}, l = LIS[e.lis], n = l.length, d = DIAS[e.lis], a = l[(e.i + n - 1) % n], z = l[(e.i + 1) % n], esp = e.lis === ESP, mu = f.musculos || {}, v = S.de && S.de.split('/');
+    var f = e.f || {}, l = LIS[e.lis], n = l.length, d = DIAS[e.lis], a = l[(e.i + n - 1) % n], z = l[(e.i + 1) % n], esp = e.lis === ESP, v = S.de && S.de.split('/');
     var volver = v ? [S.de, v[0] === '#plan' ? 'Plan' : v[0] !== '#marcas' ? 'Hoy' : v[1] === 'registro' ? 'Registro' : 'Cómo voy'] : ['#tecnica' + (esp ? '' : '/' + e.lis), esp ? 'Técnica' : corto(e.lis)];
-    var ms = [].concat((mu.principales || []).map(function (x) { return '<li class="p">' + esc(x) + '</li>'; }), (mu.ayudan || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }));
     function otra(x, t, c) { return n < 2 ? '' : '<a class="ej-rb ' + c + '" data-rep href="#tecnica/ej/' + esc(x.id) + '" aria-label="' + t + ': ' + esc(x.nombre) + '">' + PC.icon('chev') + '</a>'; }
     var F = $('#ej-t-ficha'); F.className = 'ej-tcol ej-k-' + e.k;
     F.innerHTML = '<div class="ej-fnav"><a class="ej-btn" href="' + esc(volver[0]) + '">‹ ' + esc(volver[1]) + '</a><span>' + (e.i + 1) + ' de ' + n + '</span>' + otra(a, 'Anterior', 'ant') + otra(z, 'Siguiente', 'sig') + '</div>' +
       '<div class="ej-fgrid"><section class="ej-card ej-ffig"><h2 id="ej-t-nom" tabindex="-1">' + esc(e.nombre) + '</h2>' +
-        (esp ? '<div class="ej-pil"><span class="ej-tag gr">Para más adelante</span></div>' : pildoras(e, d)) +
-        EJ.correr('fichaTecnica', { id: e.id, nombre: e.nombre, ficha: e.f, bloque: e.b, iso: d ? d.iso : null }).join('') + video(e.id) + figuras(e.id) +
+        (esp ? '<div class="ej-pil"><span class="ej-tag gr">Para más adelante</span></div>' : pildoras(e, d)) + figuras(e.id) +
+        EJ.correr('fichaTecnica', { id: e.id, nombre: e.nombre, ficha: e.f, bloque: e.b, iso: d ? d.iso : null }).join('') + video(e.id) +
         ((f.marcas || []).length ? '<h3 class="ej-th">Antes de empezar</h3><ul class="ej-aj"><li>' + f.marcas.map(function (t) { var p = t.indexOf(':'); return p > 0 ? '<b>' + esc(t.slice(0, p + 1)) + '</b>' + esc(t.slice(p + 1)) : esc(t); }).join('</li><li>') + '</li></ul>' : '') +
       '</section><div class="ej-tcol">' +
         ((f.como || []).length ? tarjeta('Cómo se hace', lista('ej-claves', f.como)) : e.b && e.b.detalle ? tarjeta('Cómo se hace', '<ul class="ej-frases"><li>' + e.b.detalle.replace(/\. (?=[A-ZÁÉÍÓÚÑ])/g, '.\n').split('\n').map(esc).join('</li><li>') + '</li></ul>') : '') +
         ((f.ojo || []).length ? tarjeta('Ojo con esto', '<ul><li>' + f.ojo.map(esc).join('</li><li>') + '</li></ul>', 'ej-err') : '') +
-        (ms.length ? tarjeta('Músculos', '<ul class="ej-mus">' + ms.join('') + '</ul>') : '') +
         (d && !esp ? '<a class="ej-tir" href="#hoy/' + d.iso + '" data-ira="' + esc(e.id) + '">' + (d.iso === PC.hoyIso() ? 'Ir a este ejercicio en Hoy' : 'Ver la sesión del ' + esc(cuando(d.iso))) + '</a>' : '') +
       '</div></div>';
     mover(0);
@@ -158,10 +167,11 @@
       $('#ej-t-esp').hidden = !es.length; $('#ej-t-espn').textContent = es.length + (es.length === 1 ? ' ejercicio que ahora no está' : ' ejercicios que ahora no están') + ' en tus sesiones';
       $('#ej-t-espl').innerHTML = es.map(function (e) { return loseta(e); }).join('');
       root.addEventListener('click', function (ev) {
-        var b = ev.target.closest('[data-ses],[data-rep],[data-ira],[data-mov]'); if (!b) return;
+        var b = ev.target.closest('[data-ses],[data-rep],[data-ira],[data-mov],[data-vis]'); if (!b) return;
         if (b.dataset.ses) W.location.replace('#tecnica/' + b.dataset.ses);   /* sin llenar el historial: atrás sale de Técnica */
         else if ('rep' in b.dataset) { ev.preventDefault(); W.location.replace(b.getAttribute('href')); }
         else if (b.dataset.ira) S.irA = b.dataset.ira;
+        else if (b.dataset.vis) cambiaVista(b);
         else movimiento();
       });
       root.addEventListener('input', function (ev) { if (ev.target.id === 'ej-t-rg') { W.cancelAnimationFrame(raf); mover(+ev.target.value); } });

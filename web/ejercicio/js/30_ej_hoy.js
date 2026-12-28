@@ -144,7 +144,7 @@
     },
     /* al volver de otra pantalla al mismo día, sigue abierto el ejercicio que estabas mirando */
     show: function (sub) {
-      var ab = S.ab, era = S.iso; S.iso = /^\d{4}-\d\d-\d\d$/.test(sub) && EJ.dia(sub) ? sub : PC.hoyIso(); pintar();
+      var ab = S.ab, era = S.iso; S.iso = /^\d{4}-\d\d-\d\d$/.test(sub) && EJ.dia(sub) ? sub : (EJ.enCurso && EJ.enCurso()) || PC.hoyIso(); pintar();
       if (ab && era === S.iso && $('#ej-x-' + ab)) abrir(ab, { fuerza: 1, ir: 1, ya: 1 });
     },
     repintar: pintar

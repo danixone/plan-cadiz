@@ -15,6 +15,11 @@
 .ej-bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--oro);transition:width var(--d3) var(--ease)}
 .ej-emp{display:block;width:100%;min-height:52px;margin-top:16px;padding:6px 18px;border:0;border-radius:999px;background:var(--oro);color:#0B2A55;font-size:1.125rem;font-weight:800;line-height:1.2;transition:transform var(--d1) var(--ease)}
 .ej-emp.lg{font-size:1rem}
+/* empezar y apuntarla hecha, en la misma línea: la lista de ejercicios no baja */
+.ej-dos{display:flex;align-items:center;gap:8px;margin-top:12px}
+.ej .ej-dos .ej-emp{flex:1 1 0;width:auto;min-width:0;margin:0;padding:6px 10px}
+.ej .ej-dos .ej-hsec{flex:none;margin:0;padding-left:12px;padding-right:12px}
+@media (max-width:359px){.ej-dos{gap:6px}.ej .ej-dos .ej-emp{padding:6px 8px;font-size:1rem;white-space:nowrap}.ej .ej-dos .ej-hsec{padding:6px 9px;font-size:.875rem}}
 .ej-hsec{display:inline-flex;align-items:center;min-height:48px;margin-top:14px;padding:6px 18px;border:2px solid rgba(255,255,255,.7);border-radius:999px;background:none;color:#fff;font-size:1rem;font-weight:700}
 .ej-emp:active,.ej-hsec:active,.ej-btn:active,.ej-go:active,.ej-sal>*:active,.ej-tile:active{transform:scale(.985)}
 

@@ -56,11 +56,11 @@
 #v-tecnica .ej-err{background:var(--ros)}
 #v-tecnica .ej-err h2{color:var(--ro)}
 #v-tecnica .ej-err li::before{content:"!";background:var(--ro)}
-#v-tecnica .ej-mus{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0}
+#v-tecnica .ej-mus{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;padding:0}
 #v-tecnica .ej-mus li{position:relative;padding-left:18px;font-size:1rem;font-weight:600;line-height:1.4}
-#v-tecnica .ej-mus li::before{content:"";position:absolute;left:0;top:.4em;width:10px;height:10px;border-radius:50%;border:2px solid var(--k)}
+#v-tecnica .ej-mus li::before{content:"";position:absolute;left:0;top:.4em;width:10px;height:10px;border-radius:50%;background:#9179D3}
 #v-tecnica .ej-mus li.p{font-weight:800}
-#v-tecnica .ej-mus li.p::before{background:var(--k)}
+#v-tecnica .ej-mus li.p::before{background:#C8362B}
 #v-tecnica .ej-tir{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 14px;border-radius:16px;background:var(--glo);color:var(--glt);font-size:1rem;font-weight:800;line-height:1.25;text-align:center;text-decoration:none}
 
 /* ---- lo último apuntado con esa máquina (gancho de 35_ej_sesion.js) */
@@ -70,9 +70,14 @@
 #v-tecnica .ej-tvid small{font-size:.875rem;font-weight:600;color:var(--text-2)}
 #v-tecnica .ej-tvid span{flex:1 0 100%;font-size:1rem;color:var(--text-2)}
 #v-tecnica .ej-tfigs{margin-top:12px}
-#v-tecnica .ej-vistas{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+/* en el móvil, una vista a todo el ancho y un botón para la otra; en ancho, las dos a la vez */
+#v-tecnica .ej-tvis{display:flex;gap:6px;margin:0 0 8px}
+#v-tecnica .ej-tvis button{flex:1;min-height:44px;padding:0 12px;border:0;border-radius:999px;background:var(--surface-3);color:var(--text);font-size:.875rem;font-weight:700}
+#v-tecnica .ej-tvis button[aria-pressed="true"]{background:var(--k);color:var(--surface)}
+#v-tecnica .ej-vistas figure:not(.on){display:none}
+#v-tecnica .ej-vista{max-height:54vh;margin:0 auto}
 #v-tecnica .ej-vistas figure{margin:0}
-#v-tecnica .ej-vistas figcaption{margin-top:4px;font-size:.875rem;font-weight:700;color:var(--text-2);text-align:center}
+#v-tecnica .ej-vistas figcaption{display:none;margin-top:4px;font-size:.875rem;font-weight:700;color:var(--text-2);text-align:center}
 #v-tecnica .ej-vista{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--surface-2)}
 #v-tecnica .ej-vista img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #v-tecnica .ej-des{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin:6px 0;font-size:.875rem;font-weight:700;color:var(--text-2)}
@@ -88,6 +93,9 @@
 #v-tecnica .ej-tile.an{grid-column:auto}
 }
 @media (min-width:900px){
+#v-tecnica .ej-tvis{display:none}
+#v-tecnica .ej-vistas{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+#v-tecnica .ej-vistas figure:not(.on),#v-tecnica .ej-vistas figcaption{display:block}
 #v-tecnica .ej-tcol,#v-tecnica .ej-fgrid{gap:16px}
 #v-tecnica .ej-card{padding:18px 16px}
 #v-tecnica .ej-tesp{padding-top:6px;padding-bottom:6px}

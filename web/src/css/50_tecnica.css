@@ -152,7 +152,7 @@ ol.te-tec li>b{font-weight:var(--fw-bold)}
 .stepper input:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
 .te-rp .stats{margin-bottom:var(--sp-3)}
 .te-rp .stat b.elim{color:var(--bad)}
-.te-rp-t th.elim,.te-rp-t td.elim{color:var(--elim)}
+.te-rp-t th.elim,.te-rp-t td.elim{color:var(--bad)}
 .te-rp-t td,.te-rp-t th{text-align:right}
 .te-rp-t td:first-child,.te-rp-t th:first-child{text-align:left}
 .te-rp-av{display:grid;gap:var(--sp-2);margin-top:var(--sp-3)}
@@ -163,7 +163,7 @@ ol.te-tec li>b{font-weight:var(--fw-bold)}
 .te-fant svg{display:block;overflow:visible}
 .te-fant svg text{font-family:var(--font);font-size:12px;font-variant-numeric:tabular-nums;fill:var(--text-2)}
 .te-fant svg text.lab{font-weight:var(--fw-semi);fill:var(--text)}
-.te-fant svg text.elim{font-weight:var(--fw-semi);fill:var(--elim)}
+.te-fant svg text.elim{font-weight:var(--fw-semi);fill:var(--bad)}
 .te-fant .calle{fill:var(--ill-pista)}
 .te-fant .eje{stroke:var(--border-strong);stroke-width:1}
 .te-fant .meta{stroke:var(--text);stroke-width:2;stroke-dasharray:3 3}
