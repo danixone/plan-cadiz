@@ -16,7 +16,7 @@ BASE = [CHROME, '--headless=new', '--disable-features=MacAppCodeSignClone', '--d
 
 def url(pag, caso, w, h, tema):
     q = {'p': os.path.relpath(os.path.abspath(pag), AQUI), 'w': w, 'h': h, 'tema': tema, 'hoy': caso.get('hoy', '2026-12-28'), 'ruta': caso.get('ruta', 'hoy'),
-         'c': json.dumps({k: caso[k] for k in ('antes', 'pasos', 've', 'lee', 'guarda') if k in caso}, ensure_ascii=False)}
+         'c': json.dumps({k: caso[k] for k in ('antes', 'pasos', 've', 'lee', 'guarda', 'chico') if k in caso}, ensure_ascii=False)}
     if caso.get('hora'):
         q['hora'] = caso['hora']
     return 'file://' + os.path.join(AQUI, 'marco_ej.html') + '?' + urllib.parse.urlencode(q)

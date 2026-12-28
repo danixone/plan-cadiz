@@ -3,7 +3,8 @@
 <style>html,body{margin:0;background:#777}iframe{display:block;border:0;background:#fff}#res{display:none}</style></head><body>
 <!-- marco_ej.html?p=<página>&w=390&h=844&tema=light&hoy=AAAA-MM-DD&hora=15:00&ruta=hoy&c=<caso en JSON>
      El caso: {"antes": {clave de localStorage: valor; "@-310000" es la hora de ahora menos 310.000 ms}, "pasos": [["clic", sel], ["texto", sel, valor], ["ir", ruta], ["espera", ms], ["avanza", ms], ["js", código que devuelve false si falla]], "ve": [sel], "lee": [sel], "guarda": true}
-     Mide TODA la página (no solo la vista): errores, desbordes, toques de menos de 44 px, letra de menos de 12 px, y dónde cae cada selector de «ve». -->
+     Mide TODA la página (no solo la vista): errores, desbordes, toques de menos de 44 px, letra de menos de 12 px, y dónde cae cada selector de «ve».
+     «chico»: un selector que se sabe pequeño y no cuenta (la nota de la barra de arriba de Cristina en ancho: con ratón, y sale también en Estudio, que no se toca). -->
 <iframe id="f" title="página"></iframe><pre id="res"></pre>
 <script>
 (function () {
@@ -26,7 +27,7 @@
         if ([].some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); })) { var fs = parseFloat(W.getComputedStyle(e).fontSize); if (fs < 11.99) o.letra.push(fs.toFixed(1) + ' ' + quien(e)); }
         if (r.right > cw + .5 || r.left < -.5) o.desborda.push(Math.round(r.left) + '..' + Math.round(r.right) + ' ' + quien(e));
         if (/^(BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(e.tagName) || (e.tagName === 'A' && e.hasAttribute('href') && W.getComputedStyle(e).display !== 'inline'))
-          if (r.width < 43.5 || r.height < 43.5) o.toques.push(Math.round(r.width) + 'x' + Math.round(r.height) + ' ' + quien(e) + ' «' + (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 24) + '»');
+          if ((r.width < 43.5 || r.height < 43.5) && !(c.chico && e.matches(c.chico))) o.toques.push(Math.round(r.width) + 'x' + Math.round(r.height) + ' ' + quien(e) + ' «' + (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 24) + '»');
       });
       (c.ve || []).forEach(function (s) { var e = D.querySelector(s); if (!e || !vis(e)) { o.ve[s] = null; return; } var r = e.getBoundingClientRect(); o.ve[s] = { y: Math.round(r.top), fin: Math.round(r.bottom), cabe: r.top >= 0 && r.bottom <= h }; });
       (c.lee || []).forEach(function (s) { o.lee[s] = [].map.call(D.querySelectorAll(s), function (e) { return (e.value !== undefined && e.tagName !== 'BUTTON' ? e.value : e.innerText || '').trim(); }); });

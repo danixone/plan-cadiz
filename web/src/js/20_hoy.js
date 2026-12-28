@@ -1116,7 +1116,7 @@
   /* cómo, descanso y truco de un ejercicio (web de Cristina): tres líneas cortas con su etiqueta */
   function htmlGuia(g) {
     if (!g) return '';
-    return '<div class="hoy-guia">' + [['como', 'Cómo'], ['descanso', 'Descanso'], ['truco', 'Truco']].filter(function (k) { return g[k[0]]; })
+    return '<div class="hoy-guia">' + (PC.CR && PC.CR.figMini ? PC.CR.figMini(g.id) : '') + [['como', 'Cómo'], ['descanso', 'Descanso'], ['truco', 'Truco']].filter(function (k) { return g[k[0]]; })
       .map(function (k) { return '<p><b>' + k[1] + '</b> ' + esc(g[k[0]]) + '</p>'; }).join('') + '</div>';
   }
   function htmlPasos(dia, pasos, interactivo, R) {

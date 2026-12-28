@@ -11,6 +11,7 @@ Desde el 28-12-2026. Sustituye a la del examen (`web/src/`), que ya no se public
 | `ejercicio/js/20_ej_base.js` | `PC.EJ`: lee el día y guarda lo apuntado. No pinta |
 | `30_ej_hoy.js` · `35_ej_sesion.js` · `40_ej_plan.js` · `48_ej_videos.js` · `50_ej_tecnica.js` · `60_ej_registro.js` · `70_ej_voy.js` | Hoy · la sesión en marcha · Plan · enlaces a los vídeos · Técnica · Registro · Cómo voy |
 | `piel/css/` | Colores, letra, tarjetas y botones, comunes con la página de Cristina |
+| `piel/js/` | La figura en 3D de un ejercicio (`PC.figura`), común con la página de Cristina |
 | `src/js/00_core.js`, `src/js/99_arranque.js`, `src/css/10_sistema.css` | Lo único que comparte con la del examen |
 | `herramientas/derivar_ej.py` | Convierte los textos de `plan.calendario` en números y pasos con temporizador |
 

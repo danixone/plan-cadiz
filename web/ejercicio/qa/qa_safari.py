@@ -4,6 +4,7 @@
 
   python3 ejercicio/qa/qa_safari.py [--pagina out/index.html] [--casos r1_hoy.json …] [--solo id …] [--anchos 390] [--temas light] [--capturas carpeta] [--a 2] [-v]
   python3 ejercicio/qa/qa_safari.py --ruta plan --hoy 2026-12-28 [--alto 1600] --capturas carpeta      solo mirar una pantalla: sirve también para la de Cristina (--pagina cristina/out/pagina.html)
+  python3 ejercicio/qa/qa_safari.py --pagina cristina/out/pagina.html --casos cristina/qa/figuras.json      los casos de la de Cristina
 
 Va en tiempo real, no acelerado: un caso que cuente segundos exactos puede fallar por uno con el Mac cargado; se repite solo ese.
 No prueba lo que solo tiene un teléfono de verdad: vibrar (en el iPhone la web no puede), el botón de silencio o la pantalla bloqueada.
@@ -61,8 +62,10 @@ def main():
     a = ap.parse_args(); mal = 0
     with tempfile.TemporaryDirectory() as T:
         shutil.copy(a.pagina, T + '/p.html')
-        for k in ('img', 'cristina'):
-            os.symlink(os.path.join(os.path.dirname(WEB), 'docs', k), os.path.join(T, k))
+        docs = os.path.join(os.path.dirname(WEB), 'docs', 'cristina' if os.sep + 'cristina' + os.sep in os.path.abspath(a.pagina) else '')   # cada página pide lo suyo a su carpeta
+        for k in ('img', 'cristina', 'temario'):
+            if os.path.exists(os.path.join(docs, k)):
+                os.symlink(os.path.join(docs, k), os.path.join(T, k))
         m = open(os.path.join(AQUI, 'marco_ej.html'), encoding='utf-8').read()
         for x, y in (('}, 9000);', '}, 50000);'),   # va en tiempo real: más margen
                      ('W = f.contentWindow, D = W.document;', 'W = f.contentWindow, D = W.document; if (!W.PC || f._ya) return; f._ya = 1;')):   # WebKit avisa también de la página vacía
