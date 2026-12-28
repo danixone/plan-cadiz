@@ -106,10 +106,11 @@
   function chip(ic, t, c) { return '<li' + (c ? ' class="' + c + '"' : '') + '>' + (ic ? '<span aria-hidden="true">' + ic + '</span>' : '') + esc(t) + '</li>'; }
   function des(t, h) { return '<details class="ej-pac"><summary>' + esc(t) + '</summary><div>' + h + '</div></details>'; }
   function registroHtml(d) {
+    var ya = /^m[od]$/.test(estado(d));   /* la hizo después de que se apuntara la falta: manda el móvil */
     return (d.hist || []).map(function (h) {
       var A = H[h.arr] || [], x = A[h.i]; if (!x || x.fecha !== d.iso) x = A.filter(function (y) { return y.fecha === d.iso; })[0];
       if (!x) return '';
-      var no = x.hecho === false, r = x.resultado || {}, D = [];
+      var no = x.hecho === false, r = x.resultado || {}, D = []; if (no && ya) return '';
       function dato(v, l) { if (v !== undefined && v !== null && v !== '' && typeof v !== 'object') D.push('<div><dt>' + l + '</dt><dd>' + esc(String(v).split(' (')[0]) + '</dd></div>'); }
       if (!no) {
         dato(r.duracion, 'tiempo'); dato(r.tiempo, 'tiempo'); dato(typeof r.km === 'number' ? PC.fmt.num(r.km) + ' km' : r.km, 'distancia'); dato(r.ritmo, 'ritmo');

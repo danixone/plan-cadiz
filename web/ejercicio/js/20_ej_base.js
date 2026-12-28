@@ -88,7 +88,8 @@
                 se corrigió. Lo que no se apunta no está
      ca         la carrera: {f: texto de la sesión, est: 'va'|'fin', i, t, pa, ac, tr, sal, ok, mano}. est 'fin' y ok: hecha entera; ac, segundos en total; tr, de trote;
                 mano: marcada a mano, sin reloj; hueco: el último tramo con tiempo pasó con la página parada (al cerrarla se pregunta); duda: el reloj acabó con la página
-                parada y no ha dicho si la hizo entera; corto: dijo que no; corta: hizo la versión corta que el día da para las piernas cargadas, que cuenta como hecha
+                parada y no ha dicho si la hizo entera; corto: dijo que no; corta: hizo la versión que el día da para las piernas cargadas, o sin lo rápido que aún no tocaba, y cuenta como hecha;
+                resto: se cerró sola otro día, a falta de tocar «Hecho» en el último paso, el que no lleva tiempo
      antes      {sueno (min), sintomas: ninguno|encima|debajo, talon: nada|dolor, cintillo: nada|noto|molesta, andar, elevaciones, saltitos: bien|duele}. Es de la mañana en que
                 la hace: una sesión que pasa a otro día lee y escribe el de ese día
      fue        {min, ritmo ('m:ss'), fcm, fcx, sobre (min por encima del techo), con: banda|muneca, cintillo, talon, molestias: no|si, donde, nota}

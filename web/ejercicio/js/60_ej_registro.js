@@ -224,7 +224,7 @@
   function tocaTest(f) {
     var y = tests(), ya = {}, x; pruebas().forEach(function (z) { if (z.tipo === 'base') ya[z.test] = 1; });
     x = y.filter(function (z) { return z.f === f; })[0] || y.filter(function (z) { return z.f < f && !ya[z.t]; }).pop() || y.filter(function (z) { return z.f > f; })[0] || y[y.length - 1] || {};
-    return { t: x.t || '', f: x.f < f ? x.f : f };
+    var h = x.f && EJ.leer(x.f).en || x.f; return { t: x.t || '', f: h < f ? h : f };
   }
   /* lo que ya hay de esa fecha o, si no, lo último: así se corrige apuntando otra vez */
   function rellena() {
@@ -378,6 +378,7 @@
       var x = g.ej[id] || {}, y = b.ej[id] || {}, s = juntaSeries((x.series || []).filter(obj), (y.series || []).filter(obj));
       g.ej[id] = Object.assign({}, y, x); if (s.length) g.ej[id].series = s;
     });
+    if (a.ini || a.fin || a.ca || Object.keys(a.ej || {}).some(function (id) { var x = a.ej[id] || {}; return x.hecho || (x.series || []).length; })) ['en', 'luego'].forEach(function (k) { if (!(k in a)) delete g[k]; });   /* el día en que la hizo y si la apuntó de memoria: lo que diga el móvil */
     return g;
   }
   /* cómo queda una clave que ya existe con otro valor: el texto nuevo, o null si no se sabe juntar */
