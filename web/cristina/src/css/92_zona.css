@@ -9,5 +9,11 @@
   :root:has(#cr-zona:not([hidden])){--subnav-h:136px}   /* solo en Ejercicio: en Estudio (zona oculta) los saltos siguen como estaban */
   .view:not(#v-estudio) .subnav{top:calc(env(safe-area-inset-top) + 76px)}
   #v-hoy .hoy-atleta{display:none}
+  /* Hoy: la banda ya dice la semana y de quién es la página. Sin repetirlo, los números del día entran en la primera pantalla */
+  #v-hoy .hoy-cab{padding-top:0}
+  #v-hoy :is(.hoy-semt,.hoy-quien){display:none}
+  #v-hoy .hoy-tit h1{font-size:1.125rem;white-space:nowrap}
+  #v-hoy .hoy-camino{margin-top:0}
 }
 @media (min-width:1024px){#cr-zona{display:none}}
+@media (max-width:359px){#v-hoy .hoy-f1{gap:4px}#v-hoy .hoy-tit h1{font-size:1rem}#v-hoy .hoy-notalink .chip{font-size:.75rem;padding:0 8px}}
