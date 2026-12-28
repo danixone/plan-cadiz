@@ -17,7 +17,8 @@
 #v-tecnica .ej-tile.an{grid-column:span 2}
 #v-tecnica .ej-tile b{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;font-size:1rem;font-weight:800;line-height:1.2;color:var(--k);overflow-wrap:break-word}
 #v-tecnica .ej-tile small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;font-size:.875rem;line-height:1.4;color:var(--text)}
-#v-tecnica .ej-tfoto{display:block;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--surface-2)}
+/* la miniatura, baja: que la tarjeta con figura no sea mucho más alta que la que aún no la tiene */
+#v-tecnica .ej-tfoto{display:block;height:128px;border-radius:14px;overflow:hidden;background:var(--surface-2)}
 #v-tecnica .ej-tfoto img{display:block;width:100%;height:100%;object-fit:contain}
 
 /* ---- para más adelante, plegado */
@@ -68,6 +69,8 @@
 /* en pantallas de 320 los nombres largos no caben a media columna */
 @media (max-width:359px){
 #v-tecnica .ej-tiles{grid-template-columns:minmax(0,1fr)}
+#v-tecnica .ej-tile:has(.ej-tfoto:not([hidden])){grid-template-columns:88px minmax(0,1fr);align-items:center}
+#v-tecnica .ej-tfoto{height:104px}
 #v-tecnica .ej-tile.an{grid-column:auto}
 }
 @media (min-width:900px){
