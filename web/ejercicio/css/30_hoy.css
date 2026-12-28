@@ -108,12 +108,12 @@
 .pre .ej-grupo{margin:2px 4px 0;font-size:.8125rem}
 .pre .ej-grupo b{font-size:.875rem}
 .pre .ej-fila{padding:0 0 0 8px}
-.pre .ej-go{min-height:44px}
+.pre .ej-go{min-height:44px;padding:4px 0}
 .pre .ej-chk{width:44px;height:44px}
 .pre .ej-c{width:26px;height:26px}
-.pre .ej-tx{display:flex;align-items:center;gap:8px}
-.pre .ej-tx>b{flex:1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;font-size:.9375rem}
-.pre .ej-pil{flex:none;flex-wrap:nowrap}
+.pre .ej-tx{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px}
+.pre .ej-tx>b{flex:1 1 7rem;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;font-size:.9375rem}
+.pre .ej-pil{flex:none;max-width:100%;margin-left:auto;justify-content:flex-end}   /* si no cabe al lado del nombre, pasa debajo */
 .pre .ej-ex{border-left-width:5px;border-radius:12px}
 .pre .ej-mas{display:none}
 .pre .ej-num{margin-right:6px}

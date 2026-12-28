@@ -687,7 +687,7 @@
         "lugar": "Gimnasio del Arsenal",
         "duracionMin": 67,
         "calentamiento": "5-8 min de remo o bici suave y 2 series de aproximación del primer ejercicio con poco peso.",
-        "prioridad": "Si falta tiempo: jalón, press inclinado y rodillas en la silla romana; después, el resto.",
+        "prioridad": "Si falta tiempo: jalón, press de pecho y rodillas en la silla romana; después, el resto.",
         "titulo": "Torso A: espalda, pecho, hombro y brazos",
         "bloques": [
           {
@@ -701,12 +701,12 @@
           },
           {
             "clave": "B",
-            "ejercicio": "Press de banca inclinado en máquina",
+            "ejercicio": "Press de pecho sentado en máquina",
             "series": 3,
             "reps": "8-12",
             "descanso": "2 min",
-            "detalle": "Asiento a la altura que deje los agarres a la altura del pecho; espalda pegada y baja controlado.",
-            "ej": "press-inclinado-maquina"
+            "detalle": "Asiento a la altura que deje los agarres a media altura del pecho; espalda pegada y vuelve despacio.",
+            "ej": "press-pecho-maquina"
           },
           {
             "clave": "C",
@@ -1081,7 +1081,7 @@
         "lugar": "Gimnasio del Arsenal",
         "duracionMin": 48,
         "calentamiento": "5-8 min de remo o bici suave y 2 series de aproximación del primer ejercicio con poco peso.",
-        "prioridad": "Si falta tiempo: jalón, press inclinado y rodillas en la silla romana; después, el resto.",
+        "prioridad": "Si falta tiempo: jalón, press de pecho y rodillas en la silla romana; después, el resto.",
         "bloques": [
           {
             "clave": "A",
@@ -1094,12 +1094,12 @@
           },
           {
             "clave": "B",
-            "ejercicio": "Press de banca inclinado en máquina",
+            "ejercicio": "Press de pecho sentado en máquina",
             "series": 2,
             "reps": "10",
             "descanso": "2 min",
-            "detalle": "Asiento a la altura que deje los agarres a la altura del pecho; espalda pegada y baja controlado.",
-            "ej": "press-inclinado-maquina"
+            "detalle": "Asiento a la altura que deje los agarres a media altura del pecho; espalda pegada y vuelve despacio.",
+            "ej": "press-pecho-maquina"
           },
           {
             "clave": "C",
@@ -1202,7 +1202,7 @@
       "torsoAT": {
         "lugar": "Gimnasio del Arsenal",
         "calentamiento": "5-8 min de remo o bici suave y 2 series de aproximación del primer ejercicio con poco peso.",
-        "prioridad": "Si falta tiempo: jalón, press inclinado y rodillas en la silla romana; después, el resto.",
+        "prioridad": "Si falta tiempo: jalón, press de pecho y rodillas en la silla romana; después, el resto.",
         "bloques": [
           {
             "clave": "A",
@@ -1215,12 +1215,12 @@
           },
           {
             "clave": "B",
-            "ejercicio": "Press de banca inclinado en máquina",
+            "ejercicio": "Press de pecho sentado en máquina",
             "series": "rampa",
             "reps": "10",
             "descanso": "2 min",
-            "detalle": "Asiento a la altura que deje los agarres a la altura del pecho; espalda pegada y baja controlado.",
-            "ej": "press-inclinado-maquina"
+            "detalle": "Asiento a la altura que deje los agarres a media altura del pecho; espalda pegada y vuelve despacio.",
+            "ej": "press-pecho-maquina"
           },
           {
             "clave": "C",
@@ -1319,7 +1319,7 @@
         "lugar": "Gimnasio del Arsenal",
         "duracionMin": 54,
         "calentamiento": "5-8 min de remo o bici suave y 2 series de aproximación del primer ejercicio con poco peso.",
-        "prioridad": "Si falta tiempo: jalón, press inclinado y rodillas en la silla romana; después, el resto.",
+        "prioridad": "Si falta tiempo: jalón, press de pecho y rodillas en la silla romana; después, el resto.",
         "bloques": [
           {
             "clave": "A",
@@ -1332,12 +1332,12 @@
           },
           {
             "clave": "B",
-            "ejercicio": "Press de banca inclinado en máquina",
+            "ejercicio": "Press de pecho sentado en máquina",
             "series": "rampa",
             "reps": "10",
             "descanso": "2 min",
-            "detalle": "Asiento a la altura que deje los agarres a la altura del pecho; espalda pegada y baja controlado.",
-            "ej": "press-inclinado-maquina"
+            "detalle": "Asiento a la altura que deje los agarres a media altura del pecho; espalda pegada y vuelve despacio.",
+            "ej": "press-pecho-maquina"
           },
           {
             "clave": "C",
@@ -3892,7 +3892,7 @@
           "tipo": "fuerza",
           "sesion": "Torso A, descarga · gimnasio, con abdomen",
           "sesionTipo": "torsoAD",
-          "objetivo": "Descarga. Rampa corta en jalón y press inclinado: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+          "objetivo": "Descarga. Rampa corta en jalón y press de pecho: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -4551,8 +4551,9 @@
       "id": "press-militar",
       "nombre": "Press militar en máquina",
       "marcas": [
-        "Agarres: a la altura de los hombros al empezar.",
-        "Asiento: súbelo o bájalo hasta que los agarres queden ahí."
+        "Máquina: la de las asas grandes a los lados del respaldo.",
+        "Asiento: súbelo hasta que los agarres empiecen a la altura de los hombros, no de las orejas.",
+        "Agarre: el de delante, con las palmas al frente."
       ],
       "como": [
         "Espalda pegada al respaldo.",
@@ -4580,19 +4581,20 @@
       ]
     },
     {
-      "id": "press-inclinado-maquina",
-      "nombre": "Press de banca inclinado en máquina",
+      "id": "press-pecho-maquina",
+      "nombre": "Press de pecho sentado en máquina",
       "marcas": [
-        "Respaldo: la espalda pegada.",
-        "Asiento: que los agarres queden a la altura del pecho."
+        "Máquina: la del respaldo casi recto, con los brazos que suben desde el suelo.",
+        "Asiento: súbelo o bájalo hasta que los agarres queden a media altura del pecho.",
+        "Discos: los mismos en cada lado."
       ],
       "como": [
-        "Ajusta el asiento antes de cargar.",
-        "Empuja hasta casi estirar los brazos.",
-        "Baja controlado hasta notar estirar el pecho."
+        "Espalda y cabeza apoyadas, con los omóplatos juntos.",
+        "Empuja al frente hasta casi estirar los brazos.",
+        "Vuelve despacio hasta notar estirar el pecho."
       ],
       "ojo": [
-        "Los omóplatos, juntos y apoyados."
+        "Los codos, por debajo de los hombros: no abiertos en cruz."
       ]
     },
     {
@@ -4754,7 +4756,7 @@
       {
         "id": "prueba-cargas",
         "titulo": "La prueba de cargas",
-        "texto": "Ningún kilo viene escrito de antes: todo sale de la prueba. Torso, semana del 28-12: series de 10 subiendo de escalón en escalón, con 2 min; la serie que deje 2 o menos es la de prueba; 5 series como mucho. Pierna, esa semana: paras en la primera serie que deje 4 o menos; 4 series como mucho. Dos escalones de golpe, solo con barra o discos y si te sobran 10 o más. La serie se corta cuando queden esas, aunque no llegues a 10, y apuntas las que salgan: nunca al fallo. Prueba corta, del 20 al 25-1 en todos los ejercicios con peso (pierna el 20, torso B el 22 y torso A el 25) y en cada descarga solo en los 6 principales (jalón y press inclinado; sentadilla y rumano; press de banca y remo en T): una serie de 10 con el último peso que usaste y subir hasta la serie de 10 que deje 2; 3 series como mucho. De la prueba sale un índice para compararte contigo, no tu máximo; el de referencia es el de la prueba corta del 20 al 25-1. Los resultados no se publican.",
+        "texto": "Ningún kilo viene escrito de antes: todo sale de la prueba. Torso, semana del 28-12: series de 10 subiendo de escalón en escalón, con 2 min; la serie que deje 2 o menos es la de prueba; 5 series como mucho. Pierna, esa semana: paras en la primera serie que deje 4 o menos; 4 series como mucho. Dos escalones de golpe, solo con barra o discos y si te sobran 10 o más. La serie se corta cuando queden esas, aunque no llegues a 10, y apuntas las que salgan: nunca al fallo. Prueba corta, del 20 al 25-1 en todos los ejercicios con peso (pierna el 20, torso B el 22 y torso A el 25) y en cada descarga solo en los 6 principales (jalón y press de pecho; sentadilla y rumano; press de banca y remo en T): una serie de 10 con el último peso que usaste y subir hasta la serie de 10 que deje 2; 3 series como mucho. De la prueba sale un índice para compararte contigo, no tu máximo; el de referencia es el de la prueba corta del 20 al 25-1. Los resultados no se publican.",
         "origen": "Plan del 28-12-2026. Cambiada esa noche, tras la primera prueba: decía que con 5 o más en reserva subieras dos escalones, y en las máquinas de placas eso es demasiado (la placa siguiente pesa casi un 20 % más)."
       },
       {
@@ -5001,7 +5003,7 @@
             "tipo": "fuerza",
             "sesion": "Torso A, descarga · gimnasio, con abdomen",
             "sesionTipo": "torsoAD",
-            "objetivo": "Descarga. Rampa corta en jalón y press inclinado: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "objetivo": "Descarga. Rampa corta en jalón y press de pecho: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
             "lugar": "Gimnasio del Arsenal",
             "hora": "15:00"
           },
@@ -5269,7 +5271,7 @@
             "tipo": "fuerza",
             "sesion": "Torso A, descarga · gimnasio, con abdomen",
             "sesionTipo": "torsoAD",
-            "objetivo": "Descarga. Rampa corta en jalón y press inclinado: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "objetivo": "Descarga. Rampa corta en jalón y press de pecho: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
             "lugar": "Gimnasio del Arsenal",
             "hora": "15:00"
           },

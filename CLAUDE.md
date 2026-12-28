@@ -411,7 +411,7 @@ Fuerza: `sesionTipo` con una de las 12 plantillas. Si lleva rampas, el `objetivo
 
 Después de escribir un día, `PYTHONPATH=web/herramientas python3 web/ejercicio/qa/probar_derivar.py datos/plan.json web/datos/web.json`: ahí una forma desconocida sí es un fallo.
 
-**Fichas de técnica:** en `plan.tecnicaGimnasio` (26: `como`, `ojo` y `marcas`, que son los ajustes de la máquina) y ocho en espera. Cada bloque de `sesionesTipo.gimnasio` lleva `ej`, el id de su ficha; los tres que no tienen (las dos planchas y el crunch inverso) salen con su `detalle`. Nombres corregidos por Daniel: la máquina de pecho es «press de banca inclinado en máquina» y la de trineo, «sentadilla hack». El inventario del gimnasio y su mapa están en la memoria privada, no en el repositorio: es una instalación militar.
+**Fichas de técnica:** en `plan.tecnicaGimnasio` (26: `como`, `ojo` y `marcas`, que son los ajustes de la máquina) y ocho en espera. Cada bloque de `sesionesTipo.gimnasio` lleva `ej`, el id de su ficha; los tres que no tienen (las dos planchas y el crunch inverso) salen con su `detalle`. Nombres corregidos por Daniel: la de trineo es «sentadilla hack»; el pecho del lunes es «press de pecho sentado en máquina», y la que salía como press inclinado es la de press militar (28-12). El inventario del gimnasio y su mapa están en la memoria privada, no en el repositorio: es una instalación militar.
 
 **Pendiente de este plan:** las figuras de técnica en 3D (en marcha), rehacer los números de la dieta cuando mande peso y medidas, y lo que hay en `plan.pendientes`.
 

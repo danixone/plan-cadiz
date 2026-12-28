@@ -8,7 +8,7 @@
   function pon(id, yt, canal, nota, idioma) { V[id] = { url: 'https://www.youtube.com/watch?v=' + yt, canal: canal, idioma: idioma || 'es', nota: nota || '' }; }
   /* torso A */
   pon('jalon', 'YhUPIm4scdA', VC, 'En el vídeo el agarre es más ancho: el tuyo, solo algo más que los hombros.');
-  pon('press-inclinado-maquina', 'O1hoMf5FtDQ', VC, 'El vídeo pide subir rápido: tú, baja controlado y no bloquees los codos.');
+  pon('press-pecho-maquina', 'dEU3sG6dHrE', VC, 'El vídeo pide aguantar el aire al empujar: tú, suéltalo.');
   pon('remo-polea-baja', 'nwdptbhYjTw', DL, 'Puede que no tenga voz: fíjate en la espalda.');
   pon('press-militar', 'kkx-pWp1DyQ', VC, 'Empieza con los agarres a la altura de los hombros, no de las orejas.');
   pon('curl-scott', 'g7hiWfUH6i8', LL, 'No habla del asiento: ajústalo como pone aquí.', ING);

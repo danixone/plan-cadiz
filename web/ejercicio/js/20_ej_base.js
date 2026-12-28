@@ -68,6 +68,8 @@
   function leer(iso) {
     var g = PC.store.get(CL + iso, null);
     if (!g || g.v !== 1) return { v: 1, ini: null, fin: null, ej: {}, ca: null, antes: {}, fue: {} };
+    /* el 28-12-2026 el press de pecho del lunes salía con el nombre de otra máquina: lo que apuntara con él es de este */
+    if (iso === '2026-12-28' && g.ej['press-inclinado-maquina'] && !g.ej['press-pecho-maquina']) { g.ej['press-pecho-maquina'] = g.ej['press-inclinado-maquina']; delete g.ej['press-inclinado-maquina']; }
     /* la pasó a un día que ya se fue y no apuntó nada (ni una serie ni los números de la carrera): vuelve a ser la de su fecha */
     var f = g.fue || {};
     if (g.en && g.en < PC.hoyIso() && !g.ca && !(f.min || f.ritmo || f.fcm || f.fcx) && !Object.keys(g.ej).some(function (k) { return g.ej[k].hecho || (g.ej[k].series || []).length; })) { delete g.en; delete g.luego; g.ini = null; }
@@ -100,7 +102,7 @@
   function peso(s) { return !s || s.p == null || s.u === 'cuerpo' ? '' : s.u === 'placa' ? 'placa ' + coma(s.p) : coma(s.p) + ' ' + (UNI[s.u] || 'kg'); }
   function ajuste(id) { return (PC.store.get('ej-ajustes', {}) || {})[id] || {}; }
   /* cómo se cuenta el peso de cada ejercicio mientras él no lo cambie en «Máquina»; lo que no está aquí va por número de placa */
-  var DEF = { lado: 'press-inclinado-maquina press-militar curl-scott sentadilla-palanca', barra: 'peso-muerto-rumano press-banca hip-thrust peso-muerto-hexagonal', mano: 'elevaciones-laterales curl-inclinado press-inclinado-mancuernas bulgara',
+  var DEF = { lado: 'press-pecho-maquina press-militar curl-scott sentadilla-palanca', barra: 'peso-muerto-rumano press-banca hip-thrust peso-muerto-hexagonal', mano: 'elevaciones-laterales curl-inclinado press-inclinado-mancuernas bulgara',
     disco: 'remo-t gemelo-sentado', cuerpo: 'rodillas-silla talon-una-pierna crunch-inverso crunch-declinado dominadas-lastradas fondos piernas-colgado sissy extension-lumbar' };
   function unidad(id) {
     var u = ajuste(id).u; if (u) return u;
