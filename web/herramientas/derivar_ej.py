@@ -3,7 +3,7 @@
 
 Lee `sesion`, `objetivo` y la regla «carrera» de plan2027 y saca, por día:
   carrera → {forma, min, trote, techo, numeros, pasos, cond}
-  fuerza  → {rampa: {max, para, dos, uno}, deja: {clave: repeticiones en reserva}, series: {clave: n}}
+  fuerza  → {rampa: {max, para, dos, uno}, deja: {clave: repeticiones en reserva}, series: {clave: n}, cond}
 Regla: una forma que no conoce no rompe nada. Devuelve None, `aplicar` deja un AVISO y la página enseña el texto del plan.
 El error solo salta en ejercicio/qa/probar_derivar.py.
 """
@@ -63,7 +63,7 @@ def _suaves(techo):
     return [{'v': 'techo %d' % techo[0], 'l': 'en lo suave; los %d primeros min, %d' % (techo[1], techo[2])}] if techo else []
 
 
-_COND = re.compile(r'solo si se cumpl|aún no han entrado|^Sin banda ese día|^Con agujetas fuertes|^Si las piernas siguen cargadas|^Si el Arsenal cierra|^El tercer 200, solo si')
+_COND = re.compile(r'solo si se cumpl|aún no han entrado|^Sin banda ese día|^Con agujetas fuertes|^Si las piernas siguen cargadas|^Si el Arsenal cierra|^Si la prueba de cargas de torso B|^El tercer 200, solo si')
 
 
 def _cond(obj):

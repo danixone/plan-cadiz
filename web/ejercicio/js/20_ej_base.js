@@ -67,7 +67,10 @@
   var CL = 'ej-dia-';
   function leer(iso) {
     var g = PC.store.get(CL + iso, null);
-    return g && g.v === 1 ? g : { v: 1, ini: null, fin: null, ej: {}, ca: null, antes: {}, fue: {} };
+    if (!g || g.v !== 1) return { v: 1, ini: null, fin: null, ej: {}, ca: null, antes: {}, fue: {} };
+    /* la pasó a un día que ya se fue y no apuntó nada: vuelve a ser la de su fecha */
+    if (g.en && g.en < PC.hoyIso() && !g.ca && !Object.keys(g.ej).some(function (k) { return g.ej[k].hecho || (g.ej[k].series || []).length; })) { delete g.en; delete g.luego; g.ini = null; }
+    return g;
   }
   function guardar(iso, fn) {
     var g = leer(iso); fn(g); PC.store.set(CL + iso, g);

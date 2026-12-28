@@ -12,7 +12,8 @@
   /* ¿se hace hoy? La de hoy o la de otro día que ha pasado a hoy (g.en). ¿Y ahora? Si la apunta ya hecha (g.luego), no: ni descansos, ni pitidos, ni duración */
   function esHoy(iso, g) { return iso === hoy() || (g || EJ.leer(iso)).en === hoy(); }
   function vivo(iso, g) { g = g || EJ.leer(iso); return esHoy(iso, g) && !g.luego; }
-  function futuro(iso) { return iso > hoy() && !esHoy(iso); }
+  /* aún no ha llegado. La que adelantó otro día y ya tiene algo apuntado no es futura: se ve, se corrige y se copia */
+  function futuro(iso) { return iso > hoy() && !esHoy(iso) && EJ.hecha(iso) === 'no'; }
   function despierta() { PC.audio.desbloquear(); if (!PC.wake.activo()) PC.wake.pedir(); }
   /* los pitidos dependen del ajuste de sonido, que pudo quedar apagado en la página anterior */
   function oye() { if (!PC.audio.activo()) EJ.aviso('El sonido está apagado', { accion: 'Encender', alPulsar: function () { PC.audio.poner(true); PC.audio.pitido(1); } }); }
