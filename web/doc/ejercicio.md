@@ -188,7 +188,7 @@ La llama el validador (`instalar.sh` no publica si hay una fuga) y se pasa otra 
 
 ## 4. Probarla
 
-Desde `web/`. **Nada en Chrome, tampoco sin ventana** (Daniel, 28-12-2026): todo con el motor de Safari de este Mac (WebKit, el del iPhone). Compila `safari.swift` la primera vez y sirve la página en `127.0.0.1` mientras dura la prueba; no abre ventanas ni la salida de sonido: `safari.swift` cambia `AudioContext` por uno mudo antes de cargar la página. Sin eso, cada caso dejaba abierta una salida de audio del Mac y `coreaudiod` se quedaba al 200 % hasta reiniciarlo.
+Desde `web/`. **Nada en Chrome, tampoco sin ventana** (Daniel, 28-12-2026): todo con el motor de Safari de este Mac (WebKit, el del iPhone). Compila `safari.swift` la primera vez y sirve la página en `127.0.0.1` mientras dura la prueba; no abre ventanas ni la salida de sonido: `safari.swift` cambia `AudioContext` por uno mudo antes de cargar la página. Sin eso, cada caso dejaba abierta una salida de audio del Mac y `coreaudiod` se quedaba al 200 % hasta reiniciarlo. El mudo guarda su estado en `__audios`: con él se comprueba que la página duerme el sonido a los 20 s de sonar (a los 45 min dentro de una sesión; `00_core.js`). Un `AudioContext` abierto tiene encendida la salida de sonido aunque no suene nada: gasta batería y no deja dormir al Mac.
 
 ```bash
 python3 build.py | tail -1

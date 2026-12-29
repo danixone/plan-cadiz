@@ -636,7 +636,7 @@
 
   /* ------------------------------------------------------------------ audio (pitidos de 880 Hz) */
   (function () {
-    var ctx = null, n = 0;
+    var ctx = null, n = 0, uso = 0, tDuerme = null;
     function contexto() {
       if (ctx) return ctx;
       var AC = W.AudioContext || W.webkitAudioContext;
@@ -644,11 +644,25 @@
       try { ctx = new AC(); } catch (e) { ctx = null; }
       return ctx;
     }
+    /* Un AudioContext abierto tiene encendida la salida de sonido aunque no suene nada: gasta batería y no deja dormir al Mac. Se duerme a los 20 s de sonar;
+       dentro de una sesión, a los 45 min, para que unos auriculares inalámbricos no se coman el pitido al despertarse. El siguiente pitido lo despierta. */
+    function duerme() {
+      clearTimeout(tDuerme);
+      if (!ctx) return;
+      var falta = (PC.wake._quiere() ? 2700000 : 20000) - (Date.now() - uso);
+      if (falta > 0) { tDuerme = setTimeout(duerme, falta); return; }
+      try { if (ctx.state === 'running' && ctx.suspend) { var p = ctx.suspend(); if (p && p.catch) p.catch(noop); } } catch (e) {}
+    }
+    function despierta(c) {
+      uso = Date.now();
+      if (c.state !== 'running' && c.state !== 'closed' && c.resume) { var p = c.resume(); if (p && p.catch) p.catch(noop); }
+      duerme();
+    }
     PC.audio = {
       desbloquear: function () {
         try {
           var c = contexto(); if (!c) return false;
-          if (c.state === 'suspended' && c.resume) { var p = c.resume(); if (p && p.catch) p.catch(noop); }
+          despierta(c);
           var b = c.createBuffer(1, 1, 22050), s = c.createBufferSource();
           s.buffer = b; s.connect(c.destination); s.start(0);
           return true;
@@ -660,7 +674,7 @@
         if (!PC.audio.activo()) return false;
         try {
           var c = contexto(); if (!c) return false;
-          if (c.state === 'suspended' && c.resume) { var p = c.resume(); if (p && p.catch) p.catch(noop); }
+          despierta(c);
           var t0 = c.currentTime + 0.02;
           for (var i = 0; i < veces; i++) {
             var o = c.createOscillator(), g = c.createGain(), t = t0 + i * 0.24;
@@ -676,6 +690,7 @@
       },
       activo: function () { return PC.store.get('sonido', true) !== false; },
       poner: function (v) { PC.store.set('sonido', !!v); },
+      _duerme: duerme,
       _llamadas: function () { return n; }
     };
   })();
@@ -697,7 +712,7 @@
       soltar: function () {
         quiere = false;
         try { if (lock) { var p = lock.release(); if (p && p.catch) p.catch(noop); } } catch (e) {}
-        lock = null;
+        lock = null; PC.audio._duerme();
       },
       activo: function () { return !!lock; },
       _quiere: function () { return quiere; }

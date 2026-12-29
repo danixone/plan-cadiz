@@ -9,10 +9,10 @@ let MUDO = """
   function P() { return { value: 0, setValueAtTime: n, linearRampToValueAtTime: n, exponentialRampToValueAtTime: n, setTargetAtTime: n, cancelScheduledValues: n }; }
   function n() {}
   function N() { return { connect: function (x) { return x; }, disconnect: n, start: n, stop: n, addEventListener: n, frequency: P(), detune: P(), gain: P(), Q: P(), playbackRate: P(), type: '', buffer: null, onended: null }; }
-  function A() { this.state = 'running'; this.sampleRate = 44100; this.destination = {}; this.t0 = Date.now(); }
+  function A() { this.state = 'running'; this.sampleRate = 44100; this.destination = {}; this.t0 = Date.now(); (window.__audios = window.__audios || []).push(this); }
   A.prototype = { get currentTime() { return (Date.now() - this.t0) / 1000; }, createOscillator: N, createGain: N, createBufferSource: N, createBiquadFilter: N,
     createBuffer: function (c, l) { return { length: l, getChannelData: function () { return new Float32Array(l); } }; } };
-  ['resume', 'suspend', 'close'].forEach(function (k) { A.prototype[k] = function () { return Promise.resolve(); }; });
+  [['resume', 'running'], ['suspend', 'suspended'], ['close', 'closed']].forEach(function (k) { A.prototype[k[0]] = function () { this.state = k[1]; return Promise.resolve(); }; });
   window.AudioContext = window.webkitAudioContext = A;
   if (window.HTMLMediaElement) { var p = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { return this.tagName === 'VIDEO' && this.muted ? p.call(this) : Promise.resolve(); }; }
 })();
