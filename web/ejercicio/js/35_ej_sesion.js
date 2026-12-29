@@ -56,14 +56,14 @@
       var S = serie(EJ.leer(iso), b.id), u = S[S.length - 1] || {};
       BOR.e[b.id] = { p: u.p != null ? u.p : '', r: u.r || (t && t.r ? (/^\d+$/.test(t.r) ? +t.r : '') : b.repsMin && b.repsMin === b.repsMax && b.modo !== 'tiempo' ? b.repsMin : ''), rir: null, s1: '', s2: '' };
     }
-    x = BOR.e[b.id]; if (t && t.p && x.p === '' && (t.u || unidad(b.id)) === unidad(b.id)) x.p = t.p;   /* el peso que le ha dicho el entrenador ya va puesto */
+    x = BOR.e[b.id]; if (t && t.p && x.p === '' && t.u === unidad(b.id)) x.p = t.p;   /* el peso que le ha dicho el entrenador ya va puesto */
     return x;
   }
   /* lo que toca hoy con esa máquina, dicho por el entrenador (EJ.toca). Si él la cuenta de otra forma, un botón la cambia */
   function htmlToca(b, d) {
     var t = b.modo === 'rampa' ? null : EJ.toca(d.iso, b.id), p = t && EJ.carga(b, d); if (!t || !(p || t.n)) return '';
     return '<div class="ej-ult"><span><b>' + (esHoy(d.iso) ? 'Lo que te toca hoy' : futuro(d.iso) ? 'Lo que te toca' : 'Lo que te tocaba') + '</b>' + esc((p ? p + ' × ' : '') + EJ.reps(b, d)) + (t.n ? '<small class="pr">' + esc(t.n) + '</small>' : '') + '</span>' +
-      (p && !futuro(d.iso) && (t.u || unidad(b.id)) !== unidad(b.id) ? boton('data-toca="' + b.id + '"', 'Usar') : '') + '</div>';
+      (p && !futuro(d.iso) && t.u !== unidad(b.id) ? boton('data-toca="' + b.id + '"', 'Usar') : '') + '</div>';
   }
   function guardaB() { set('ej-borrador', BOR); }
   function rirT(r) { return r >= 5 ? '5 o más' : String(r); }

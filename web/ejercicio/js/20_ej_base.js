@@ -37,9 +37,9 @@
   }
   /* cuántas series: las de la plantilla, salvo que el objetivo de ese día diga otra cosa («la plancha lateral, una vez por lado») */
   function nSeries(b, d) { return (d && d.nser && d.nser[b.clave]) || b.series || 1; }
-  /* el peso que le dice el entrenador para un ejercicio de un día: {p, u, r, n} (r, «12-15» si no son las de la plantilla; n, una nota) o null.
+  /* el peso que le dice el entrenador para un ejercicio de un día: {p, u, r, n} (p, null si no lleva peso; r, «12-15» si no son las de la plantilla; n, una nota) o null.
      Llega pegando en Registro el bloque que él manda por el chat (pc-ej-toca: {fecha: {id: {…}}}): nunca está en el repositorio */
-  function toca(iso, id) { var x = ((PC.store.get('ej-toca', null) || {})[iso] || {})[id]; return x && typeof x === 'object' && (x.p > 0 || x.r) ? x : null; }
+  function toca(iso, id) { var x = ((PC.store.get('ej-toca', null) || {})[iso] || {})[id]; return x && typeof x === 'object' && (x.p > 0 || x.r) ? { p: x.p > 0 ? +x.p : null, u: UNI[x.u] ? x.u : unidad(id), r: x.r ? String(x.r) : '', n: x.n ? String(x.n) : '' } : null; }
   /* las repeticiones de ese día: las que le ha dicho el entrenador o las de la plantilla, con su «por lado» */
   function reps(b, d) { var x = d && b.modo !== 'rampa' && toca(d.iso, b.id); return x && x.r ? x.r + (b.porLado ? ' por ' + b.porLado : '') : b.reps; }
   /* la pauta de un ejercicio, la misma en Hoy, en Plan y en Técnica: «3 × 8-12»; en la prueba de cargas, «hasta 5 × 10» (el tope sale del objetivo de ese día) */
@@ -48,7 +48,7 @@
     return b.modo === 'rampa' ? (R && R.max ? 'hasta ' + R.max : 'subiendo') + ' × ' + r : b.modo === 'libre' && r === b.reps ? n + (n === 1 ? ' serie, ' : ' series, ') + r : n + ' × ' + r;
   }
   /* «placa 32» o «12,5 kg por lado», o vacío si ese día no se lo ha dicho */
-  function carga(b, d) { var x = d && b.modo !== 'rampa' && toca(d.iso, b.id); return x ? peso({ p: x.p, u: x.u || unidad(b.id) }) : ''; }
+  function carga(b, d) { var x = d && b.modo !== 'rampa' && toca(d.iso, b.id); return x ? peso(x) : ''; }
   /* el otro ejercicio de la superserie, o null */
   function pareja(b, st) { return b.par ? bloques(st).filter(function (x) { return x.clave === b.par; })[0] || null : null; }
   function fase(t) {
