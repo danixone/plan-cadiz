@@ -1,5 +1,5 @@
 /* 48_ej_videos.js · un vídeo de técnica por ejercicio. Son enlaces a la página original de cada canal: aquí no se copia ni se incrusta nada.
-   Elegidos y vistos el 28-12-2026. La clave es el id del ejercicio (el de su ficha o, si no tiene, el que le da derivar_ej.py).
+   Elegidos y vistos el 28 y el 29-12-2026. La clave es el id del ejercicio (el de su ficha o, si no tiene, el que le da derivar_ej.py).
    nota: lo que el vídeo hace distinto o no cuenta; manda la ficha. */
 (function () {
   'use strict';
@@ -38,4 +38,13 @@
   pon('piernas-colgado', 'jwGwRgeKSO8', BA, 'Fíjate en el final de la subida: ahí se enrolla la pelvis.');
   pon('crunch-maquina', 'SpeCtsXs40I', ML, 'Su máquina no es como la tuya: colócate como pone aquí. Puede que no tenga voz.');
   pon('plancha-lateral', 'kyOeSuh7LLo', VC);
+  /* los que esperan a la Fase 2 */
+  pon('press-inclinado-mancuernas', 'ULxNmcGpzA0', DL, 'En el vídeo estira los brazos del todo arriba: tú, casi.');
+  pon('bulgara', 'rLJ9yBuYbIE', DL, 'En el vídeo lleva una sola mancuerna: tú, una en cada mano.');
+  pon('face-pull', 'pOnCGyrDdRk', BA, 'En el vídeo la polea está más alta: la tuya, a la altura de la cara.');
+  pon('peso-muerto-hexagonal', 'ngwEa50dG00', VC, 'La barra va sin discos y sobre dos tacos: el movimiento es el mismo.');
+  pon('hip-thrust', 'lum_ZjX0lLo', VC, 'Arriba, en el vídeo mira al techo: tú, la barbilla hacia el pecho.');
+  pon('sentadilla-hack', 'IX7X1vmrsgY', BA, 'En el vídeo baja algo más: tú, hasta que los muslos queden paralelos a la plataforma.');
+  pon('sissy', 'EWsG5jS550I', 'Whiting Fitness Gym', 'Dura 13 segundos. Las manos van al pecho: las tuyas, a los agarres al llegar abajo.', 'sin voz');
+  pon('extension-lumbar', 'MpBAD9a3uD4', DL);
 })();

@@ -957,7 +957,7 @@
             "series": 3,
             "reps": "según la prueba",
             "descanso": "2 min",
-            "detalle": "Sin lastre y con la misma técnica que en el examen. El lastre entra cuando salgan 3 × 10 dejando 2. Con el codo o el hombro en 3 o más de 10, ese día sin dominadas.",
+            "detalle": "Sin lastre: entra cuando salgan 3 × 10 dejando 2. Con el codo o el hombro en 3 o más de 10, ese día sin dominadas.",
             "ej": "dominadas-lastradas"
           },
           {
@@ -1856,7 +1856,7 @@
             "series": 2,
             "reps": "las de la prueba − 2",
             "descanso": "2 min",
-            "detalle": "Sin lastre y con la misma técnica que en el examen. El lastre entra cuando salgan 3 × 10 dejando 2. Con el codo o el hombro en 3 o más de 10, ese día sin dominadas.",
+            "detalle": "Sin lastre: entra cuando salgan 3 × 10 dejando 2. Con el codo o el hombro en 3 o más de 10, ese día sin dominadas.",
             "ej": "dominadas-lastradas"
           },
           {
@@ -1990,7 +1990,7 @@
             "series": 1,
             "reps": "dejando 2",
             "descanso": "2 min",
-            "detalle": "Sin lastre y con la misma técnica que en el examen. El lastre entra cuando salgan 3 × 10 dejando 2. Con el codo o el hombro en 3 o más de 10, ese día sin dominadas.",
+            "detalle": "Sin lastre: entra cuando salgan 3 × 10 dejando 2. Con el codo o el hombro en 3 o más de 10, ese día sin dominadas.",
             "ej": "dominadas-lastradas"
           },
           {
@@ -2120,7 +2120,7 @@
             "series": 1,
             "reps": "dejando 2",
             "descanso": "2 min",
-            "detalle": "Sin lastre y con la misma técnica que en el examen. El lastre entra cuando salgan 3 × 10 dejando 2. Con el codo o el hombro en 3 o más de 10, ese día sin dominadas.",
+            "detalle": "Sin lastre: entra cuando salgan 3 × 10 dejando 2. Con el codo o el hombro en 3 o más de 10, ese día sin dominadas.",
             "ej": "dominadas-lastradas"
           },
           {
@@ -4561,7 +4561,7 @@
       ],
       "como": [
         "Sin lastre hasta que salgan 3 × 10 dejando 2: el cinturón, para entonces.",
-        "Agarre prono, algo más ancho que los hombros, como en el examen.",
+        "Agarre prono, algo más ancho que los hombros.",
         "Desde los brazos estirados, sube hasta pasar la barbilla de la barra.",
         "Baja controlado hasta estirar del todo."
       ],

@@ -75,7 +75,7 @@
   function tarjeta(t, h, c) { return '<section class="ej-card' + (c ? ' ' + c : '') + '"><h2>' + t + '</h2>' + h + '</section>'; }
   function video(id) {
     var v = EJ.VIDEOS[id]; if (!v || !/^https:\/\//.test(v.url || '')) return '';
-    var i = { es: 'español', en: 'inglés' }[v.idioma] || v.idioma, t = [v.canal, i ? 'en ' + i : ''].filter(Boolean).join(' · ');
+    var i = { es: 'español', en: 'inglés' }[v.idioma] || v.idioma, t = [v.canal, /^sin /.test(i) ? i : i ? 'en ' + i : ''].filter(Boolean).join(' · ');
     return '<p class="ej-tvid"><a class="ej-btn" href="' + esc(v.url) + '" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>' + (t ? '<small>' + esc(t) + '</small>' : '') + (v.nota ? '<span>' + esc(v.nota) + '</span>' : '') + '</p>';
   }
   function pintarFicha(e) {

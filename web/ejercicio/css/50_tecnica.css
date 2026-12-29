@@ -50,7 +50,7 @@
 #v-tecnica :is(.ej-claves,.ej-aj,.ej-frases,.ej-err ul){list-style:none;counter-reset:c;margin:0;padding:0;display:grid;gap:8px}
 #v-tecnica :is(.ej-claves,.ej-aj,.ej-frases,.ej-err) li{counter-increment:c;position:relative;min-height:28px;padding-left:38px;font-size:1rem;line-height:1.45}
 #v-tecnica :is(.ej-claves,.ej-err) li::before{content:counter(c);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:var(--surface);font-size:.875rem;font-weight:800;line-height:1}
-#v-tecnica .ej-aj{margin-top:8px}
+#v-tecnica ul.ej-aj{margin-top:8px}   /* con «ul», que si no gana el margin:0 de la regla de arriba */
 #v-tecnica .ej-aj b{font-weight:800}
 #v-tecnica :is(.ej-frases,.ej-aj) li{min-height:0;padding-left:18px}
 #v-tecnica :is(.ej-frases,.ej-aj) li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--k)}
