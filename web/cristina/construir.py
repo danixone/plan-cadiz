@@ -941,7 +941,7 @@ def pasos_web(P):
 
 def guias_una_vez(datos):
     """Las guías de los ejercicios («Cómo · Descanso · Truco») salen en cientos de días y son unas 35 distintas: en la página van una sola
-    vez, en web.guias, y cada paso lleva su número. 10_cristina.js las pone en su sitio al cargar. Ahorra unos 20 KB con gzip."""
+    vez, en web.guias, y cada paso lleva su número. 10_cristina.js las pone en su sitio al cargar. Ahorra unos 17 KB con gzip."""
     lista, numero, dias = [], {}, {}
 
     def paso(p):
@@ -958,6 +958,17 @@ def guias_una_vez(datos):
 
     for f, d in datos['web']['dias'].items():
         dias[f] = dict(d, pasos=[paso(p) for p in d['pasos']]) if d.get('pasos') else d
+    # puestas otra vez en su sitio, como hace 10_cristina.js, tienen que salir los días de antes
+    def repone(p):
+        p = dict(p)
+        if isinstance(p.get('guia'), int):
+            p['guia'] = lista[p['guia']]
+        if p.get('pasos'):
+            p['pasos'] = [repone(x) for x in p['pasos']]
+        return p
+
+    if {f: dict(d, pasos=[repone(p) for p in d['pasos']]) if d.get('pasos') else d for f, d in dias.items()} != datos['web']['dias']:
+        raise SystemExit('ERROR: las guías de los ejercicios no vuelven a su sitio (guias_una_vez)')
     return dict(datos, web=dict(datos['web'], dias=dias, guias=lista))
 
 
