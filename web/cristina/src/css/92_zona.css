@@ -24,5 +24,5 @@
 @media (max-width:899px){#v-tecnica .ej-vista{max-height:52vh}}
 /* vídeo de la ficha: el botón, de quién es y, debajo, lo que el vídeo hace distinto */
 #v-tecnica .cr-vid{align-items:center;gap:8px 12px}
-#v-tecnica .cr-vid small{font-size:.875rem;font-weight:600;color:var(--text-2)}
+#v-tecnica .cr-vid small{flex:1 0 100%;font-size:.875rem;font-weight:600;color:var(--text-2)}
 #v-tecnica .cr-vid p{flex:1 0 100%;margin:0;color:var(--text-2)}

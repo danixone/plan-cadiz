@@ -112,7 +112,8 @@
 .hoy-pasos .acc{margin:var(--sp-2) 0}
 .hoy-pasos .acc>summary{font-size:var(--fs-md)}
 .hoy-pasos .acc>summary small{color:var(--text-3);font-weight:var(--fw-reg);font-size:var(--fs-sm)}
-.hoy-pasos .ex .nm small a{white-space:nowrap}
+.hoy-pasos .ex .nm small a{position:relative;white-space:nowrap}
+.hoy-pasos .ex .nm small a::after{content:'';position:absolute;inset:-13px -8px} /* se ve pequeño, pero se toca en 44 px */
 .hoy-pasos .ex .nm small{overflow-wrap:anywhere}
 .hoy-pasos .hoy-ex-sin{grid-template-columns:1fr auto;padding-left:var(--sp-2)}
 .hoy-pie-f{margin:var(--sp-3) 0 0;font-weight:var(--fw-semi)}
