@@ -391,7 +391,7 @@
       x.concat(y).filter(function (z) { return obj(z) && FE.test(z.f); }).forEach(function (z) { var c = CLAVE[l[1]](z); if (!m[c] || (z.t || 0) > (m[c].t || 0)) m[c] = z; });
       return JSON.stringify(orden(m).reverse());
     }
-    if (/^pc-ej-dia-/.test(k) && obj(x) && obj(y) && x.v === 1 && y.v === 1) return JSON.stringify(mezclaDia(x, y));
+    if (/^pc-ej-dia-/.test(k) && obj(x) && obj(y) && x.v === 1 && y.v === 1) return JSON.stringify(mezclaDia(EJ.nombres(k.slice(10), x), EJ.nombres(k.slice(10), y)));
     if (k === 'pc-ej-toca' && obj(x) && obj(y)) { Object.keys(x).concat(Object.keys(y)).forEach(function (f) { m[f] = Object.assign({}, x[f], y[f]); }); return JSON.stringify(m); }   /* los pesos que le dice el entrenador: valen los últimos que manda */
     if (k === 'pc-ej-ajustes' && obj(x) && obj(y)) { Object.keys(y).concat(Object.keys(x)).forEach(function (id) { m[id] = Object.assign({}, y[id], x[id]); }); return JSON.stringify(m); }
     return null;

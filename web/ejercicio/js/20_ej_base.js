@@ -78,11 +78,12 @@
 
   /* ---- lo apuntado de un día */
   var CL = 'ej-dia-';
+  /* el 28-12-2026 el press de pecho del lunes salía con el nombre de otra máquina: lo que apuntara con él es de este */
+  function nombres(iso, g) { var e = g.ej, a = 'press-inclinado-maquina', b = 'press-pecho-maquina'; if (iso === '2026-12-28' && e && e[a] && !e[b]) { e[b] = e[a]; delete e[a]; } return g; }
   function leer(iso) {
     var g = PC.store.get(CL + iso, null);
     if (!g || g.v !== 1) return { v: 1, ini: null, fin: null, ej: {}, ca: null, antes: {}, fue: {} };
-    /* el 28-12-2026 el press de pecho del lunes salía con el nombre de otra máquina: lo que apuntara con él es de este */
-    if (iso === '2026-12-28' && g.ej['press-inclinado-maquina'] && !g.ej['press-pecho-maquina']) { g.ej['press-pecho-maquina'] = g.ej['press-inclinado-maquina']; delete g.ej['press-inclinado-maquina']; }
+    nombres(iso, g);
     /* la pasó a un día que ya se fue y no apuntó nada (ni una serie ni los números de la carrera): vuelve a ser la de su fecha */
     var f = g.fue || {};
     if (g.en && g.en < PC.hoyIso() && !g.ca && !(f.min || f.ritmo || f.fcm || f.fcx) && !Object.keys(g.ej).some(function (k) { return g.ej[k].hecho || (g.ej[k].series || []).length; })) { delete g.en; delete g.luego; g.ini = null; }
@@ -223,7 +224,7 @@
   }
 
   PC.EJ = { desde: DESDE, hasta: hasta, dia: dia, plantilla: plantilla, bloques: bloques, nSeries: nSeries, pauta: pauta, reps: reps, margen: margen, toca: toca, tocaBien: tocaBien, carga: carga, pareja: pareja, fase: fase, cortar: cortar, lista: lista, objetivo: objetivo, raro: raro, reserva: reserva, tocaReserva: tocaReserva, ficha: function (id) { return porId[id] || null; }, reglas: (P.plan2027 || {}).reglas || [],
-    leer: leer, guardar: guardar, gancho: gancho, correr: correr, aviso: aviso,
+    leer: leer, nombres: nombres, guardar: guardar, gancho: gancho, correr: correr, aviso: aviso,
     UNI: UNI, peso: peso, coma: coma, ajuste: ajuste, ajustar: ajustar, unidad: unidad, salto: salto, cargas: cargas, ultima: ultima, viejo: viejo, registrada: registrada, hecha: hecha };
 
   /* ---- menú: se marca con pc:vista y apaga las entradas cuya vista no tiene módulo */
