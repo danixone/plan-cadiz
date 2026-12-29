@@ -3581,7 +3581,7 @@
           "tipo": "fuerza",
           "sesion": "Pierna · gimnasio, con abdomen",
           "sesionTipo": "piernaA0",
-          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva. El peso te lo digo yo con tu prueba: casi siempre, el mismo de la serie de prueba; si apuntaste «5+», un escalón más. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Si el Arsenal cierra por el festivo: la pierna pasa al jueves 7 y la carrera del jueves, al miércoles 6.",
+          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva. El peso te lo digo yo con tu prueba: casi siempre, el mismo de la serie de prueba; si esa serie no llegó a 10, un escalón menos; si apuntaste «5+», un escalón más. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Si el Arsenal cierra por el festivo: la pierna pasa al jueves 7 y la carrera del jueves, al miércoles 6.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -3648,7 +3648,7 @@
           "tipo": "fuerza",
           "sesion": "Pierna · gimnasio, con abdomen",
           "sesionTipo": "piernaA0",
-          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva. El peso te lo digo yo con tu prueba: casi siempre, el mismo de la serie de prueba; si apuntaste «5+», un escalón más. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última.",
+          "objetivo": "2 series de cada ejercicio, dejando 4 repeticiones en reserva. El peso te lo digo yo con tu prueba: casi siempre, el mismo de la serie de prueba; si esa serie no llegó a 10, un escalón menos; si apuntaste «5+», un escalón más. Nunca al fallo: si una repetición sale con trampa, la serie se acaba ahí. Apunta placa o discos, repeticiones de cada serie y reserva de la última.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -3892,7 +3892,7 @@
           "tipo": "fuerza",
           "sesion": "Torso A, descarga · gimnasio, con abdomen",
           "sesionTipo": "torsoAD",
-          "objetivo": "Descarga. Rampa corta en jalón y press de pecho: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+          "objetivo": "Descarga. Rampa corta en jalón y press de pecho: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Corta cada serie de la rampa cuando te queden 2, aunque no llegues a 10, y apunta las que llevas. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -3910,7 +3910,7 @@
           "tipo": "fuerza",
           "sesion": "Pierna, descarga · gimnasio, con abdomen",
           "sesionTipo": "piernaAD",
-          "objetivo": "Descarga. Rampa corta en sentadilla y rumano: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+          "objetivo": "Descarga. Rampa corta en sentadilla y rumano: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Corta cada serie de la rampa cuando te queden 2, aunque no llegues a 10, y apunta las que llevas. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -3928,7 +3928,7 @@
           "tipo": "fuerza",
           "sesion": "Torso B, descarga · gimnasio, con abdomen",
           "sesionTipo": "torsoBD",
-          "objetivo": "Descarga. Rampa corta en press de banca y remo en T: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Dominadas y fondos: una serie dejando 2. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+          "objetivo": "Descarga. Rampa corta en press de banca y remo en T: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Corta cada serie de la rampa cuando te queden 2, aunque no llegues a 10, y apunta las que llevas. Dominadas y fondos: una serie dejando 2. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -4757,7 +4757,7 @@
         "id": "prueba-cargas",
         "titulo": "La prueba de cargas",
         "texto": "Ningún kilo viene escrito de antes: todo sale de la prueba. Torso, semana del 28-12: series de 10 subiendo de escalón en escalón, con 2 min; la serie que deje 2 o menos es la de prueba; 5 series como mucho. Pierna, esa semana: paras en la primera serie que deje 4 o menos; 4 series como mucho. Dos escalones de golpe, solo con barra o discos y si te sobran 10 o más. La serie se corta cuando queden esas, aunque no llegues a 10, y apuntas las que salgan: nunca al fallo. Prueba corta, del 20 al 25-1 en todos los ejercicios con peso (pierna el 20, torso B el 22 y torso A el 25) y en cada descarga solo en los 6 principales (jalón y press de pecho; sentadilla y rumano; press de banca y remo en T): una serie de 10 con el último peso que usaste y subir hasta la serie de 10 que deje 2; 3 series como mucho. De la prueba sale un índice para compararte contigo, no tu máximo; el de referencia es el de la prueba corta del 20 al 25-1. Los resultados no se publican.",
-        "origen": "Plan del 28-12-2026. Cambiada esa noche, tras la primera prueba: decía que con 5 o más en reserva subieras dos escalones, y en las máquinas de placas eso es demasiado (la placa siguiente pesa casi un 20 % más)."
+        "origen": "Plan del 28-12-2026. Cambiada esa noche, tras la primera prueba: decía que con 5 o más en reserva subieras dos escalones, y en las máquinas de placas eso es demasiado: de una placa a la siguiente hay un salto grande."
       },
       {
         "id": "abdomen",
@@ -5003,7 +5003,7 @@
             "tipo": "fuerza",
             "sesion": "Torso A, descarga · gimnasio, con abdomen",
             "sesionTipo": "torsoAD",
-            "objetivo": "Descarga. Rampa corta en jalón y press de pecho: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "objetivo": "Descarga. Rampa corta en jalón y press de pecho: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Corta cada serie de la rampa cuando te queden 2, aunque no llegues a 10, y apunta las que llevas. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
             "lugar": "Gimnasio del Arsenal",
             "hora": "15:00"
           },
@@ -5021,7 +5021,7 @@
             "tipo": "fuerza",
             "sesion": "Pierna, descarga · gimnasio, con abdomen",
             "sesionTipo": "piernaAD",
-            "objetivo": "Descarga. Rampa corta en sentadilla y rumano: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "objetivo": "Descarga. Rampa corta en sentadilla y rumano: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Corta cada serie de la rampa cuando te queden 2, aunque no llegues a 10, y apunta las que llevas. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
             "lugar": "Gimnasio del Arsenal",
             "hora": "15:00"
           },
@@ -5039,7 +5039,7 @@
             "tipo": "fuerza",
             "sesion": "Torso B, descarga · gimnasio, con abdomen",
             "sesionTipo": "torsoBD",
-            "objetivo": "Descarga. Rampa corta en press de banca y remo en T: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Dominadas y fondos: una serie dejando 2. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "objetivo": "Descarga. Rampa corta en press de banca y remo en T: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Corta cada serie de la rampa cuando te queden 2, aunque no llegues a 10, y apunta las que llevas. Dominadas y fondos: una serie dejando 2. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
             "lugar": "Gimnasio del Arsenal",
             "hora": "15:00"
           },
@@ -5271,7 +5271,7 @@
             "tipo": "fuerza",
             "sesion": "Torso A, descarga · gimnasio, con abdomen",
             "sesionTipo": "torsoAD",
-            "objetivo": "Descarga. Rampa corta en jalón y press de pecho: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "objetivo": "Descarga. Rampa corta en jalón y press de pecho: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Corta cada serie de la rampa cuando te queden 2, aunque no llegues a 10, y apunta las que llevas. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
             "lugar": "Gimnasio del Arsenal",
             "hora": "15:00"
           },
@@ -5289,7 +5289,7 @@
             "tipo": "fuerza",
             "sesion": "Pierna, descarga · gimnasio, con abdomen",
             "sesionTipo": "piernaAD",
-            "objetivo": "Descarga. Rampa corta en sentadilla y rumano: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "objetivo": "Descarga. Rampa corta en sentadilla y rumano: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Corta cada serie de la rampa cuando te queden 2, aunque no llegues a 10, y apunta las que llevas. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
             "lugar": "Gimnasio del Arsenal",
             "hora": "15:00"
           },
@@ -5307,7 +5307,7 @@
             "tipo": "fuerza",
             "sesion": "Torso B, descarga · gimnasio, con abdomen",
             "sesionTipo": "torsoBD",
-            "objetivo": "Descarga. Rampa corta en press de banca y remo en T: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Dominadas y fondos: una serie dejando 2. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
+            "objetivo": "Descarga. Rampa corta en press de banca y remo en T: una serie de 10 con el último peso que usaste y subes hasta la serie de 10 que deje 2 en reserva; 3 series como mucho, contando la de prueba. Corta cada serie de la rampa cuando te queden 2, aunque no llegues a 10, y apunta las que llevas. Dominadas y fondos: una serie dejando 2. El resto, 2 series con 4 en reserva y los pesos de la semana pasada.",
             "lugar": "Gimnasio del Arsenal",
             "hora": "15:00"
           },
