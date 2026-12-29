@@ -939,6 +939,28 @@ def pasos_web(P):
     return out
 
 
+def guias_una_vez(datos):
+    """Las guías de los ejercicios («Cómo · Descanso · Truco») salen en cientos de días y son unas 35 distintas: en la página van una sola
+    vez, en web.guias, y cada paso lleva su número. 10_cristina.js las pone en su sitio al cargar. Ahorra unos 20 KB con gzip."""
+    lista, numero, dias = [], {}, {}
+
+    def paso(p):
+        p = dict(p)
+        if isinstance(p.get('guia'), dict):
+            k = json.dumps(p['guia'], ensure_ascii=False, sort_keys=True)
+            if k not in numero:
+                numero[k] = len(lista)
+                lista.append(p['guia'])
+            p['guia'] = numero[k]
+        if p.get('pasos'):
+            p['pasos'] = [paso(x) for x in p['pasos']]
+        return p
+
+    for f, d in datos['web']['dias'].items():
+        dias[f] = dict(d, pasos=[paso(p) for p in d['pasos']]) if d.get('pasos') else d
+    return dict(datos, web=dict(datos['web'], dias=dias, guias=lista))
+
+
 def pts_txt(p):
     return '0 puntos: elimina' if p == 0 else ('1 punto' if p == 1 else '%s puntos' % p)
 
@@ -1044,7 +1066,7 @@ def ensamblar(datos, B, modulos):
         salida = B.min_js(cuerpo, f)
         scripts.append('<script data-mod="%s" data-sha="%s">\n%s\n</script>' % (f, B.sha12(cuerpo), salida))
     head, shell = B.min_html(head), B.min_html(shell)
-    txt = json.dumps(datos, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/').replace('<!--', '\\u003c!--')
+    txt = json.dumps(guias_una_vez(datos), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/').replace('<!--', '\\u003c!--')
     shell = sustituir(shell, '<!--__DATOS__-->', '<script id="datos" type="application/json">' + txt + '</script>', '20_shell.html', veces=1)
     shell = sustituir(shell, '<!--__JS__-->', '\n'.join(scripts), '20_shell.html', veces=1)
     return head + shell

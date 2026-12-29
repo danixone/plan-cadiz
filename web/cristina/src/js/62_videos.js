@@ -7,11 +7,25 @@
   var V = CR.VIDEOS = CR.VIDEOS || {}, esc = PC.esc;
   function pon(id, yt, canal, nota, idioma) { V[id] = { url: 'https://www.youtube.com/watch?v=' + yt, canal: canal, idioma: idioma || 'español', nota: nota || '' }; }
   /* Carrera */
-  /*@CARRERA@*/
+  pon('tecnica-carrera', 'GvVKL_7PxiQ', 'SIKANA Español', 'No habla de pasos cortos: los tuyos, cortos y ligeros, como pone aquí.');
+  pon('correr-andar', 'XfZ5bG0xXqQ', 'Soy Maratonista', 'En el vídeo se anda más de lo que se corre: tú, los minutos de tu sesión.');
+  pon('suave', 'VxfY-WKzDOI', 'Joan Solanas Abadia - ENTRENADOR RUNNING', 'Lo llama «zona 2». Tu techo de pulso es el del plan, no el 70 % que dice.');
+  pon('rectas', 'XNhGg4xNAFs', 'Paloma Sala', 'En el vídeo llega casi a tope: tú, rápida pero suelta, y la vuelta, andando.');
+  pon('calentamiento', 'Awd3p-E6qfM', 'Paloma Sala', 'Tú, en este orden: 15 min de trote, movilidad y 4 rectas.', 'rótulos en español');
+  pon('movilidad', 'Awd3p-E6qfM', 'Paloma Sala', 'Los tobillos, en el 0:18; el resto, del 1:54 al 3:05. Faltan las zancadas.', 'rótulos en español');
+  pon('cuestas', '6gFqaZRgK8k', 'CPpuntocom', 'No dice cómo se baja: tú, andando. Y la pisada, no la cambies a propósito.');
+  pon('alegre', '_IZ5_ks-tOc', 'RunArnoRun', 'En el vídeo va de una marca a otra: tú, por minutos y con «solo frases cortas».', 'inglés, con doblaje automático');
+  pon('talon', '8gR4Lfp5dBw', 'Complete Pilates', 'No da los segundos: dos para subir y dos para bajar.', 'inglés, con doblaje automático');
+  pon('barra', '-X7z4Zxv464', 'S4S - Preparación física', 'Con 36 s ya hay 1 punto, no 0. Del 0:41 al 0:49, los pies se van delante: eso es nulo.');
+  pon('circuito', 'v__XicGQ26E', 'Formación Ninja | Academia Policía', 'La pasada de 1:05 es la de tu ficha (la llama «lado izquierdo»). La de 1:22, al revés.');
   /* la agilidad de mientras no llega el kit */
   pon('agilidad', 'SGGUgbHbbdM', 'Javier Suárez', 'Fíjate en el giro, de 0:05 a 0:13: frena, baja la cadera y empuja. No trae el slalom.', 'rótulos en español');
   /* Barra */
-  /*@BARRA@*/
+  pon('postura', '-X7z4Zxv464', 'S4S - Preparación física', 'Fíjate del 1:00 al 1:40: cadera recta, cabeza en línea y barbilla por encima de la barra.');
+  pon('bajadas', '-gWX9XacAl0', 'Kranos Calistenia', 'En el vídeo se descuelga de un cajón alto, sin saltar. Tú: 2 s arriba y 5 s bajando.');
+  pon('remo', 'nUNm1UNIK7Q', 'Vitar Club', 'Lo hace en una máquina con raíles. Te vale cualquier barra fija a la altura de la cintura.');
+  pon('colgadaEstirados', 'q8EYTEFs1MQ', 'Calixpert', 'Fíjate desde 0:24: hombros abajo y quieta. No hace falta adelantar los pies.', 'inglés, con doblaje automático');
+  pon('colgada90', 'a8IrlMO-0wY', 'Calixpert', 'La postura sale en 0:36. En el vídeo se entra sin saltar; tú, con el salto desde el cajón.', 'inglés, con doblaje automático');
   CR.video = function (id) {
     var v = V[id]; if (!v || !/^https:\/\//.test(v.url)) return '';
     return '<div class="te-ej-f cr-vid"><a class="btn sec" href="' + esc(v.url) + '" target="_blank" rel="noopener noreferrer">' + PC.icon('video', 'sm') + 'Ver vídeo</a><small>' + esc(v.canal + ' · ' + (/^(sin|rótulos) /.test(v.idioma) ? '' : 'en ') + v.idioma) + '</small>' + (v.nota ? '<p>' + PC.uds(v.nota) + '</p>' : '') + '</div>';

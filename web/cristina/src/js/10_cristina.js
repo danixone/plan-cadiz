@@ -17,6 +17,11 @@
   var PC = window.PC;
   if (!PC) return;
   var D = PC.D, der = D.derivados || {}, plan = D.plan || {};
+  /* las guías de los ejercicios van una sola vez en los datos (web.guias, de construir.py) y cada paso lleva su número: aquí vuelven a su sitio, antes de que nadie las lea */
+  (function (G, W) {
+    function pon(p) { if (typeof p.guia === 'number') p.guia = G[p.guia]; (p.pasos || []).forEach(pon); }
+    if (G) Object.keys(W).forEach(function (f) { (W[f].pasos || []).forEach(pon); });
+  })(D.web.guias, D.web.dias || {});
   PC.ATLETA = 'cristina';
   /* lo leen los módulos de Daniel (20_hoy.js…): nombre en «Sesión de …», bandera del camino y monigote rosa */
   var ESCALON = ((plan.objetivo || {}).escalones || []).reduce(function (o, e) { o[e.id] = PC.fmt.parseT(e.marca); return o; }, {});
