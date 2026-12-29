@@ -45,6 +45,6 @@
   pon('peso-muerto-hexagonal', 'ngwEa50dG00', VC, 'La barra va sin discos y sobre dos tacos: el movimiento es el mismo.');
   pon('hip-thrust', 'lum_ZjX0lLo', VC, 'Arriba, en el vídeo mira al techo: tú, la barbilla hacia el pecho.');
   pon('sentadilla-hack', 'IX7X1vmrsgY', BA, 'En el vídeo baja algo más: tú, hasta que los muslos queden paralelos a la plataforma.');
-  pon('sissy', 'EWsG5jS550I', 'Whiting Fitness Gym', 'Dura 13 segundos. Las manos van al pecho: las tuyas, a los agarres al llegar abajo.', 'sin voz');
+  pon('sissy', 'EWsG5jS550I', 'Whiting Fitness Gym', 'Dura 13 segundos. En el vídeo las manos van al pecho: las tuyas, a los agarres.', 'sin voz');
   pon('extension-lumbar', 'MpBAD9a3uD4', DL);
 })();

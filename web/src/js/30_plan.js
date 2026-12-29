@@ -357,7 +357,6 @@
   function pieHoja(iso) {
     var hoy = PC.hoyIso();
     var a = PC.el('a', { 'class': 'btn sec block pl-abrir', href: iso === hoy ? '#hoy' : '#hoy/' + iso }, PC.icon('hoy', 'sm') + 'Abrir en Hoy');
-    a.addEventListener('click', function () { hojaDe = null; marcarCelda(null, false); PC.sheet.cerrar(true); });
     return a;
   }
   function abrirDia(iso) {
@@ -376,6 +375,11 @@
     if (tarjeta && tarjeta.nodeType === 1) cont.appendChild(tarjeta); else cont.appendChild(fichaLectura(dia, iso));
     var v = versionesDelDia(dia, iso); if (v) cont.appendChild(v);
     cont.appendChild(pieHoja(iso));
+    /* un enlace que lleva a otra pantalla («Cómo se hace →», «Abrir en Hoy») cierra la hoja: si no, se queda encima y la tapa */
+    cont.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (a && a.getAttribute('href').indexOf('#plan/') !== 0) { hojaDe = null; marcarCelda(null, false); PC.sheet.cerrar(true); }
+    });
     hojaDe = iso;
     marcarCelda(iso, true);
     PC.sheet.abrir(cap(PC.fmt.dia(iso, 'larga')), cont, {

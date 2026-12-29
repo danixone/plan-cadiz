@@ -32,6 +32,7 @@
 .cr-cl-t{font-size:var(--fs-sm);font-weight:var(--fw-semi);color:var(--text-2)}
 .cr-cl-q small{font-size:var(--fs-xs);color:var(--text-3)}
 .cr-cl-q .seg button{padding:0 4px;text-align:center;line-height:1.15}
+@media (max-width:374px){.cr-cl-q .seg.cuatro{grid-auto-flow:row;grid-template-columns:1fr 1fr}}
 .cr-cl-q .stepper{justify-self:start}
 .cr-cl-ops{display:flex;flex-wrap:wrap;gap:6px}
 .cr-cl-ops button{min-height:var(--tap);padding:0 12px;border:1px solid var(--border-strong);border-radius:var(--r-pill);background:var(--surface);color:var(--text-2);font:inherit;cursor:pointer}

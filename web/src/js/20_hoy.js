@@ -1091,7 +1091,7 @@
     return m && !/\d$/.test(m[1]) ? { t: m[1], resto: m[2] } : null;
   }
   function cifras(t) {
-    return esc(t).replace(/(\d+(?:[.,]\d+)?\s*×\s*\d+(?:[.,]\d+)?(?:\s*(?:min|s|m)\b)?|\d{1,2}:\d{2}(?:,\d)?|\d+(?:[.,]\d+)?(?:\s*[-–]\s*\d+(?:[.,]\d+)?)?\s*(?:min|s|m|%)(?![\wáéíóúñ]))/g, '<b>$1</b>');
+    return pegado(esc(t).replace(/(\d+(?:[.,]\d+)?\s*×\s*\d+(?:[.,]\d+)?(?:\s*(?:min|s|m)\b)?|\d{1,2}:\d{2}(?:,\d)?|\d+(?:[.,]\d+)?(?:\s*[-–]\s*\d+(?:[.,]\d+)?)?\s*(?:min|s|m|%)(?![\wáéíóúñ]))/g, '<b>$1</b>'));
   }
   function mayus(t) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
   function htmlHacesLista(txt, etiqueta, qa) {
@@ -1109,9 +1109,9 @@
     });
     var h = ['<div class="hh"' + (qa ? ' data-qa-clave="hoyhaces"' : '') + '><p class="hh-k">' + esc(etiqueta) + '</p>'];
     var lista = [];
-    function cerrar() { if (lista.length) { h.push('<ol class="hh-l">' + lista.join('') + '</ol>'); lista = []; } }
+    function cerrar() { if (lista.length) { h.push(lista.length > 1 ? '<ol class="hh-l">' + lista.join('') + '</ol>' : '<ul class="hh-l una">' + lista[0] + '</ul>'); lista = []; } }
     filas.forEach(function (f) {
-      if (f.sub) { cerrar(); h.push('<p class="hh-t">' + esc(f.sub) + '</p>'); }
+      if (f.sub) { cerrar(); h.push('<p class="hh-t">' + uds(f.sub) + '</p>'); }
       else lista.push('<li><span>' + cifras(f.t) + '</span></li>');
     });
     cerrar();
@@ -1865,10 +1865,10 @@
       h.push(t && !t.acabado() ? '<div class="hoy-fz-ctl"><button type="button" class="btn sec" data-z="mas15">+15 s</button><button type="button" class="btn sec" data-z="saltar">Saltar</button><button type="button" class="btn sec" data-z="pausa">' + (t.activo() ? 'Pausa' : 'Seguir') + '</button></div>' :
         '<button type="button" class="btn pri lg block" data-z="pempieza">Empezar</button>');
     } else h.push('<button type="button" class="btn pri lg block" data-z="psig">Hecho: siguiente paso</button>');
-    h.push(htmlGuia(q.guia, 1) + '</section>');          /* detrás de la cuenta, que no se salga de la pantalla */
-    var sig = L[i + 1];
-    if (sig) h.push('<p class="hoy-fz-l">Después: ' + esc(sig.t) + (sig.timer && !sig.tras ? ' · ' + PC.fmt.t(sig.timer) + (q.timer ? (sig.coloca ? ' (al pitar tienes ' + sig.coloca + ' s para colocarte)' : ' (empieza solo al pitar)') : '') : '') + '</p>');
     if (i > 0) h.push('<button type="button" class="btn ghost" data-z="pprev">Paso anterior</button>');
+    h.push(htmlGuia(q.guia, 1) + '</section>');          /* detrás de la cuenta y de los botones, que no se salgan de la pantalla */
+    var sig = L[i + 1];
+    if (sig) h.push('<p class="hoy-fz-l">Después: ' + uds(sig.t) + (sig.timer && !sig.tras ? ' · ' + PC.fmt.t(sig.timer) + (q.timer ? (sig.coloca ? ' (al pitar tienes ' + sig.coloca + ' s para colocarte)' : ' (empieza solo al pitar)') : '') : '') + '</p>');
     return h.join('');
   }
   function irPaso(i, auto) {

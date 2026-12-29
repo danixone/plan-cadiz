@@ -172,7 +172,7 @@
   /* ---------------------------------------------------------------- pintar */
   var NIVEL = { verde: ['ok', 'g', 'Adelante'], freno: ['ok', 'g', 'Con frenos'], suave: ['warn', 'a', 'Rebaja'], sin: ['bad', 'r', 'Sin carrera'], no: ['bad', 'r', 'No se entrena'], medico: ['bad', 'r', 'Médico'] };
   function segHTML(campo, valor, ops, nombre) {
-    return '<div class="seg" role="group" aria-label="' + esc(nombre) + '">' + ops.map(function (o) {
+    return '<div class="seg' + (ops.length > 3 ? ' cuatro' : '') + '" role="group" aria-label="' + esc(nombre) + '">' + ops.map(function (o) {
       return '<button type="button" data-ck="' + campo + '" data-v="' + o[0] + '" aria-pressed="' + (valor === o[0] ? 'true' : 'false') + '">' + esc(o[1]) + '</button>';
     }).join('') + '</div>';
   }
