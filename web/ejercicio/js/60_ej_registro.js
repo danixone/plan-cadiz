@@ -400,7 +400,7 @@
   function bienHecho(k, v) {
     var x = json(v), d = /^pc-ej-dia-(.*)$/.exec(k);
     if (/^pc-ej-(peso|medidas|tests)$/.test(k)) return Array.isArray(x);
-    if (k === 'pc-ej-toca') return obj(x) && Object.keys(x).every(function (f) { return FE.test(f) && obj(x[f]) && Object.keys(x[f]).every(function (i) { return obj(x[f][i]); }); });
+    if (k === 'pc-ej-toca') return obj(x) && Object.keys(x).every(function (f) { return FE.test(f) && obj(x[f]) && Object.keys(x[f]).every(function (i) { return EJ.tocaBien(x[f][i]); }); });
     return !d || (FE.test(d[1]) && obj(x) && x.v === 1 && obj(x.ej) && obj(x.antes) && obj(x.fue) && Object.keys(x.ej).every(function (i) { var e = x.ej[i]; return obj(e) && (e.series === undefined || (Array.isArray(e.series) && e.series.every(obj))); }));
   }
   /* mira lo pegado sin escribir nada: {nu, mz, di: [[clave, valor]], ig} o el motivo por el que no vale */

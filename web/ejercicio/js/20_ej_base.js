@@ -39,9 +39,15 @@
   function nSeries(b, d) { return (d && d.nser && d.nser[b.clave]) || b.series || 1; }
   /* el peso que le dice el entrenador para un ejercicio de un día: {p, u, r, n} (p, null si no lleva peso; r, «12-15» si no son las de la plantilla; n, una nota) o null.
      Llega pegando en Registro el bloque que él manda por el chat (pc-ej-toca: {fecha: {id: {…}}}): nunca está en el repositorio */
-  function toca(iso, id) { var x = ((PC.store.get('ej-toca', null) || {})[iso] || {})[id]; return x && typeof x === 'object' && (x.p > 0 || x.r) ? { p: x.p > 0 ? +x.p : null, u: UNI[x.u] ? x.u : unidad(id), r: x.r ? String(x.r) : '', n: x.n ? String(x.n) : '' } : null; }
+  function toca(iso, id) { var x = ((PC.store.get('ej-toca', null) || {})[iso] || {})[id]; return tocaBien(x) ? { p: x.p || null, u: x.u, r: x.r ? String(x.r) : '', n: x.n || '' } : null; }
+  /* un peso siempre con su unidad y unas repeticiones que se entienden («8», «12-15» o «40 s»): con otra cosa no se pega ni se enseña */
+  function tocaBien(x) {
+    return !!x && typeof x === 'object' && !!(x.p || x.r) && (x.p == null || (typeof x.p === 'number' && x.p > 0 && x.u !== 'cuerpo' && !!UNI[x.u])) && (!x.r || /^\d+(-\d+)?( s)?$/.test(x.r)) && (!x.n || typeof x.n === 'string');
+  }
   /* las repeticiones de ese día: las que le ha dicho el entrenador o las de la plantilla, con su «por lado» */
   function reps(b, d) { var x = d && b.modo !== 'rampa' && toca(d.iso, b.id); return x && x.r ? x.r + (b.porLado ? ' por ' + b.porLado : '') : b.reps; }
+  /* de «12-15», [12, 15]; de «40 s», [40, 40] */
+  function margen(b, d) { var m = /^(\d+)(?:-(\d+))?/.exec(reps(b, d)); return m ? [+m[1], +(m[2] || m[1])] : [b.repsMin || 0, b.repsMax || 0]; }
   /* la pauta de un ejercicio, la misma en Hoy, en Plan y en Técnica: «3 × 8-12»; en la prueba de cargas, «hasta 5 × 10» (el tope sale del objetivo de ese día) */
   function pauta(b, d) {
     var R = d && d.rampa, n = nSeries(b, d), r = reps(b, d);
@@ -216,7 +222,7 @@
     e.classList.add('on'); clearTimeout(avT); avT = setTimeout(function () { e.classList.remove('on'); }, op.ms || (op.accion ? 6000 : 2200));
   }
 
-  PC.EJ = { desde: DESDE, hasta: hasta, dia: dia, plantilla: plantilla, bloques: bloques, nSeries: nSeries, pauta: pauta, reps: reps, toca: toca, carga: carga, pareja: pareja, fase: fase, cortar: cortar, lista: lista, objetivo: objetivo, raro: raro, reserva: reserva, tocaReserva: tocaReserva, ficha: function (id) { return porId[id] || null; }, reglas: (P.plan2027 || {}).reglas || [],
+  PC.EJ = { desde: DESDE, hasta: hasta, dia: dia, plantilla: plantilla, bloques: bloques, nSeries: nSeries, pauta: pauta, reps: reps, margen: margen, toca: toca, tocaBien: tocaBien, carga: carga, pareja: pareja, fase: fase, cortar: cortar, lista: lista, objetivo: objetivo, raro: raro, reserva: reserva, tocaReserva: tocaReserva, ficha: function (id) { return porId[id] || null; }, reglas: (P.plan2027 || {}).reglas || [],
     leer: leer, guardar: guardar, gancho: gancho, correr: correr, aviso: aviso,
     UNI: UNI, peso: peso, coma: coma, ajuste: ajuste, ajustar: ajustar, unidad: unidad, salto: salto, cargas: cargas, ultima: ultima, viejo: viejo, registrada: registrada, hecha: hecha };
 

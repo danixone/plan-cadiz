@@ -50,14 +50,17 @@
   }
 
   /* ============ series ============ */
+  /* la serie a medio escribir. Empieza como la anterior; si es la primera, con lo que toca: el peso que le ha dicho el entrenador y las repeticiones, si son una cifra.
+     a: [peso, repeticiones] que puso la página sola. Si el entrenador manda otros, se cambian; lo que haya escrito él, no */
   function borr(iso, b) {
-    var t = b.modo === 'rampa' ? null : EJ.toca(iso, b.id), x; if (BOR.f !== iso) BOR = { f: iso, e: {} };
-    if (!BOR.e[b.id]) {
-      var S = serie(EJ.leer(iso), b.id), u = S[S.length - 1] || {};
-      BOR.e[b.id] = { p: u.p != null ? u.p : '', r: u.r || (t && t.r ? (/^\d+$/.test(t.r) ? +t.r : '') : b.repsMin && b.repsMin === b.repsMax && b.modo !== 'tiempo' ? b.repsMin : ''), rir: null, s1: '', s2: '' };
-    }
-    x = BOR.e[b.id]; if (t && t.p && x.p === '' && t.u === unidad(b.id)) x.p = t.p;   /* el peso que le ha dicho el entrenador ya va puesto */
-    return x;
+    if (BOR.f !== iso) BOR = { f: iso, e: {} };
+    var S = serie(EJ.leer(iso), b.id), u = S[S.length - 1], x = BOR.e[b.id], cifra = function (m) { return b.modo !== 'tiempo' && m[0] && m[0] === m[1] ? m[0] : ''; }, t, n, a;
+    if (u) return x || (BOR.e[b.id] = { p: u.p != null ? u.p : '', r: u.r || '', rir: null, s1: '', s2: '' });
+    t = b.modo === 'rampa' ? null : EJ.toca(iso, b.id); n = [t && t.p && t.u === unidad(b.id) ? t.p : '', cifra(EJ.margen(b, EJ.dia(iso)))];
+    x = x || (BOR.e[b.id] = { p: '', r: n[1], rir: null, s1: '', s2: '', a: n }); a = x.a || ['', cifra([b.repsMin, b.repsMax])];
+    if (x.p === '' || x.p === a[0]) x.p = n[0];
+    if (x.r === a[1]) x.r = n[1];
+    x.a = n; return x;
   }
   /* lo que toca hoy con esa máquina, dicho por el entrenador (EJ.toca). Si él la cuenta de otra forma, un botón la cambia */
   function htmlToca(b, d) {
@@ -287,7 +290,7 @@
   function paso(id, c, q, suma) {
     var iso = H.iso(), b = bloque(EJ.dia(iso), id), x = borr(iso, b), el = $('#ej-i-' + id + '-' + c), v;
     v = num(x[c]);
-    if (v === null && !suma) { if (c === 'p') { el.focus(); return false; } v = (b.repsMin || 1) - q; }
+    if (v === null && !suma) { if (c === 'p') { el.focus(); return false; } v = (EJ.margen(b, EJ.dia(iso))[0] || 1) - q; }
     x[c] = Math.max(0, Math.round(((v || 0) + (suma || q * (c === 'p' ? salto(id) : 1))) * 100) / 100); el.value = coma(x[c]);
     guardaB(); PC.vibrar(8); return true;
   }
@@ -323,9 +326,9 @@
     var d = EJ.dia(PL.f); $('#ej-s-' + id).innerHTML = htmlSeries(bloque(d, id), d); pintaPlancha();
   }
   function pintaPlancha() {
-    var s = (PC.ahora() - PL.t0) / 1000, b = bloque(EJ.dia(PL.f), PL.id), n = $('#ej-pl-t');
+    var s = (PC.ahora() - PL.t0) / 1000, d = EJ.dia(PL.f), mx = EJ.margen(bloque(d, PL.id), d)[1], n = $('#ej-pl-t');
     if (s >= 0 && !PL.on) { PL.on = true; PC.audio.pitido(1); }
-    if (b.repsMax && s >= b.repsMax) { avisa(); paraPlancha(b.repsMax); return; }
+    if (mx && s >= mx) { avisa(); paraPlancha(mx); return; }
     if (n) n.textContent = s < 0 ? String(Math.ceil(-s)) : ms(Math.floor(s));
   }
   function paraPlancha(s) {
