@@ -375,11 +375,6 @@
     if (tarjeta && tarjeta.nodeType === 1) cont.appendChild(tarjeta); else cont.appendChild(fichaLectura(dia, iso));
     var v = versionesDelDia(dia, iso); if (v) cont.appendChild(v);
     cont.appendChild(pieHoja(iso));
-    /* un enlace que lleva a otra pantalla («Cómo se hace →», «Abrir en Hoy») cierra la hoja: si no, se queda encima y la tapa */
-    cont.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href^="#"]');
-      if (a && a.getAttribute('href').indexOf('#plan/') !== 0) { hojaDe = null; marcarCelda(null, false); PC.sheet.cerrar(true); }
-    });
     hojaDe = iso;
     marcarCelda(iso, true);
     PC.sheet.abrir(cap(PC.fmt.dia(iso, 'larga')), cont, {
@@ -953,6 +948,9 @@
       if (ck) { marcarPendiente(ck); return; }
     });
   }
+  function cerrarHoja() { if (hojaDe && PC.sheet.abierta()) { hojaDe = null; marcarCelda(null, false); PC.sheet.cerrar(true); } }
+  /* al pasar a otra pantalla («Cómo se hace →», «Abrir en Hoy», el botón de volver) la hoja se cierra: si no, se queda encima y la tapa */
+  DOC.addEventListener('pc:vista', function (e) { if (e.detail.vista !== 'plan') cerrarHoja(); });
   PC.vista('plan', {
     init: function (r) { root = r; pintarTodo(); enlazar(); },
     show: function (sub) {
@@ -968,7 +966,7 @@
         abrirDia(m[1]);
         return true;
       }
-      if (hojaDe && PC.sheet.abierta()) { hojaDe = null; marcarCelda(null, false); PC.sheet.cerrar(true); }
+      cerrarHoja();
       return false;
     },
     resize: function () { dibujos.forEach(function (d) { try { d.fn(d.fig); } catch (e) { PC._err('plan · gráfica', e); } }); },
