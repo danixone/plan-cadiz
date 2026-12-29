@@ -278,7 +278,7 @@ Directo y sin adornos. Encaja bien las malas noticias y corrige rápido; lo que 
 
 - **Hoy** · el entrenamiento del día de un vistazo: qué toca, los números y la lista. «Empezar» abre la sesión en marcha: serie a serie con kilos, repeticiones y reserva, descanso con temporizador y, en la carrera, los tramos con su cuenta atrás. Con ejercicios sin hacer se cierra con «Terminar aquí». «Ya la he hecho» es para apuntarla después, sin descansos ni duración, y «Apuntar la de ese día», lo mismo en un día pasado; «Hacerla hoy», en una de otro día que falta, para un festivo o un viaje: la copia dice el día en que la hizo. Al acabar, «Copiar para el entrenador», que es lo que Daniel me pega.
 - **Plan** · fases, semanas con sus minutos de trote, la hoja de cada día, la semana tipo, las doce reglas de `plan.plan2027.reglas` y los pendientes.
-- **Técnica** · una ficha por ejercicio: ajuste de la máquina, cómo se hace, qué evitar, enlace a un vídeo (`48_ej_videos.js`) y, cuando estén, las figuras en 3D.
+- **Técnica** · una ficha por ejercicio: ajuste de la máquina, cómo se hace, qué evitar, enlace a un vídeo (`48_ej_videos.js`) y su figura en 3D desde dos ángulos, en movimiento las que ya tienen vídeo (faltan figuras: ver «Pendiente de este plan»).
 - **Registro** · peso, medidas, cargas y tests. **Lo apuntado vive solo en su móvil** (claves `pc-ej-…`) hasta que lo copia: «Copiar todo» y «Pegar» sirven de copia de seguridad.
 - **Cómo voy** · la evolución de lo anterior.
 
@@ -413,7 +413,7 @@ Después de escribir un día, `PYTHONPATH=web/herramientas python3 web/ejercicio
 
 **Fichas de técnica:** en `plan.tecnicaGimnasio` (26: `como`, `ojo` y `marcas`, que son los ajustes de la máquina) y ocho en espera. Cada bloque de `sesionesTipo.gimnasio` lleva `ej`, el id de su ficha; los tres que no tienen (las dos planchas y el crunch inverso) salen con su `detalle`. Nombres corregidos por Daniel: la de trineo es «sentadilla hack»; el pecho del lunes es «press de pecho sentado en máquina», y la que salía como press inclinado es la de press militar (28-12). El inventario del gimnasio y su mapa están en la memoria privada, no en el repositorio: es una instalación militar.
 
-**Pendiente de este plan:** las figuras de técnica en 3D (en marcha), rehacer los números de la dieta cuando mande peso y medidas, y lo que hay en `plan.pendientes`.
+**Pendiente de este plan:** las figuras de técnica en 3D que faltan y sus vídeos (se publican ejercicio a ejercicio; las que hay, en `web/ejercicio/js/49_ej_figuras.js`), rehacer los números de la dieta cuando mande peso y medidas, y lo que hay en `plan.pendientes`.
 
 # CRISTINA (desde el 11-10-2026)
 

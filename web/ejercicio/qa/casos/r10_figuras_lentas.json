@@ -1,0 +1,992 @@
+[
+ {
+  "id": "tema_ida_y_vuelta_mientras_baja",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "js",
+    "tarda(700)"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    450
+   ],
+   [
+    "js",
+    "PC.tema.poner(T1);true"
+   ],
+   [
+    "espera",
+    150
+   ],
+   [
+    "js",
+    "PC.tema.poner(T0);true"
+   ],
+   [
+    "espera",
+    2600
+   ],
+   [
+    "js",
+    "if(!(parar()))throw new Error(\"no se mueve\");true"
+   ],
+   [
+    "js",
+    "cuadra()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "tema_ida_y_vuelta_en_marcha",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    1500
+   ],
+   [
+    "js",
+    "cuadra()"
+   ],
+   [
+    "js",
+    "tarda(900)"
+   ],
+   [
+    "js",
+    "PC.tema.poner(T1);true"
+   ],
+   [
+    "espera",
+    250
+   ],
+   [
+    "js",
+    "PC.tema.poner(T0);true"
+   ],
+   [
+    "espera",
+    2300
+   ],
+   [
+    "js",
+    "if(!(parar()))throw new Error(\"no se mueve\");true"
+   ],
+   [
+    "js",
+    "cuadra()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "tema_ida_y_vuelta_en_ancho",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "js",
+    "ancho(932)"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    1700
+   ],
+   [
+    "js",
+    "cuadra()"
+   ],
+   [
+    "js",
+    "tarda(900)"
+   ],
+   [
+    "js",
+    "PC.tema.poner(T1);true"
+   ],
+   [
+    "espera",
+    250
+   ],
+   [
+    "js",
+    "PC.tema.poner(T0);true"
+   ],
+   [
+    "espera",
+    2300
+   ],
+   [
+    "js",
+    "cuadra()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "reducir_movimiento_al_bajar_se_para",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "js",
+    "reduce()"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    1300
+   ],
+   [
+    "js",
+    "if(!(!parar()&&foto()===0))throw new Error(\"arranca sola con Reducir movimiento\");true"
+   ],
+   [
+    "clic",
+    "[data-mov]"
+   ],
+   [
+    "espera",
+    900
+   ],
+   [
+    "js",
+    "if(!(parar()))throw new Error(\"al tocar no se mueve\");true"
+   ],
+   [
+    "js",
+    "cuadra()"
+   ],
+   [
+    "js",
+    "window.scrollTo(0,99999);true"
+   ],
+   [
+    "espera",
+    700
+   ],
+   [
+    "js",
+    "var r=document.querySelector('.ej-vistas').getBoundingClientRect(),z=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))/r.height;if(innerWidth<900&&z>=.5)throw new Error('no ha bajado: se ve al '+z);if(z<.5&&!(VV.every(function(v){return v.paused})&&!parar()))throw new Error('se ve al '+z+' y el vídeo sigue en marcha');true"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "reducir_movimiento_al_ir_a_Hoy_se_para",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "js",
+    "reduce()"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    1300
+   ],
+   [
+    "clic",
+    "[data-mov]"
+   ],
+   [
+    "espera",
+    900
+   ],
+   [
+    "ir",
+    "hoy"
+   ],
+   [
+    "espera",
+    1500
+   ],
+   [
+    "js",
+    "if(!(VV.every(function(v){return v.paused})))throw new Error(\"en Hoy, con Técnica oculta, el vídeo sigue en marcha\");true"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "reducir_movimiento_sin_red_una_postura",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "js",
+    "reduce()"
+   ],
+   [
+    "js",
+    "sinred()"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    900
+   ],
+   [
+    "clic",
+    "[data-mov]"
+   ],
+   [
+    "espera",
+    300
+   ],
+   [
+    "js",
+    "window.a=foto();true"
+   ],
+   [
+    "espera",
+    900
+   ],
+   [
+    "js",
+    "window.b=foto();true"
+   ],
+   [
+    "espera",
+    900
+   ],
+   [
+    "js",
+    "if(!(a===1&&b===1&&foto()===1&&!parar()))throw new Error(\"con Reducir movimiento las fotos van y vienen solas\");true"
+   ],
+   [
+    "js",
+    "cuadra()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "tema_sin_red_no_deja_el_otro_fondo",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    1500
+   ],
+   [
+    "js",
+    "sinred()"
+   ],
+   [
+    "js",
+    "PC.tema.poner(T1);true"
+   ],
+   [
+    "espera",
+    900
+   ],
+   [
+    "js",
+    "cuadra()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "parar_y_cambiar_de_angulo",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    1500
+   ],
+   [
+    "clic",
+    "[data-mov]"
+   ],
+   [
+    "espera",
+    200
+   ],
+   [
+    "js",
+    "(function(){var b=document.querySelector('[data-vis=\"1\"]');if(b.offsetWidth)b.click();return true})()"
+   ],
+   [
+    "espera",
+    300
+   ],
+   [
+    "js",
+    "cuadra()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "parar_mientras_baja_el_otro_angulo",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    1500
+   ],
+   [
+    "js",
+    "tarda(900)"
+   ],
+   [
+    "js",
+    "(function(){var b=document.querySelector('[data-vis=\"1\"]');if(b.offsetWidth)b.click();return true})()"
+   ],
+   [
+    "espera",
+    300
+   ],
+   [
+    "clic",
+    "[data-mov]"
+   ],
+   [
+    "espera",
+    1500
+   ],
+   [
+    "js",
+    "cuadra()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "volver_a_un_angulo_ya_visto_sin_foto_por_medio",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    1500
+   ],
+   [
+    "js",
+    "window.vis=function(n){var b=document.querySelector('[data-vis=\"'+n+'\"]');if(b.offsetWidth)b.click();return true};vis(1)"
+   ],
+   [
+    "espera",
+    1300
+   ],
+   [
+    "js",
+    "vis(0);[].every.call(document.querySelectorAll('.ej-vista'),function(y){return !y.offsetWidth||y.classList.contains('anda')})||(function(){throw new Error('al volver al ángulo de antes asoma la foto')})()"
+   ],
+   [
+    "espera",
+    700
+   ],
+   [
+    "js",
+    "cuadra()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "red_lenta_sola",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "js",
+    "tarda(6000)"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    3000
+   ],
+   [
+    "js",
+    "cuadra()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "red_lenta_tocada",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "js",
+    "tarda(9000)"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    400
+   ],
+   [
+    "js",
+    "if(parar())document.querySelector('[data-mov]').click();document.querySelector('[data-mov]').click();window.S={};window._i=setInterval(function(){S[foto()]=1},60);true"
+   ],
+   [
+    "espera",
+    4600
+   ],
+   [
+    "js",
+    "if(!(S[0]&&S[1]))throw new Error(\"a los 4,6 s de tocar «Ver el movimiento» no se ha movido nada\");true"
+   ],
+   [
+    "js",
+    "clearInterval(_i);true"
+   ],
+   [
+    "js",
+    "cuadra(null,1)"
+   ],
+   [
+    "espera",
+    6500
+   ],
+   [
+    "js",
+    "cuadra()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "dos_figuras_la_parada_cambia_de_tema",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    1400
+   ],
+   [
+    "js",
+    "(function(){var c=fig();c.insertAdjacentHTML('afterend',PC.figura(PC.EJ.FIGURAS['curl-femoral']));window.A=c;window.B=document.querySelectorAll('.ej-tfigs')[1];return true})()"
+   ],
+   [
+    "espera",
+    900
+   ],
+   [
+    "js",
+    "A.querySelector('[data-mov]').click();if(!parar(B))B.querySelector('[data-mov]').click();true"
+   ],
+   [
+    "espera",
+    900
+   ],
+   [
+    "js",
+    "PC.tema.poner(T1);true"
+   ],
+   [
+    "espera",
+    1400
+   ],
+   [
+    "js",
+    "cuadra(B)"
+   ],
+   [
+    "js",
+    "cuadra(A)"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)",
+  "alto": 1500
+ },
+ {
+  "id": "de_ancho_a_estrecho",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "js",
+    "ancho(932)"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    1700
+   ],
+   [
+    "js",
+    "cuadra()"
+   ],
+   [
+    "js",
+    "ancho(430)"
+   ],
+   [
+    "espera",
+    1300
+   ],
+   [
+    "js",
+    "cuadra()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "de_estrecho_a_ancho",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "js",
+    "ancho(430)"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    1500
+   ],
+   [
+    "js",
+    "cuadra()"
+   ],
+   [
+    "js",
+    "ancho(932)"
+   ],
+   [
+    "espera",
+    1300
+   ],
+   [
+    "js",
+    "cuadra()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "en_ancho_falla_un_video",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "js",
+    "ancho(932)"
+   ],
+   [
+    "js",
+    "window.fetch=function(u,op){return /lado/.test(u)?Promise.reject(new TypeError('x')):F0.call(window,u,op)};true"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    1500
+   ],
+   [
+    "js",
+    "cuadra()"
+   ],
+   [
+    "clic",
+    "[data-mov]"
+   ],
+   [
+    "espera",
+    1000
+   ],
+   [
+    "js",
+    "cuadra(null,1)"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "fotos_en_marcha_y_cambia_el_tema",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "js",
+    "PC.EJ.FIGURAS.abductor.vistas.forEach(function(x){delete x.mov});true"
+   ],
+   [
+    "ir",
+    "tecnica/ej/abductor"
+   ],
+   [
+    "espera",
+    800
+   ],
+   [
+    "clic",
+    "[data-mov]"
+   ],
+   [
+    "espera",
+    1300
+   ],
+   [
+    "js",
+    "if(!(parar()))throw new Error(\"no pasa de una foto a otra\");true"
+   ],
+   [
+    "js",
+    "PC.tema.poner(T1);true"
+   ],
+   [
+    "espera",
+    300
+   ],
+   [
+    "js",
+    "if(!(parar()))throw new Error(\"cambiar de tema corta el movimiento\");true"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "de_la_foto_al_video_desde_el_principio",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    2600
+   ],
+   [
+    "clic",
+    "[data-mov]"
+   ],
+   [
+    "espera",
+    150
+   ],
+   [
+    "js",
+    "window._t=fig().querySelector('video').currentTime;if(!(_t>.7))throw new Error('se ha parado muy pronto: '+_t);true"
+   ],
+   [
+    "clic",
+    ".ej-tfigs [data-pos=\"0\"]"
+   ],
+   [
+    "espera",
+    100
+   ],
+   [
+    "js",
+    "window._m=[];window._i=setInterval(function(){var v=fig().querySelector('video');if(!v.paused)_m.push(v.currentTime)},30);true"
+   ],
+   [
+    "clic",
+    "[data-mov]"
+   ],
+   [
+    "espera",
+    500
+   ],
+   [
+    "js",
+    "clearInterval(_i);if(!_m.length||_m[_m.length-1]>.75)throw new Error('no empieza por el principio: '+_m.slice(0,3)+' … '+_m.slice(-1));true"
+   ],
+   [
+    "js",
+    "cuadra()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "parar_y_seguir_donde_estaba",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    2300
+   ],
+   [
+    "clic",
+    "[data-mov]"
+   ],
+   [
+    "espera",
+    150
+   ],
+   [
+    "js",
+    "window._t=fig().querySelector('video').currentTime;true"
+   ],
+   [
+    "clic",
+    "[data-mov]"
+   ],
+   [
+    "espera",
+    350
+   ],
+   [
+    "js",
+    "var t=fig().querySelector('video').currentTime;if(innerWidth<900&&!(t>=_t&&t<_t+.8))throw new Error('no sigue donde estaba: '+_t+' y '+t);true"
+   ],
+   [
+    "js",
+    "cuadra()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "cambia_de_angulo_mientras_baja_sola_y_no_llega",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "js",
+    "window.fetch=function(){return new Promise(function(){})};true"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    700
+   ],
+   [
+    "js",
+    "(function(){var b=document.querySelector('[data-vis=\"1\"]');if(b.offsetWidth)b.click();return true})()"
+   ],
+   [
+    "espera",
+    3000
+   ],
+   [
+    "js",
+    "if(!(!parar()&&foto()===0))throw new Error(\"nadie la ha tocado y dice Parar\");true"
+   ],
+   [
+    "js",
+    "cuadra()"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ },
+ {
+  "id": "play_que_no_contesta",
+  "hoy": "2026-12-30",
+  "ruta": "tecnica",
+  "pasos": [
+   [
+    "js",
+    "(function(){\nvar o=URL.createObjectURL,ce=document.createElement;window.N={};window.VV=[];window.TAM={};var F1=window.fetch;\nwindow.F0=function(u,op){return F1.call(window,u,op).then(function(r){var b=r.blob;r.blob=function(){return b.call(r).then(function(x){TAM[x.size]=/oscuro/.test(u)?'oscuro':'claro';return x})};return r})};window.fetch=F0;\nURL.createObjectURL=function(b){var s=o.call(URL,b);N[s]=TAM[b.size];return s};\ndocument.createElement=function(t){var e=ce.apply(document,arguments);if(/^video$/i.test(t))VV.push(e);return e};\nwindow.tarda=function(ms){window.fetch=function(u,op){return new Promise(function(r,k){setTimeout(function(){F0.call(window,u,op).then(r,k)},ms)})};return true};\nwindow.sinred=function(){window.fetch=function(){return Promise.reject(new TypeError('Load failed'))};return true};\nwindow.reduce=function(){var m=window.matchMedia;window.matchMedia=function(q){return /reduced-motion/.test(q)?{matches:true,media:q,addEventListener:function(){},addListener:function(){}}:m.call(window,q)};return true};\nwindow.ancho=function(w){window.frameElement.style.width=w+'px';window.dispatchEvent(new Event('resize'));return true};\nwindow.T0=PC.tema.efectivo();window.T1=T0==='dark'?'light':'dark';\nwindow.fig=function(){return document.querySelector('.ej-tfigs')};\nwindow.parar=function(c){return /Parar/.test((c||fig()).querySelector('[data-mov]').textContent)};\nwindow.foto=function(c){var x=[].filter.call((c||fig()).querySelectorAll('.ej-vista'),function(y){return y.offsetWidth})[0];return [].map.call(x.querySelectorAll('img'),function(y){return +y.style.opacity}).indexOf(1)};\n/* lo que se ve y lo que dicen los botones, ¿cuadran? fotos: 1 si ahora toca que esté pasando de una foto a otra */\nwindow.cuadra=function(c,fotos){c=c||fig();var m=[],osc=PC.tema.efectivo()==='dark',P=[].map.call(c.querySelectorAll('[data-pos]'),function(y){return y.getAttribute('aria-pressed')==='true'});\n var ve=[].filter.call(c.querySelectorAll('.ej-vista'),function(y){return y.offsetWidth}),anda=ve.filter(function(y){var v=y.querySelector('video');return v&&!v.paused&&y.classList.contains('anda')}).length;\n if(parar(c)&&!fotos&&anda!==ve.length)m.push('el botón dice Parar y se mueven '+anda+' de '+ve.length);\n if(!parar(c)&&anda)m.push('el botón dice Ver y hay un vídeo en marcha');\n VV.forEach(function(v){var y=v.parentNode;if(!v.paused&&(!v.isConnected||!y.offsetWidth||!y.classList.contains('anda')))m.push('vídeo '+N[v.src]+' en marcha sin verse')});\n ve.forEach(function(y){var v=y.querySelector('video'),f=[].map.call(y.querySelectorAll('img'),function(z){return +z.style.opacity}).indexOf(1);\n  if(y.classList.contains('anda')){if(v&&(N[v.src]==='oscuro')!==osc)m.push('se ve el vídeo '+N[v.src]+' con el tema '+(osc?'oscuro':'claro'));if(P.some(Boolean))m.push('se ve el vídeo y hay una postura marcada')}\n  else if(!P[f])m.push('se ve la foto '+f+' y su botón no está marcado')});\n if(m.length)throw new Error(m.join('; '));return true};\nreturn true})()"
+   ],
+   [
+    "js",
+    "window._p=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){_p.call(this);return new Promise(function(){})};true"
+   ],
+   [
+    "ir",
+    "tecnica/ej/curl-femoral"
+   ],
+   [
+    "espera",
+    1200
+   ],
+   [
+    "js",
+    "if(!(!parar()))throw new Error(\"dice Parar y no se ve moverse\");true"
+   ],
+   [
+    "clic",
+    "[data-mov]"
+   ],
+   [
+    "espera",
+    3100
+   ],
+   [
+    "js",
+    "cuadra(null,1)"
+   ],
+   [
+    "js",
+    "HTMLMediaElement.prototype.play=_p;true"
+   ]
+  ],
+  "guarda": true,
+  "guardaSolo": "^pc-(ej-|tema$|sonido$)"
+ }
+]
