@@ -91,7 +91,7 @@
   /* ---- la forma de lo guardado en pc-ej-dia-FECHA (lo escriben 35_ej_sesion.js y, para las series, 60_ej_registro.js):
      ini, fin   hora de empezar y de acabar la sesión (ms)
      en         el día en que hace de verdad la sesión de otro día («Hacerla hoy»); la clave sigue siendo el día del plan. luego: 1 si la apunta ya hecha, de memoria:
-                sin descansos ni duración
+                sin descansos ni duración. chat: 1 si las series las ha escrito el entrenador con lo que él le contó por el chat (al pegar, no se suman a las suyas)
      ej[id]     {series: [serie…], hecho: true}. Una serie es {p, u, b, r, rir, seg, seg2, t, c}: p, peso o lo que marca la placa (en sus máquinas, kilos); u, unidad (ver UNI); b, qué barra;
                 r, repeticiones; rir, las que quedaban (5 = «5 o más»); seg, segundos de una plancha (seg2, el otro lado); t, cuándo se apuntó (la identifica); c, cuándo
                 se corrigió. Lo que no se apunta no está

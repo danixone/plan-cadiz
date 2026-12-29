@@ -371,14 +371,17 @@
     return JSON.stringify({ formato: 'plan-cadiz-copia', v: 1, fecha: new Date(PC.ahora()).toISOString(), claves: o });
   }
   function json(t) { try { return JSON.parse(t); } catch (e) { return undefined; } }
+  /* chat: 1, un día que ha escrito el entrenador con las series que él le contó por el chat. Son las mismas que haya apuntado él en la página, con otra hora:
+     en una máquina que tenga series en los dos sitios valen las suyas, no se suman */
   function mezclaDia(a, b) {
     var g = Object.assign({}, b, a); g.ini = a.ini || b.ini || null; g.fin = a.fin || b.fin || null; g.ca = a.ca && (a.ca.est === 'fin' || !b.ca || b.ca.est !== 'fin') ? a.ca : b.ca || null;
     g.antes = Object.assign({}, b.antes, a.antes); g.fue = Object.assign({}, b.fue, a.fue); g.ej = Object.assign({}, a.ej);
     Object.keys(b.ej || {}).forEach(function (id) {
-      var x = g.ej[id] || {}, y = b.ej[id] || {}, s = juntaSeries((x.series || []).filter(obj), (y.series || []).filter(obj));
+      var x = g.ej[id] || {}, y = b.ej[id] || {}, p = (x.series || []).filter(obj), q = (y.series || []).filter(obj), s = p.length && q.length && !!a.chat !== !!b.chat ? (a.chat ? q : p) : juntaSeries(p, q);
       g.ej[id] = Object.assign({}, y, x); if (s.length) g.ej[id].series = s;
     });
     if (a.ini || a.fin || a.ca || Object.keys(a.ej || {}).some(function (id) { var x = a.ej[id] || {}; return x.hecho || (x.series || []).length; })) ['en', 'luego'].forEach(function (k) { if (!(k in a)) delete g[k]; });   /* el día en que la hizo y si la apuntó de memoria: lo que diga el móvil */
+    if (!(a.chat && b.chat)) delete g.chat;
     return g;
   }
   /* cómo queda una clave que ya existe con otro valor: el texto nuevo, o null si no se sabe juntar */
