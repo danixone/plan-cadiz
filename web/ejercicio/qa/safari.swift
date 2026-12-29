@@ -34,11 +34,18 @@ final class Vista: NSObject, WKNavigationDelegate {
     let q = NSSelectorFromString("_setWindowOcclusionDetectionEnabled:")   // que una ventana tapada no congele las animaciones
     if web.responds(to: q) { typealias F = @convention(c) (AnyObject, Selector, Bool) -> Void; unsafeBitCast(web.method(for: q), to: F.self)(web, q, false) }
     win.ignoresMouseEvents = true; win.alphaValue = 0.01; win.setFrameOrigin(NSPoint(x: 0, y: 0)); win.orderBack(nil)
-    web.load(URLRequest(url: URL(string: it.url)!)); mira()
+    web.load(URLRequest(url: URL(string: it.url)!)); mira(); vigila()
+  }
+  // El reloj va aparte de «mira»: si el proceso de la página se queda mudo, evaluateJavaScript no contesta nunca y la batería se colgaba entera (29-12-2026, 24 minutos)
+  func vigila() {
+    if listo { return }
+    let s = Date().timeIntervalSince(t0)
+    if !visto && s > 20 { atascos += 1; return acaba("{\"error\":\"el motor de Safari no cargó la página\"}") }
+    if s > 60 { atascos += 1; return acaba("{\"error\":\"el motor de Safari no contestó en 60 s\"}") }
+    DispatchQueue.main.asyncAfter(deadline: .now() + 1) { self.vigila() }
   }
   func mira() {
-    if !visto && Date().timeIntervalSince(t0) > 20 { atascos += 1; return acaba("{\"error\":\"el motor de Safari no cargó la página\"}") }
-    if Date().timeIntervalSince(t0) > 60 { return acaba("{\"error\":\"60 s sin acabar en WebKit\"}") }
+    if listo { return }
     web.evaluateJavaScript("(function(){if(!document.getElementById('res'))return'';var d=document.documentElement,r=(document.getElementById('res')||{}).textContent||'';return d.hasAttribute('data-fin')||d.hasAttribute('data-listo')||r.indexOf('{\"error\"')===0?r:'…'})()") { v, _ in
       if let s = v as? String, !s.isEmpty { self.visto = true; if s != "…" { return self.acaba(s) } }
       DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { self.mira() }
@@ -46,8 +53,10 @@ final class Vista: NSObject, WKNavigationDelegate {
   }
   func acaba(_ s: String) {
     if listo { return }; listo = true
-    let cierra = { self.win.orderOut(nil); self.web.stopLoading(); self.fin(s) }
+    var cerrada = false
+    let cierra = { if cerrada { return }; cerrada = true; self.win.orderOut(nil); self.web.stopLoading(); self.fin(s) }
     if it.png.isEmpty { return cierra() }
+    DispatchQueue.main.asyncAfter(deadline: .now() + 15) { cierra() }   // la captura tampoco contesta si la página se ha quedado muda
     web.takeSnapshot(with: nil) { im, _ in
       if let t = im?.tiffRepresentation, let b = NSBitmapImageRep(data: t), let d = b.representation(using: .png, properties: [:]) { try? d.write(to: URL(fileURLWithPath: self.it.png)) }
       cierra()

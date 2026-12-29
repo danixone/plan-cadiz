@@ -44,7 +44,10 @@ def pasa(lista, carpeta, a='2'):
         for i in range(0, len(faltan), 24):
             with tempfile.TemporaryDirectory() as T:
                 json.dump([{'id': x['id'], 'w': x['w'], 'h': x['h'], 'png': x.get('png') or '', 'url': 'http://127.0.0.1:%d/%s' % (srv.server_address[1], x['ruta'])} for x in faltan[i:i + 24]], open(T + '/lista.json', 'w'))
-                subprocess.run([motor(), T + '/lista.json', T + '/sale.json', str(a)], stderr=subprocess.DEVNULL)
+                try:
+                    subprocess.run([motor(), T + '/lista.json', T + '/sale.json', str(a)], stderr=subprocess.DEVNULL, timeout=960)   # 24 casos de 60 s como mucho, de dos en dos, y sobra
+                except subprocess.TimeoutExpired:
+                    pass
                 sale = json.load(open(T + '/sale.json')) if os.path.exists(T + '/sale.json') else {}
             for x in faltan[i:i + 24]:
                 R[x['id']] = json.loads(sale.get(x['id']) or '{"error": "el motor de Safari no respondió"}')
