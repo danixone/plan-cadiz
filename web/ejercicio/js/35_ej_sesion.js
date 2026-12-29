@@ -128,7 +128,7 @@
     if (n) h += '<p class="ej-hcap">' + (b.modo === 'tiempo' ? 'Segundos' : mayus((una && EJ.peso(S[0]) ? (S[0].u === 'placa' ? 'placa' : EJ.UNI[S[0].u]) + ' × ' : '') + 'repeticiones') + (conR ? ' · en reserva' : '')) + '. Toca una para corregirla.</p><ul class="ej-hist">' + S.map(function (s, k) {
       return '<li' + (nuevo && k === n - 1 ? ' class="nu"' : '') + '><button type="button" data-ed="' + k + '" data-e="' + id + '" aria-pressed="' + (k === ed) + '"><b>' + (k + 1) + '</b>' + esc(corto(b, s, una)) + '</button></li>'; }).join('') + '</ul>';
     /* el peso de la prueba no es el de hoy: se enseña, se dice y no se ofrece con un toque */
-    var tc = !n && htmlToca(b, d), pr = ul && !R && fuePrueba(ul.f, id), con = ul && b.modo !== 'tiempo' && EJ.peso(ul.series[ul.series.length - 1]);
+    var tc = !fin && ed < 0 && htmlToca(b, d), pr = ul && !R && fuePrueba(ul.f, id), con = ul && b.modo !== 'tiempo' && EJ.peso(ul.series[ul.series.length - 1]);
     if (tc) h += tc;
     if (!n && ul) h += '<div class="ej-ult"><span><b>' + (pr ? 'La prueba, el ' : 'La última vez, el ') + PC.fmt.dia(ul.h, 'dm') + '</b>' + esc(ul.series.map(function (s) { return corto(b, s); }).join(' | ')) + (ul.series[0].u && !/^(cuerpo|placa)$/.test(ul.series[0].u) ? ' <small>' + EJ.UNI[ul.series[0].u] + '</small>' : '') +
       (pr && con && !tc ? '<small class="pr">' + esc((/El peso te lo digo yo con tu prueba: [^.]*\./.exec(d.objetivo) || [(esHoy(d.iso) ? 'Hoy' : 'Ese día') + ', el peso con el que te queden ' + (deja || 3) + '.'])[0]) + '</small>' : '') + '</span>' + (con && !pr && !tc ? boton('data-usar="' + id + '"', 'Usar') : '') + '</div>';

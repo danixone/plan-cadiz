@@ -432,7 +432,7 @@
     C.forEach(function (c) { v[c[0]] = [LS.getItem(c[0]), c[1]]; });
     try { LS.setItem(ANT, JSON.stringify({ v: 1, t: PC.ahora(), claves: v })); } catch (e) { return EJ.aviso('No queda sitio para guardar lo de antes: no he pegado nada', { ms: 5000 }); }
     try { C.forEach(function (c) { LS.setItem(c[0], c[1]); }); } catch (e) { vuelve(); return EJ.aviso('No cabe entera: lo he dejado como estaba', { ms: 5000 }); }
-    S.cp = { v: '' }; avisaCambios(Object.keys(v)); EJ.aviso('Pegado');
+    S.cp = { v: '' }; avisaCambios(Object.keys(v)); EJ.aviso(v['pc-ej-toca'] ? 'Pegado. Los pesos salen en Hoy y en Plan' : 'Pegado');
   }
   /* devuelve cada clave a lo de antes, menos las que hayan cambiado después de pegar */
   function vuelve() {

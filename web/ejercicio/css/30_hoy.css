@@ -112,7 +112,7 @@
 .pre .ej-chk{width:44px;height:44px}
 .pre .ej-c{width:26px;height:26px}
 .pre .ej-tx{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px}
-.pre .ej-tx>b{flex:1 1 7rem;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;font-size:.9375rem}
+.pre .ej-tx>b{flex:1 1 9.5rem;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;font-size:.9375rem}
 .pre .ej-pil{flex:none;max-width:100%;margin-left:auto;justify-content:flex-end}   /* si no cabe al lado del nombre, pasa debajo */
 .pre .ej-ex{border-left-width:5px;border-radius:12px}
 .pre .ej-mas{display:none}
