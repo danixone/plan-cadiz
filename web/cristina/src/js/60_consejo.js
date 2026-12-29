@@ -103,10 +103,22 @@
       return out;
     }
     if (I.otro) {
-      var nombre = I.sub === 'martin' ? 'Martín Freire' : I.sub === 'barra' ? 'Circuito y barra' : I.sub === 'crossfit' ? 'CrossFit' : 'el entreno';
-      if (F >= 3) { out.nivel = 'sin'; out.titulo = 'Descanso, o solo movilidad'; out.que.push('Hoy, sin ' + nombre + ' o solo movilidad suave.'); }
-      else if (pierna || r.rigidez === 'si') { out.nivel = 'suave'; out.titulo = I.sub === 'barra' ? 'Sin circuito: solo la barra' : nombre + ': sin saltos, comba ni carrera'; out.que.push(I.sub === 'barra' ? 'La barra, normal.' : 'El resto, normal. Díselo a quien te entrene hoy.'); }
-      else if (F === 2) { out.nivel = 'suave'; out.titulo = I.sub === 'barra' ? 'Circuito al 80 % y la barra' : nombre + ': sin piernas pesadas ni saltos'; out.que.push(I.sub === 'barra' ? 'Sin pasadas a tope ni test de circuito.' : 'Tren superior, core y técnica, sí.'); }
+      /* un día de barra lleva además circuito (cuando haya kit), agilidad sin vallas o nada: se nombra solo lo que el día trae */
+      var lleva = I.sub === 'barra' ? ((I.d.extra || {}).pasos || []).map(function (p) { return p.t || ''; }).join(' · ') + ' ' + (I.d.sesion || '') : '';
+      var pies = /circuito/i.test(lleva) ? 'circuito' : /agilidad/i.test(lleva) ? 'agilidad' : '', sola = pies === 'agilidad' && !/hombros|barra/i.test(lleva);
+      var nombre = I.sub === 'martin' ? 'Martín Freire' : I.sub === 'barra' ? (pies === 'circuito' ? 'Circuito y barra' : sola ? 'Agilidad' : pies ? 'Agilidad y barra' : 'Barra') : I.sub === 'crossfit' ? 'CrossFit' : 'el entreno';
+      if (F >= 3) { out.nivel = 'sin'; out.titulo = 'Descanso, o solo movilidad'; out.que.push('Hoy, sin ' + (I.sub === 'barra' ? nombre.toLowerCase() : nombre) + ' o solo movilidad suave.'); }
+      else if (pierna || r.rigidez === 'si') {
+        if (I.sub === 'barra') {
+          out.nivel = sola ? 'sin' : 'suave'; out.titulo = sola ? 'Hoy, sin la agilidad' : pies ? 'Sin ' + (pies === 'agilidad' ? 'la agilidad' : pies) + ': solo la barra' : 'La barra, sin saltos';
+          out.que.push(sola ? 'Descanso: lleva trote y cambios de dirección.' : pies ? 'La barra, normal.' : 'Hoy, sube desde el cajón sin saltar, si puedes. Lo demás, normal.');
+        } else { out.nivel = 'suave'; out.titulo = nombre + ': sin saltos, comba ni carrera'; out.que.push('El resto, normal. Díselo a quien te entrene hoy.'); }
+      } else if (F === 2) {
+        if (I.sub === 'barra') {
+          out.nivel = pies ? 'suave' : 'freno'; out.titulo = pies === 'circuito' ? 'Circuito al 80 % y la barra' : pies ? (sola ? 'Agilidad, sin ir a tope' : 'Agilidad sin ir a tope y la barra') : 'La barra, normal';
+          out.que.push(pies === 'circuito' ? 'Sin pasadas a tope ni test de circuito.' : pies ? 'Menos pasadas y al 80 %.' : 'Si una serie se rompe antes de tiempo, se acaba ahí.');
+        } else { out.nivel = 'suave'; out.titulo = nombre + ': sin piernas pesadas ni saltos'; out.que.push('Tren superior, core y técnica, sí.'); }
+      }
       else { out.nivel = F ? 'freno' : 'verde'; out.titulo = nombre + ', normal'; }
       if (I.dow === 0 && I.mananaCorre) out.que.push(frase('descanso', /el domingo, si puedes, sin piernas pesadas[^.]*\./) || 'El domingo, sin piernas pesadas: mañana corres.');
       if (I.mananaControl) out.que.push(frase('descanso', /El día antes de un control[^.]*\./) || 'Mañana hay control: sin piernas ni saltos.');

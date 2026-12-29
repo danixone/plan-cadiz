@@ -1257,6 +1257,11 @@
     if (R.conds.length && color !== 'parada') h.push(htmlConds(dia, R));
     if (!dia.tipo && dia.final) { h.push(htmlFinal(dia)); h.push(htmlPlegados(dia, R)); return h.join(''); }
     h.push(htmlStats(SES.numeros(dia, color, R)).replace(qa ? '' : ' data-qa-clave="numeros"', ''));
+    var mb = !vivo || color === 'parada' ? '' : conBarra ? '<button type="button" class="btn pri lg" data-a="pista">' + PC.icon('play', 'sm') + 'Modo barra</button>' :
+      /^(carrera|control|prueba)$/.test(dia.tipo || '') || R.tpl === 'series' ? '<button type="button" class="btn pri lg" data-a="pista">' + PC.icon('play', 'sm') + 'Modo pista</button>' :
+      (dia.tipo === 'fuerza' ? '<button type="button" class="btn pri lg" data-a="gym">' + PC.icon('fuerza', 'sm') + 'Modo gimnasio</button>' : '');
+    /* web de Cristina: con cada ejercicio explicado, el pie de la tarjeta queda a más de 2.000 px. El botón para empezar va también aquí */
+    if (mb && perfil()) h.push('<div class="card-f hoy-emp">' + mb + '</div>');
     var hx = SES.haces(dia, color, R);
     if (hx && perfil()) h.push(htmlHacesLista(hx, rel === 'hoy' ? 'Hoy haces' : 'Toca', qa));   /* web de Cristina: lista numerada, sin «más» */
     else if (hx) {
@@ -1276,9 +1281,6 @@
     if (dia.final && !dia.version) h.push(htmlFinal(dia));
     h.push(htmlPlegados(dia, R));
     if (vivo && color !== 'parada') {
-      var mb = conBarra ? '<button type="button" class="btn pri lg" data-a="pista">' + PC.icon('play', 'sm') + 'Modo barra</button>' :
-        /^(carrera|control|prueba)$/.test(dia.tipo || '') || R.tpl === 'series' ? '<button type="button" class="btn pri lg" data-a="pista">' + PC.icon('play', 'sm') + 'Modo pista</button>' :
-        (dia.tipo === 'fuerza' ? '<button type="button" class="btn pri lg" data-a="gym">' + PC.icon('fuerza', 'sm') + 'Modo gimnasio</button>' : '');
       h.push('<div class="card-f">' + mb + '<button type="button" class="btn sec" data-a="fue">' + PC.icon('editar', 'sm') + 'Cómo fue</button></div>');
       var fin = PC.cal.horaFin(dia);
       if (fin !== null && PC.ahoraMin() >= fin) {

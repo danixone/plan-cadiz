@@ -12,8 +12,13 @@
   /* Hoy: la banda ya dice la semana y de quién es la página. Sin repetirlo, los números del día entran en la primera pantalla */
   #v-hoy .hoy-cab{padding-top:0}
   #v-hoy :is(.hoy-semt,.hoy-quien){display:none}
-  #v-hoy .hoy-tit h1{font-size:1.125rem;white-space:nowrap}
+  #v-hoy .hoy-tit h1{font-size:1.125rem;text-wrap:balance}   /* si la fecha no cabe al lado de la nota, dos líneas: cortada no se lee */
   #v-hoy .hoy-camino{margin-top:0}
 }
 @media (min-width:1024px){#cr-zona{display:none}}
-@media (max-width:359px){#v-hoy .hoy-f1{gap:4px}#v-hoy .hoy-tit h1{font-size:1rem}#v-hoy .hoy-notalink .chip{font-size:.75rem;padding:0 8px}}
+@media (max-width:430px){#v-hoy .hoy-f1{gap:6px}#v-hoy .hoy-notalink{margin-right:0}#v-hoy .hoy-notalink .chip{font-size:.75rem;padding:0 8px}}
+@media (max-width:359px){#v-hoy .hoy-tit h1{font-size:1rem}}
+/* el botón para empezar, arriba: sin la raya ni los márgenes del pie de la tarjeta */
+#v-hoy .hoy-card>.card-f.hoy-emp{margin:var(--sp-3) 0;padding:0;border-top:0}
+/* la figura entera entre el menú y la barra de abajo también con las barras de Safari a la vista (unos 664 px de alto) */
+@media (max-width:899px){#v-tecnica .ej-vista{max-height:52vh}}
