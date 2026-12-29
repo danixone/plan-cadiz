@@ -40,10 +40,12 @@
   /* el peso que le dice el entrenador para un ejercicio de un día: {p, u, r, n} (r, «12-15» si no son las de la plantilla; n, una nota) o null.
      Llega pegando en Registro el bloque que él manda por el chat (pc-ej-toca: {fecha: {id: {…}}}): nunca está en el repositorio */
   function toca(iso, id) { var x = ((PC.store.get('ej-toca', null) || {})[iso] || {})[id]; return x && typeof x === 'object' && (x.p > 0 || x.r) ? x : null; }
+  /* las repeticiones de ese día: las que le ha dicho el entrenador o las de la plantilla, con su «por lado» */
+  function reps(b, d) { var x = d && b.modo !== 'rampa' && toca(d.iso, b.id); return x && x.r ? x.r + (b.porLado ? ' por ' + b.porLado : '') : b.reps; }
   /* la pauta de un ejercicio, la misma en Hoy, en Plan y en Técnica: «3 × 8-12»; en la prueba de cargas, «hasta 5 × 10» (el tope sale del objetivo de ese día) */
   function pauta(b, d) {
-    var R = d && d.rampa, n = nSeries(b, d), x = d && b.modo !== 'rampa' && toca(d.iso, b.id), r = x && x.r ? x.r + (b.porLado ? ' por ' + b.porLado : '') : b.reps;
-    return b.modo === 'rampa' ? (R && R.max ? 'hasta ' + R.max : 'subiendo') + ' × ' + b.reps : b.modo === 'libre' && !(x && x.r) ? n + (n === 1 ? ' serie, ' : ' series, ') + b.reps : n + ' × ' + r;
+    var R = d && d.rampa, n = nSeries(b, d), r = reps(b, d);
+    return b.modo === 'rampa' ? (R && R.max ? 'hasta ' + R.max : 'subiendo') + ' × ' + r : b.modo === 'libre' && r === b.reps ? n + (n === 1 ? ' serie, ' : ' series, ') + r : n + ' × ' + r;
   }
   /* «placa 32» o «12,5 kg por lado», o vacío si ese día no se lo ha dicho */
   function carga(b, d) { var x = d && b.modo !== 'rampa' && toca(d.iso, b.id); return x ? peso({ p: x.p, u: x.u || unidad(b.id) }) : ''; }
@@ -214,7 +216,7 @@
     e.classList.add('on'); clearTimeout(avT); avT = setTimeout(function () { e.classList.remove('on'); }, op.ms || (op.accion ? 6000 : 2200));
   }
 
-  PC.EJ = { desde: DESDE, hasta: hasta, dia: dia, plantilla: plantilla, bloques: bloques, nSeries: nSeries, pauta: pauta, toca: toca, carga: carga, pareja: pareja, fase: fase, cortar: cortar, lista: lista, objetivo: objetivo, raro: raro, reserva: reserva, tocaReserva: tocaReserva, ficha: function (id) { return porId[id] || null; }, reglas: (P.plan2027 || {}).reglas || [],
+  PC.EJ = { desde: DESDE, hasta: hasta, dia: dia, plantilla: plantilla, bloques: bloques, nSeries: nSeries, pauta: pauta, reps: reps, toca: toca, carga: carga, pareja: pareja, fase: fase, cortar: cortar, lista: lista, objetivo: objetivo, raro: raro, reserva: reserva, tocaReserva: tocaReserva, ficha: function (id) { return porId[id] || null; }, reglas: (P.plan2027 || {}).reglas || [],
     leer: leer, guardar: guardar, gancho: gancho, correr: correr, aviso: aviso,
     UNI: UNI, peso: peso, coma: coma, ajuste: ajuste, ajustar: ajustar, unidad: unidad, salto: salto, cargas: cargas, ultima: ultima, viejo: viejo, registrada: registrada, hecha: hecha };
 

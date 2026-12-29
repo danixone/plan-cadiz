@@ -50,7 +50,7 @@ Desde el 28-12-2026. Sustituye a la del examen (`web/src/`), que ya no se public
 | `PC.EJ.bloques(st)` | `[{n, clave, id, nombre, ficha, k, modo, series, reps, repsMin, repsMax, porLado, descansoS, par, detalle}]`. `modo`: `rampa`, `fijo`, `tiempo` o `libre`. `k`: `fu` o `co` (core). `ficha`: id o `null`. `par`: la clave del otro ejercicio de la superserie |
 | `PC.EJ.nSeries(b, d)` · `PC.EJ.pareja(b, st)` | Cuántas series tocan ese día · el otro ejercicio de la superserie, o `null` |
 | `PC.EJ.pauta(b, d)` | La etiqueta de un ejercicio, la misma en Hoy, Plan y Técnica: «3 × 8-12» o, en la prueba de cargas, «hasta 5 × 10». Si el entrenador le ha dicho otras repeticiones para ese día (`toca`), esas |
-| `PC.EJ.toca(iso, id)` · `PC.EJ.carga(b, d)` | Lo que el entrenador le dice para un ejercicio de un día, `{p, u, r, n}` o null, y su peso en texto («12,5 kg por lado»). Sale en la fila de Hoy, en la hoja de Plan y dentro del ejercicio, con el peso ya puesto en la casilla. En una prueba de cargas no se usa |
+| `PC.EJ.toca(iso, id)` · `PC.EJ.carga(b, d)` · `PC.EJ.reps(b, d)` | Lo que el entrenador le dice para un ejercicio de un día, `{p, u, r, n}` o null; su peso en texto («12,5 kg por lado»); y las repeticiones de ese día, suyas o de la plantilla. Sale en la fila de Hoy, en la hoja de Plan y dentro del ejercicio, con el peso ya puesto en la casilla. En una prueba de cargas no se usa |
 | `PC.EJ.fase(titulo)` | `{fase, nombre, bloque, n, de, descarga, texto}` |
 | `PC.EJ.ficha(id)` · `PC.EJ.reglas` · `PC.EJ.desde` | Ficha o `null` · las 12 reglas · `"2026-12-28"` |
 | `PC.EJ.leer(iso)` · `PC.EJ.guardar(iso, fn)` | Lo apuntado ese día (3.4). `guardar` lanza `ej:cambio` en `document` con la fecha en `detail` |
