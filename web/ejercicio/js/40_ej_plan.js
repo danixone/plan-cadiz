@@ -123,7 +123,7 @@
   function ejercicios(d) {
     var B = EJ.bloques(d.st), g = null; if (!B.length) return '';
     return '<section><h4>Ejercicios · ' + B.length + '</h4><ol class="ej-pel">' + B.map(function (b) {
-      var h = '<span class="ej-num">' + b.n + '</span><b>' + esc(b.nombre) + '</b><i>' + esc(EJ.pauta(b, d)) + '</i>', r = b.k !== g ? '<li class="ej-pgr ej-k-' + b.k + '">' + (b.k === 'co' ? 'Core' : 'Fuerza') + '</li>' : '';
+      var h = '<span class="ej-num">' + b.n + '</span><b>' + esc(b.nombre) + '</b><i>' + esc([EJ.pauta(b, d), EJ.carga(b, d)].filter(Boolean).join(' · ')) + '</i>', r = b.k !== g ? '<li class="ej-pgr ej-k-' + b.k + '">' + (b.k === 'co' ? 'Core' : 'Fuerza') + '</li>' : '';
       g = b.k;
       return r + '<li class="ej-k-' + b.k + '">' + (b.id.indexOf('bloque-') ? '<a href="#tecnica/ej/' + esc(b.id) + '" aria-label="' + esc(b.nombre) + ': ver la técnica">' + h + '</a>' : '<span>' + h + '</span>') + '</li>';
     }).join('') + '</ol></section>';

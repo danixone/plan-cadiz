@@ -12,8 +12,8 @@
   function chip(ic, t) { return '<li><span aria-hidden="true">' + ic + '</span>' + esc(t) + '</li>'; }
   /* lo apuntado o, si no hay nada, la pauta y con cuál va seguido */
   function resumen(b, d) {
-    var p = EJ.pareja(b, d.st);
-    return EJ.correr('resumenBloque', b, d)[0] || '<i class="p">' + esc(EJ.pauta(b, d)) + '</i>' + (p ? '<i>superserie con el ' + p.n + '</i>' : '');
+    var p = EJ.pareja(b, d.st), c = EJ.carga(b, d);
+    return EJ.correr('resumenBloque', b, d)[0] || '<i class="p">' + esc(EJ.pauta(b, d)) + '</i>' + (c ? '<i>' + esc(c) + '</i>' : '') + (p ? '<i>superserie con el ' + p.n + '</i>' : '');
   }
 
   /* un plegable que recuerda si está abierto aunque Hoy se vuelva a pintar */

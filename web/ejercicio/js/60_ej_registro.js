@@ -389,6 +389,7 @@
       return JSON.stringify(orden(m).reverse());
     }
     if (/^pc-ej-dia-/.test(k) && obj(x) && obj(y) && x.v === 1 && y.v === 1) return JSON.stringify(mezclaDia(x, y));
+    if (k === 'pc-ej-toca' && obj(x) && obj(y)) { Object.keys(x).concat(Object.keys(y)).forEach(function (f) { m[f] = Object.assign({}, x[f], y[f]); }); return JSON.stringify(m); }   /* los pesos que le dice el entrenador: valen los últimos que manda */
     if (k === 'pc-ej-ajustes' && obj(x) && obj(y)) { Object.keys(y).concat(Object.keys(x)).forEach(function (id) { m[id] = Object.assign({}, y[id], x[id]); }); return JSON.stringify(m); }
     return null;
   }
@@ -396,6 +397,7 @@
   function bienHecho(k, v) {
     var x = json(v), d = /^pc-ej-dia-(.*)$/.exec(k);
     if (/^pc-ej-(peso|medidas|tests)$/.test(k)) return Array.isArray(x);
+    if (k === 'pc-ej-toca') return obj(x) && Object.keys(x).every(function (f) { return FE.test(f) && obj(x[f]) && Object.keys(x[f]).every(function (i) { return obj(x[f][i]); }); });
     return !d || (FE.test(d[1]) && obj(x) && x.v === 1 && obj(x.ej) && obj(x.antes) && obj(x.fue) && Object.keys(x.ej).every(function (i) { var e = x.ej[i]; return obj(e) && (e.series === undefined || (Array.isArray(e.series) && e.series.every(obj))); }));
   }
   /* mira lo pegado sin escribir nada: {nu, mz, di: [[clave, valor]], ig} o el motivo por el que no vale */
@@ -409,6 +411,7 @@
       var v = j.claves[k], a, z;
       if (k.slice(0, 3) !== 'pc-' || typeof v !== 'string' || (!FUERA.test(k) && !bienHecho(k, v))) { mala = true; return; }
       if (FUERA.test(k)) return;
+      if (k === 'pc-ej-toca') o.toca = Object.keys(json(v)).sort();
       a = LS.getItem(k); if (a === null) return o.nu.push([k, v]); if (a === v) return o.ig++;
       z = mezcla(k, a, v); if (z === null) return o.di.push([k, v]);
       if (firma(json(z)) === firma(json(a)) && z.length === a.length) o.ig++; else o.mz.push([k, z]);
@@ -439,13 +442,13 @@
   }
   function pintaCopia() {
     var c = S.cp, h = '<h2>Copia de seguridad</h2>', a = c.an, n = function (x, uno, mas) { return !x ? '' : '<li><b>' + x + '</b> ' + (x === 1 ? uno : mas) + '</li>'; }, b = function (r, t, k) { return '<button type="button" class="ej-btn' + (k || '') + '" data-ra="' + r + '">' + t + '</button>'; };
-    if (c.v === 'pega') h += (c.mal ? '<p class="ej-ojo">' + esc(c.mal) + '</p>' : '') + '<label class="ej-campo an">Pega aquí lo que copiaste con «Copiar todo»<textarea id="ej-r-peg" spellcheck="false" autocomplete="off"></textarea></label><div class="ej-fila2">' + b('mira', 'Revisar', ' pri') + b('nada', 'Cancelar') + '</div>';
+    if (c.v === 'pega') h += (c.mal ? '<p class="ej-ojo">' + esc(c.mal) + '</p>' : '') + '<label class="ej-campo an">Pega aquí lo que copiaste con «Copiar todo» o el bloque que te mande el entrenador<textarea id="ej-r-peg" spellcheck="false" autocomplete="off"></textarea></label><div class="ej-fila2">' + b('mira', 'Revisar', ' pri') + b('nada', 'Cancelar') + '</div>';
     else if (c.v === 'mira' && !a.nu.length && !a.mz.length && !a.di.length) h += '<p class="ej-sub">' + (a.f ? 'Copia del ' + corto(a.f) + '. ' : '') + 'Ya tienes todo lo que trae: no hay nada que pegar.</p>' + b('nada', 'Listo', ' an');
-    else if (c.v === 'mira') h += '<p class="ej-sub">' + (a.f ? 'Copia del ' + corto(a.f) + '. ' : '') + 'Todavía no he tocado nada:</p><ul class="ej-rec">' + n(a.nu.length, 'cosa nueva, que se añade', 'cosas nuevas, que se añaden') + n(a.mz.length, 'que se junta con lo tuyo', 'que se juntan con lo tuyo') + n(a.ig, 'igual', 'iguales') + n(a.di.length, 'distinta: se queda la tuya', 'distintas: se quedan las tuyas') + '</ul>' +
+    else if (c.v === 'mira') h += '<p class="ej-sub">' + (a.f ? 'Copia del ' + corto(a.f) + '. ' : '') + 'Todavía no he tocado nada:</p><ul class="ej-rec">' + n(a.nu.length, 'cosa nueva, que se añade', 'cosas nuevas, que se añaden') + n(a.mz.length, 'que se junta con lo tuyo', 'que se juntan con lo tuyo') + n(a.ig, 'igual', 'iguales') + n(a.di.length, 'distinta: se queda la tuya', 'distintas: se quedan las tuyas') + (a.toca ? '<li>Con lo que te toca el ' + a.toca.map(corto).join(', el ').replace(/, (?=[^,]*$)/, ' y ') + '</li>' : '') + '</ul>' +
       (a.di.length ? '<button type="button" class="ej-casilla" data-ra="todas" aria-pressed="' + !!c.todas + '">Cambiar también ' + (a.di.length === 1 ? 'la distinta' : 'las distintas') + ' por lo de la copia</button>' : '') + '<div class="ej-fila2">' + b('pega', 'Pegar', ' pri') + b('nada', 'Cancelar') + '</div>';
     else if (c.v === 'texto') h += '<label class="ej-campo an">El móvil no me deja copiarlo. Mantén pulsado, «Seleccionar todo» y «Copiar»<textarea id="ej-r-txt" readonly>' + esc(c.t) + '</textarea></label>' + b('nada', 'Listo', ' an');
     else if (!LS) h += '<p class="ej-ojo">Este navegador no deja guardar: lo que apuntes se pierde al cerrar la página.</p>';
-    else h += '<p class="ej-sub">Lo apuntado se queda en este móvil. Copia todo para guardarlo o pasarlo a otro.</p><div class="ej-fila2">' + b('copia', '📦 Copiar todo', ' pri') + b('pegar', '📥 Pegar') + '</div>';
+    else h += '<p class="ej-sub">Lo apuntado se queda en este móvil. Copia todo para guardarlo o pasarlo a otro. En «Pegar» entra también el bloque que te mande el entrenador, con los pesos de cada día.</p><div class="ej-fila2">' + b('copia', '📦 Copiar todo', ' pri') + b('pegar', '📥 Pegar') + '</div>';
     if (LS && LS.getItem(ANT) && !c.v) h += b('deshace', '↩ Deshacer el último pegado', ' an');
     $('#ej-r-copia').innerHTML = h;
   }

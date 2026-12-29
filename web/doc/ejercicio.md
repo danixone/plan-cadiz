@@ -49,7 +49,8 @@ Desde el 28-12-2026. Sustituye a la del examen (`web/src/`), que ya no se public
 | `PC.EJ.plantilla(st)` | `{st, titulo, corto, detalle, min, calentamiento, prioridad, lugar}`. `torsoA0`, `torsoAT` y `torsoAD` heredan el título de `torsoA`. La duración no se hereda: si falta, `null` |
 | `PC.EJ.bloques(st)` | `[{n, clave, id, nombre, ficha, k, modo, series, reps, repsMin, repsMax, porLado, descansoS, par, detalle}]`. `modo`: `rampa`, `fijo`, `tiempo` o `libre`. `k`: `fu` o `co` (core). `ficha`: id o `null`. `par`: la clave del otro ejercicio de la superserie |
 | `PC.EJ.nSeries(b, d)` · `PC.EJ.pareja(b, st)` | Cuántas series tocan ese día · el otro ejercicio de la superserie, o `null` |
-| `PC.EJ.pauta(b, d)` | La etiqueta de un ejercicio, la misma en Hoy, Plan y Técnica: «3 × 8-12» o, en la prueba de cargas, «hasta 5 × 10» |
+| `PC.EJ.pauta(b, d)` | La etiqueta de un ejercicio, la misma en Hoy, Plan y Técnica: «3 × 8-12» o, en la prueba de cargas, «hasta 5 × 10». Si el entrenador le ha dicho otras repeticiones para ese día (`toca`), esas |
+| `PC.EJ.toca(iso, id)` · `PC.EJ.carga(b, d)` | Lo que el entrenador le dice para un ejercicio de un día, `{p, u, r, n}` o null, y su peso en texto («12,5 kg por lado»). Sale en la fila de Hoy, en la hoja de Plan y dentro del ejercicio, con el peso ya puesto en la casilla. En una prueba de cargas no se usa |
 | `PC.EJ.fase(titulo)` | `{fase, nombre, bloque, n, de, descarga, texto}` |
 | `PC.EJ.ficha(id)` · `PC.EJ.reglas` · `PC.EJ.desde` | Ficha o `null` · las 12 reglas · `"2026-12-28"` |
 | `PC.EJ.leer(iso)` · `PC.EJ.guardar(iso, fn)` | Lo apuntado ese día (3.4). `guardar` lanza `ej:cambio` en `document` con la fecha en `detail` |
@@ -95,6 +96,7 @@ Todo con `PC.store`, que pone solo el prefijo `pc-` (`00_core.js:112`). **Ningun
 | `pc-ej-peso` | `[{f, kg, bascula, t}]` | Registro |
 | `pc-ej-medidas` | `[{f, cm: {ombligo, abdomenBajo, cuello, …}, t}]` | Registro |
 | `pc-ej-tests` | `[{f, tipo: 'carga' o 'base', …, t}]` | Registro |
+| `pc-ej-toca` | `{<fecha>: {<id>: {p, u, r, n}}}`: el peso, las repeticiones y una nota para cada ejercicio de un día. No se escribe en la página: llega en el bloque que el entrenador manda por el chat | «Pegar» |
 | `pc-ej-pend` | `{v: 1, m: {<id>: 0 o 1}}`: pendientes marcados. Lo marcado en `pc-pend` se lee y no se toca | Plan |
 | `pc-ej-crono`, `pc-ej-plancha`, `pc-ej-borrador` | Relojes en marcha y la serie a medio escribir | Sesión |
 | `pc-ej-anterior` | Lo que había antes del último «Pegar». No entra en la copia | Registro |
@@ -145,6 +147,7 @@ Registro y Cómo voy comparten la vista `marcas` porque el núcleo tiene cuatro 
 | `pc-ej-peso`, `pc-ej-medidas`, `pc-ej-tests` | Entra | Se juntan por fecha; en la misma fecha gana la `t` más alta |
 | `pc-ej-dia-…` | Entra | Las series se juntan por su `t`, nunca por su puesto: la misma es una sola (vale la corregida después) y las demás entran todas; en `antes` y `fue`, manda lo del móvil y lo pegado rellena lo que falte |
 | `pc-ej-ajustes` | Entra | Máquina a máquina y campo a campo; manda lo del móvil |
+| `pc-ej-toca` | Entra | Día a día y ejercicio a ejercicio; manda lo pegado, que es lo último que ha dicho el entrenador |
 | Las demás (`pc-ej-pend`, `pc-tema`, las viejas…) | Entra | No se tocan, salvo que Daniel marque que también quiere las distintas |
 
 Guarda antes `pc-ej-anterior` y ofrece deshacerlo.

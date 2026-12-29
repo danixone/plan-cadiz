@@ -51,12 +51,19 @@
 
   /* ============ series ============ */
   function borr(iso, b) {
-    if (BOR.f !== iso) BOR = { f: iso, e: {} };
+    var t = b.modo === 'rampa' ? null : EJ.toca(iso, b.id), x; if (BOR.f !== iso) BOR = { f: iso, e: {} };
     if (!BOR.e[b.id]) {
       var S = serie(EJ.leer(iso), b.id), u = S[S.length - 1] || {};
-      BOR.e[b.id] = { p: u.p != null ? u.p : '', r: u.r || (b.repsMin && b.repsMin === b.repsMax && b.modo !== 'tiempo' ? b.repsMin : ''), rir: null, s1: '', s2: '' };
+      BOR.e[b.id] = { p: u.p != null ? u.p : '', r: u.r || (!(t && t.r) && b.repsMin && b.repsMin === b.repsMax && b.modo !== 'tiempo' ? b.repsMin : ''), rir: null, s1: '', s2: '' };
     }
-    return BOR.e[b.id];
+    x = BOR.e[b.id]; if (t && t.p && x.p === '' && (t.u || unidad(b.id)) === unidad(b.id)) x.p = t.p;   /* el peso que le ha dicho el entrenador ya va puesto */
+    return x;
+  }
+  /* lo que toca hoy con esa máquina, dicho por el entrenador (EJ.toca). Si él la cuenta de otra forma, un botón la cambia */
+  function htmlToca(b, d, fut) {
+    var t = b.modo === 'rampa' ? null : EJ.toca(d.iso, b.id), p = t && EJ.carga(b, d); if (!t || !(p || t.n)) return '';
+    return '<div class="ej-ult"><span><b>' + (fut ? 'Lo que te toca' : 'Lo que te toca hoy') + '</b>' + esc((p ? p + ' × ' : '') + (t.r || b.reps) + (p || !b.porLado ? '' : ' por ' + b.porLado)) + (t.n ? '<small class="pr">' + esc(t.n) + '</small>' : '') + '</span>' +
+      (p && !fut && (t.u || unidad(b.id)) !== unidad(b.id) ? boton('data-toca="' + b.id + '"', 'Usar') : '') + '</div>';
   }
   function guardaB() { set('ej-borrador', BOR); }
   function rirT(r) { return r >= 5 ? '5 o más' : String(r); }
@@ -118,9 +125,10 @@
     if (n) h += '<p class="ej-hcap">' + (b.modo === 'tiempo' ? 'Segundos' : mayus((una && EJ.peso(S[0]) ? (S[0].u === 'placa' ? 'placa' : EJ.UNI[S[0].u]) + ' × ' : '') + 'repeticiones') + (conR ? ' · en reserva' : '')) + '. Toca una para corregirla.</p><ul class="ej-hist">' + S.map(function (s, k) {
       return '<li' + (nuevo && k === n - 1 ? ' class="nu"' : '') + '><button type="button" data-ed="' + k + '" data-e="' + id + '" aria-pressed="' + (k === ed) + '"><b>' + (k + 1) + '</b>' + esc(corto(b, s, una)) + '</button></li>'; }).join('') + '</ul>';
     /* el peso de la prueba no es el de hoy: se enseña, se dice y no se ofrece con un toque */
-    var pr = ul && !R && fuePrueba(ul.f, id), con = ul && b.modo !== 'tiempo' && EJ.peso(ul.series[ul.series.length - 1]);
+    var tc = !n && htmlToca(b, d), pr = ul && !R && fuePrueba(ul.f, id), con = ul && b.modo !== 'tiempo' && EJ.peso(ul.series[ul.series.length - 1]);
+    if (tc) h += tc;
     if (!n && ul) h += '<div class="ej-ult"><span><b>' + (pr ? 'La prueba, el ' : 'La última vez, el ') + PC.fmt.dia(ul.h, 'dm') + '</b>' + esc(ul.series.map(function (s) { return corto(b, s); }).join(' | ')) + (ul.series[0].u && !/^(cuerpo|placa)$/.test(ul.series[0].u) ? ' <small>' + EJ.UNI[ul.series[0].u] + '</small>' : '') +
-      (pr && con ? '<small class="pr">' + esc((/El peso te lo digo yo con tu prueba: [^.]*\./.exec(d.objetivo) || ['Hoy, el peso con el que te queden ' + (deja || 3) + '.'])[0]) + '</small>' : '') + '</span>' + (con && !pr ? boton('data-usar="' + id + '"', 'Usar') : '') + '</div>';
+      (pr && con && !tc ? '<small class="pr">' + esc((/El peso te lo digo yo con tu prueba: [^.]*\./.exec(d.objetivo) || ['Hoy, el peso con el que te queden ' + (deja || 3) + '.'])[0]) + '</small>' : '') + '</span>' + (con && !pr && !tc ? boton('data-usar="' + id + '"', 'Usar') : '') + '</div>';
     if (!R && !fin && ed < 0 && deja != null) h += '<p class="ej-sig">Hoy, deja ' + deja + ' en reserva' + (!n && tope > 1 && b.modo === 'fijo' && u !== 'cuerpo' ? ', con el mismo peso en las ' + tope + ' series' : '') + '.</p>';
     var sinR = ed < 0 && !vi && sinReserva(b, d, EJ.leer(iso)) ? '<p class="ej-sig">' + (fin ? 'Falta la reserva: toca la última serie y marca cuántas te quedaban.' : '¿La última fue la de prueba? Tócala y marca cuántas te quedaban.') + '</p>' : '';
     if (R && !vi && !fin && ed < 0) h += n ? sinR : '<p class="ej-sig">Apúntalas en el orden en que las hiciste. En la última, la de prueba, marca cuántas te quedaban.</p>';
@@ -138,7 +146,7 @@
     h += '<div class="ej-sts">';
     if (b.modo === 'tiempo') h += st(id, 's1', 'Segundos', b.porLado ? 'un lado' : '', x.s1, { uni: 's' }) + (b.porLado ? st(id, 's2', 'Segundos', 'el otro lado', x.s2, { uni: 's' }) : '');
     else h += (u === 'cuerpo' ? '' : st(id, 'p', u === 'placa' ? 'Placa' : 'Peso', SUB[u], x.p === '' ? '' : coma(num(x.p) === null ? 0 : num(x.p)), { dec: 1, uni: u === 'placa' ? '' : 'kg', rap: mas(id) })) +
-      st(id, 'r', 'Repeticiones', b.porLado ? 'por ' + b.porLado : '', x.r, { ph: b.reps && b.modo === 'fijo' ? b.reps.replace(/ .*/, '') : '–' }) +
+      st(id, 'r', 'Repeticiones', b.porLado ? 'por ' + b.porLado : '', x.r, { ph: b.reps && b.modo === 'fijo' ? ((EJ.toca(iso, id) || {}).r || b.reps).replace(/ .*/, '') : '–' }) +
       EJ.reserva('ej-i-' + id + '-rir', x.rir, R ? (vi ? 'las que te quedaban' : 'solo en la de prueba') : 'las que te quedaban, si quieres', function (n) { return 'data-rir="' + n + '" data-e="' + id + '"'; });
     h += '</div>';
     if (ed >= 0) return h + boton('data-guardar="' + id + '"', 'Guardar el cambio', 'll an') + '<div class="ej-fila2">' + boton('data-borrar="' + id + '"', 'Borrar la serie', 'ro') + boton('data-cancela="' + id + '"', 'Cancelar') + '</div>';
@@ -163,7 +171,7 @@
     var par = pareja(b, d), nt = d.notas && d.notas[b.clave], sp = (nt ? '<p class="ej-par"><span aria-hidden="true">📌</span><span>' + esc(nt) + '</span></p>' : '') + (par ? '<p class="ej-par"><span aria-hidden="true">🔗</span><span>Superserie con el ' + par.n + ', ' + esc(par.nombre.charAt(0).toLowerCase() + par.nombre.slice(1)) + ': sin descanso del uno al otro; después, ' + minutos(b.descansoS || par.descansoS || 60) + '.</span></p>' : '');
     var s = b.descansoS || (par || {}).descansoS, otra = EJ.correr('detalleBloque', b, d.iso).join(''), a = '';
     if (b.id.indexOf('bloque-') && PC._reg.tecnica && !/#tecnica\/|visor/.test(otra)) a += '<a class="ej-btn" href="#tecnica/ej/' + b.id + '">🎬 Técnica</a>';
-    if (futuro(d.iso)) { var u = EJ.ultima(b.id, d.iso); return (a ? '<div class="ej-acc">' + a + '</div>' : '') + sp + (u ? '<div class="ej-ult"><span><b>La última vez, el ' + PC.fmt.dia(u.h, 'dm') + '</b>' + esc(u.series.map(function (s) { return largo(b, s); }).join(' | ')) + '</span></div>' : ''); }
+    if (futuro(d.iso)) { var u = EJ.ultima(b.id, d.iso); return (a ? '<div class="ej-acc">' + a + '</div>' : '') + sp + htmlToca(b, d, 1) + (u ? '<div class="ej-ult"><span><b>La última vez, el ' + PC.fmt.dia(u.h, 'dm') + '</b>' + esc(u.series.map(function (s) { return largo(b, s); }).join(' | ')) + '</span></div>' : ''); }
     var g = EJ.leer(d.iso); if (g.luego && !g.fin && esHoy(d.iso, g) && !consta(d)) a += boton('data-ahora', '▶ La hago ahora'); else if (s && vivo(d.iso, g)) a += boton('data-crono="' + s + '"', '⏱ Descanso ' + minutos(s));
     return (a ? '<div class="ej-acc">' + a + '</div>' : '') + sp + '<div class="ej-ser" id="ej-s-' + b.id + '">' + htmlSeries(b, d) + '</div>' + (b.modo === 'tiempo' ? '' : H.plegable('m-' + b.id, '⚙️ Máquina y posición', '<div id="ej-mq-' + b.id + '">' + htmlMaq(b.id) + '</div>', { sub: txtMaq(b.id) }));
   }
@@ -670,6 +678,7 @@
       EJ.guardar(iso, function (g) { era = JSON.stringify([g.ej[id], g.fin]); aca = acabada(b, d, g.ej[id].series); g.ej[id].series.splice(n, 1); }); revisa(b, d, aca);
       EJ.aviso('Serie borrada', { accion: 'Deshacer', alPulsar: function () { EJ.guardar(iso, function (g) { var x = JSON.parse(era); g.ej[id] = x[0]; g.fin = x[1]; }); if (H.iso() === iso) { repinta(b, d); titula(d); } else H.semana(); } });
     } else if (D.usar) { x = EJ.ultima(D.usar, iso).series.slice(-1)[0]; b = bloque(d, D.usar); if (x.u !== unidad(b.id)) { EJ.ajustar(b.id, { u: x.u }); maq(b.id); } borr(iso, b).p = x.p; guardaB(); repinta(b, d); }
+    else if (D.toca) { x = EJ.toca(iso, D.toca); EJ.ajustar(D.toca, { u: x.u }); maq(D.toca); b = bloque(d, D.toca); borr(iso, b).p = x.p; guardaB(); repinta(b, d); }
     else if (D.mano) { b = bloque(d, D.mano); borr(iso, b).mano = 1; repinta(b, d); }
     else if (D.plancha) plancha(D.plancha);
     else if (D.crono) { despierta(); crono(+D.crono, 'Descanso', 'A por la siguiente serie'); }
