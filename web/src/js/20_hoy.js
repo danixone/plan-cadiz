@@ -1071,7 +1071,9 @@
   }
   SES.cada50 = { bloques: bloques50, marcas: marcas50, html: htmlCada50 };   /* para la QA y la consola */
   /* el número y su unidad no se separan de línea («600 m + 400 m» partía «400 / m»), ni un intervalo por el guion («5- / 10 m») */
-  function uds(t) { return esc(String(t).replace(/(\d) (m|s|min|kg|km|%)(?=$|[^\wáéíóúñ])/g, '$1\u00a0$2').replace(/(\d)-(?=\d)/g, '$1-\u2060')); }
+  function pegado(t) { return String(t).replace(/(\d) (m|s|min|kg|km|%)(?=$|[^\wáéíóúñ])/g, '$1\u00a0$2').replace(/(\d)-(?=\d)/g, '$1-\u2060'); }
+  function uds(t) { return esc(pegado(t)); }
+  PC.uds = uds; PC.pegado = pegado; // también en las fichas de Técnica de Cristina
   function htmlPaso(p, clave, conCk, conTimer, hecho) {
     var tags = (p.tags || []).map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('');
     var d = p.d ? uds(p.d) : '';

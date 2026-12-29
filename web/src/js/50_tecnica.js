@@ -897,19 +897,20 @@
 
   /* ------------------------------------------------------------------ TE-5 · carrera */
   /* ficha de un ejercicio de Cristina (datos/cristina/plan.json → ejercicios): para alguien que no ha corrido nunca */
-  function listaHtml(L, ord) { L = arr(L); var tg = ord ? 'ol' : 'ul'; return L.length ? '<' + tg + ' class="te-tec">' + L.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</' + tg + '>' : ''; }
+  function listaHtml(L, ord) { L = arr(L); var tg = ord ? 'ol' : 'ul'; return L.length ? '<' + tg + ' class="te-tec">' + L.map(function (x) { return '<li>' + PC.uds(x) + '</li>'; }).join('') + '</' + tg + '>' : ''; }
+  function pu(t, cls) { return t ? '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + PC.uds(t) + '</p>' : ''; }
   function fichaCR(e) {
     var RE = P.ritmosEstimados || {}, ch = [];
     if (e.ritmo) ch.push(e.ritmo === 'suave' && RE.suave ? 'ritmo suave · ' + RE.suave.txt + ' /km' : 'ritmo ' + e.ritmo);
     if (e.esfuerzo) ch.push('esfuerzo ' + e.esfuerzo);
     var est = e.ritmo === 'suave' && RE.suave ? ' ' + sup('estimado') : '';
-    return '<article class="card te-ej" id="te-ej-' + esc(e.id) + '">' + cardH(e.icono || 'carrera', e.nombre, e.enUnaFrase || '') + (PC.CR && PC.CR.figFicha ? PC.CR.figFicha(e.id) : '') +
+    return '<article class="card te-ej" id="te-ej-' + esc(e.id) + '">' + cardH(e.icono || 'carrera', e.nombre, PC.pegado(e.enUnaFrase || '')) + (PC.CR && PC.CR.figFicha ? PC.CR.figFicha(e.id) : '') +
       (ch.length ? '<div class="chips">' + ch.map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join('') + est + '</div>' : '') +
-      p(e.paraQue, 'te-para') +
+      pu(e.paraQue, 'te-para') +
       (arr(e.pasos).length ? '<h4>Cómo se hace</h4>' + listaHtml(e.pasos, true) : '') +
-      (e.sensacion ? '<h4>Cómo se tiene que sentir</h4>' + p(e.sensacion) : '') +
+      (e.sensacion ? '<h4>Cómo se tiene que sentir</h4>' + pu(e.sensacion) : '') +
       why('Antes de empezar', listaHtml(e.antes)) + why('Errores típicos', listaHtml(e.errores)) + why('Si algo va mal', listaHtml(e.siAlgoVaMal)) +
-      (e.escalones ? why('Los escalones', p(e.escalones)) : '') + why('En el reloj', listaHtml(e.reloj)) +
+      (e.escalones ? why('Los escalones', pu(e.escalones)) : '') + why('En el reloj', listaHtml(e.reloj)) +
       (PC.CR && PC.CR.video ? PC.CR.video(e.id) : '') +
       '</article>';
   }
