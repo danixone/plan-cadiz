@@ -767,7 +767,8 @@
             "series": 3,
             "reps": "30-60 s",
             "descanso": "1 min",
-            "detalle": "Cuerpo en línea de la cabeza a los talones, sin hundir la cadera. De 30 a 60 s; después, con los codos más adelantados."
+            "detalle": "Cuerpo en línea de la cabeza a los talones, sin hundir la cadera. De 30 a 60 s; después, con los codos más adelantados.",
+            "ej": "plancha-frontal"
           }
         ],
         "orden": [
@@ -880,7 +881,8 @@
             "series": 3,
             "reps": "8-15",
             "descanso": "1 min",
-            "detalle": "Abdomen bajo. Cogido a los rodillos del banco; cada repetición acaba despegando la pelvis. De 8 a 15; después, un pasador más de inclinación."
+            "detalle": "Abdomen bajo. Cogido a los rodillos del banco; cada repetición acaba despegando la pelvis. De 8 a 15; después, un pasador más de inclinación.",
+            "ej": "crunch-inverso"
           },
           {
             "clave": "I",
@@ -1035,7 +1037,8 @@
             "series": 3,
             "reps": "20-45 s por lado",
             "descanso": "1 min",
-            "detalle": "Cuerpo en línea, sin que baje la cadera. De 20 a 45 s por lado; después, con la pierna de arriba levantada."
+            "detalle": "Cuerpo en línea, sin que baje la cadera. De 20 a 45 s por lado; después, con la pierna de arriba levantada.",
+            "ej": "plancha-lateral"
           }
         ],
         "orden": [
@@ -1160,7 +1163,8 @@
             "series": 2,
             "reps": "30-60 s",
             "descanso": "1 min",
-            "detalle": "Cuerpo en línea de la cabeza a los talones, sin hundir la cadera. De 30 a 60 s; después, con los codos más adelantados."
+            "detalle": "Cuerpo en línea de la cabeza a los talones, sin hundir la cadera. De 30 a 60 s; después, con los codos más adelantados.",
+            "ej": "plancha-frontal"
           }
         ],
         "orden": [
@@ -1282,7 +1286,8 @@
             "series": 2,
             "reps": "30-60 s",
             "descanso": "1 min",
-            "detalle": "Cuerpo en línea de la cabeza a los talones, sin hundir la cadera. De 30 a 60 s; después, con los codos más adelantados."
+            "detalle": "Cuerpo en línea de la cabeza a los talones, sin hundir la cadera. De 30 a 60 s; después, con los codos más adelantados.",
+            "ej": "plancha-frontal"
           }
         ],
         "orden": [
@@ -1398,7 +1403,8 @@
             "series": 2,
             "reps": "30-60 s",
             "descanso": "1 min",
-            "detalle": "Cuerpo en línea de la cabeza a los talones, sin hundir la cadera. De 30 a 60 s; después, con los codos más adelantados."
+            "detalle": "Cuerpo en línea de la cabeza a los talones, sin hundir la cadera. De 30 a 60 s; después, con los codos más adelantados.",
+            "ej": "plancha-frontal"
           }
         ],
         "orden": [
@@ -1510,7 +1516,8 @@
             "series": 2,
             "reps": "8-15",
             "descanso": "1 min",
-            "detalle": "Abdomen bajo. Cogido a los rodillos del banco; cada repetición acaba despegando la pelvis. De 8 a 15; después, un pasador más de inclinación."
+            "detalle": "Abdomen bajo. Cogido a los rodillos del banco; cada repetición acaba despegando la pelvis. De 8 a 15; después, un pasador más de inclinación.",
+            "ej": "crunch-inverso"
           },
           {
             "clave": "I",
@@ -1646,7 +1653,8 @@
             "series": 2,
             "reps": "8-15",
             "descanso": "1 min",
-            "detalle": "Abdomen bajo. Cogido a los rodillos del banco; cada repetición acaba despegando la pelvis. De 8 a 15; después, un pasador más de inclinación."
+            "detalle": "Abdomen bajo. Cogido a los rodillos del banco; cada repetición acaba despegando la pelvis. De 8 a 15; después, un pasador más de inclinación.",
+            "ej": "crunch-inverso"
           },
           {
             "clave": "I",
@@ -1773,7 +1781,8 @@
             "series": 2,
             "reps": "8-15",
             "descanso": "1 min",
-            "detalle": "Abdomen bajo. Cogido a los rodillos del banco; cada repetición acaba despegando la pelvis. De 8 a 15; después, un pasador más de inclinación."
+            "detalle": "Abdomen bajo. Cogido a los rodillos del banco; cada repetición acaba despegando la pelvis. De 8 a 15; después, un pasador más de inclinación.",
+            "ej": "crunch-inverso"
           },
           {
             "clave": "I",
@@ -1927,7 +1936,8 @@
             "series": 2,
             "reps": "20-45 s por lado",
             "descanso": "1 min",
-            "detalle": "Cuerpo en línea, sin que baje la cadera. De 20 a 45 s por lado; después, con la pierna de arriba levantada."
+            "detalle": "Cuerpo en línea, sin que baje la cadera. De 20 a 45 s por lado; después, con la pierna de arriba levantada.",
+            "ej": "plancha-lateral"
           }
         ],
         "orden": [
@@ -2061,7 +2071,8 @@
             "series": 2,
             "reps": "20-45 s por lado",
             "descanso": "1 min",
-            "detalle": "Cuerpo en línea, sin que baje la cadera. De 20 a 45 s por lado; después, con la pierna de arriba levantada."
+            "detalle": "Cuerpo en línea, sin que baje la cadera. De 20 a 45 s por lado; después, con la pierna de arriba levantada.",
+            "ej": "plancha-lateral"
           }
         ],
         "orden": [
@@ -2189,7 +2200,8 @@
             "series": 2,
             "reps": "20-45 s por lado",
             "descanso": "1 min",
-            "detalle": "Cuerpo en línea, sin que baje la cadera. De 20 a 45 s por lado; después, con la pierna de arriba levantada."
+            "detalle": "Cuerpo en línea, sin que baje la cadera. De 20 a 45 s por lado; después, con la pierna de arriba levantada.",
+            "ej": "plancha-lateral"
           }
         ],
         "orden": [
@@ -3532,7 +3544,7 @@
           "tipo": "fuerza",
           "sesion": "Torso B, prueba de cargas · gimnasio, con abdomen",
           "sesionTipo": "torsoBT",
-          "objetivo": "Dominadas y fondos: una sola serie de cada, dejando 2. En los otros cinco: prueba de cargas en rampa: en cada ejercicio con peso, series de 10 subiendo, con 2 min de descanso. Con 3 o más en reserva subes un escalón: la placa o la mancuerna siguiente, o el disco más pequeño por lado. Con barra o discos, si te sobran 10 o más, dos. La serie que te deje 2 o menos es la de prueba y ahí paras: corta cuando te queden 2, aunque no llegues a 10, y apunta las que llevas. 5 series como mucho; si la quinta aún deja 5 o más, apuntas «5+». El press de banca empieza con la barra sola; si estás solo, quédate en 2 justas. Abdomen: 2 series limpias; la plancha lateral, una vez por lado. Dura hasta unos 96 min; lo normal, menos. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Si el Arsenal cierra por el festivo: el sábado 2 por la tarde, después de correr; si tampoco abre, el viernes 8.",
+          "objetivo": "Dominadas y fondos: una sola serie de cada, dejando 2. En los otros cinco: prueba de cargas en rampa: en cada ejercicio con peso, series de 10 subiendo, con 2 min de descanso; la primera, muy fácil (que sobren 5 o más). Con 3 o más en reserva subes un escalón: la placa o la mancuerna siguiente, o el disco más pequeño por lado. Con barra o discos, si te sobran 10 o más, dos. La serie que te deje 2 o menos es la de prueba y ahí paras: corta cuando te queden 2, aunque no llegues a 10, y apunta las que llevas. 5 series como mucho; si la quinta aún deja 5 o más, apuntas «5+». El press de banca empieza con la barra sola; si estás solo, quédate en 2 justas. Abdomen: 2 series limpias; la plancha lateral, una vez por lado. Dura hasta unos 96 min; lo normal, menos. Apunta placa o discos, repeticiones de cada serie y reserva de la última. Si el Arsenal cierra por el festivo: el sábado 2 por la tarde, después de correr; si tampoco abre, el viernes 8.",
           "lugar": "Gimnasio del Arsenal",
           "hora": "15:00"
         },
@@ -4412,7 +4424,7 @@
       "como": [
         "Coge los agarres sin tirar con los brazos.",
         "Enrolla la espalda llevando el pecho hacia la cadera y suelta el aire.",
-        "Vuelve despacio, sin dejar caer las placas."
+        "Vuelve despacio, sin dejar caer el peso."
       ],
       "ojo": [
         "El movimiento es corto: si doblas la cadera, trabajan las piernas y no el abdomen."
@@ -4786,7 +4798,7 @@
       {
         "id": "apuntar",
         "titulo": "Qué se apunta",
-        "texto": "Gimnasio: el número de la placa (no los kilos), los discos que cargas y si es por lado, los kilos por mano en las mancuernas y, en las barras, el total y qué barra; las repeticiones de cada serie y la reserva de la última; la posición del asiento, una vez. Carrera: minutos de trote, pulso medio y máximo, minutos por encima del techo, con banda o sin ella, ritmo medio, cintillo (nada, lo noto, me molesta), talón al levantarte y sueño. Peso: lunes, miércoles y viernes al levantarte, en la misma báscula; cuenta la media de la semana. Cinta, los lunes: ombligo, abdomen bajo (4 cm por debajo del ombligo) y cuello. De las carreras se publican los minutos, el ritmo y el pulso, como siempre. Peso, medidas, cargas, resultados de los tests y molestias, no.",
+        "texto": "Gimnasio: lo que marca la placa, los discos que cargas y si es por lado, los kilos por mano en las mancuernas y, en las barras, el total y qué barra; las repeticiones de cada serie y la reserva de la última; la posición del asiento, una vez. Carrera: minutos de trote, pulso medio y máximo, minutos por encima del techo, con banda o sin ella, ritmo medio, cintillo (nada, lo noto, me molesta), talón al levantarte y sueño. Peso: lunes, miércoles y viernes al levantarte, en la misma báscula; cuenta la media de la semana. Cinta, los lunes: ombligo, abdomen bajo (4 cm por debajo del ombligo) y cuello. De las carreras se publican los minutos, el ritmo y el pulso, como siempre. Peso, medidas, cargas, resultados de los tests y molestias, no.",
         "origen": "Plan del 28-12-2026."
       }
     ],

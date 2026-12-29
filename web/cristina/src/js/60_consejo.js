@@ -225,7 +225,7 @@
     h.push(fila('Sueño de anoche', segHTML('sueno', r.sueno, SUENO, 'Sueño')));
     h.push(fila('Estrés del día', segHTML('estres', r.estres, ESTRES, 'Estrés'), 'Trabajo, casa: lo que te tenga cargada de cabeza'));
     h.push(fila('Energía', segHTML('energia', r.energia, ENERGIA, 'Energía'), 'Floja: comiste poco o es un día malo de regla'));
-    if ((I.correr || I.control) && I.ayerOtro) h.push(fila('Ayer, piernas o saltos', segHTML('ayer', r.ayer, SINO, 'Ayer, piernas o saltos'), 'En el CrossFit o en el circuito'));
+    if ((I.correr || I.control) && I.ayerOtro) h.push(fila('Ayer, piernas o saltos', segHTML('ayer', r.ayer, SINO, 'Ayer, piernas o saltos'), 'CrossFit, agilidad o saltos, estuviera en el plan o no'));
     h.push('<div class="cr-cl-q"><span class="cr-cl-t">Alarmas</span><div class="cr-cl-al" role="group" aria-label="Alarmas">' + ALARMAS.map(function (a) {
       var on = !!(r.alarmas || {})[a[0]];
       return '<button type="button" data-cal="' + a[0] + '" aria-pressed="' + on + '">' + PC.icon(on ? 'check' : 'alerta', 'sm') + '<span>' + esc(a[1]) + '</span></button>';

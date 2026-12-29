@@ -21,13 +21,15 @@
     var W = f.contentWindow, D = W.document;
     function vis(e) { if (e.closest('[hidden],[inert]')) return false; var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && W.getComputedStyle(e).visibility !== 'hidden'; }
     function quien(e) { return e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : ''); }
+    /* dentro de una tira o una tabla que se desliza con el dedo, salirse es lo normal */
+    function corre(e) { for (var p = e.parentElement; p && p !== D.body; p = p.parentElement) if (p.scrollWidth > p.clientWidth + 1 && /auto|scroll/.test(W.getComputedStyle(p).overflowX)) return true; return false; }
     function medir() {
       var cw = D.documentElement.clientWidth, o = { errores: (W.__errores || []).slice(), fallosPaso: fallosPaso, ancho: cw, scrollW: D.documentElement.scrollWidth, alto: D.documentElement.scrollHeight, toques: [], letra: [], desborda: [], ve: {}, lee: {}, hash: W.location.hash, y: Math.round(W.scrollY) };
       [].forEach.call(D.querySelectorAll('body *'), function (e) {
         if (/^(SCRIPT|STYLE|OPTION|SYMBOL|PATH)$/i.test(e.tagName) || e.closest('svg') || !vis(e)) return;
         var r = e.getBoundingClientRect();
         if ([].some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); })) { var fs = parseFloat(W.getComputedStyle(e).fontSize); if (fs < 11.99) o.letra.push(fs.toFixed(1) + ' ' + quien(e)); }
-        if (r.right > cw + .5 || r.left < -.5) o.desborda.push(Math.round(r.left) + '..' + Math.round(r.right) + ' ' + quien(e));
+        if ((r.right > cw + .5 || r.left < -.5) && !corre(e)) o.desborda.push(Math.round(r.left) + '..' + Math.round(r.right) + ' ' + quien(e));
         if (/^(BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(e.tagName) || (e.tagName === 'A' && e.hasAttribute('href') && W.getComputedStyle(e).display !== 'inline'))
           if ((r.width < 43.5 || r.height < 43.5) && !(c.chico && e.matches(c.chico))) o.toques.push(Math.round(r.width) + 'x' + Math.round(r.height) + ' ' + quien(e) + ' «' + (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 24) + '»');
       });

@@ -200,15 +200,15 @@
   /* la unidad que recuerda la máquina; si no, la de la última vez; si tampoco, la misma de partida que en Hoy */
   function unidad(id) {
     var u = EJ.ajuste(id).u, c = cargas(id)[0];
-    return u || (c && c.series[c.series.length - 1].u) || (EJ.ficha(id) ? EJ.unidad(id) : 'cuerpo');
+    return u || (c && c.series[c.series.length - 1].u) || EJ.unidad(id);
   }
   function selUni() {
-    return '<label class="ej-campo an">Cómo se cuenta el peso<select id="ej-r-u">' + (S.B.u ? '' : '<option value="" selected>Elige…</option>') + Object.keys(EJ.UNI).map(function (u) { return '<option value="' + u + '"' + (u === S.B.u ? ' selected' : '') + '>' + esc(u === 'placa' ? 'número de placa' : EJ.UNI[u]) + '</option>'; }).join('') + '</select></label>';
+    return '<label class="ej-campo an">Cómo se cuenta el peso<select id="ej-r-u">' + (S.B.u ? '' : '<option value="" selected>Elige…</option>') + Object.keys(EJ.UNI).map(function (u) { return '<option value="' + u + '"' + (u === S.B.u ? ' selected' : '') + '>' + esc(u === 'placa' ? 'lo que marca la placa' : EJ.UNI[u]) + '</option>'; }).join('') + '</select></label>';
   }
   function filasSerie() {
     var B = S.B, u = B.u, id = B.ej, h = selUni();
-    if (u && u !== 'cuerpo') h += u === 'placa' ? fila('p', 'Placa', 'el número, no los kilos', { dec: 1 }) : fila('p', 'Peso', EJ.UNI[u], { dec: 1, uni: 'kg', mas: [2.5, 5, 10] });
-    h += tiempo(id) ? fila('seg', 'Segundos', catalogo()[id].l ? 'un lado' : 'los que has aguantado') + (catalogo()[id].l ? fila('seg2', 'Segundos', 'el otro lado') : '') : fila('r', 'Repeticiones', catalogo()[id] && catalogo()[id].l ? 'por lado' : 'las que has hecho');
+    if (u && u !== 'cuerpo') h += u === 'placa' ? fila('p', 'Placa', 'lo que marca', { dec: 1 }) : fila('p', 'Peso', EJ.UNI[u], { dec: 1, uni: 'kg', mas: [2.5, 5, 10] });
+    h += tiempo(id) ? fila('seg', 'Segundos', catalogo()[id].l ? 'un lado' : 'los que has aguantado') + (catalogo()[id].l ? fila('seg2', 'Segundos', 'el otro lado') : '') : fila('r', 'Repeticiones', catalogo()[id] && catalogo()[id].l ? 'por ' + catalogo()[id].l : 'las que has hecho');
     return h + filaRir();
   }
   var viejo = EJ.viejo;
@@ -295,7 +295,7 @@
   function apuntaSerie(prueba) {
     var B = S.B, id = B.ej, s = { u: B.u, t: PC.ahora() }, v;
     if (!B.u) return mal('u', 'Elige cómo se cuenta el peso');
-    if (B.u !== 'cuerpo') { if (!(B.p > 0)) return mal('p', B.u === 'placa' ? 'Falta el número de placa' : 'Falta el peso'); s.p = B.p; }
+    if (B.u !== 'cuerpo') { if (!(B.p > 0)) return mal('p', B.u === 'placa' ? 'Falta la placa' : 'Falta el peso'); s.p = B.p; }
     if (tiempo(id)) { if (!(B.seg > 0)) return mal('seg', 'Faltan los segundos'); s.seg = B.seg; if (B.seg2 > 0) s.seg2 = B.seg2; }
     else { if (!(B.r > 0)) return mal('r', 'Faltan las repeticiones'); s.r = Math.round(B.r); }
     if (B.rir !== null) s.rir = B.rir;
@@ -457,7 +457,7 @@
   function paso(c, s, suma) {
     var B = S.B, e = $('#ej-r-' + c), v = B[c], q;
     if (v === null && !suma && (c === 'kg' || c === 'p')) { e.focus(); return; }
-    q = suma || (c === 'kg' ? 0.1 : c === 'p' ? EJ.ajuste(B.ej).salto || (B.u === 'placa' ? 1 : 2.5) : c === 'r' ? 1 : 5);
+    q = suma || (c === 'kg' ? 0.1 : c === 'p' ? EJ.salto(B.ej, B.u) : c === 'r' ? 1 : 5);
     B[c] = Math.max(0, Math.round(((v || 0) + s * q) * 100) / 100); e.value = coma(B[c]); PC.vibrar(8);
   }
   function pulsa(ev) {

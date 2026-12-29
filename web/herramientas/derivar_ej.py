@@ -3,7 +3,7 @@
 
 Lee `sesion`, `objetivo` y la regla «carrera» de plan2027 y saca, por día:
   carrera → {forma, min, trote, techo, numeros, pasos, cond}
-  fuerza  → {rampa: {max, para, dos, uno, diez}, deja: {clave: repeticiones en reserva}, series: {clave: n}, cond}
+  fuerza  → {rampa: {max, para, dos, uno, diez}, deja: {clave: repeticiones en reserva}, series: {clave: n}, notas: {clave: frase}, cond}
 Regla: una forma que no conoce no rompe nada. Devuelve None, `aplicar` deja un AVISO y la página enseña el texto del plan.
 El error solo salta en ejercicio/qa/probar_derivar.py.
 """
@@ -11,11 +11,13 @@ import re
 
 ANDA1 = 'A paso vivo. No cuenta como trote.'
 ANDA2 = 'Para acabar.'
-SIN_FICHA = {'Plancha frontal': 'plancha-frontal', 'Plancha lateral': 'plancha-lateral',
-             'Crunch inverso en el banco declinado': 'crunch-inverso'}
 CORE = set('rodillas-silla pallof plancha-frontal crunch-inverso lenador crunch-declinado piernas-colgado crunch-maquina plancha-lateral'.split())
 SIN_CARGA, CUELGA = {'talon-una-pierna'}, {'dominadas-lastradas', 'fondos'}
 AISLADOS = {'curl-scott', 'triceps-cuerda', 'elevaciones-laterales', 'curl-inclinado', 'triceps-sobre-cabeza'}
+# cómo nombra el objetivo de un día a cada ejercicio, para llevar a su panel lo que diga solo de él
+NOMBRES = {'pallof': r'\bPallof\b', 'peso-muerto-rumano': r'\brumano\b', 'lenador': r'\bleñador\b', 'crunch-declinado': r'\bcrunch declinado\b', 'press-banca': r'\bpress de banca\b',
+           'crunch-inverso': r'\bcrunch inverso\b', 'crunch-maquina': r'\bcrunch en máquina\b', 'jalon': r'\bjalón\b', 'press-militar': r'\bpress militar\b', 'press-pecho-maquina': r'\bpress de pecho\b',
+           'remo-t': r'\bremo en T\b', 'remo-polea-baja': r'\bremo en polea\b', 'dominadas-lastradas': r'\b[Dd]ominadas\b', 'fondos': r'\b[Ff]ondos\b', 'plancha-lateral': r'\bplancha lateral\b'}
 RECTA_S, RAPIDO_S = 22, 45      # centro de 21-23 s y de 0:44-0:46: solo para el total de minutos de trote
 
 
@@ -237,7 +239,7 @@ def rampa(dia, bloques):
 
 
 def id_ejercicio(b):
-    return b.get('ej') or SIN_FICHA.get(b.get('ejercicio'))
+    return b.get('ej')
 
 
 def reserva(dia, bloques):
@@ -270,6 +272,23 @@ def series_dia(dia, bloques):
     return {b.get('clave'): 1 for b in bloques if b.get('ejercicio') and b['ejercicio'].lower() + ', una vez por lado' in t}
 
 
+def notas(dia, bloques):
+    """lo que el objetivo de ese día dice de UN ejercicio («El rumano empieza con la barra sola»), por clave. Fuera lo que la página ya enseña de otra forma: repeticiones, reserva, series y rampas cortas"""
+    out = {}
+    for f in re.split(r'(?<=\.)\s+', dia.get('objetivo') or ''):
+        tr = []
+        for x in re.split(r';\s+', re.sub(r'^Abdomen: ', '', f).rstrip('.')):
+            if tr and x.startswith('si '):
+                tr[-1] += '; ' + x
+            else:
+                tr.append(x)
+        for x in tr:
+            b = [b for b in bloques if id_ejercicio(b) in NOMBRES and re.search(NOMBRES[id_ejercicio(b)], x)]
+            if len(b) == 1 and not re.search(r'Rampa corta|dejando|\bde \d+-\d+|una vez por lado', x):
+                out[b[0].get('clave')] = x[0].upper() + x[1:] + '.'
+    return out
+
+
 def dia_ej(dia, plan):
     """(ficha derivada, aviso)"""
     f = dia.get('fecha')
@@ -285,7 +304,7 @@ def dia_ej(dia, plan):
         elif r is None and any(b.get('series') == 'rampa' for b in pl.get('bloques') or []):
             av = '%s: hay rampas y el objetivo no dice el máximo de series o cuándo parar: la página no sugiere nada' % f
         out = {'rampa': r} if r else {}
-        for k, v in (('deja', reserva(dia, pl.get('bloques') or [])), ('series', series_dia(dia, pl.get('bloques') or [])), ('cond', _cond(dia.get('objetivo') or ''))):
+        for k, v in (('deja', reserva(dia, pl.get('bloques') or [])), ('series', series_dia(dia, pl.get('bloques') or [])), ('notas', notas(dia, pl.get('bloques') or [])), ('cond', _cond(dia.get('objetivo') or ''))):
             if v:
                 out[k] = v
         return out, av
@@ -311,5 +330,4 @@ def aplicar(datos, plan, web, errores, avisos):
                 ej['dias'][d['fecha']] = x
             if av:
                 avisos.append('derivar_ej: ' + av)
-    ej['sinFicha'] = SIN_FICHA
     datos['derivados']['ej'] = ej

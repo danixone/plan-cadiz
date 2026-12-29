@@ -574,6 +574,7 @@
     if (x.grupo) { o.grupo = true; o.meta = x.meta || ''; o.pasos = (x.pasos || []).map(pasoWeb); }
     if (x.tras) o.tras = true;   /* el temporizador va DESPUÉS del paso (recuperación de una repetición) */
     if (x.guia) o.guia = x.guia; /* web de Cristina: cómo, descanso y truco del ejercicio, la primera vez que sale en el día */
+    if (x.coloca) o.coloca = +x.coloca; /* web de Cristina: segundos para subirse a la barra antes de que la cuenta empiece */
     return o;
   }
   function calentamiento(dia) {
@@ -819,6 +820,8 @@
     var rango = dia.hora && /^\s*\d{1,2}:\d{2}\s*[-–]\s*\d{1,2}:\d{2}/.test(dia.hora);
     return rango ? hm(ini) + '–' + hm(PC.cal.horaFin(dia)) : hm(ini);
   }
+  /* «otro» es un nombre interno: en la web de Cristina se dice la sesión (descanso, barra, test…) */
+  function queEs(tipo, sesion) { var s = sinHora(sesion); return tipo === 'otro' && s ? s.charAt(0).toLowerCase() + s.slice(1) : tipoTxt(tipo); }
   function tipoTxt(t) { return { carrera: 'carrera', fuerza: 'fuerza', circuito: 'circuito', descanso: 'descanso', control: 'control', examen: 'examen', prueba: 'prueba', otro: 'otro entreno' }[t] || ''; }
   function ses(fecha) { return st().get('ses-' + fecha, {}) || {}; }
   function guardarSes(fecha, cambio) { var o = ses(fecha); Object.keys(cambio).forEach(function (k) { o[k] = cambio[k]; }); o.t = Date.now(); st().set('ses-' + fecha, o); return o; }
@@ -1227,9 +1230,11 @@
     if (dia.tipo === 'descanso' && r) h.push('<div class="hoy-plg"><details class="acc why"><summary>' + PC.icon('info', 'sm') + 'La regla del descanso' + PC.icon('chev', 'sm chev') + '</summary><div class="in"><p>' + esc(r.texto) + '</p></div></details></div>');
     h.push(enlacePrep(dia));
     var m = PC.cal.dia(PC.sumarDias(dia.fecha, 1));
-    if (m && m.tipo) h.push('<p class="hoy-linea"><b>Mañana:</b> ' + esc(tipoTxt(m.tipo)) + (m.sesion && m.tipo !== 'descanso' ? ' · ' + esc(sinHora(m.sesion)) : '') + '</p>');
+    if (m && m.tipo) h.push('<p class="hoy-linea"><b>Mañana:</b> ' + esc(queEs(m.tipo, m.sesion)) + (m.sesion && !/^(descanso|otro)$/.test(m.tipo) ? ' · ' + esc(sinHora(m.sesion)) : '') + '</p>');
     return h.join('');
   }
+  /* web de Cristina: el nombre del modo en los días que no son de carrera */
+  function nomModo(dia) { return /^agilidad/i.test(dia.sesion || '') ? 'Modo agilidad' : 'Modo barra'; }
   function htmlTarjeta(dia, modo) {
     var f = dia.fecha, rel = relDe(f), vivo = modo === 'hoy' && rel === 'hoy';
     var reposo = sinSesion(dia);
@@ -1243,25 +1248,28 @@
       esc(tituloDe(dia) || 'Sin sesión') + '</h2><small>' + esc(metaTxt(dia, rel)) + '</small>' + vchip + '</div></div>');
     h.push(avisoConflicto(dia));
     if (rel === 'hoy' && (dia.hist || []).length) h.push(htmlRegistrado(dia));   /* registrada el mismo día */
-    if (vivo) h.push(htmlSem(dia));
+    /* web de Cristina: los días de barra (desde el 26-10) traen pasos con temporizador y se pintan como una sesión */
+    var conBarra = !!(perfil() && reposo && R.tpl === 'cr' && dia.extra && (dia.extra.pasos || []).length);
+    /* y los domingos con dos opciones (desde el 21-12): botones para elegir y lo que cambia según la elegida */
+    var conOpc = !!(perfil() && reposo && dia.condicion && R.conds.length);
+    /* en la suya, primero lo que toca y el botón de empezar: con la pregunta de la noche delante, el botón quedaba detrás de la barra de abajo */
+    var semLuego = !!perfil() && (!reposo || conBarra || conOpc);
+    if (vivo && !semLuego) h.push(htmlSem(dia));
     if (rel === 'pasado') {
       if (dia.sesion) h.push('<p class="hoy-linea">' + esc(dia.sesion) + '</p>');
       h.push(htmlRegistrado(dia));
       return h.join('');
     }
-    /* web de Cristina: los días de barra (desde el 26-10) traen pasos con temporizador y se pintan como una sesión */
-    var conBarra = !!(perfil() && reposo && R.tpl === 'cr' && dia.extra && (dia.extra.pasos || []).length);
-    /* y los domingos con dos opciones (desde el 21-12): botones para elegir y lo que cambia según la elegida */
-    var conOpc = !!(perfil() && reposo && dia.condicion && R.conds.length);
     if (reposo && !conBarra && !conOpc) { h.push(htmlDescanso(dia, rel, modo)); return h.join(''); }
     if (R.conds.length && color !== 'parada') h.push(htmlConds(dia, R));
     if (!dia.tipo && dia.final) { h.push(htmlFinal(dia)); h.push(htmlPlegados(dia, R)); return h.join(''); }
     h.push(htmlStats(SES.numeros(dia, color, R)).replace(qa ? '' : ' data-qa-clave="numeros"', ''));
-    var mb = !vivo || color === 'parada' ? '' : conBarra ? '<button type="button" class="btn pri lg" data-a="pista">' + PC.icon('play', 'sm') + 'Modo barra</button>' :
+    var mb = !vivo || color === 'parada' ? '' : conBarra ? '<button type="button" class="btn pri lg" data-a="pista">' + PC.icon('play', 'sm') + nomModo(dia) + '</button>' :
       /^(carrera|control|prueba)$/.test(dia.tipo || '') || R.tpl === 'series' ? '<button type="button" class="btn pri lg" data-a="pista">' + PC.icon('play', 'sm') + 'Modo pista</button>' :
       (dia.tipo === 'fuerza' ? '<button type="button" class="btn pri lg" data-a="gym">' + PC.icon('fuerza', 'sm') + 'Modo gimnasio</button>' : '');
     /* web de Cristina: con cada ejercicio explicado, el pie de la tarjeta queda a más de 2.000 px. El botón para empezar va también aquí */
     if (mb && perfil()) h.push('<div class="card-f hoy-emp">' + mb + '</div>');
+    if (vivo && semLuego) h.push(htmlSem(dia));
     var hx = SES.haces(dia, color, R);
     if (hx && perfil()) h.push(htmlHacesLista(hx, rel === 'hoy' ? 'Hoy haces' : 'Toca', qa));   /* web de Cristina: lista numerada, sin «más» */
     else if (hx) {
@@ -1432,7 +1440,7 @@
       if (f === hoy) cls.push('today'); else if (EST_CLS[e]) cls.push(EST_CLS[e]);
       if (d && d.clave) cls.push('key');
       if (!d) cls.push('hoy-fuera');
-      var lab = PC.fmt.dia(f, 'larga') + ', ' + (tipo ? tipoTxt(tipo) : 'sin sesión en el plan') + (f === hoy ? ', hoy' : (e && EST_TXT[e] && e !== 'rest' ? ', ' + EST_TXT[e] : '')) + (d && d.clave ? ', día clave' : '');
+      var lab = PC.fmt.dia(f, 'larga') + ', ' + (tipo ? queEs(tipo, d.sesion) : 'sin sesión en el plan') + (f === hoy ? ', hoy' : (e && EST_TXT[e] && e !== 'rest' ? ', ' + EST_TXT[e] : '')) + (d && d.clave ? ', día clave' : '');
       return '<button type="button" class="' + cls.join(' ') + '" data-f="' + f + '" aria-pressed="' + (f === sel ? 'true' : 'false') + '"' + (f === hoy ? ' aria-current="date"' : '') +
         ' aria-label="' + esc(lab) + '"><span aria-hidden="true">' + LETRA[i] + '</span><b aria-hidden="true">' + (+f.slice(8)) + '</b>' + (tipo ? PC.icon(tipo === 'otro' ? iconoDe(d) : ICONO[tipo]) : '<svg class="icon" aria-hidden="true"></svg>') + '</button>';
     }).join('');
@@ -1495,7 +1503,7 @@
   function raya(t) { return String(t || '').replace(/(\d)-(\d)/g, '$1–$2'); }
   function htmlBarra(bar, fecha) {
     var v = valorDecide(fecha, bar.prueba), tu = tramoIdx(bar.tramos || [], v), mil = bar.prueba === 'mil';
-    var elimTu = mil && v !== null && v >= (PC.baremo.ELIMINA_MIL || 229);
+    var el = PC.baremo.ELIMINA_MIL || 229, elimTu = mil && v !== null && v >= el;
     if (elimTu) tu = -1;
     var sel = tu >= 0 ? tu : 0, txts = [];
     var partes = (bar.tramos || []).map(function (tr, i) {
@@ -1503,11 +1511,11 @@
       txts.push(full);
       return '<button type="button" class="' + (tr.tono || '') + (i === tu ? ' tu' : '') + '" style="--w:4" aria-pressed="false" data-a="tramo" data-txt="' + esc(full) + '"><b>' + esc(raya(tr.txt)) + '</b>' + esc(corto(tr.corto || tr.efecto)) + '</button>';
     });
-    if (mil) partes.push('<button type="button" class="elim' + (elimTu ? ' tu' : '') + '" data-umbral="229" aria-pressed="false" data-a="tramo" data-txt="3:49 o más · elimina"><b>3:49 o más</b>elimina</button>');
-    var aria = (bar.etiqueta || '') + ': ' + (bar.tramos || []).map(function (tr) { return tr.txt + ', ' + corto(tr.corto || tr.efecto); }).join('; ') + (mil ? '; 3:49 o más, elimina' : '');
+    if (mil) partes.push('<button type="button" class="elim' + (elimTu ? ' tu' : '') + '" data-umbral="' + el + '" aria-pressed="false" data-a="tramo" data-txt="' + PC.fmt.t(el) + ' o más · elimina"><b>' + PC.fmt.t(el) + ' o más</b>elimina</button>');
+    var aria = (bar.etiqueta || '') + ': ' + (bar.tramos || []).map(function (tr) { return tr.txt + ', ' + corto(tr.corto || tr.efecto); }).join('; ') + (mil ? '; ' + PC.fmt.t(el) + ' o más, elimina' : '');
     var dato = v === null ? '' : ' · tu dato: ' + (bar.prueba === 'dom' ? v : (bar.prueba === 'cir' ? PC.fmt.s(v) : PC.fmt.t(v, v % 1 ? 1 : 0)));
     return '<div class="hoy-dec-b"><h3>' + esc(bar.etiqueta || '') + esc(dato) + '</h3><div class="umb-w"><div class="umb" role="group" aria-label="' + esc(aria) + '">' + partes.join('') +
-      '</div><p class="umb-t" aria-live="polite">' + esc(elimTu ? '3:49 o más · elimina' : txts[sel] || '') + '</p></div>' + (bar.aparte ? '<p class="hoy-dec-ap">' + esc(bar.aparte) + '</p>' : '') + '</div>';
+      '</div><p class="umb-t" aria-live="polite">' + esc(elimTu ? PC.fmt.t(el) + ' o más · elimina' : txts[sel] || '') + '</p></div>' + (bar.aparte ? '<p class="hoy-dec-ap">' + esc(bar.aparte) + '</p>' : '') + '</div>';
   }
   function pintarDecide() {
     var host = UI.root.querySelector('#hoy-decide'), hoy = PC.hoyIso();
@@ -1661,7 +1669,7 @@
     var gym = dia.tipo === 'fuerza';
     FZ = { f: dia.fecha, color: color };
     cargarFZ();
-    var b = PC.focus.abrir({ titulo: tituloFocus(FZ.dia, FZ.R, color), gimnasio: gym, etiqueta: gym ? 'Modo gimnasio' : (perfil() && dia.tipo === 'otro' ? 'Modo barra' : 'Modo pista'), alCerrar: alCerrarModo });
+    var b = PC.focus.abrir({ titulo: tituloFocus(FZ.dia, FZ.R, color), gimnasio: gym, etiqueta: gym ? 'Modo gimnasio' : (perfil() && dia.tipo === 'otro' ? nomModo(dia) : 'Modo pista'), alCerrar: alCerrarModo });
     if (!b) { FZ = null; return; }
     if (!b.__hoy) { b.__hoy = true; b.addEventListener('click', function (e) { try { clickFocus(e); } catch (x) { PC._err('hoy · modo', x); } }); b.addEventListener('change', changeFocus); }
     pintarFocus();
@@ -1685,9 +1693,9 @@
     if (FZ.tipo === 'control') FZ.paso = FZ.paso || 0;
   }
   function nEf() { var u = ses(FZ.f).ultima200; return u ? Math.min(FZ.seq.length, u) : FZ.seq.length; }
-  function timerFZ(seg, clave, alCero) {
+  function timerFZ(seg, clave, alCero, aviso) {
     if (FZ.t) FZ.t.parar();
-    FZ.t = PC.timer.crear({ seg: seg, clave: clave, avisoSeg: FZ.tipo === 'rodaje' ? 0 : 10,
+    FZ.t = PC.timer.crear({ seg: seg, clave: clave, avisoSeg: FZ.tipo === 'rodaje' ? 0 : aviso || 10,
       alTick: function (r) { tickFZ(r); }, alCero: function (api, tarde) { alCero(tarde); }, alSaltar: function () { alCero(0); } });
     FZ.t.empezar();
   }
@@ -1837,33 +1845,37 @@
     var L = FZ.lista || [], i = FZ.paso || 0, q = L[i], h = [];
     if (!q) return '<p class="focus-k">Sesión terminada</p><p class="big num" data-z="big">' + L.length + ' / ' + L.length + '</p>' +
       '<button type="button" class="btn pri lg block" data-z="fue">Apuntar cómo fue</button><button type="button" class="btn ghost" data-z="pprev">Paso anterior</button>';
-    var t = FZ.t && FZ.t.clave === 'hoy-pas-' + FZ.f ? FZ.t : null;
+    var t = FZ.t && FZ.t.clave.indexOf('hoy-pas-' + FZ.f) === 0 ? FZ.t : null, col = !!(t && FZ.col);
     h.push('<p class="focus-k">Paso ' + (i + 1) + ' de ' + L.length + '</p><section class="hoy-fz-card act"><h3>' + esc(q.t) + '</h3>' + (q.d ? '<p>' + esc(q.d) + '</p>' : ''));
     if (q.timer && q.tras && !t) h.push('<button type="button" class="btn pri lg block" data-z="pempieza">Hecho: recuperación de ' + PC.fmt.t(q.timer) + '</button>');
     else if (q.timer) {
       if (q.tras) h.push('<p class="hoy-fz-l">Recuperación</p>');
+      if (q.coloca) h.push('<p class="hoy-fz-l">' + (col ? '<b>Colócate.</b> Con los tres pitidos empieza la cuenta de ' + PC.fmt.t(q.timer) : t ? 'Aguanta: la cuenta ya corre' : 'Tienes ' + q.coloca + ' s para colocarte; después empieza la cuenta') + '</p>');
       h.push('<p class="big num" data-z="big">' + PC.fmt.t(Math.ceil(t ? t.restante() : q.timer)) + '</p>');
       h.push(t && !t.acabado() ? '<div class="hoy-fz-ctl"><button type="button" class="btn sec" data-z="mas15">+15 s</button><button type="button" class="btn sec" data-z="saltar">Saltar</button><button type="button" class="btn sec" data-z="pausa">' + (t.activo() ? 'Pausa' : 'Seguir') + '</button></div>' :
         '<button type="button" class="btn pri lg block" data-z="pempieza">Empezar</button>');
     } else h.push('<button type="button" class="btn pri lg block" data-z="psig">Hecho: siguiente paso</button>');
-    if (q.enlace) h.push('<p class="hoy-enl"><a href="' + esc(q.enlace.href) + '">' + esc(q.enlace.txt) + '</a></p>');
     h.push(htmlGuia(q.guia, 1) + '</section>');          /* detrás de la cuenta, que no se salga de la pantalla */
     var sig = L[i + 1];
-    if (sig) h.push('<p class="hoy-fz-l">Después: ' + esc(sig.t) + (sig.timer && !sig.tras ? ' · ' + PC.fmt.t(sig.timer) + (q.timer ? ' (empieza solo al pitar)' : '') : '') + '</p>');
+    if (sig) h.push('<p class="hoy-fz-l">Después: ' + esc(sig.t) + (sig.timer && !sig.tras ? ' · ' + PC.fmt.t(sig.timer) + (q.timer ? (sig.coloca ? ' (al pitar tienes ' + sig.coloca + ' s para colocarte)' : ' (empieza solo al pitar)') : '') : '') + '</p>');
     if (i > 0) h.push('<button type="button" class="btn ghost" data-z="pprev">Paso anterior</button>');
     return h.join('');
   }
   function irPaso(i, auto) {
     if (FZ.t) { FZ.t.parar(); FZ.t = null; }
+    FZ.col = false;
     FZ.paso = Math.max(0, Math.min((FZ.lista || []).length, i));
     guardarSes(FZ.f, { pasoFZ: FZ.paso });
     var q = (FZ.lista || [])[FZ.paso];
     if (auto && q && q.timer && !q.tras) empezarPaso();
     pintarFocus();
   }
-  function empezarPaso() {
+  /* colgada de la barra no se puede tocar el teléfono: antes de esas cuentas corren unos segundos para subirse (q.coloca), que avisan a falta de 3 */
+  function empezarPaso(arriba) {
     var q = (FZ.lista || [])[FZ.paso]; if (!q || !q.timer) return;
-    timerFZ(q.timer, 'hoy-pas-' + FZ.f, function () { irPaso(FZ.paso + 1, true); });
+    FZ.col = !!q.coloca && arriba !== true;
+    if (FZ.col) timerFZ(q.coloca, 'hoy-pas-' + FZ.f + '-c', function () { empezarPaso(true); pintarFocus(); }, 3);
+    else timerFZ(q.timer, 'hoy-pas-' + FZ.f, function () { irPaso(FZ.paso + 1, true); });
   }
   var TRAMO200 = ['0–200', '200–400', '400–600', '600–800', '800–1.000'];
   /* marcador de los parciales: el primer paso del reparto del día (0:42 → 42,0) */
@@ -2071,6 +2083,17 @@
     else d = (p.partes || []).map(function (x) { return ((x.n || 1) > 1 ? x.n + ' × ' : '') + x.dist + ' a ' + x.obj; }).join(' + ');
     return d + ' · ' + resumenCats(X.reps, X.crit) + (X.crit ? '' : ' · dos repeticiones: ' + (dosSeguidas(X.reps) || ses(dia.fecha).aviso2 ? 'sí' : 'no'));
   }
+  /* web de Cristina: lo que ha pasado en el modo paso a paso, contado por ejercicio; vacío si no lo ha usado */
+  function hechoCr(dia, R) {
+    var n = +ses(dia.fecha).pasoFZ || 0, L = [], K = [], T = {}, H = {};
+    SES.pasos(dia, R.color === 'parada' ? 'verde' : R.color, R).forEach(function (q) { if (q.grupo) L = L.concat(q.pasos || []); else L.push(q); });
+    L.forEach(function (q, i) {
+      if (/^(Descansa|Recupera|Pausa)\b/.test(q.t)) return;
+      if (!T[q.t]) { K.push(q.t); T[q.t] = H[q.t] = 0; }
+      T[q.t]++; if (i < n) H[q.t]++;
+    });
+    return n ? K.map(function (k) { return k + (T[k] > 1 ? ': ' + H[k] + ' de ' + T[k] : H[k] ? '' : ': no'); }) : [];
+  }
   function textoCopia(dia) {
     var R = ctxFue(dia), tipo = tipoFue(dia, R), fu = datosFue(dia, R), f = dia.fecha, L = [], lug = lugarCorto(dia);
     var cab = PC.fmt.dia(f, 'corta') + (lug ? ' · ' + lug : '') + ' · ' + semTxt(f);
@@ -2085,6 +2108,7 @@
       if (dolor) L.push(mayus(dolor));
     } else {
       L.push(cab);
+      if (tipo === 'otro' && perfil()) { L.push(sinHora(dia.sesion)); L = L.concat(hechoCr(dia, R)); }
       if (tipo === 'fuerza' && R.fuerza && R.fuerza.mf.orden) {
         /* fase 2: lo que decide subir el peso es el peso de cada ejercicio (regla «Cuándo subir el peso») */
         var ps = String(fu.pesos || '').split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
@@ -2182,7 +2206,7 @@
     } else if (tipo === 'control') {
       var dm2 = PC.herr && PC.herr.dom ? PC.herr.dom(f) : null;
       h.push(prog);
-      h.push(campo('Dominadas', '<p class="hoy-linea">' + (dm2 ? 'contadas ' + dm2.contadas + ' · válidas ' + dm2.validas : 'Sin contar todavía.') + ' <a href="#tecnica/dominada">Contador de válidas →</a></p>'));
+      if (!perfil()) h.push(campo('Dominadas', '<p class="hoy-linea">' + (dm2 ? 'contadas ' + dm2.contadas + ' · válidas ' + dm2.validas : 'Sin contar todavía.') + ' <a href="#tecnica/dominada">Contador de válidas →</a></p>'));
       var pts = fu.mil ? PC.baremo.pts('mil', fu.mil) : null;
       h.push(campo('Tiempo del 1.000', '<label class="tin"><span>1.000</span><input inputmode="decimal" autocomplete="off" data-fi="mil" value="' + esc(fu.mil ? fmtT(fu.mil) : '') + '" placeholder="' + esc((R.principal || {}).obj || '') + '" aria-label="Tiempo del 1.000">' +
         '<em class="dv' + (pts === 0 ? ' bad' : '') + '">' + (pts === null ? '' : pts === 0 ? 'elimina' : pts + ' pts') + '</em></label><div class="hoy-mini"></div>'));
@@ -2200,16 +2224,16 @@
   }
   function dibujarMini(box, dia) {
     var host = box.querySelector('.hoy-mini'); if (!host) return;
-    var t = datosFue(dia, ctxFue(dia)).mil, w = Math.max(240, Math.floor(host.clientWidth || 300)), s0 = 250, s1 = 195, el = PC.baremo.ELIMINA_MIL || 229;
+    var t = datosFue(dia, ctxFue(dia)).mil, w = Math.max(240, Math.floor(host.clientWidth || 300)), esc0 = (perfil() || {}).escala1000 || [250, 195], s0 = esc0[0], s1 = esc0[1], el = PC.baremo.ELIMINA_MIL || 229;
     function x(s) { return Math.max(0, Math.min(w, (s0 - s) / (s0 - s1) * w)); }
     function col(p) { return p === 0 ? 'var(--elim)' : 'var(--p' + Math.min(5, Math.ceil(p / 2)) + ')'; }
-    var H = t ? 64 : 44, s = ['<svg width="' + w + '" height="' + H + '" viewBox="0 0 ' + w + ' ' + H + '" role="img" aria-label="Baremo del 1.000: 3:49 o más elimina' + (t ? '; tu tiempo ' + fmtT(t) + ', ' + PC.baremo.pts('mil', t) + ' puntos' : '') + '">'];
+    var H = t ? 64 : 44, s = ['<svg width="' + w + '" height="' + H + '" viewBox="0 0 ' + w + ' ' + H + '" role="img" aria-label="Baremo del 1.000: ' + PC.fmt.t(el) + ' o más elimina' + (t ? '; tu tiempo ' + fmtT(t) + ', ' + PC.baremo.pts('mil', t) + ' puntos' : '') + '">'];
     PC.baremo.tramos('mil').forEach(function (tr) {
       var a = x(tr.max === null ? s0 : tr.max + 1), b = x(tr.min);
       if (b - a < 0.5) return;
-      s.push('<rect x="' + a.toFixed(1) + '" y="22" width="' + (b - a).toFixed(1) + '" height="14" style="fill:' + col(tr.pts) + '"' + (tr.pts === 0 ? ' data-umbral="229"' : '') + '/>');
+      s.push('<rect x="' + a.toFixed(1) + '" y="22" width="' + (b - a).toFixed(1) + '" height="14" style="fill:' + col(tr.pts) + '"' + (tr.pts === 0 ? ' data-umbral="' + el + '"' : '') + '/>');
     });
-    s.push('<text class="hoy-mini-e" x="2" y="14" data-umbral="229">3:49 elimina</text><line x1="' + x(el).toFixed(1) + '" x2="' + x(el).toFixed(1) + '" y1="18" y2="40" style="stroke:var(--elim);stroke-width:2"/>');
+    s.push('<text class="hoy-mini-e" x="' + (perfil() ? Math.max(2, x(el) - 34).toFixed(1) : 2) + '" y="14" data-umbral="' + el + '">' + PC.fmt.t(el) + ' elimina</text><line x1="' + x(el).toFixed(1) + '" x2="' + x(el).toFixed(1) + '" y1="18" y2="40" style="stroke:var(--elim);stroke-width:2"/>');
     if (t) {
       var xm = x(t), an = xm > w - 60 ? 'end' : (xm < 60 ? 'start' : 'middle');
       s.push('<path d="M' + xm.toFixed(1) + ' 40l-5 8h10z" style="fill:var(--text)"/><text class="hoy-mini-m" x="' + xm.toFixed(1) + '" y="62" text-anchor="' + an + '">' + esc(fmtT(t) + ' · ' + PC.baremo.pts('mil', t) + ' pts') + '</text>');

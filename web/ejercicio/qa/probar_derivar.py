@@ -81,6 +81,8 @@ DEJA = {'2027-01-04': dict.fromkeys('ABCDEF', 4), '2027-01-27': dict.fromkeys('A
 for f, e in DEJA.items():
     ok((x[f][0] or {}).get('deja') == e, '%s: reserva %s' % (f, (x[f][0] or {}).get('deja')))
 ok({f: y[0]['series'] for f, y in x.items() if (y[0] or {}).get('series')} == {'2027-01-01': {'J': 1}}, 'la plancha lateral, una vez por lado, solo el 1-1')
+NOTAS = {'2026-12-28': 'H', '2026-12-30': 'BIJ', '2027-01-01': 'B'}
+ok({f: ''.join(sorted(y[0]['notas'])) for f, y in x.items() if (y[0] or {}).get('notas')} == NOTAS, 'lo que el día dice de un ejercicio en concreto, solo en %s' % ', '.join(sorted(NOTAS)))
 # 5. una forma inventada no rompe: avisa
 y, a = de.dia_ej({'fecha': '2027-05-01', 'tipo': 'carrera', 'sesion': 'Fartlek de 30 min', 'objetivo': ''}, plan)
 ok(y is None and a, 'forma desconocida: aviso y sin ficha')

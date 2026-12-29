@@ -26,9 +26,6 @@
     te.insertBefore(s, te.firstChild);
     nav.insertAdjacentHTML('afterbegin', '<a href="#tecnica/barra">Barra</a>');
   }
-  /* las tarjetas de Carrera las pinta 50_tecnica.js al abrir la pestaña: la del talón recibe su figura detrás */
-  if (F.talon) DOC.addEventListener('pc:vista', function (ev) {
-    var t = ev.detail.vista === 'tecnica' && DOC.getElementById('te-ej-talon'); if (!t || PC.$('.ej-tfigs', t)) return;
-    PC.$('.card-h', t).insertAdjacentHTML('afterend', PC.figura(F.talon, { perezosa: 1 }));
-  });
+  /* las tarjetas de Carrera las pinta 50_tecnica.js al abrir la pestaña y pide aquí su figura: dentro desde el principio, para que «Cómo se hace →» caiga en su sitio */
+  CR.figFicha = function (id) { return id === 'talon' && F.talon ? PC.figura(F.talon, { perezosa: 1 }) : ''; };
 })();

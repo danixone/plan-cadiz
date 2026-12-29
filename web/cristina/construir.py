@@ -472,7 +472,7 @@ def pasos_de(p, R, RE):
             if i < p['n'] - 1:
                 paso('Recupera %d min' % (p['recSeries'] // 60), 'Entre los dos kilómetros partidos', p['recSeries'], 'principal')
     elif tipo == 'control1000':
-        k200 = R['K']['200'] if R else None
+        k200 = R['K']['200'] if R else None      # con la décima, como lo dice el plan de Daniel ese día: le marca él el primer 200
         if k200:
             txt = ('Los tres primeros 200 a tu ritmo K, cada uno en %s: a los 100 m, %s (si llevas menos, aflojas); 200 en %s · 400 en %s · 600 en %s. '
                    'Del 600 al 800 aguantas ese ritmo y los últimos 200, todo lo que te quede. Apunta el tiempo y, si puedes, los cinco parciales de 200.'
@@ -499,6 +499,9 @@ GUIAS = {}          # plan.guias: lo pone construir()
 GID_BARRA = {'Hombros': 'hombros', 'Bajadas lentas': 'bajadas', 'Colgada con los codos en ángulo recto': 'colgada90', 'Remo invertido': 'remo',
              'Postura del examen': 'postura', 'Colgada con los brazos estirados': 'colgadaEstirados', 'Test: una suspensión a tope': 'testBarra',
              'Calentamiento': 'calCircuito', 'Circuito entero': 'circuitoEntero', 'Test de circuito': 'testCircuito'}
+GID_COLGADA = ('postura', 'colgada90', 'colgadaEstirados')          # se hacen colgada de la barra y contando segundos
+GID_SOLO_BARRA = GID_COLGADA + ('hombros', 'bajadas', 'remo', 'testBarra')
+COLOCA = 10          # segundos para subirse a la barra antes de que la cuenta empiece, en el modo barra
 
 
 def dur_txt(s):
@@ -571,7 +574,9 @@ def barra_dia(spec, test):
                 N.append({'v': '%d %s' % (n, it.get('unidad', 'pasadas')), 'l': ('circuito ' + it['cuanto']) if it['t'] == 'Circuito entero' else it['t'].lower()})
             continue
         N.append({'v': '%d × %s' % (n, ('%d s' % seg) if seg else it['reps']), 'l': it['t'].lower()})
-    if test:
+    if any(it['t'].startswith('Agilidad') for it in spec) and not N:
+        N.append({'v': dur_txt(next(it for it in spec if it['t'].startswith('Agilidad')).get('seg') or 0), 'l': 'de agilidad, sin vallas'})
+    if test and any(gid_de(it['t']) in GID_SOLO_BARRA for it in spec):
         N.append({'v': '%d s' % test, 'l': 'tu marca'})      # 18-11: la marca (pruebasMujeres), no siempre el último test (el del 17-11 no se compara)
     if any(it.get('t', '').startswith('Test:') for it in spec):
         N = [{'v': 'a tope', 'l': 'una suspensión'}, {'v': '%d s' % test, 'l': 'tu marca'}] if test else [{'v': 'a tope', 'l': 'una suspensión'}]
@@ -842,12 +847,13 @@ def construir(plan, hist, hoy):
         marcas['cir'] = {'s': mc['valor'], 'pts': pts_pm(PM['cir'], mc['valor']), 'fecha': mc.get('fecha'), 'fiab': mc.get('fiab') or 'medido'}
 
     # fechas y avisos
+    medidos = {c['fecha'] for c in controles}
     fechas = [e['fecha'] for e in (hist.get('carrera') or [])] + [c['fecha'] for c in controles]
     datos_hasta = max(fechas) if fechas else None
     fs = plan['objetivo'].get('fechaSupuesta')
     der = {
         'bloques': bloques, 'datosHasta': datos_hasta, 'dias': dias, 'hitos': hitos, 'controles': [
-            {'fecha': d['fecha'], 'titulo': d['sesion'], 'ref': [i, j], 'tipo': d['tipo']}
+            dict({'fecha': d['fecha'], 'titulo': d['sesion'], 'ref': [i, j], 'tipo': d['tipo']}, **({'hist': 'controles'} if d['fecha'] in medidos else {}))
             for i, sem in enumerate(cal) for j, d in enumerate(sem['dias']) if d['tipo'] in ('control', 'prueba')],
         'marcas': marcas, 'ritmos': ritmos, 'semanas': semanas, 'final': None,
         'ventanaPrueba': {'desde': fs, 'hasta': fs} if fs else None,
@@ -878,6 +884,8 @@ def construir(plan, hist, hoy):
             avisos.append('ejercicio sin explicar en plan.ejercicios: %s' % d)
     # cada control medido es un punto de la gráfica «El 1.000, control a control» de Marcas (historial.evolucionEstimacion en la de Daniel)
     hist = dict(hist)
+    # Marcas › Controles lee los 200 y el pulso de «resultado», como en el historial de Daniel
+    hist['controles'] = [dict(c, resultado={k: c[k] for k in ('parciales200', 'fcMax') if c.get(k)}) for c in hist.get('controles') or []]
     hist['evolucionEstimacion'] = [{'fecha': c['fecha'], 'estimacion': c['tiempo'], 'medido': True, 'motivo': 'Control de 1.000 m'}
                                    for c in reversed(controles)]
     datos = {'version': 1, 'atleta': 'Cristina', 'plan': pub, 'historial': hist, 'web': {'dias': web_dias}, 'derivados': der,
@@ -912,6 +920,8 @@ def pasos_web(P):
             o['timer'] = x['seg']
             if x.get('dist'):
                 o['tras'] = True          # repetición de series: el temporizador es la recuperación, corre al acabarla
+        if x.get('gid') in GID_COLGADA and x.get('seg') and x.get('fase') != 'rec':
+            o['coloca'] = COLOCA           # colgada de la barra: segundos para subirse antes de que la cuenta empiece
         if x.get('ej') and x['ej'] not in vistos:     # «Cómo se hace» solo la primera vez que sale cada ejercicio
             vistos.add(x['ej'])
             o['enlace'] = '#tecnica/ej/' + x['ej']

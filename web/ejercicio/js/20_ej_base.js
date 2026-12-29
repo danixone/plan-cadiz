@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var W = window, DOC = document, PC = W.PC;
-  var P = PC.D.plan, DER = (PC.D.derivados || {}).ej || {}, DIAS = DER.dias || {}, SINF = DER.sinFicha || {};
+  var P = PC.D.plan, DER = (PC.D.derivados || {}).ej || {}, DIAS = DER.dias || {};
   var GIM = (P.sesionesTipo || {}).gimnasio || {}, DESDE = DER.desde || '9999-99-99';
   var CORE = {};
   'rodillas-silla pallof plancha-frontal crunch-inverso lenador crunch-declinado piernas-colgado crunch-maquina plancha-lateral'.split(' ').forEach(function (x) { CORE[x] = 1; });
@@ -28,11 +28,11 @@
       c.forEach(function (k, i) { par[k] = { con: c[1 - i], primero: i === 0, s: seg(x.descanso) }; });
     });
     return (p.bloques || []).map(function (b, i) {
-      var id = b.ej || SINF[b.ejercicio] || 'bloque-' + b.clave, r = b.reps || '', m = /^(\d+)(?:-(\d+))?/.exec(r), q = par[b.clave];
-      return { n: i + 1, clave: b.clave, id: id, nombre: b.ejercicio, ficha: b.ej || null, k: CORE[id] ? 'co' : 'fu',
+      var id = b.ej || 'bloque-' + b.clave, r = b.reps || '', m = /^(\d+)(?:-(\d+))?/.exec(r), q = par[b.clave];
+      return { n: i + 1, clave: b.clave, id: id, nombre: b.ejercicio, k: CORE[id] ? 'co' : 'fu',
         modo: b.series === 'rampa' ? 'rampa' : / s( |$)/.test(r) ? 'tiempo' : m ? 'fijo' : 'libre',
         series: b.series === 'rampa' ? null : b.series, reps: r, repsMin: m ? +m[1] : null, repsMax: m ? +(m[2] || m[1]) : null,
-        porLado: / por (lado|pierna)$/.test(r), descansoS: q ? (q.primero ? null : q.s) : seg(b.descanso), par: q ? q.con : null, detalle: b.detalle || '' };
+        porLado: (/ por (lado|pierna)$/.exec(r) || [])[1] || '', descansoS: q ? (q.primero ? null : q.s) : seg(b.descanso), par: q ? q.con : null, detalle: b.detalle || '' };
     });
   }
   /* cuántas series: las de la plantilla, salvo que el objetivo de ese día diga otra cosa («la plancha lateral, una vez por lado») */
@@ -55,7 +55,7 @@
     var mod = p ? /^[^,·]+, ([^·]+?)(?: ·|$)/.exec(s) : null;   /* «prueba de cargas», «descarga» */
     return { iso: iso, k: TIPO[c.tipo] || 'de', st: d.sesionTipo || null, titulo: t + (f.test ? ' ' + f.test : ''), mod: mod ? mod[1] : '', detalle: p ? p.detalle : '', sesion: s, objetivo: c.objetivo || '',
       hora: c.hora || '', lugar: c.lugar || (p && p.lugar) || '', min: p ? p.min : f.min || null, trote: f.trote || null, techo: f.techo || null, forma: f.forma || null, cond: f.cond || '',
-      numeros: f.numeros || [], pasos: f.pasos || [], rampa: f.rampa || null, deja: f.deja || null, nser: f.series || null, calentamiento: p ? p.calentamiento : '', prioridad: p ? p.prioridad : '',
+      numeros: f.numeros || [], pasos: f.pasos || [], rampa: f.rampa || null, deja: f.deja || null, nser: f.series || null, notas: f.notas || null, calentamiento: p ? p.calentamiento : '', prioridad: p ? p.prioridad : '',
       nota: c.semanaNota || '', semana: c.semanaTitulo || '', fase: fase(c.semanaTitulo), estado: c.estado, hist: c.hist || [] };
   }
   /* el último día cargado en el calendario */
@@ -85,7 +85,7 @@
      ini, fin   hora de empezar y de acabar la sesión (ms)
      en         el día en que hace de verdad la sesión de otro día («Hacerla hoy»); la clave sigue siendo el día del plan. luego: 1 si la apunta ya hecha, de memoria:
                 sin descansos ni duración
-     ej[id]     {series: [serie…], hecho: true}. Una serie es {p, u, b, r, rir, seg, seg2, t, c}: p, peso o número de placa; u, unidad (ver UNI); b, qué barra;
+     ej[id]     {series: [serie…], hecho: true}. Una serie es {p, u, b, r, rir, seg, seg2, t, c}: p, peso o lo que marca la placa (en sus máquinas, kilos); u, unidad (ver UNI); b, qué barra;
                 r, repeticiones; rir, las que quedaban (5 = «5 o más»); seg, segundos de una plancha (seg2, el otro lado); t, cuándo se apuntó (la identifica); c, cuándo
                 se corrigió. Lo que no se apunta no está
      ca         la carrera: {f: texto de la sesión, est: 'va'|'fin', i, t, pa, ac, tr, sal, ok, mano}. est 'fin' y ok: hecha entera; ac, segundos en total; tr, de trote;
@@ -96,14 +96,14 @@
                 la hace: una sesión que pasa a otro día lee y escribe el de ese día
      fue        {min, ritmo ('m:ss'), fcm, fcx, sobre (min por encima del techo), con: banda|muneca, cintillo, talon, molestias: no|si, donde, nota}
      pc-ej-ajustes: {id: {u, barra, asiento, salto}}, lo que se recuerda de cada máquina */
-  var UNI = { placa: 'placa n.º', lado: 'kg por lado', barra: 'kg con la barra', mano: 'kg por mano', disco: 'kg en discos', lastre: 'kg de lastre', cuerpo: 'sin peso' };
+  var UNI = { placa: 'placa', lado: 'kg por lado', barra: 'kg con la barra', mano: 'kg por mano', disco: 'kg en discos', lastre: 'kg de lastre', cuerpo: 'sin peso' };
   function coma(n) { return String(Math.round(n * 100) / 100).replace('.', ','); }
   /* «placa N», «N kg por lado», «N kg con la barra»; vacío si no lleva peso */
   function peso(s) { return !s || s.p == null || s.u === 'cuerpo' ? '' : s.u === 'placa' ? 'placa ' + coma(s.p) : coma(s.p) + ' ' + (UNI[s.u] || 'kg'); }
   function ajuste(id) { return (PC.store.get('ej-ajustes', {}) || {})[id] || {}; }
-  /* cómo se cuenta el peso de cada ejercicio mientras él no lo cambie en «Máquina»; lo que no está aquí va por número de placa */
-  var DEF = { lado: 'press-pecho-maquina press-militar curl-scott sentadilla-palanca', barra: 'peso-muerto-rumano press-banca hip-thrust peso-muerto-hexagonal', mano: 'elevaciones-laterales curl-inclinado press-inclinado-mancuernas bulgara',
-    disco: 'remo-t gemelo-sentado', cuerpo: 'rodillas-silla talon-una-pierna crunch-inverso crunch-declinado dominadas-lastradas fondos piernas-colgado sissy extension-lumbar' };
+  /* cómo se cuenta el peso de cada ejercicio mientras él no lo cambie en «Máquina»; lo que no está aquí va por placas */
+  var DEF = { lado: 'press-pecho-maquina press-militar curl-scott sentadilla-palanca sentadilla-hack', barra: 'peso-muerto-rumano press-banca hip-thrust peso-muerto-hexagonal', mano: 'elevaciones-laterales curl-inclinado press-inclinado-mancuernas bulgara',
+    disco: 'remo-t gemelo-sentado crunch-maquina', cuerpo: 'rodillas-silla talon-una-pierna crunch-inverso crunch-declinado dominadas-lastradas fondos piernas-colgado plancha-frontal plancha-lateral sissy extension-lumbar' };
   function unidad(id) {
     var u = ajuste(id).u; if (u) return u;
     for (var k in DEF) if ((' ' + DEF[k] + ' ').indexOf(' ' + id + ' ') >= 0) return k;
@@ -119,6 +119,14 @@
   function cargas(id) {
     return PC.store.claves(CL).map(function (k) { var f = k.slice(-10), g = leer(f), e = g.ej[id]; return { f: f, h: g.en || f, series: (e && e.series) || [] }; })
       .filter(function (x) { return x.series.length; }).sort(function (a, b) { return a.h < b.h ? -1 : a.h > b.h ? 1 : 0; });
+  }
+  /* cuánto suman los botones − y + mientras él no lo escriba en «Máquina». Las placas marcan kilos y no van de una en una: la menor diferencia entre las que ha apuntado en esa máquina */
+  function salto(id, u) {
+    var s = ajuste(id).salto, v = [], q = 0; u = u || unidad(id);
+    if (s || u !== 'placa') return s || (u === 'mano' ? 1 : 2.5);
+    cargas(id).forEach(function (x) { x.series.forEach(function (y) { if (y.u === 'placa' && y.p > 0) v.push(y.p); }); });
+    v.sort(function (a, b) { return a - b; }).forEach(function (x, i) { var d = i ? Math.round((x - v[i - 1]) * 100) / 100 : 0; if (d > 0 && (!q || d < q)) q = d; });
+    return q || 1;
   }
   function ultima(id, antes) { var q = antes && (leer(antes).en || antes), a = cargas(id).filter(function (x) { return !q || x.h < q; }); return a.length ? a[a.length - 1] : null; }
   /* un número imposible es un dedo mal puesto: [campo, aviso] o null */
@@ -203,7 +211,7 @@
 
   PC.EJ = { desde: DESDE, hasta: hasta, dia: dia, plantilla: plantilla, bloques: bloques, nSeries: nSeries, pauta: pauta, pareja: pareja, fase: fase, cortar: cortar, lista: lista, objetivo: objetivo, raro: raro, reserva: reserva, tocaReserva: tocaReserva, ficha: function (id) { return porId[id] || null; }, reglas: (P.plan2027 || {}).reglas || [],
     leer: leer, guardar: guardar, gancho: gancho, correr: correr, aviso: aviso,
-    UNI: UNI, peso: peso, coma: coma, ajuste: ajuste, ajustar: ajustar, unidad: unidad, cargas: cargas, ultima: ultima, viejo: viejo, registrada: registrada, hecha: hecha };
+    UNI: UNI, peso: peso, coma: coma, ajuste: ajuste, ajustar: ajustar, unidad: unidad, salto: salto, cargas: cargas, ultima: ultima, viejo: viejo, registrada: registrada, hecha: hecha };
 
   /* ---- menú: se marca con pc:vista y apaga las entradas cuya vista no tiene módulo */
   var ORDEN = ['hoy', 'plan', 'tecnica', 'registro', 'voy'];

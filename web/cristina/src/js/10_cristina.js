@@ -23,6 +23,7 @@
   PC.PERFIL = { id: 'cristina', nombre: 'Cristina', meta: 'Prueba', fechaMeta: (plan.objetivo || {}).fecha || '', rosa: true,
     primerControl: (plan.objetivo || {}).primerControl || null,
     inicio1000: ESCALON.E1 || null,      /* Marcas: el simulador arranca en «dejar de eliminar» (4:45) mientras no haya control */
+    escala1000: [325, 240],              /* «Cómo fue» de un control: de 5:25 a 4:00, con su 5:13 y el 4:46 dentro */
     meta1000: ESCALON.E2 || null };      /* la meta dibujada en la pista del 1.000: 5 puntos (4:09) */
 
   /* ---------------------------------------------------------------- baremo: solo el 1.000 de mujeres */

@@ -430,7 +430,7 @@
     var cr = q('[data-m="res"]'); cr.textContent = PF && res === 'ELIMINADO' ? 'ELIMINADA' : res; cr.className = 'chip ' + clsRes(res);
     var cs = q('[data-m="sim"]');
     cs.hidden = real; cs.textContent = ST.estado === 'sim' ? 'simulado' : 'supuesto';
-    q('[data-m="volver"]').hidden = real;
+    q('[data-m="volver"]').hidden = real || igualV(ST.v, { mil: inicial('mil'), dom: inicial('dom'), cir: inicial('cir') });   /* sin nada movido, nada que deshacer */
     PC.$$('.mc-escs [data-esc]', sec).forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-esc') === iEsc && ST.estado !== 'sim' ? 'true' : 'false'); });
     /* texto del escenario elegido */
     var et = q('[data-m="esct"]');
@@ -541,7 +541,7 @@
         (d === null ? '' : '<small class="num">' + esc(dif(d, 1)) + '</small>') + '</div>';
     }).join('');
     return '<div class="mc-tira-w">' + (titulo ? '<p class="mc-tira-t">' + esc(titulo) + (ref !== null && !sinDif ? ' · frente a ' + esc(num(ref, 1)) + ' s por 200' : '') + '</p>' : '') +
-      '<div class="mc-tira">' + celdas + '<div class="mc-p mc-ref" data-umbral="229"><b class="num">' + esc(num(ELIM200, 1)) + '</b><small>ritmo del 3:49</small></div></div></div>';
+      '<div class="mc-tira">' + celdas + '<div class="mc-p mc-ref" data-umbral="' + ELIM + '"><b class="num">' + esc(num(ELIM200, 1)) + '</b><small>ritmo del ' + fmt.t(ELIM) + '</small></div></div></div>';
   }
   function cifrasHtml(c) {
     var src = String(c.hist).split(':'), e = histDe(src[0], c.fecha) || {}, r = e.resultado || {};
@@ -577,7 +577,7 @@
       var e = histDe(String(c.hist).split(':')[0], c.fecha) || {};
       h.push(cifrasHtml(c));
       h.push(tiraHtml(tramosDe(e.resultado), REF200, 'Parciales de 200'));
-      var ev = evolDe(c.fecha), cambio = c.queCambio || (ev && ev.motivo);
+      var ev = evolDe(c.fecha), cambio = c.queCambio || (!PC.PERFIL && ev && ev.motivo);
       if (cambio) h.push('<p class="mc-cambio"><span>Qué cambió</span> ' + esc(cambio) + '</p>');
       var dg = (WJ.textos || {})['diag' + (+c.fecha.slice(8, 10))];
       if (dg && e.resultado && tramosDe(e.resultado)) {
@@ -591,6 +591,8 @@
       if (PF.lugar || PF.fecha) h.push('<p>' + esc([PF.lugar, PF.fecha].filter(Boolean).join(' · ')) + '</p>');
       if (EX.orden) h.push('<p class="mc-sub">Orden: ' + esc(EX.orden) + '</p>');
       if (EX.pendiente) h.push('<p class="mc-sub">' + esc(EX.pendiente) + '</p>');
+    } else if (PC.PERFIL && dia && (c.hasta || c.fecha) < hoy) {
+      h.push('<p class="mc-sub">Sin registrar</p><p><a href="#plan/' + c.fecha + '">El día en Plan →</a></p>');
     } else if (dia) {
       var pr = dia.principal || null, nums = lista(dia.numeros);
       if (nums.length) h.push('<div class="stats mc-cif">' + nums.slice(0, 3).map(function (x) { return '<div class="stat"><b>' + esc(x.v) + '</b><span>' + esc(x.l) + '</span></div>'; }).join('') + '</div>');

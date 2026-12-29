@@ -903,7 +903,7 @@
     if (e.ritmo) ch.push(e.ritmo === 'suave' && RE.suave ? 'ritmo suave · ' + RE.suave.txt + ' /km' : 'ritmo ' + e.ritmo);
     if (e.esfuerzo) ch.push('esfuerzo ' + e.esfuerzo);
     var est = e.ritmo === 'suave' && RE.suave ? ' ' + sup('estimado') : '';
-    return '<article class="card te-ej" id="te-ej-' + esc(e.id) + '">' + cardH(e.icono || 'carrera', e.nombre, e.enUnaFrase || '') +
+    return '<article class="card te-ej" id="te-ej-' + esc(e.id) + '">' + cardH(e.icono || 'carrera', e.nombre, e.enUnaFrase || '') + (PC.CR && PC.CR.figFicha ? PC.CR.figFicha(e.id) : '') +
       (ch.length ? '<div class="chips">' + ch.map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join('') + est + '</div>' : '') +
       p(e.paraQue, 'te-para') +
       (arr(e.pasos).length ? '<h4>Cómo se hace</h4>' + listaHtml(e.pasos, true) : '') +

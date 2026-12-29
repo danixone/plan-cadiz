@@ -42,5 +42,11 @@
 /* a 320 px, las etiquetas largas («esfuerzo …») no partían línea y ensanchaban la página */
 #v-tecnica .te-ej span.chip{white-space:normal;height:auto;min-height:26px;text-align:left}
 /* «Calentamiento» se partía a media palabra */
-.view:not(#v-estudio) .acc>summary{flex-wrap:wrap;overflow-wrap:normal;padding-top:8px;padding-bottom:8px}
+.view:not(#v-estudio) .acc>summary,.sheet .hoy-pasos .acc>summary{flex-wrap:wrap;overflow-wrap:normal;padding-top:8px;padding-bottom:8px}
+/* y con el resumen en dos líneas, la flecha se iba a una tercera: va a la derecha, centrada */
+.view:not(#v-estudio) .hoy-pasos .acc>summary,.sheet .hoy-pasos .acc>summary{position:relative;row-gap:2px;padding-right:48px}
+.view:not(#v-estudio) .hoy-pasos .acc>summary .chev,.sheet .hoy-pasos .acc>summary .chev{position:absolute;right:16px;top:calc(50% - 10px);margin:0}
+/* Marcas › Controles: «1.000 m» y los tiempos, en una línea */
+#v-marcas .mc-cif{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+#v-marcas .mc-cif .stat b{white-space:nowrap}
 @media (max-width:359px){.view:not(#v-estudio) span.chip{white-space:normal;height:auto;min-height:26px}}

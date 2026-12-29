@@ -37,9 +37,8 @@
 
   /* ============ máquinas: unidad, barra, asiento y salto, recordados por ejercicio ============ */
   var NOMU = { placa: 'Placa', lado: 'Por lado', barra: 'Barra', mano: 'Por mano', disco: 'Discos', lastre: 'Lastre', cuerpo: 'Sin peso' };
-  var SUB = { placa: 'el número', lado: 'kg por lado', barra: 'kg en total, con la barra', mano: 'kg por mano', disco: 'kg en discos', lastre: 'kg de lastre' };
-  var unidad = EJ.unidad;
-  function salto(id) { return EJ.ajuste(id).salto || (unidad(id) === 'placa' || unidad(id) === 'mano' ? 1 : 2.5); }
+  var SUB = { placa: 'lo que marca', lado: 'kg por lado', barra: 'kg en total, con la barra', mano: 'kg por mano', disco: 'kg en discos', lastre: 'kg de lastre' };
+  var unidad = EJ.unidad, salto = EJ.salto;
   /* «asiento 4» si solo hay un número; si escribe más («hombreras 3, rodillos 2»), tal cual */
   function asiento(a) { return !a.asiento ? '' : /^\d+$/.test(a.asiento) ? 'asiento ' + a.asiento : a.asiento; }
   function txtMaq(id) { return esc([NOMU[unidad(id)], asiento(EJ.ajuste(id))].filter(Boolean).join(' · ')); }
@@ -91,7 +90,7 @@
   }
   function largo(b, s) {
     if (s.seg != null) return corto(b, s) + (s.seg2 != null ? ' (un lado y otro)' : '');
-    return (EJ.peso(s) ? EJ.peso(s) + ' × ' : '') + s.r + (EJ.peso(s) ? '' : ' repeticiones') + (b.porLado ? ' por lado' : '') + (s.rir != null ? ', ' + rirT(s.rir) + ' en reserva' : '');
+    return (EJ.peso(s) ? EJ.peso(s) + ' × ' : '') + s.r + (EJ.peso(s) ? '' : ' repeticiones') + (b.porLado ? ' por ' + b.porLado : '') + (s.rir != null ? ', ' + rirT(s.rir) + ' en reserva' : '');
   }
 
   function st(id, c, lab, sub, val, o) {
@@ -103,6 +102,11 @@
       (o.rap ? '<div class="ej-rap" role="group" aria-label="Sumar al peso">' + o.rap.map(function (v) { return '<button type="button" data-suma="' + v + '" data-e="' + id + '" data-c="' + c + '">+' + coma(v) + '</button>'; }).join('') + '</div>' : '') + '</div>';
   }
   function mas(id) { var q = salto(id); return unidad(id) === 'placa' ? [q, 2 * q, 3 * q] : [q, 2 * q, 4 * q]; }
+  /* con qué peso se empieza la rampa, dicho por el objetivo del día: en la prueba, muy fácil; en las cortas, el último que usó */
+  function primera(d) {
+    var t = d.objetivo;
+    return /la primera, muy fácil \(que sobren 5 o más\)/.test(t) ? '; la primera, muy fácil: que sobren 5 o más' : /una serie de 10 con el último peso que usaste/.test(t) ? '; la primera, con el último peso que usaste' : '';
+  }
   function htmlSeries(b, d, nuevo) {
     var iso = d.iso, vi = vivo(iso), S = serie(EJ.leer(iso), b.id), n = S.length, id = b.id, R = b.modo === 'rampa' ? d.rampa : null, tope = b.modo === 'rampa' ? R && R.max : EJ.nSeries(b, d), deja = d.deja && d.deja[b.clave];
     var ed = ED.id === id && S[ED.n] ? ED.n : -1, fin = acabada(b, d, S) && ed < 0, x = borr(iso, b), u = unidad(id), h, i, j = juicio(R, S[n - 1], n), ul = EJ.ultima(id, iso);
@@ -123,7 +127,7 @@
     else if (R && ed < 0) {
       /* cuándo se corta la serie sale en todas, no solo antes de la primera: es lo que se decide con el peso en las manos */
       var co = !fin && /[Cc]orta(?: cada serie(?: de la rampa)?)? cuando te queden (\d+), aunque no llegues a (\d+)/.exec(d.objetivo);
-      h += '<p class="ej-sig' + (fin ? ' ok' : '') + '">' + (n ? (j ? (fin ? '✔ ' : 'Te quedaban ' + rirT(S[n - 1].rir) + '. ') + j.t + '.' : '') : 'Series de ' + esc(b.reps) + ' subiendo.' + (co ? '' : ' Para cuando te queden ' + R.para + ' o menos.')) + (co ? ' Corta la serie cuando te queden ' + co[1] + ', aunque no llegues a ' + co[2] + '.' : '') + '</p>';
+      h += '<p class="ej-sig' + (fin ? ' ok' : '') + '">' + (n ? (j ? (fin ? '✔ ' : 'Te quedaban ' + rirT(S[n - 1].rir) + '. ') + j.t + '.' : '') : 'Series de ' + esc(b.reps) + ' subiendo' + primera(d) + '.' + (co ? '' : ' Para cuando te queden ' + R.para + ' o menos.')) + (co ? ' Corta la serie cuando te queden ' + co[1] + ', aunque no llegues a ' + co[2] + '.' : '') + '</p>';
     }
     if (fin) return h + sinR;
     if (b.modo === 'tiempo' && ed < 0 && !x.mano && vi) {
@@ -134,7 +138,7 @@
     h += '<div class="ej-sts">';
     if (b.modo === 'tiempo') h += st(id, 's1', 'Segundos', b.porLado ? 'un lado' : '', x.s1, { uni: 's' }) + (b.porLado ? st(id, 's2', 'Segundos', 'el otro lado', x.s2, { uni: 's' }) : '');
     else h += (u === 'cuerpo' ? '' : st(id, 'p', u === 'placa' ? 'Placa' : 'Peso', SUB[u], x.p === '' ? '' : coma(num(x.p) === null ? 0 : num(x.p)), { dec: 1, uni: u === 'placa' ? '' : 'kg', rap: mas(id) })) +
-      st(id, 'r', 'Repeticiones', b.porLado ? 'por lado' : '', x.r, { ph: b.reps && b.modo === 'fijo' ? b.reps.replace(/ .*/, '') : '–' }) +
+      st(id, 'r', 'Repeticiones', b.porLado ? 'por ' + b.porLado : '', x.r, { ph: b.reps && b.modo === 'fijo' ? b.reps.replace(/ .*/, '') : '–' }) +
       EJ.reserva('ej-i-' + id + '-rir', x.rir, R ? (vi ? 'las que te quedaban' : 'solo en la de prueba') : 'las que te quedaban, si quieres', function (n) { return 'data-rir="' + n + '" data-e="' + id + '"'; });
     h += '</div>';
     if (ed >= 0) return h + boton('data-guardar="' + id + '"', 'Guardar el cambio', 'll an') + '<div class="ej-fila2">' + boton('data-borrar="' + id + '"', 'Borrar la serie', 'ro') + boton('data-cancela="' + id + '"', 'Cancelar') + '</div>';
@@ -156,12 +160,12 @@
     return B.slice(i + 1).concat(B.slice(0, i)).filter(function (x) { return !hecho(g, x.id); })[0] || null;
   }
   function panel(b, d) {
-    var par = pareja(b, d), sp = par ? '<p class="ej-par"><span aria-hidden="true">🔗</span><span>Superserie con el ' + par.n + ', ' + esc(par.nombre.charAt(0).toLowerCase() + par.nombre.slice(1)) + ': sin descanso del uno al otro; después, ' + minutos(b.descansoS || par.descansoS || 60) + '.</span></p>' : '';
+    var par = pareja(b, d), nt = d.notas && d.notas[b.clave], sp = (nt ? '<p class="ej-par"><span aria-hidden="true">📌</span><span>' + esc(nt) + '</span></p>' : '') + (par ? '<p class="ej-par"><span aria-hidden="true">🔗</span><span>Superserie con el ' + par.n + ', ' + esc(par.nombre.charAt(0).toLowerCase() + par.nombre.slice(1)) + ': sin descanso del uno al otro; después, ' + minutos(b.descansoS || par.descansoS || 60) + '.</span></p>' : '');
     if (futuro(d.iso)) { var u = EJ.ultima(b.id, d.iso); return sp + (u ? '<div class="ej-ult"><span><b>La última vez, el ' + PC.fmt.dia(u.h, 'dm') + '</b>' + esc(u.series.map(function (s) { return largo(b, s); }).join(' | ')) + '</span></div>' : ''); }
     var s = b.descansoS || (par || {}).descansoS, otra = EJ.correr('detalleBloque', b, d.iso).join(''), a = '';
     if (b.id.indexOf('bloque-') && PC._reg.tecnica && !/#tecnica\/|visor/.test(otra)) a += '<a class="ej-btn" href="#tecnica/ej/' + b.id + '">🎬 Técnica</a>';
     var g = EJ.leer(d.iso); if (g.luego && !g.fin && esHoy(d.iso, g) && !consta(d)) a += boton('data-ahora', '▶ La hago ahora'); else if (s && vivo(d.iso, g)) a += boton('data-crono="' + s + '"', '⏱ Descanso ' + minutos(s));
-    return (a ? '<div class="ej-acc">' + a + '</div>' : '') + sp + '<div class="ej-ser" id="ej-s-' + b.id + '">' + htmlSeries(b, d) + '</div>' + (b.modo === 'tiempo' ? '' : H.plegable('m-' + b.id, '⚙️ Máquina', '<div id="ej-mq-' + b.id + '">' + htmlMaq(b.id) + '</div>', { sub: txtMaq(b.id) }));
+    return (a ? '<div class="ej-acc">' + a + '</div>' : '') + sp + '<div class="ej-ser" id="ej-s-' + b.id + '">' + htmlSeries(b, d) + '</div>' + (b.modo === 'tiempo' ? '' : H.plegable('m-' + b.id, '⚙️ Máquina y posición', '<div id="ej-mq-' + b.id + '">' + htmlMaq(b.id) + '</div>', { sub: txtMaq(b.id) }));
   }
   function resumen(b, d) {
     var g = EJ.leer(d.iso), S = serie(g, b.id), n = S.length, on = hecho(g, b.id), s = S[n - 1];
@@ -528,7 +532,7 @@
     if (a.sueno) t.push(PC.fmt.sueno(a.sueno) + ' de sueño');
     if (a.sintomas === 'encima') t.push('síntomas'); if (a.cintillo === 'noto' || a.cintillo === 'molesta') t.push('cintillo');
     if (!f && !t.length) t.push('✔ todo bien'); else if (f && f < P.length) t.push('faltan ' + f);
-    return t.join(' · ') || (d.k === 'fu' ? 'Sueño y síntomas' : 'Sueño, síntomas y piernas');
+    return t.join(' · ') || (d.k === 'fu' ? 'Sueño y síntomas' : '3 comprobaciones, sueño y síntomas');
   }
   EJ.gancho('antesLista', function (d) {
     if (d.k === 'de' || futuro(d.iso)) return '';

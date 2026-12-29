@@ -305,8 +305,11 @@
   function umbralHtml(dia) {
     var t = [dia.sesion, dia.objetivo, dia.protocolo].join(' ');
     if (!/1\.000/.test(t) || !/\b\d:\d{2}\b/.test(t)) return '';
+    return corteHtml();
+  }
+  function corteHtml() {
     var e = elimSeg(); if (!e) return '';
-    return '<p class="pl-umb1000" data-umbral="229"><span class="chip bad">' + esc(PC.fmt.t(e) + ' elimina') + '</span><span>' +
+    return '<p class="pl-umb1000" data-umbral="' + e + '"><span class="chip bad">' + esc(PC.fmt.t(e) + ' elimina') + '</span><span>' +
       esc('ritmo del ' + PC.fmt.t(e) + ' · ' + PC.fmt.num(e / 5, 1) + ' s por 200') + '</span></p>';
   }
   function fichaLectura(dia, iso) {
@@ -427,7 +430,7 @@
       h += '<article class="card pl-rb"><div class="card-h"><div class="t"><h3>' + esc(k[1]) + '</h3><small>' + esc(sub) + '</small></div>' +
         ((r.estado || RE.estado) && (r.porKm || r.rango) ? '<span class="end chip' + (r.estado ? '' : ' sup') + '">' + esc(r.estado || RE.estado) + '</span>' : '') + '</div>' +
         '<div class="stats pl-stats"><div class="stat">' + statVal(cifra) + '<span>' + esc(r.por400 ? 'cada 400: ' + r.por400.join('-') : (r.rango ? 'margen ' + r.rango.join('-') : 'ritmo')) + '</span></div></div>' +
-        (r.base ? '<p class="faint">' + esc(r.base) + '</p>' : '') + (r.comoSaberlo ? '<p>' + esc(r.comoSaberlo) + '</p>' : '') +
+        (k[0] === 'primerControl' ? corteHtml() : '') + (r.base ? '<p class="faint">' + esc(r.base) + '</p>' : '') + (r.comoSaberlo ? '<p>' + esc(r.comoSaberlo) + '</p>' : '') +
         ((r.estrategia || []).length ? '<ol class="te-tec">' + r.estrategia.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '') +
         (r.nota ? acc('Por qué', '<p>' + esc(r.nota) + '</p>') : '') + '</article>';
     });
@@ -438,7 +441,7 @@
         (RD.tabla[0]['K+10'] ? '<th scope="col">K + 10</th>' : '') + '</tr></thead><tbody>' +
         RD.tabla.map(function (f) {
           return '<tr><th scope="row">' + (f.dist >= 1000 ? '1.000' : f.dist) + ' m</th><td>' + esc(f.O) + '</td><td>' + esc(f.K) + '</td><td>' + esc(f['K+4']) + '</td>' + (f['K+10'] ? '<td>' + esc(f['K+10']) + '</td>' : '') + '</tr>';
-        }).join('') + '</tbody></table></div>' +
+        }).join('') + '</tbody></table></div>' + corteHtml() +
         (RD.tabla[0].rapidos ? '<p class="faint">200 rápidos: ' + esc(RD.tabla[0].rapidos) + ' (2 s más rápidos que el ritmo O).' +
           (RD.umbral ? ' Umbral: pulso 160-170; no más rápido de ' + esc(RD.umbral[0]) + ' el km.' : '') + '</p>' : '') : '') +
       (rk ? enParrafos(rk.texto) : '') + '</article>';

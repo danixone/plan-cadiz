@@ -126,5 +126,8 @@
 #v-marcas .ej-stats dd.tx{font-size:.875rem;line-height:1.7}
 }
 @media (max-width:349px){
+/* «Readaptación» entera en una línea: a la letra no se le puede quitar más, así que se le quita al margen */
+#v-marcas .ej-stats{gap:4px}
+#v-marcas .ej-stats div{padding:2px 0 2px 5px;border-left-width:3px}
 #v-marcas .ej-stats dd{font-size:1.125rem;line-height:1.3}
 }
