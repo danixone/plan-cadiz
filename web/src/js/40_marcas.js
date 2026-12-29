@@ -1331,10 +1331,18 @@
     var p = GR.filter(function (y) { return y.hay(); })[0];
     return p ? p.id : 'series';
   }
+  /* en la de Cristina, un bloque sin datos no se pinta, ni su pastilla del menú */
+  function sinDatos(sec, ancla, vacio) {
+    if (!PF) return false;
+    var pas = PC.$('#v-marcas .subnav a[href="#marcas/' + ancla + '"]');
+    sec.hidden = vacio; if (pas) pas.hidden = vacio; if (vacio) sec.innerHTML = '';
+    return vacio;
+  }
   function pintarGraficas(sec) {
     var ancho = MQ ? MQ.matches : W.innerWidth >= 768;
     sec.setAttribute('data-modo', ancho ? 'todas' : 'una');
     var con = GR.filter(function (x) { return x.hay(); }), sin = GR.filter(function (x) { return !x.hay(); });
+    if (sinDatos(sec, 'graficas', !con.length)) return;
     var h = ['<header class="section-t mc-st"><h2 id="mc-graficas-t">' + (ancho ? 'Gráficas' : 'Gráficas, una cada vez') + '</h2></header>'];
     if (ancho) {
       h.push('<div class="grid-2 mc-ggrid">' + con.map(function (x) { return '<div class="card mc-gcard" data-g="' + x.id + '">' + figHtml(x) + '</div>'; }).join('') + '</div>');
@@ -1515,6 +1523,7 @@
   function pintarCuerpo(sec) {
     var S = lista(H.composicion).filter(function (c) { return c.serie === 'dietista' && esIso(c.fecha); }).slice().sort(ordenFecha);
     var AC = (P.atleta || {}).composicion || {};
+    if (sinDatos(sec, 'cuerpo', !S.length)) return;
     var h = ['<header class="section-t mc-st"><h2 id="mc-cuerpo-t">Cuerpo</h2></header>'];
     if (!S.length) { sec.innerHTML = h.join('') + '<div class="card"><p class="empty">Sin mediciones de la Tanita del dietista</p></div>'; return; }
     var u = S[S.length - 1];

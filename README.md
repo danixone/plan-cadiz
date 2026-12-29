@@ -6,7 +6,9 @@ Estado vivo de la preparación física. Se actualiza con Claude Code cada vez qu
 CLAUDE.md             instrucciones para Claude Code
 datos/plan.json       baremo, zonas, ritmos, calendario, protocolos, dieta, lesiones
 datos/historial.json  todas las sesiones, sueño y lecturas del Garmin
-docs/index.html       la web generada · GitHub Pages publica desde esta carpeta (no se edita a mano)
+docs/                 la web generada · GitHub Pages publica desde esta carpeta (no se edita a mano)
+                      · index.html es la puerta, que pide el código, y pagina.bin la página cifrada: van siempre juntos
+docs/cristina/        la página de Cristina, igual: puerta y página cifrada
 docs/anterior/        la web anterior al rediseño del 29-9-2026, por si hay que volver atrás
 web/                  código de la web: plantilla, estilos, JS por pestaña, constructor y validador
                       · sh web/instalar.sh la construye desde datos/ y la copia a docs/
@@ -57,30 +59,30 @@ En un minuto tendrás la dirección: `https://TU-USUARIO.github.io/plan-cadiz/`
 **Cada vez que quieras publicar un cambio:**
 
 ```bash
-git add -A && git commit -m "Sesión del 19 de septiembre" && git push
+git fetch && git status -sb
 ```
 
-Y ya está. **Sin créditos, sin límite de despliegues, sin compilaciones.**
+```bash
+git add <rutas cambiadas> && git commit -m "Sesión del 19 de septiembre" && git push
+```
+
+Con las rutas escritas, nunca `git add -A`: desde aquí publican dos copias del proyecto (ver `CLAUDE.md`, Paso 6). **Sin créditos, sin límite de despliegues, sin compilaciones.**
 
 ---
 
 ## Añadirlo a la pantalla de inicio del iPhone
 
-Abre la dirección **en Safari** → los tres puntos junto a la barra → **Compartir** → **Añadir a pantalla de inicio**, dejando activado *Abrir como app web*. Aparecerá como **Plan Cádiz** con su icono.
+Abre la dirección **en Safari** → los tres puntos junto a la barra → **Compartir** → **Añadir a pantalla de inicio**, dejando activado *Abrir como app web*. Puedes cambiarle el nombre antes de añadirla. Cada vez que se abre pide el código.
 
 ---
 
 ## Aviso de privacidad
 
-**La web es pública.** Cualquiera con la dirección puede verla, y contiene tu nombre, peso, composición corporal, historial de sueño y lesiones. La dirección es difícil de adivinar, pero no está protegida.
+**Las páginas piden un código; el repositorio es público.** Desde el 16-12-2026 lo que se publica en `docs/` va cifrado y solo se abre con el código, que no está aquí. Pero cualquiera puede leer en GitHub este repositorio: `datos/*.json`, `CLAUDE.md` y los mensajes de los commits, con todo su historial, y las imágenes y los vídeos de técnica de `docs/img/` y `docs/cristina/img/`.
 
-Dos formas de cerrarla, ambas gratuitas:
+Por eso, lo nuevo del cuerpo de Daniel (peso, medidas, cargas y resultados de las pruebas) y los datos de salud de Cristina no se escriben en el repositorio: se guardan fuera, en el Mac.
 
-**Repositorio privado + Cloudflare Pages.** GitHub Pages exige repositorio público en el plan gratuito; Cloudflare Pages funciona con repositorios privados. Conectas el repo en Cloudflare Pages, carpeta de salida `docs`, sin comando de compilación.
-
-**Cloudflare Access** por encima, si además quieres que la web pida identificarse. El plan gratuito permite unos pocos usuarios con verificación por correo.
-
-Si te da igual que sea pública, GitHub Pages a secas es lo más simple y no hay nada más que hacer.
+Para cerrar también el repositorio haría falta pasarlo a privado y publicar la web desde otro sitio: GitHub Pages exige que sea público en el plan gratuito.
 
 ---
 

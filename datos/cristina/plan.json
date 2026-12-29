@@ -28,8 +28,8 @@
         "que": "6 puntos, y desde ahí cada punto son 8-9 s"
       }
     ],
-    "porQue": "Va por turno libre: la nota física suma para la plaza. La meta, dicha por Daniel el 28-10-2026, es rondar 21-22 puntos entre las tres pruebas (una media de 7 a 7,3), no el apto: cada punto de cualquiera de las tres vale lo mismo. El 1.000 va primero porque hoy la elimina (un cero tumba la nota entera); después se busca el máximo en las tres.",
-    "reglaDeNota": "La nota física es la media de las tres pruebas. Hace falta un 5 de media y ningún cero. Y suma: la nota final de la oposición es la suma de la prueba de conocimientos y la de aptitud física (bases 6.1.2 y 6.11 del BOE de la 43.ª; la convocatoria de 2027 no ha salido). Tu meta: 21-22 puntos entre las tres, una media de 7 a 7,3.",
+    "porQue": "Va por turno libre: la nota física suma para la plaza. La meta desde el 10-12-2026, dicha por ella, es de 21 a 23 puntos entre las tres pruebas (una media de 7 a 7,7), no el apto: cada punto de cualquiera de las tres vale lo mismo. El 1.000 va primero porque hoy la elimina (un cero tumba la nota entera); después se busca el máximo en las tres.",
+    "reglaDeNota": "La nota física es la media de las tres pruebas. Hace falta un 5 de media y ningún cero. Y suma: la nota final de la oposición es la suma de la prueba de conocimientos y la de aptitud física (bases 6.1.2 y 6.11 del BOE de la 43.ª; la convocatoria de 2027 no ha salido). Tu meta: 21-23 puntos entre las tres, una media de 7 a 7,7.",
     "primerControl": "2026-10-26",
     "expectativa": "Primer 1.000 medido el 26-10-2026: unos 5:13, 27 s por encima del 4:46 que elimina. Criterio de entrenador, no dato (revisado el 28-10): los controles del 23-11 y del 22-12 no se hicieron (el segundo, aplazado a cuando Daniel pueda correrlo con ella); dejar de eliminar (4:45) hacia febrero o marzo; y en septiembre de 2027, entre 4:10 y 4:32, con el centro hacia 4:20 (3 puntos; 4 puntos desde 4:18). 4:09 (5 puntos) pide una respuesta muy buena y ninguna lesión; 4:00 (6 puntos), poco probable. La mejora va rápida al principio y después se frena. Se revisa con cada control: con dos o tres, la estimación pasa a salir de tus datos. En puntos (10-12, dicho por ella): barra 10 (95 s), circuito 8-9 y 1.000 en 3-4, 21-23 entre las tres (ver metaPuntos).",
     "metaPuntos": {
@@ -525,7 +525,7 @@
           "tipo": "control",
           "titulo": "Control de 1.000 m (1.º)",
           "detalle": "No estaba en el plan: ese día tocaban 25 min suaves y 4 rectas, y lo cambió por el 1.000. Pista de Arucas, a las 21:24, sin calentamiento registrado y con CrossFit el día antes.",
-          "objetivo": "Tu primer tiempo medido: fija el ritmo K hasta el control del lunes 23-11."
+          "objetivo": "Tu primer tiempo medido: fija el ritmo K hasta el siguiente control."
         },
         {
           "fecha": "2026-10-27",
@@ -8187,16 +8187,16 @@
     "primerControl": {
       "txt": "5:13",
       "que": "Tu primer 1.000 medido: 26-10-2026, pista de Arucas.",
-      "nota": "Salió en 0:53,7 el primer 200 y después cada 200 más lento hasta el 800 (1:01,6 · 1:06,7 · 1:09,8) y un último 200 en 1:01,7. Sin calentamiento registrado y con CrossFit el día antes. Fija tu ritmo K hasta el control del lunes 23-11."
+      "nota": "Salió en 0:53,7 el primer 200 y después cada 200 más lento hasta el 800 (1:01,6 · 1:06,7 · 1:09,8) y un último 200 en 1:01,7. Sin calentamiento registrado y con CrossFit el día antes. Fija tu ritmo K hasta el siguiente control."
     },
     "metodo": [
       "El ritmo suave sale de las ecuaciones de Daniels y Gilbert (las de las tablas VDOT del entrenador Jack Daniels), aplicadas a tu rodaje del 10-10. Con ellas, tu ritmo suave sería de 10:13 a 11:12 el km si aquel día hubieras ido al máximo que aguantas 55 min, y de 9:43 a 10:40 si ibas al 95 % de ese máximo. Es la parte alta de la zona suave de esas tablas (del 65 al 74 % de tu nivel).",
       "Se redondea a la franja que comparten los dos casos: 10:00-11:00 el km.",
       "Con las mismas ecuaciones, el 10-10 equivale a un 1.000 m en 7:58 si hubiera sido a tope.",
-      "Son estimaciones, no medidas. Se revisan con tus primeros entrenos y se cambian por números de verdad tras el control del lunes 23-11: desde ahí, todos los ritmos de series salen de tu ritmo K (ver Reglas › Cómo se fijan los ritmos).",
+      "Son estimaciones, no medidas. Se revisan con tus primeros entrenos y se cambian por números de verdad tras el siguiente control: desde ahí, todos los ritmos de series salen de tu ritmo K (ver Reglas › Cómo se fijan los ritmos).",
       "El 26-10 corriste el 1.000 en 5:13, 2:45 más rápido que los 7:58 que daban esas ecuaciones con el 10-10: tu velocidad va muy por delante de tu base aeróbica. Por eso los ritmos de las series salen de tu ritmo K, y lo suave y el umbral se gobiernan por pulso."
     ],
-    "revisar": "Con cada control: el siguiente, el lunes 23-11.",
+    "revisar": "Con cada control.",
     "rapidos": {
       "txt": "por sensación",
       "que": "Los 200 m rápidos (desde junio).",
@@ -8793,7 +8793,7 @@
       "nombre": "Barra: suspensión con los brazos flexionados",
       "icono": "fuerza",
       "enUnaFrase": "Aguantar colgada con la barbilla por encima de la barra el mayor tiempo posible: se entrena con fuerza (sesión A) y con series en la misma postura (sesión B).",
-      "paraQue": "Es la segunda prueba. Tu marca, 41 s (26-10): 2 puntos (de 41 a 45). El test del 17-11, unos 30,6 s en otra barra y con la cadera doblada, no se compara. Cada punto más son 5-9 s (46, 52, 57, 63, 70, 78, 86 y 95; 35 o menos elimina). Cuanta más fuerza máxima tienes, menor parte de ella te cuesta sostener tu peso, y el tiempo que aguantas suele crecer más deprisa que la fuerza: la relación entre los dos no es una línea recta.",
+      "paraQue": "Es la segunda prueba. Con 35 s o menos elimina; con 36 ya hay un punto, y cada punto más son 5-9 s (41, 46, 52, 57, 63, 70, 78, 86 y 95). Tu marca y sus puntos, en Marcas. Cuanta más fuerza máxima tienes, menor parte de ella te cuesta sostener tu peso, y el tiempo que aguantas suele crecer más deprisa que la fuerza: la relación entre los dos no es una línea recta.",
       "esfuerzo": "la serie de la B, un 7-8 de 10; el test, a tope",
       "antes": [
         "Hombros, 5 min: círculos de brazos, 10 aperturas con goma si hay, y 2 × 8 colgada con los brazos estirados subiendo y bajando solo los hombros.",
@@ -8828,7 +8828,7 @@
       "nombre": "Circuito de agilidad",
       "icono": "circuito",
       "enUnaFrase": "El recorrido del gráfico del BOE lo más rápido posible y sin derribar, apoyarte ni agarrar nada: se entrena con técnica por tramos y con pasadas enteras a tope, dos días por semana que se fijan cuando llegue el kit.",
-      "paraQue": "Es la primera prueba. Mujeres: 9,3 s o menos, 10 puntos; 9,4-9,8, 9; 9,9-10,3, 8; 10,4-10,8, 7; 10,9-11,2, 6; 11,3-11,6, 5; 11,7-12,0, 4; y 12,8 o más elimina. Entre los 6 y los 9 puntos, cada punto son 4 o 5 décimas. Con la meta de 21-22 puntos, tiene que estar en 9,8 s o menos.",
+      "paraQue": "Es la primera prueba. Mujeres: 9,3 s o menos, 10 puntos; 9,4-9,8, 9; 9,9-10,3, 8; 10,4-10,8, 7; 10,9-11,2, 6; 11,3-11,6, 5; 11,7-12,0, 4; y 12,8 o más elimina. Entre los 6 y los 9 puntos, cada punto son 4 o 5 décimas. Tu meta, 8 o 9 puntos: de 9,4 a 10,3 s.",
       "esfuerzo": "técnica, al 80-90 %; rápido y test, a tope",
       "antes": [
         "Calentamiento, 12 min: 6 min de trote suave, movilidad de tobillo y cadera, 3 rectas de 30 m y 2 pasadas del recorrido al trote.",
@@ -9220,27 +9220,48 @@
     "bajadas": {
       "como": "Palmas hacia ti. Subes con un salto desde el cajón y te frenas con el pie hasta tener la barbilla por encima; aguantas 2 s contados y bajas en 5 s hasta estirar los brazos.",
       "descanso": "{rec} entre series.",
-      "truco": "Cuenta «mil uno… mil cinco»: al decir «mil tres» tienes que estar con los codos en ángulo recto, que es donde más se escapa. Piernas juntas y debajo de la barra. Si no puedes frenarla, esa es la última serie. Rodillas estiradas hasta abajo."
+      "truco": "Cuenta «mil uno… mil cinco»: al decir «mil tres» tienes que estar con los codos en ángulo recto, que es donde más se escapa. Piernas juntas y debajo de la barra. Si no puedes frenarla, esa es la última serie. Rodillas estiradas hasta abajo.",
+      "errores": [
+        "Dejarte caer a partir del ángulo recto: se frena igual hasta estirar los brazos.",
+        "Doblar las rodillas o echar los pies hacia delante: el cuerpo baja recto."
+      ]
     },
     "colgada90": {
       "como": "Palmas hacia ti. Subes con un salto desde el cajón, te frenas con el pie y aguantas quieta con los codos doblados en ángulo recto: la barbilla queda por debajo de la barra (no es la postura del examen).",
       "descanso": "{rec} entre series.",
-      "truco": "Codos pegados al cuerpo, y glúteos y abdomen apretados para no balancearte."
+      "truco": "Codos pegados al cuerpo, y glúteos y abdomen apretados para no balancearte.",
+      "errores": [
+        "Dejar que los codos se abran poco a poco: el ángulo recto se aguanta hasta el final.",
+        "Balancearte o subir las rodillas para aguantar más."
+      ]
     },
     "remo": {
       "como": "Debajo de una barra baja, a la altura de la cintura, con el cuerpo recto y los talones en el suelo: tiras hasta que el pecho toque la barra y bajas despacio.",
       "descanso": "{rec} entre series.",
-      "truco": "Cuanto más de pie estés, más fácil; con los pies más adelante, más difícil. El cuerpo, recto como una tabla."
+      "truco": "Cuanto más de pie estés, más fácil; con los pies más adelante, más difícil. El cuerpo, recto como una tabla.",
+      "errores": [
+        "Dejar caer la cadera, o levantarla: el cuerpo, recto de la cabeza a los talones.",
+        "Quedarte a medias: el pecho llega a la barra en cada repetición."
+      ]
     },
     "postura": {
       "como": "La del examen: palmas hacia ti, barbilla un dedo por encima de la barra, cuerpo recto y quieto. Subes con un salto desde el cajón y te frenas apoyando el pie en él (decidido por ti el 25-12); cuando estés quieta y recta, sueltas el pie y empiezas a contar. Lo que cuenta es la postura quieta y los segundos que aguantas en ella.",
       "descanso": "{rec} entre series.",
-      "truco": "Codos pegados a las costillas y la barbilla un dedo por encima: si llega a la altura de la barra, la serie se acaba aunque no hayas llegado al tiempo. Rodillas bloqueadas, piernas juntas sin cruzarlas, puntas hacia el suelo y culo apretado. Mira un punto fijo de la pared a la altura de los ojos, sin echar la cabeza atrás. Si te balanceas o la cabeza se va atrás, esa serie se acaba. Mejor 10 s limpios que 20 nulos."
+      "truco": "Codos pegados a las costillas y la barbilla un dedo por encima: si llega a la altura de la barra, la serie se acaba aunque no hayas llegado al tiempo. Rodillas bloqueadas, piernas juntas sin cruzarlas, puntas hacia el suelo y culo apretado. Mira un punto fijo de la pared a la altura de los ojos, sin echar la cabeza atrás. Si te balanceas o la cabeza se va atrás, esa serie se acaba. Mejor 10 s limpios que 20 nulos.",
+      "errores": [
+        "Echar la cabeza atrás para que la barbilla «pase»: el BOE lo prohíbe.",
+        "Doblar la cadera o subir las rodillas: el cuerpo va recto, con los pies debajo de la barra.",
+        "Balancearte, mover una mano o soltarla: es nulo."
+      ]
     },
     "colgadaEstirados": {
       "como": "Colgada con los brazos estirados, quieta, los segundos que marca. Es para el agarre.",
       "descanso": "{rec} entre una y otra.",
-      "truco": "Agarra fuerte con toda la mano y no dejes los hombros muertos: bájalos un poco, lejos de las orejas."
+      "truco": "Agarra fuerte con toda la mano y no dejes los hombros muertos: bájalos un poco, lejos de las orejas.",
+      "errores": [
+        "Dejar los hombros muertos, pegados a las orejas.",
+        "Agarrar sin el pulgar: cierra la mano entera alrededor de la barra."
+      ]
     },
     "testBarra": {
       "como": "Una sola suspensión a tope con las reglas del BOE, siempre en la misma barra: subes con un salto desde el cajón, te frenas con el pie, te pones recta y quieta, sueltas el pie, dices «ya» y empieza a contar. Móvil fijo de lado, a la altura de la barra y a 3-4 m, con el cuerpo entero, grabando desde antes de subirte. El cronómetro se para cuando la barbilla llega a la altura de la barra, no cuando sueltas.",

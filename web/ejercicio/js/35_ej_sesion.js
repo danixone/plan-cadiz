@@ -161,9 +161,9 @@
   }
   function panel(b, d) {
     var par = pareja(b, d), nt = d.notas && d.notas[b.clave], sp = (nt ? '<p class="ej-par"><span aria-hidden="true">📌</span><span>' + esc(nt) + '</span></p>' : '') + (par ? '<p class="ej-par"><span aria-hidden="true">🔗</span><span>Superserie con el ' + par.n + ', ' + esc(par.nombre.charAt(0).toLowerCase() + par.nombre.slice(1)) + ': sin descanso del uno al otro; después, ' + minutos(b.descansoS || par.descansoS || 60) + '.</span></p>' : '');
-    if (futuro(d.iso)) { var u = EJ.ultima(b.id, d.iso); return sp + (u ? '<div class="ej-ult"><span><b>La última vez, el ' + PC.fmt.dia(u.h, 'dm') + '</b>' + esc(u.series.map(function (s) { return largo(b, s); }).join(' | ')) + '</span></div>' : ''); }
     var s = b.descansoS || (par || {}).descansoS, otra = EJ.correr('detalleBloque', b, d.iso).join(''), a = '';
     if (b.id.indexOf('bloque-') && PC._reg.tecnica && !/#tecnica\/|visor/.test(otra)) a += '<a class="ej-btn" href="#tecnica/ej/' + b.id + '">🎬 Técnica</a>';
+    if (futuro(d.iso)) { var u = EJ.ultima(b.id, d.iso); return (a ? '<div class="ej-acc">' + a + '</div>' : '') + sp + (u ? '<div class="ej-ult"><span><b>La última vez, el ' + PC.fmt.dia(u.h, 'dm') + '</b>' + esc(u.series.map(function (s) { return largo(b, s); }).join(' | ')) + '</span></div>' : ''); }
     var g = EJ.leer(d.iso); if (g.luego && !g.fin && esHoy(d.iso, g) && !consta(d)) a += boton('data-ahora', '▶ La hago ahora'); else if (s && vivo(d.iso, g)) a += boton('data-crono="' + s + '"', '⏱ Descanso ' + minutos(s));
     return (a ? '<div class="ej-acc">' + a + '</div>' : '') + sp + '<div class="ej-ser" id="ej-s-' + b.id + '">' + htmlSeries(b, d) + '</div>' + (b.modo === 'tiempo' ? '' : H.plegable('m-' + b.id, '⚙️ Máquina y posición', '<div id="ej-mq-' + b.id + '">' + htmlMaq(b.id) + '</div>', { sub: txtMaq(b.id) }));
   }

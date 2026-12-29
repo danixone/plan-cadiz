@@ -1696,7 +1696,7 @@
   function timerFZ(seg, clave, alCero, aviso) {
     if (FZ.t) FZ.t.parar();
     FZ.t = PC.timer.crear({ seg: seg, clave: clave, avisoSeg: FZ.tipo === 'rodaje' ? 0 : aviso || 10,
-      alTick: function (r) { tickFZ(r); }, alCero: function (api, tarde) { alCero(tarde); }, alSaltar: function () { alCero(0); } });
+      alTick: function (r) { tickFZ(r); }, alCero: function (api, tarde) { alCero(tarde); }, alSaltar: function () { alCero(0, true); } });
     FZ.t.empezar();
   }
   function bigFZ(txt) { var b = PC.focus.cuerpo(), e = b && b.querySelector('[data-z="big"]'); if (e) e.textContent = txt; }
@@ -1875,7 +1875,14 @@
     var q = (FZ.lista || [])[FZ.paso]; if (!q || !q.timer) return;
     FZ.col = !!q.coloca && arriba !== true;
     if (FZ.col) timerFZ(q.coloca, 'hoy-pas-' + FZ.f + '-c', function () { empezarPaso(true); pintarFocus(); }, 3);
-    else timerFZ(q.timer, 'hoy-pas-' + FZ.f, function () { irPaso(FZ.paso + 1, true); });
+    else timerFZ(q.timer, 'hoy-pas-' + FZ.f, function (tarde, salto) { if (!salto) corta(null); irPaso(FZ.paso + 1, true); });
+  }
+  /* «Saltar» a mitad de una cuenta: se apunta lo que llevaba, para que la copia no la dé por entera. null: esta vez, entera */
+  function corta(seg) {
+    var c = {}, a = ses(FZ.f).corta || {}; if (seg === null && a[FZ.paso] === undefined) return;
+    Object.keys(a).forEach(function (k) { if (+k !== FZ.paso) c[k] = a[k]; });
+    if (seg !== null) c[FZ.paso] = seg;
+    guardarSes(FZ.f, { corta: c });
   }
   var TRAMO200 = ['0–200', '200–400', '400–600', '600–800', '800–1.000'];
   /* marcador de los parciales: el primer paso del reparto del día (0:42 → 42,0) */
@@ -1964,7 +1971,11 @@
     if (z === 'terminar') { FZ.fase = 'fin'; if (FZ.t) { FZ.t.parar(); FZ.t = null; } pintarFocus(); return; }
     if (z === 'seguir') { seguirTras(FZ.reps.length - 1); pintarFocus(); return; }
     if (z === 'mas15' && FZ.t) { FZ.t.sumar(15); return; }
-    if (z === 'saltar' && FZ.t) { FZ.t.saltar(); return; }
+    if (z === 'saltar' && FZ.t) {
+      var qs = FZ.tipo === 'pasos' && !FZ.col ? FZ.lista[FZ.paso] : null;
+      if (qs && !qs.tras) corta(Math.max(0, Math.round(qs.timer - FZ.t.restante())));
+      FZ.t.saltar(); return;
+    }
     if (z === 'pausa' && FZ.t) { if (FZ.t.activo()) FZ.t.pausa(); else FZ.t.empezar(); pintarFocus(); return; }
     if (z === 'rodar') {
       timerFZ(FZ.dur.seg, 'hoy-rod-' + FZ.f, function () { msgFZ('Tiempo cumplido'); bigFZ(FZ.dur.txt); pintarFocus(); });
@@ -2085,14 +2096,18 @@
   }
   /* web de Cristina: lo que ha pasado en el modo paso a paso, contado por ejercicio; vacío si no lo ha usado */
   function hechoCr(dia, R) {
-    var n = +ses(dia.fecha).pasoFZ || 0, L = [], K = [], T = {}, H = {};
+    var S = ses(dia.fecha), n = +S.pasoFZ || 0, C = S.corta || {}, L = [], K = [], T = {}, H = {}, X = {};
     SES.pasos(dia, R.color === 'parada' ? 'verde' : R.color, R).forEach(function (q) { if (q.grupo) L = L.concat(q.pasos || []); else L.push(q); });
     L.forEach(function (q, i) {
       if (/^(Descansa|Recupera|Pausa)\b/.test(q.t)) return;
-      if (!T[q.t]) { K.push(q.t); T[q.t] = H[q.t] = 0; }
-      T[q.t]++; if (i < n) H[q.t]++;
+      if (!T[q.t]) { K.push(q.t); T[q.t] = H[q.t] = 0; X[q.t] = []; }
+      T[q.t]++; if (i >= n) return;
+      if (C[i] === undefined) H[q.t]++; else X[q.t].push(q.timer < 90 ? C[i] + ' de ' + q.timer + ' s' : PC.fmt.t(C[i]) + ' de ' + PC.fmt.t(q.timer));
     });
-    return n ? K.map(function (k) { return k + (T[k] > 1 ? ': ' + H[k] + ' de ' + T[k] : H[k] ? '' : ': no'); }) : [];
+    return n ? K.map(function (k) {
+      var x = X[k].join(' y ');
+      return k + (T[k] > 1 ? ': ' + H[k] + ' de ' + T[k] + (x ? (X[k].length > 1 ? '; cortadas, ' : '; una cortada, ') + x : '') : H[k] ? '' : ': ' + (x || 'no'));
+    }) : [];
   }
   function textoCopia(dia) {
     var R = ctxFue(dia), tipo = tipoFue(dia, R), fu = datosFue(dia, R), f = dia.fecha, L = [], lug = lugarCorto(dia);
