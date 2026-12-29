@@ -50,7 +50,7 @@ Si para comprobar algo haría falta reconstruir lo publicado, dilo y para.
 - **Privacidad de Daniel, desde el 28-12-2026:** su peso, sus medidas, sus cargas, los resultados de sus tests y sus molestias no van en `datos/*.json`, `web/datos/web.json`, `CLAUDE.md`, estas fichas ni los commits. De una sesión de gimnasio, en público solo salen la fecha, qué era, si se hizo y una valoración sin cifras.
 - **Privacidad de Cristina:** nada de su salud, sueño, molestias, peso o edad fuera de `privado.json`.
 - **Lista blanca:** lo publicado respeta `web/herramientas/campos.json`: los campos `sensible`, los relatos y las causas del sueño no salen. Mira también los JSON de `datos/`: la página pide código, pero el repositorio es público.
-- **El candado:** en `docs/`, `docs/cristina/` y `docs/anterior/`, `index.html` es solo la puerta, con `noindex,nofollow`, y no hay datos sin cifrar (salvo `docs/img/` y la sorpresa de `docs/cristina/img/`).
+- **El candado:** en `docs/`, `docs/cristina/` y `docs/anterior/`, `index.html` es solo la puerta, con `noindex,nofollow`, y no hay datos sin cifrar (salvo las imágenes y los vídeos de `docs/img/` y `docs/cristina/img/tecnica3d/`, y la sorpresa de `docs/cristina/img/`).
 - **Estudio no se toca:** `70_estudio.js`, `91_estudio.css`, los `69_*.js`, `68_llave.js`, `71_sorpresa.js` y `estudio.json` son de otra sesión. Si cambia `web/piel/`, `web/src/` o la zona de Cristina, Estudio tiene que salir igual que en la publicada.
 - **Lo guardado en el móvil:** ninguna clave `pc-…` ni `cr-…` se renombra ni se borra.
 
