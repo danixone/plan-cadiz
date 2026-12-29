@@ -1,7 +1,8 @@
 /* 30_figura.js · la figura en 3D de un ejercicio, común a la página de Daniel y a la de Cristina.
    PC.figura(F, {perezosa: 1}) devuelve su HTML; PC.figura.mini(F, href), las dos posturas en pequeño; con href, enlazan a la ficha.
      F = {vistas: [{nombre: 'De lado', ancho, alto, fotos: [inicio, final], mov: 1, nota}, …], musculos: {principales: […], ayudan: […]}, rotulos: ['Inicio', 'Final'], comparar: 1}
-   La primera vista es la que mejor enseña el músculo principal: en el móvil se ve esa, a todo el ancho, y un botón lleva a la otra; en ancho, las dos.
+   La primera vista es la que mejor enseña el músculo principal: en el móvil se ve esa, a todo el ancho, y un botón lleva a la otra; en ancho, las dos,
+   en columnas o, si son muy apaisadas (la plancha frontal), una debajo de otra.
    Dos botones, uno por postura, y «Ver el movimiento». Con «mov» hay un vídeo corto y sin sonido por tema, al lado de las fotos (lado_inicio.webp:
    lado_claro.mp4 y lado_oscuro.mp4, con el fondo de la tarjeta), que se mueve solo mientras está a la vista y se pide al ir a verlo. Sin él, o si
    no se puede poner, el botón pasa de una foto a la otra tres veces, sin fundirlas: a medio fundir se verían dos cuerpos. Con «comparar» son dos posturas sueltas («Base» y «Más difícil», «Vale» y «Nula»): los dos botones y nada que se mueva.
@@ -22,7 +23,7 @@
   PC.figura = function (F, op) {
     var v = vistas(F), R, z = op && op.perezosa ? ' loading="lazy"' : ''; if (!v.length) return ''; R = rot(F);
     if (!F.comparar) v.forEach(function (x) { if (x.mov) MED[x.fotos[0]] = x.fotos[0].replace(/_[^_]*$/, ''); });
-    return '<div class="ej-tfigs">' + (v.length > 1 ? botones('vis', v.map(function (x) { return x.nombre; }), 'Desde dónde se ve') : '') + '<div class="ej-vistas">' + v.map(function (x, i) {
+    return '<div class="ej-tfigs">' + (v.length > 1 ? botones('vis', v.map(function (x) { return x.nombre; }), 'Desde dónde se ve') : '') + '<div class="ej-vistas' + (v.every(function (x) { return x.ancho > 2 * x.alto; }) ? ' apa' : '') + '">' + v.map(function (x, i) {
       return '<figure' + (i ? '' : ' class="on"') + '><div class="ej-vista" role="img" aria-label="' + esc(x.nombre) + '"' + (x.ancho ? ' style="aspect-ratio:' + x.ancho + '/' + x.alto + '"' : '') + '>' +
         x.fotos.map(function (s, n) { return '<img src="' + esc(s) + '" alt="" decoding="async"' + z + ' style="opacity:' + (n ? 0 : 1) + '">'; }).join('') + '</div><figcaption>' + esc(x.nombre) + '</figcaption>' + (x.nota ? '<p class="ej-fnota">' + esc(x.nota) + '</p>' : '') + '</figure>';
     }).join('') + '</div>' + botones('pos', R, 'Qué postura') + (F.comparar ? '' : '<button type="button" class="ej-mov" data-mov>▶ Ver el movimiento</button>') + musculos(F.musculos) + '</div>';

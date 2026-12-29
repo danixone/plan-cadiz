@@ -27,6 +27,7 @@
 .ej-fmini small{display:block;font-size:.75rem;font-weight:700;line-height:1.3;color:var(--text-2)}
 @media (min-width:900px){
 .ej-vistas:has(figure+figure){display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.ej-vistas.apa:has(figure+figure){grid-auto-flow:row;grid-auto-columns:auto}
 .ej-tvis:has(+.ej-vistas){display:none}
 .ej-vistas figure:not(.on),.ej-vistas figcaption{display:block}
 .ej-fmini{max-width:320px}
