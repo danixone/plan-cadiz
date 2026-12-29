@@ -1,7 +1,7 @@
 /* 64_figuras.js · las figuras en 3D de los ejercicios de barra de Cristina, y la del talón.
    PC.CR.FIGURAS = {<id de plan.guias>: F} viene de 63_figuras_datos.js, que se escribe solo; la forma de F, en web/piel/js/30_figura.js.
    Técnica: sección «Barra», con una tarjeta por ejercicio (figura y los textos de plan.guias), y la figura del talón dentro de su tarjeta.
-   Hoy: las dos posturas en pequeño dentro de la guía de cada ejercicio (PC.CR.figMini, desde 20_hoy.js). Sin figuras no se pinta nada. */
+   Hoy: las dos posturas en pequeño dentro de la guía de cada ejercicio (PC.CR.figMini, desde 20_hoy.js); en el modo barra van sin enlace, que lo cerraba. Sin figuras no se pinta nada. */
 (function () {
   'use strict';
   var PC = window.PC, DOC = document, CR = PC && PC.CR; if (!CR) return;
@@ -11,7 +11,7 @@
     .filter(function (x) { return F[x[0]] && G[x[0]]; });
   /* los hombros se calientan en la misma postura que la colgada con los brazos estirados; el test es la del examen */
   var COMO = { hombros: 'colgadaEstirados', testBarra: 'postura' };
-  CR.figMini = function (id) { id = COMO[id] || id; return F[id] ? PC.figura.mini(F[id], '#tecnica/ej/' + id) : ''; };
+  CR.figMini = function (id, suelta) { id = COMO[id] || id; return F[id] ? PC.figura.mini(F[id], suelta ? '' : '#tecnica/ej/' + id) : ''; };
 
   function tarjeta(id, nombre) {
     return '<article class="card te-ej" id="te-ej-' + id + '"><div class="card-h"><span class="ic" aria-hidden="true">' + PC.icon('fuerza') + '</span><div class="t"><h3>' + esc(nombre) + '</h3></div></div>' +

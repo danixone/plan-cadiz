@@ -1,5 +1,5 @@
 /* 30_figura.js · la figura en 3D de un ejercicio, común a la página de Daniel y a la de Cristina.
-   PC.figura(F, {perezosa: 1}) devuelve su HTML; PC.figura.mini(F, href), las dos posturas en pequeño, con enlace.
+   PC.figura(F, {perezosa: 1}) devuelve su HTML; PC.figura.mini(F, href), las dos posturas en pequeño; con href, enlazan a la ficha.
      F = {vistas: [{nombre: 'De lado', ancho, alto, fotos: [inicio, final], mov: 1, nota}, …], musculos: {principales: […], ayudan: […]}, rotulos: ['Inicio', 'Final'], comparar: 1}
    La primera vista es la que mejor enseña el músculo principal: en el móvil se ve esa, a todo el ancho, y un botón lleva a la otra; en ancho, las dos.
    Dos botones, uno por postura, y «Ver el movimiento». Con «mov» hay un vídeo corto y sin sonido por tema, al lado de las fotos (lado_inicio.webp:
@@ -29,7 +29,7 @@
   };
   PC.figura.mini = function (F, href) {
     var v = vistas(F)[0]; if (!v) return '';
-    return '<a class="ej-fmini" href="' + esc(href) + '">' + rot(F).map(function (r, i) { return '<span><img src="' + esc(v.fotos[i ? v.fotos.length - 1 : 0]) + '" alt="" loading="lazy" decoding="async"><small>' + esc(r) + '</small></span>'; }).join('') + '</a>';
+    return (href ? '<a class="ej-fmini" href="' + esc(href) + '">' : '<div class="ej-fmini">') + rot(F).map(function (r, i) { return '<span><img src="' + esc(v.fotos[i ? v.fotos.length - 1 : 0]) + '" alt="" loading="lazy" decoding="async"><small>' + esc(r) + '</small></span>'; }).join('') + (href ? '</a>' : '</div>');
   };
   function marca(b, l) { l.forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }
   /* las fotos sueltas. v: de 0 (la primera) a 1 (la última) */

@@ -1113,10 +1113,10 @@
     h.push('</div>');
     return h.join('');
   }
-  /* cómo, descanso y truco de un ejercicio (web de Cristina): tres líneas cortas con su etiqueta */
-  function htmlGuia(g) {
+  /* cómo, descanso y truco de un ejercicio (web de Cristina): tres líneas cortas con su etiqueta. suelta: en el modo barra, la figura no enlaza */
+  function htmlGuia(g, suelta) {
     if (!g) return '';
-    return '<div class="hoy-guia">' + (PC.CR && PC.CR.figMini ? PC.CR.figMini(g.id) : '') + [['como', 'Cómo'], ['descanso', 'Descanso'], ['truco', 'Truco']].filter(function (k) { return g[k[0]]; })
+    return '<div class="hoy-guia">' + (PC.CR && PC.CR.figMini ? PC.CR.figMini(g.id, suelta) : '') + [['como', 'Cómo'], ['descanso', 'Descanso'], ['truco', 'Truco']].filter(function (k) { return g[k[0]]; })
       .map(function (k) { return '<p><b>' + k[1] + '</b> ' + esc(g[k[0]]) + '</p>'; }).join('') + '</div>';
   }
   function htmlPasos(dia, pasos, interactivo, R) {
@@ -1836,7 +1836,7 @@
     if (!q) return '<p class="focus-k">Sesión terminada</p><p class="big num" data-z="big">' + L.length + ' / ' + L.length + '</p>' +
       '<button type="button" class="btn pri lg block" data-z="fue">Apuntar cómo fue</button><button type="button" class="btn ghost" data-z="pprev">Paso anterior</button>';
     var t = FZ.t && FZ.t.clave === 'hoy-pas-' + FZ.f ? FZ.t : null;
-    h.push('<p class="focus-k">Paso ' + (i + 1) + ' de ' + L.length + '</p><section class="hoy-fz-card act"><h3>' + esc(q.t) + '</h3>' + (q.d ? '<p>' + esc(q.d) + '</p>' : '') + htmlGuia(q.guia));
+    h.push('<p class="focus-k">Paso ' + (i + 1) + ' de ' + L.length + '</p><section class="hoy-fz-card act"><h3>' + esc(q.t) + '</h3>' + (q.d ? '<p>' + esc(q.d) + '</p>' : ''));
     if (q.timer && q.tras && !t) h.push('<button type="button" class="btn pri lg block" data-z="pempieza">Hecho: recuperación de ' + PC.fmt.t(q.timer) + '</button>');
     else if (q.timer) {
       if (q.tras) h.push('<p class="hoy-fz-l">Recuperación</p>');
@@ -1845,7 +1845,7 @@
         '<button type="button" class="btn pri lg block" data-z="pempieza">Empezar</button>');
     } else h.push('<button type="button" class="btn pri lg block" data-z="psig">Hecho: siguiente paso</button>');
     if (q.enlace) h.push('<p class="hoy-enl"><a href="' + esc(q.enlace.href) + '">' + esc(q.enlace.txt) + '</a></p>');
-    h.push('</section>');
+    h.push(htmlGuia(q.guia, 1) + '</section>');          /* detrás de la cuenta, que no se salga de la pantalla */
     var sig = L[i + 1];
     if (sig) h.push('<p class="hoy-fz-l">Después: ' + esc(sig.t) + (sig.timer && !sig.tras ? ' · ' + PC.fmt.t(sig.timer) + (q.timer ? ' (empieza solo al pitar)' : '') : '') + '</p>');
     if (i > 0) h.push('<button type="button" class="btn ghost" data-z="pprev">Paso anterior</button>');

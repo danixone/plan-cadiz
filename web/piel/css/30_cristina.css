@@ -36,6 +36,9 @@
 /* Técnica se salía por la derecha a 390 px (ya pasaba antes de la piel): su rejilla de fichas no fija la columna */
 @media (max-width:767px){#v-tecnica .te-fichas{grid-template-columns:minmax(0,1fr)}}
 #v-tecnica .te-ej *{max-width:100%}
+/* sus figuras son altas: con la nota y los botones de postura debajo, tienen que caber entre el menú y la barra, también con las barras de Safari a la vista; y tres botones de vista, a 320 px, sin partir palabras */
+#v-tecnica .ej-vista{max-height:46vh;max-height:46svh}
+#v-tecnica .ej-tfigs .ej-tvis button{padding:4px 6px}
 /* a 320 px, las etiquetas largas («esfuerzo …») no partían línea y ensanchaban la página */
 #v-tecnica .te-ej span.chip{white-space:normal;height:auto;min-height:26px;text-align:left}
 /* «Calentamiento» se partía a media palabra */
