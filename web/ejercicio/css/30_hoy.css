@@ -118,4 +118,4 @@
 .pre .ej-mas{display:none}
 .pre .ej-num{margin-right:6px}
 
-@media (max-width:359px){.ej-pag{padding-left:6px;padding-right:6px}#ej-sem{padding-left:0;padding-right:0}#ej-sem>:not(.ej-week){margin-left:10px;margin-right:10px}.ej-week{gap:0}.ej-week .ej-pila,.ej-week .ej-pied{margin:0 1px}}
+@media (max-width:359px){.pre .ej-tx>b{flex-basis:100%}.pre .ej-pil{margin-left:0}.ej-pag{padding-left:6px;padding-right:6px}#ej-sem{padding-left:0;padding-right:0}#ej-sem>:not(.ej-week){margin-left:10px;margin-right:10px}.ej-week{gap:0}.ej-week .ej-pila,.ej-week .ej-pied{margin:0 1px}}

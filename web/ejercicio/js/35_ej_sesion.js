@@ -120,7 +120,11 @@
     if (!R && !fin && ed < 0 && deja != null) h += '<p class="ej-sig">Hoy, deja ' + deja + ' en reserva' + (!n && tope > 1 && b.modo === 'fijo' && u !== 'cuerpo' ? ', con el mismo peso en las ' + tope + ' series' : '') + '.</p>';
     var sinR = ed < 0 && !vi && sinReserva(b, d, EJ.leer(iso)) ? '<p class="ej-sig">' + (fin ? 'Falta la reserva: toca la última serie y marca cuántas te quedaban.' : '¿La última fue la de prueba? Tócala y marca cuántas te quedaban.') + '</p>' : '';
     if (R && !vi && !fin && ed < 0) h += n ? sinR : '<p class="ej-sig">Apúntalas en el orden en que las hiciste. En la última, la de prueba, marca cuántas te quedaban.</p>';
-    else if (R && ed < 0) h += '<p class="ej-sig' + (fin ? ' ok' : '') + '">' + (n ? (j ? (fin ? '✔ ' : 'Te quedaban ' + rirT(S[n - 1].rir) + '. ') + j.t + '.' : '') : 'Series de ' + esc(b.reps) + ' subiendo. Para cuando te queden ' + R.para + ' o menos.') + '</p>';
+    else if (R && ed < 0) {
+      /* cuándo se corta la serie sale en todas, no solo antes de la primera: es lo que se decide con el peso en las manos */
+      var co = !fin && /[Cc]orta(?: cada serie(?: de la rampa)?)? cuando te queden (\d+), aunque no llegues a (\d+)/.exec(d.objetivo);
+      h += '<p class="ej-sig' + (fin ? ' ok' : '') + '">' + (n ? (j ? (fin ? '✔ ' : 'Te quedaban ' + rirT(S[n - 1].rir) + '. ') + j.t + '.' : '') : 'Series de ' + esc(b.reps) + ' subiendo.' + (co ? '' : ' Para cuando te queden ' + R.para + ' o menos.')) + (co ? ' Corta la serie cuando te queden ' + co[1] + ', aunque no llegues a ' + co[2] + '.' : '') + '</p>';
+    }
     if (fin) return h + sinR;
     if (b.modo === 'tiempo' && ed < 0 && !x.mano && vi) {
       var seg = b.porLado && x.s1 !== '' ? 2 : 1, va = PL && PL.id === id && PL.f === iso;
@@ -388,13 +392,27 @@
     if (hueco && c.i !== i0 && cola(P, c.i)) c.hueco = 1;   /* ha llegado al último paso, sin reloj, con la página parada: se pregunta al cerrarla */
     if (c.i !== i0) { guardaRun(); avisa(); refresca(); } else pintaRun();
   }
+  /* «Terminar» a mitad se puede deshacer: guarda por dónde iba (c.vuelve) y durante dos horas ofrece seguir en ese segundo. Lo que pase entre medias no cuenta, como en una pausa */
+  function puedeSeguir(iso, g) { var c = g.ca; return !!(c && c.est === 'fin' && c.vuelve && !c.corta && esHoy(iso, g) && PC.ahora() - g.fin < 72e5); }
+  function sigueRun(d) {
+    var g = EJ.leer(d.iso), v = puedeSeguir(d.iso, g) && g.ca.vuelve; if (!v || !d.pasos[v.i]) return;
+    if (vaRun()) { var q = RUN.iso; EJ.aviso('Tienes otra carrera en marcha', { accion: 'Verla', alPulsar: function () { PC.ir('hoy/' + q); } }); return; }
+    despierta(); RUN = { iso: d.iso, d: d, P: d.pasos, v: PC.ahora(), ca: { f: d.sesion, est: 'va', i: v.i, t: PC.ahora() - v.l * 1000, pa: null, ac: v.ac, tr: v.tr, sal: v.sal } };
+    /* los minutos que apuntó sola al terminar se quitan: se vuelven a sumar al acabar. Los que haya escrito él se quedan */
+    EJ.guardar(d.iso, function (x) { if (v.min && x.fue.min === v.min) delete x.fue.min; x.fin = null; x.ca = RUN.ca; });
+    PC.vibrar(15); H.pintar(); refresca(); H.ir($('#ej-hero')); oye();
+  }
   function run(q) {
     if (!vaRun(H.iso())) return; var c = RUN.ca; despierta();
     if (q === 'pausa') { if (c.pa == null) c.pa = PC.ahora(); else { c.t += PC.ahora() - c.pa; c.pa = null; } }
     else if (q === 'sigue' || q === 'salta') {
       if (q === 'salta' && trote(RUN.P[c.i])) c.sal++;
       pasa(llevo(c)); if (!RUN.P[c.i]) { acabaRun(true, c.hueco); return; }
-    } else if (q === 'fin') { pasa(llevo(c)); acabaRun(!RUN.P[c.i], c.hueco); return; }
+    } else if (q === 'fin') {
+      var v = { i: c.i, l: llevo(c), ac: c.ac, tr: c.tr, sal: c.sal };
+      pasa(v.l); if (RUN.P[c.i]) { v.min = EJ.leer(RUN.iso).fue.min == null ? Math.round(c.tr / 60) : 0; c.vuelve = v; }
+      acabaRun(!RUN.P[c.i], c.hueco); return;
+    }
     guardaRun(); refresca();
   }
   function trozos(p) { return String((p && p.d) || '').split(' · '); }
@@ -481,7 +499,7 @@
     }
     if (c && c.est === 'fin' && c.duda) return '<p class="ej-hdato">El reloj ha llegado al final con la página parada. ¿La hiciste entera?</p><button type="button" class="ej-emp" data-duda="si">✔ Sí, entera</button><button type="button" class="ej-hsec" data-duda="no">No, la corté</button>';
     if (c && c.est === 'fin') { var me = menos(d); return '<p class="ej-hdato">' + (c.corta ? '✔ Hecha, ' + (me ? me[1] : 'en la versión corta') : c.resto && c.ok ? '✔ Hecha: ' + ms(Math.round(c.ac)) + '. Sin marcar el último paso' : c.mano ? '✔ Hecha' : c.corto ? 'La cortaste' + (g.fue.min ? ': ' + coma(g.fue.min) + ' min de trote' : '. Apunta abajo los minutos de trote') : c.ok ? '✔ Hecha entera: ' + ms(Math.round(c.ac)) : 'Terminada a los ' + ms(Math.round(c.ac)) + ' de ' + ms(total(d.pasos))) + '</p>' + copia +
-      ((!c.ok || c.mano) && me ? '<button type="button" class="ej-hsec" data-corta>' + (c.corta ? me[3] : me[0]) + '</button>' : '') + '<button type="button" class="ej-hsec" data-rehaz>↺ Borrar y repetir</button>'; }
+      ((!c.ok || c.mano) && me ? '<button type="button" class="ej-hsec" data-corta>' + (c.corta ? me[3] : me[0]) + '</button>' : '') + (puedeSeguir(d.iso, g) ? '<button type="button" class="ej-hsec" data-vuelve>▶ Seguir por donde ibas</button>' : '') + '<button type="button" class="ej-hsec" data-rehaz>↺ Borrar y repetir</button>'; }
     if (va) return htmlRun(d, c);
     if ((!c || c.est !== 'fin') && !g.fue.min && consta(d)) return CONSTA + '<button type="button" class="ej-hsec" data-ya>✏️ Apuntar cómo fue</button>';
     if (aviso) return aviso + deja;
@@ -618,7 +636,7 @@
     var t = ev.target.closest('button'), D = t && t.dataset, iso = H.iso(), d, b, g, x; if (!t) return;
     d = EJ.dia(iso); b = D.e && d.st ? bloque(d, D.e) : null;
     /* el segundo de un doble toque no pulsa lo que el primero acaba de poner en su sitio */
-    if (('rehaz' in D || 'corta' in D || D.duda) && Date.now() - ultC < 600) return; if (t.closest('#ej-h-acc')) ultC = Date.now();
+    if (('rehaz' in D || 'corta' in D || 'vuelve' in D || D.duda) && Date.now() - ultC < 600) return; if (t.closest('#ej-h-acc')) ultC = Date.now();
     if ('emp' in D) {
       if (d.k !== 'fu') { empieza(d); return; }
       g = EJ.leer(iso); x = !g.luego; var fue = g.en; if (x) { despierta(); g = EJ.guardar(iso, reanuda); if (fue && !g.en) H.pintar(); } b = falta1(d, g);
@@ -653,6 +671,7 @@
     else if (D.crono) { despierta(); crono(+D.crono, 'Descanso', 'A por la siguiente serie'); }
     else if (D.u) { EJ.ajustar(D.e, { u: D.u, salto: null }); maq(D.e); repinta(b, d); }
     else if (D.run) run(D.run);
+    else if ('vuelve' in D) sigueRun(d);
     else if ('ya' in D) { EJ.guardar(iso, function (g) { g.ca = { f: d.sesion, est: 'fin', ok: true, mano: 1, i: 0, ac: 0, tr: 0 }; }); H.pintar(); H.ir($('#ej-fin')); }
     else if ('rehaz' in D) { var ant = EJ.leer(iso); EJ.guardar(iso, function (g) { g.ca = null; g.fin = null; g.ini = null; g.fue = {}; }); H.pintar();
       /* recuperarla para también la que haya empezado entretanto: si no, al acabar pisaría a la buena */
