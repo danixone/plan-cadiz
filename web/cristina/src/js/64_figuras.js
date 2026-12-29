@@ -13,12 +13,12 @@
   var COMO = { hombros: 'colgadaEstirados', testBarra: 'postura' };
   CR.figMini = function (id, suelta) { id = COMO[id] || id; return F[id] ? PC.figura.mini(F[id], suelta ? '' : '#tecnica/ej/' + id) : ''; };
 
-  /* una idea por línea: los textos de plan.guias van de corrido (así los usa Hoy) y aquí se parten por frases */
-  function lineas(x) { return String(x || '').split(/\.\s+(?=[A-ZÁÉÍÓÚÑ¿«])/).map(function (s) { return s.replace(/\.$/, '') + '.'; }); }
+  /* una idea por línea: los textos de plan.guias van de corrido y se parten por frases, aquí y en Hoy (htmlGuia) */
+  var lineas = CR.frases = function (x) { return String(x || '').split(/\.\s+(?=[A-ZÁÉÍÓÚÑ¿«])/).map(function (s) { return s.replace(/\.$/, '') + '.'; }); };
   function lista(t, L, tg) { return L && L.length ? '<h4>' + t + '</h4><' + tg + ' class="te-tec">' + L.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</' + tg + '>' : ''; }
   function tarjeta(id, nombre) {
     return '<article class="card te-ej" id="te-ej-' + id + '"><div class="card-h"><span class="ic" aria-hidden="true">' + PC.icon('fuerza') + '</span><div class="t"><h3>' + esc(nombre) + '</h3></div></div>' +
-      PC.figura(F[id], { perezosa: 1 }) + lista('Cómo se hace', lineas(G[id].como), 'ol') + lista('Claves', lineas(G[id].truco), 'ul') + lista('Errores típicos', G[id].errores, 'ul') + '</article>';
+      PC.figura(F[id], { perezosa: 1 }) + (CR.video ? CR.video(id) : '') + lista('Cómo se hace', lineas(G[id].como), 'ol') + lista('Claves', lineas(G[id].truco), 'ul') + lista('Errores típicos', G[id].errores, 'ul') + '</article>';
   }
   /* la sección entra antes de que el núcleo enganche las anclas del menú de Técnica */
   var te = DOC.getElementById('te-root'), nav = PC.$('#v-tecnica .subnav');

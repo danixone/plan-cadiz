@@ -22,3 +22,7 @@
 #v-hoy .hoy-card>.card-f.hoy-emp{margin:var(--sp-3) 0;padding:0;border-top:0}
 /* la figura entera entre el menú y la barra de abajo también con las barras de Safari a la vista (unos 664 px de alto) */
 @media (max-width:899px){#v-tecnica .ej-vista{max-height:52vh}}
+/* vídeo de la ficha: el botón, de quién es y, debajo, lo que el vídeo hace distinto */
+#v-tecnica .cr-vid{align-items:center;gap:8px 12px}
+#v-tecnica .cr-vid small{font-size:.875rem;font-weight:600;color:var(--text-2)}
+#v-tecnica .cr-vid p{flex:1 0 100%;margin:0;color:var(--text-2)}

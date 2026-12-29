@@ -496,7 +496,7 @@ def pasos_de(p, R, RE):
 
 
 GUIAS = {}          # plan.guias: lo pone construir()
-GID_BARRA = {'Hombros': 'hombros', 'Bajadas lentas': 'bajadas', 'Colgada con los codos en ángulo recto': 'colgada90', 'Remo invertido': 'remo',
+GID_BARRA = {'Hombros': 'hombros', 'Agilidad sin vallas': 'agilidad', 'Bajadas lentas': 'bajadas', 'Colgada con los codos en ángulo recto': 'colgada90', 'Remo invertido': 'remo',
              'Postura del examen': 'postura', 'Colgada con los brazos estirados': 'colgadaEstirados', 'Test: una suspensión a tope': 'testBarra',
              'Calentamiento': 'calCircuito', 'Circuito entero': 'circuitoEntero', 'Test de circuito': 'testCircuito'}
 GID_COLGADA = ('postura', 'colgada90', 'colgadaEstirados')          # se hacen colgada de la barra y contando segundos
@@ -558,7 +558,7 @@ def barra_dia(spec, test):
         nota = ((' · la mitad de tu marca (%d s)' % test) + ((' más %s s' % mm.group(1)) if mm.group(1) else '')) if mm else ''
         if n == 1 and not it.get('reps'):
             paso(it['t'] + ((' · %d min' % (seg // 60)) if seg and seg >= 60 and seg % 60 == 0 else (' · %d s' % seg) if seg else ''), it.get('d', ''), seg,
-                 ej={'Hombros': 'barra', 'Calentamiento': 'circuito'}.get(it['t']), gid=gid, desc=desc)
+                 ej={'Hombros': 'barra', 'Calentamiento': 'circuito', 'Agilidad sin vallas': 'agilidad'}.get(it['t']), gid=gid, desc=desc)
             continue
         # circuito (desde el 28-10): pasadas o intentos sin tiempo fijo («cuanto»: «a tope», «al 80 %»…)
         cuanto = ('%d s' % seg) if seg else ('%d repeticiones' % it['reps']) if it.get('reps') else it.get('cuanto', '')

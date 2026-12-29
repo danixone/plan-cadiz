@@ -957,8 +957,7 @@
     if (!nums || !nums.length) return '';
     var largo = nums.slice(0, 3).some(function (n) { return String(n.v).length > 8; });
     return '<div class="stats" data-qa-clave="numeros">' + nums.slice(0, 3).map(function (n) {
-      /* el número y su unidad no se separan de línea («600 m + 400 m» partía «400 / m») */
-      return '<div class="stat' + (largo ? ' largo' : '') + '"><b>' + esc(String(n.v).replace(/(\d) (m|s|min|kg|km)(?=$|[^\wáéíóúñ])/g, '$1\u00a0$2')) + '</b><span>' + esc(n.l || '') + '</span></div>';
+      return '<div class="stat' + (largo ? ' largo' : '') + '"><b>' + uds(n.v) + '</b><span>' + esc(n.l || '') + '</span></div>';
     }).join('') + '</div>';
   }
   function chipsSesion(dia, R) {
@@ -1071,13 +1070,15 @@
     }).join('') + '</div>';
   }
   SES.cada50 = { bloques: bloques50, marcas: marcas50, html: htmlCada50 };   /* para la QA y la consola */
+  /* el número y su unidad no se separan de línea («600 m + 400 m» partía «400 / m»), ni un intervalo por el guion («5- / 10 m») */
+  function uds(t) { return esc(String(t).replace(/(\d) (m|s|min|kg|km|%)(?=$|[^\wáéíóúñ])/g, '$1\u00a0$2').replace(/(\d)-(?=\d)/g, '$1-\u2060')); }
   function htmlPaso(p, clave, conCk, conTimer, hecho) {
     var tags = (p.tags || []).map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('');
-    var d = p.d ? esc(p.d) : '';
+    var d = p.d ? uds(p.d) : '';
     if (p.enlace) d += (d ? ' ' : '') + '<a href="' + esc(p.enlace.href) + '">' + esc(p.enlace.txt) + '</a>';
     var ck = conCk ? '<button type="button" class="ck" data-ck="' + clave + '" aria-pressed="' + (hecho ? 'true' : 'false') + '" aria-label="Hecho: ' + esc(p.t) + '"><svg viewBox="0 0 26 26" aria-hidden="true"><rect class="cbox" x="2" y="2" width="22" height="22" rx="6"/><path class="tick" d="M7.5 13.5l4 4 7-8.5"/></svg></button>' : '';
     var tm = conTimer && p.timer ? '<button type="button" class="timer" data-tm="' + clave + '" data-t="' + p.timer + '" aria-label="' + (perfil() ? 'Temporizador de ' : 'Descanso de ') + PC.fmt.t(p.timer) + '">' + PC.icon('temporizador', 'sm') + '<span>' + PC.fmt.t(p.timer) + '</span></button>' : (conTimer ? '<span></span>' : '');
-    return '<div class="ex' + (hecho ? ' done' : '') + (conCk ? '' : ' hoy-ex-sin') + '">' + ck + '<div class="nm">' + esc(p.t) + (d ? '<small>' + d + '</small>' : '') +
+    return '<div class="ex' + (hecho ? ' done' : '') + (conCk ? '' : ' hoy-ex-sin') + '">' + ck + '<div class="nm">' + uds(p.t) + (d ? '<small>' + d + '</small>' : '') +
       (tags ? '<div class="tags">' + tags + '</div>' : '') + '</div>' + tm + htmlGuia(p.guia) + '</div>';
   }
   /* «Hoy haces» de la web de Cristina: el texto del día («Título: a · b · c. Nunca…») en una lista numerada que se lee de un vistazo,
@@ -1119,8 +1120,12 @@
   /* cómo, descanso y truco de un ejercicio (web de Cristina): tres líneas cortas con su etiqueta. suelta: en el modo barra, la figura no enlaza */
   function htmlGuia(g, suelta) {
     if (!g) return '';
-    return '<div class="hoy-guia">' + (PC.CR && PC.CR.figMini ? PC.CR.figMini(g.id, suelta) : '') + [['como', 'Cómo'], ['descanso', 'Descanso'], ['truco', 'Truco']].filter(function (k) { return g[k[0]]; })
-      .map(function (k) { return '<p><b>' + k[1] + '</b> ' + esc(g[k[0]]) + '</p>'; }).join('') + '</div>';
+    return '<div class="hoy-guia">' + (PC.CR && PC.CR.figMini ? PC.CR.figMini(g.id, suelta) : '') + [['como', 'Cómo', 'ol'], ['descanso', 'Descanso'], ['truco', 'Truco', 'ul']].filter(function (k) { return g[k[0]]; })
+      .map(function (k) {
+        var F = k[2] && PC.CR && PC.CR.frases ? PC.CR.frases(g[k[0]]) : [];   /* de tres frases en adelante, una por línea */
+        return F.length < 3 ? '<p><b>' + k[1] + '</b> ' + uds(g[k[0]]) + '</p>' :
+          '<p><b>' + k[1] + '</b></p><' + k[2] + '>' + F.map(function (x) { return '<li>' + uds(x) + '</li>'; }).join('') + '</' + k[2] + '>';
+      }).join('') + '</div>';
   }
   function htmlPasos(dia, pasos, interactivo, R) {
     if (!pasos.length) return '';
@@ -1849,7 +1854,7 @@
     if (!q) return '<p class="focus-k">Sesión terminada</p><p class="big num" data-z="big">' + L.length + ' / ' + L.length + '</p>' +
       '<button type="button" class="btn pri lg block" data-z="fue">Apuntar cómo fue</button><button type="button" class="btn ghost" data-z="pprev">Paso anterior</button>';
     var t = FZ.t && FZ.t.clave.indexOf('hoy-pas-' + FZ.f) === 0 ? FZ.t : null, col = !!(t && FZ.col);
-    h.push('<p class="focus-k">Paso ' + (i + 1) + ' de ' + L.length + '</p><section class="hoy-fz-card act"><h3>' + esc(q.t) + '</h3>' + (q.d ? '<p>' + esc(q.d) + '</p>' : ''));
+    h.push('<p class="focus-k">Paso ' + (i + 1) + ' de ' + L.length + '</p><section class="hoy-fz-card act"><h3>' + uds(q.t) + '</h3>' + (q.d ? '<p>' + uds(q.d) + '</p>' : ''));
     if (q.timer && q.tras && !t) h.push('<button type="button" class="btn pri lg block" data-z="pempieza">Hecho: recuperación de ' + PC.fmt.t(q.timer) + '</button>');
     else if (q.timer) {
       if (q.tras) h.push('<p class="hoy-fz-l">Recuperación</p>');

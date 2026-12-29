@@ -910,7 +910,7 @@
       (e.sensacion ? '<h4>Cómo se tiene que sentir</h4>' + p(e.sensacion) : '') +
       why('Antes de empezar', listaHtml(e.antes)) + why('Errores típicos', listaHtml(e.errores)) + why('Si algo va mal', listaHtml(e.siAlgoVaMal)) +
       (e.escalones ? why('Los escalones', p(e.escalones)) : '') + why('En el reloj', listaHtml(e.reloj)) +
-      (e.video ? '<div class="te-ej-f"><a class="btn sec" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(e.video) + '" target="_blank" rel="noopener">' + ic('video', 'sm') + 'Vídeo</a></div>' : '') +
+      (PC.CR && PC.CR.video ? PC.CR.video(e.id) : '') +
       '</article>';
   }
   function pintarCarrera(c) {

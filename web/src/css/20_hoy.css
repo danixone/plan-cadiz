@@ -269,6 +269,8 @@
 .hoy-ex-sin .hoy-guia{grid-column:1/-1}
 .hoy-guia p{margin:2px 0;color:var(--text)}
 .hoy-guia b{color:var(--primary-strong);font-weight:var(--fw-bold)}
+.hoy-guia ol,.hoy-guia ul{margin:0 0 4px;padding-left:1.35em;color:var(--text)}
+.hoy-guia li{margin:3px 0}
 .hoy-fz-card .hoy-guia{text-align:left;margin-top:var(--sp-2)}
 /* «Hoy haces» de la web de Cristina: lista numerada con título, cifras en negrita y reglas aparte */
 .hh{margin:var(--sp-3) 0 0;padding:var(--sp-3);border-radius:var(--r-md);background:var(--primary-soft);border-left:4px solid var(--primary)}
