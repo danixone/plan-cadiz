@@ -36,7 +36,7 @@ def lee_fit(ruta):
                 continue
             if fr.name == "record":
                 d = {}
-                for k in ("timestamp", "distance", "heart_rate", "cadence",
+                for k in ("timestamp", "distance", "heart_rate", "cadence", "fractional_cadence",
                           "altitude", "enhanced_altitude", "enhanced_speed", "temperature"):
                     if fr.has_field(k):
                         d[k] = fr.get_value(k)
@@ -166,6 +166,63 @@ def informe_vueltas(laps, rec=(), logros=()):
         print("        Compararlo SIEMPRE con la suma de las vueltas de ese tramo antes de dar la marca: si no cuadran, explicar por qué.")
 
 
+CORRE = 145          # pasos por minuto: desde ahí se cuenta como correr (Cristina anda a 111-137 y corre a 153-166; Daniel trota a 158-165)
+
+
+def correr_y_andar(rec):
+    """Segundos corriendo, andando y parado, por los pasos por minuto, y los tramos corriendo de 30 s o más.
+    Error del 29-12-2026: los rodajes «seguidos» de Cristina se registraron como carrera desde octubre porque el reloj daba
+    una velocidad continua de 6,0-6,5 km/h; iba andando deprisa, a 111-137 pasos por minuto. La velocidad no distingue; los pasos, sí."""
+    p = [r for r in rec if r.get("timestamp")]
+    cad = [((r.get("cadence") or 0) + (r.get("fractional_cadence") or 0)) * 2 for r in p]
+    if not any(cad):
+        return None
+    suave = [statistics.median(cad[max(0, i - 2):i + 3]) for i in range(len(cad))]       # mediana de 5 datos: quita los picos sueltos
+    seg = {"corre": 0, "anda": 0, "para": 0}
+    trozos = []                                                                          # [clase, índice inicial, índice final]
+    for i in range(1, len(p)):
+        dt = (p[i]["timestamp"] - p[i - 1]["timestamp"]).total_seconds()
+        avanza = (p[i].get("distance") or 0) - (p[i - 1].get("distance") or 0) > 0.7 * dt      # en un hueco largo sin datos: ¿siguió en marcha?
+        k = "para" if suave[i] < 60 or (dt > 10 and not avanza) else "corre" if suave[i] >= CORRE else "anda"
+        seg[k] += dt
+        if trozos and trozos[-1][0] == k:
+            trozos[-1][2] = i
+        else:
+            trozos.append([k, i - 1, i])
+    dura = lambda x: (p[x[2]]["timestamp"] - p[x[1]]["timestamp"]).total_seconds()
+    juntos = []                                                                          # un hueco de menos de 8 s no parte un tramo corriendo
+    for x in trozos:
+        if x[0] == "corre" and len(juntos) > 1 and juntos[-1][0] != "corre" and juntos[-2][0] == "corre" and dura(juntos[-1]) < 8:
+            juntos.pop()
+            juntos[-1][2] = x[2]
+        else:
+            juntos.append(list(x))
+    tramos = []
+    for x in juntos:
+        if x[0] == "corre" and dura(x) >= 30:
+            q = p[x[1]:x[2] + 1]
+            m = (q[-1].get("distance") or 0) - (q[0].get("distance") or 0)
+            hr = [r["heart_rate"] for r in q if r.get("heart_rate")]
+            cd = [c for c in cad[x[1]:x[2] + 1] if c]
+            tramos.append({"desde": (q[0]["timestamp"] - p[0]["timestamp"]).total_seconds(), "s": dura(x), "m": m,
+                           "cad": statistics.mean(cd) if cd else 0, "fcFin": hr[-1] if hr else None, "fcMax": max(hr) if hr else None})
+    return seg, tramos
+
+
+def informe_correr_andar(rec):
+    r = correr_y_andar(rec)
+    if not r:
+        print("\n  CORRER O ANDAR  sin pasos por minuto en el archivo: no se sabe cuánto corrió. Preguntarlo antes de registrarlo como carrera.")
+        return
+    seg, tramos = r
+    print(f"\n  CORRER O ANDAR (corriendo: {CORRE} pasos por minuto o más)")
+    print(f"    corriendo {mmss(seg['corre'])} · andando {mmss(seg['anda'])} · parado {mmss(seg['para'])}")
+    if not tramos:
+        print("    NINGÚN tramo corriendo de 30 s: si el plan pedía correr, esto fue andar. No se registra como carrera.")
+    for i, x in enumerate(tramos, 1):
+        print(f"    tramo {i:2}  desde {mmss(x['desde']):>7}  dura {mmss(x['s']):>7}  {ritmo(x['s'], x['m']):>10}  {x['cad']:.0f} pasos/min  FC al acabar {x['fcFin']} (máx {x['fcMax']})")
+
+
 def informe_carrera(rec, ses, sensores):
     rec = [r for r in rec if r.get("distance") is not None]
     if len(rec) < 30:
@@ -207,6 +264,8 @@ def informe_carrera(rec, ses, sensores):
                       2 * statistics.mean(cd) if cd else 0,
                       al[-1] if al else 0))
         print(f"    min {m+1:2}  {mmss(filas[-1][1]):>8}/km   FC {filas[-1][2]:5.1f}   cad {filas[-1][3]:3.0f}   alt {filas[-1][4]:.0f} m")
+
+    informe_correr_andar(rec)
 
     # DERIVA CARDÍACA: el termómetro principal
     if len(filas) >= 12:
