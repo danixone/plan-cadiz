@@ -99,6 +99,51 @@
   ],
   "carrera": [
     {
+      "fecha": "2026-12-29",
+      "sesion": "20 min suave + 4 rectas",
+      "hecho": true,
+      "resumen": "Los 20 min y las 4 rectas, en la cinta · lo suave, andando deprisa a 6,2-6,3 km/h (dicho por ella), con dos ratos trotando · pulso 138 de media en lo suave y 163 de máximo, en las rectas",
+      "resultado": {
+        "duracion": "35:13 en el reloj. Lo suave, del 0:37 al 20:00, con dos paradas (1:22 y 0:44): unos 17 min 30 s en movimiento",
+        "fcMedia": 138,
+        "fcMax": 163,
+        "fcPrimeros10min": 134,
+        "bloques5min": {
+          "fc": [
+            125,
+            142,
+            143,
+            143
+          ]
+        },
+        "porEncimaDe150": "9 % de lo suave (99 s, en dos picos de 156 y 160)",
+        "nota": "Lo suave, a unos 130 pasos por minuto (el 19-10, corriendo, iba a 153-166). Dos ratos trotando a propósito (dicho por ella), de 1:18 y 1:25, a unos 155 pasos por minuto: el pulso subió poco a poco, de 136 a 156 y de 140 a 160. Las 4 rectas, de unos 24, 40, 30 y 42 s, con 65-85 s entre una y otra. Corriendo de verdad, unos 5 min en total. Pulso de toda la sesión, 135 de media. La distancia y el ritmo del reloj en la cinta no valen.",
+        "fuente": "Capturas de Garmin Connect (29-12), medidas sobre las gráficas: unos segundos de margen. La velocidad de la cinta, dicha por ella."
+      },
+      "valoracion": "Cuenta como el suave del martes: unos 17 min en movimiento en la cinta, casi todo andando rápido a 6,2-6,3 km/h (dicho por ella), a 138 de pulso medio, con dos trotes de 78 y 85 s y 4 rectas. Andar es fallo del plan, no suyo: con un techo de 150 y 6,0-6,3 km/h, solo se podía cumplir andando. Vale como base suave, no como minutos corriendo; cómo seguir con la carrera se revisa aparte."
+    },
+    {
+      "fecha": "2026-12-28",
+      "sesion": "Barra A (fuerza)",
+      "hecho": true,
+      "resumen": "Barra A hecha (dicho por ella) · 39 min, pulso 98 de media · en vídeo, cuatro bajadas (la primera, de 8 a 9 s; la cuarta, unos 5) y dos colgadas a 90° de unos 3 y 5 s (pedía 15)",
+      "resultado": {
+        "duracion": "39:03 (11 series en el reloj)",
+        "fcMedia": 98,
+        "fcMax": 127,
+        "nota": "Bajadas: 8,0-8,8 · 6,2-6,7 · 4,8-5,4 · 4,5-5,2 s (pedía 5), con 18, 29 y 46 s entre una y otra. Sube con salto y patada y arriba abre las piernas en tijera. Frena bien la parte de arriba y el final se acelera, sin caer a plomo. En la 1.ª, la 3.ª y la 4.ª dobla las rodillas antes de acabar, y en la 4.ª apoya las punteras en el cajón; la 2.ª, limpia. Colgadas: sin salto, 3,1-3,2 y 5,1-5,2 s sin apoyo, balanceándose y bajando poco a poco. El remo, los hombros y las demás series no salen en el vídeo.",
+        "fuente": "Capturas de Garmin Connect (29-12) y vídeo del 28-12, medido tres veces por separado: los dos números son el menor y el mayor."
+      },
+      "valoracion": "Cuenta como la A: hizo lo que pedía el plan (dicho por ella). En vídeo se ven 4 de las 16 bajadas: 8,0-8,8 s la primera y 4,5-5,2 la cuarta (pedía 5), y solo la segunda acaba con las rodillas estiradas; las dos colgadas a 90° que se ven, unos 3 y 5 s sin apoyo (pedía 15, un número puesto sin medirlo). Una sesión suelta no cambia el plan: la A del 4-1 repite 4 × 4 bajadas."
+    },
+    {
+      "fecha": "2026-12-26",
+      "sesion": "25 min suave + agilidad y barra C",
+      "hecho": false,
+      "motivo": "No hizo ni la carrera ni la agilidad y la barra C (dicho por ella el 29-12); el domingo 27, tampoco. No se recupera; la C del 3-1 repite los mismos números.",
+      "resumen": "No hecho"
+    },
+    {
       "fecha": "2026-12-23",
       "sesion": "Barra B (la del examen)",
       "hecho": true,
@@ -110,7 +155,7 @@
         "nota": "Postura, de lado: sube con salto y patada (el cajón no la deja con la barbilla arriba); 20,1 · 15,7 · 15,2 s colgada y 10-14 · 9-11 · unos 7 s quieta; pies 0-14 cm por delante de la cadera, rodillas algo dobladas, piernas cruzadas; barbilla a la altura de la barra; cabeza atrás al final de las tres. Colgada estirada de 30,7 s o más. Bajadas: unos 2,5 s arriba y 9,9 · 8,0 · 7,2 s bajando, sin caída. Barra: pulso 116 de media (muñeca). Cinta sin velocidad apuntada.",
         "fuente": "Garmin Connect (CSV del 25-12) y vídeo del 23-12 (enviado el 25)."
       },
-      "valoracion": "Cuenta como la B. Ninguna serie de la postura llega limpia a 17 s: rodillas dobladas y cabeza atrás al final (segunda vez). Las bajadas mejoran (7-10 s, sin caída al pasar por 90°). La cinta, por debajo de 150, cuenta para los minutos de la semana, no como el 22. La B del 30 y la C del 1-1 repiten 17 s."
+      "valoracion": "Cuenta como la B. Ninguna serie de la postura llega limpia a 17 s: rodillas dobladas y cabeza atrás al final (segunda vez). Las bajadas mejoran (7-10 s, sin caída al pasar por 90°). La cinta, por debajo de 150, cuenta para los minutos de la semana, no como el 22. La B del 30 y la C del 1-1 repiten 17 s. Rectificado el 29-12: la cinta, como sus rodajes suaves, andando deprisa (dicho por ella, en general): base suave, no carrera."
     },
     {
       "fecha": "2026-12-22",
@@ -154,7 +199,7 @@
         "nota": "Desde el minuto 4:30, entre 147 y 159 sin bajar. Barra C en vídeo: sube con impulso desde el cajón, pies por delante de la barra en toda la parte quieta; los vídeos se cortan con ella colgada (9,6 y 8,9 s quieta como mínimo). Cinta a 6,4 km/h (9:23 /km; dicho por ella el 22-12 como su velocidad de rodaje).",
         "fuente": "Salud (20-12) y dos vídeos del 19-12."
       },
-      "valoracion": "La larga se quedó en 20 min y no fue suave: 11 min seguidos por encima de 150 sin bajar ni andar. Tercera carrera seguida por encima del techo: remedio en la regla «Cinta». Ninguna serie de la C limpia (pies por delante)."
+      "valoracion": "Rectificado el 29-12: sus rodajes suaves los hace andando deprisa (dicho por ella, en general; de este día no hay pasos por minuto apuntados). Cuenta como base suave, no como carrera seguida. Lo que sigue es lo escrito entonces. La larga se quedó en 20 min y no fue suave: 11 min seguidos por encima de 150 sin bajar ni andar. Tercera carrera seguida por encima del techo: remedio en la regla «Cinta». Ninguna serie de la C limpia (pies por delante)."
     },
     {
       "fecha": "2026-12-18",
@@ -177,7 +222,7 @@
         "nota": "Dos tramos por encima de 150 (minutos 8 y 11) con más cadencia. Primera carrera desde el 22-11. Cinta a 6,4 km/h (9:23 /km; dicho por ella el 22-12 como su velocidad de rodaje).",
         "fuente": "Salud (20-12)."
       },
-      "valoracion": "Vuelve a correr tras 26 días. Pasó de 150 casi 4 min en dos tramos más rápidos, en un día sin rectas."
+      "valoracion": "Rectificado el 29-12: sus rodajes suaves los hace andando deprisa (dicho por ella, en general). De este día solo hay apuntado que dos tramos llevaron más cadencia. Cuenta como base suave, no como carrera seguida. Lo que sigue es lo escrito entonces. Vuelve a correr tras 26 días. Pasó de 150 casi 4 min en dos tramos más rápidos, en un día sin rectas."
     },
     {
       "fecha": "2026-12-17",
@@ -385,7 +430,7 @@
         "nota": "No fue en Arucas: recorrido de ida, llano. Franjas: <130 1:03, 130-140 3:18, 140-145 7:34, 145-155 6:53. Por encima de 145, el 39 % del tiempo. El pulso pasa de 113 en el minuto 1 a 146 en el minuto 3.",
         "fuente": "FIT del Garmin Forerunner 265 de Daniel (perfil de Daniel), pulso de muñeca. Ella llevaba el Garmin y Daniel su Apple Watch (dicho por ella el 28-11): el pulso de este registro es suyo"
       },
-      "valoracion": "Los 20 min del sábado 21, hechos el domingo 22, víspera del control: muy regulares (9:26-9:28 cada 5 min), con 142 de pulso de media. Primera vez por encima del techo de 150 en un suave: 21 s en tres picos, con 146 ya en el minuto 3; con el Garmin de Daniel en el perfil «Caminar» y a mediodía, no se compara con sus rodajes del Apple Watch. Hablaba con frases enteras sin problema (dicho por ella). Es un cambio de día dentro del fin de semana (no hizo CrossFit), no una recuperación, y no cambia el control del lunes."
+      "valoracion": "Rectificado el 29-12: fue andando deprisa, no corriendo (dicho por ella). Entre 130 y 137 pasos por minuto; el 19-10, corriendo, iba a 153-166. Cuenta como base suave, no como carrera seguida. Lo que sigue es lo escrito entonces. Los 20 min del sábado 21, hechos el domingo 22, víspera del control: muy regulares (9:26-9:28 cada 5 min), con 142 de pulso de media. Primera vez por encima del techo de 150 en un suave: 21 s en tres picos, con 146 ya en el minuto 3; con el Garmin de Daniel en el perfil «Caminar» y a mediodía, no se compara con sus rodajes del Apple Watch. Hablaba con frases enteras sin problema (dicho por ella). Es un cambio de día dentro del fin de semana (no hizo CrossFit), no una recuperación, y no cambia el control del lunes."
     },
     {
       "fecha": "2026-11-19",
@@ -524,7 +569,7 @@
         "nota": "Sin ninguna parada en los 28 min (el GPS no tiene ningún tramo lento), con el perro: el 1-11 hubo una pausa de 45 s por él. Recorrido llano (de 7 a 10 m de altura según el GPS mientras corría). 21 °C y 83 % de humedad a las 21:00 (dato del tiempo que guarda el reloj). Los 3,21 km del reloj son los 2,78 corriendo y unos 0,43 andando al final.",
         "fuente": "exportación de Salud del Apple Watch (9-11), leída del zip sin extraerla; el archivo no entra en el proyecto"
       },
-      "valoracion": "Suave bien hecho: 124 de media, 149 de máximo y nunca por encima de 150; los primeros 5 min a 11:19 con 110 de pulso y, del 10 al 28, a 9:33-10:06 el km con 129-132, dentro del suave revisado el 2-11 (9:30-10:00, pulso 130-145). Parecido al del sábado 7 (9:45-10:06 con 129-135), pero aquel fue a mediodía con 26 °C y este de noche con 21 °C: no se puede decir que haya mejorado. Cambia el orden de la semana, no la carga: el 6 × 200 pasa al miércoles 11 y es la única sesión a ritmo K antes del control del lunes 23."
+      "valoracion": "Rectificado el 29-12: fue andando deprisa, no corriendo (dicho por ella). Entre 111 y 136 pasos por minuto; el 19-10, corriendo, iba a 153-166. Cuenta como base suave, no como carrera seguida. Lo que sigue es lo escrito entonces. Suave bien hecho: 124 de media, 149 de máximo y nunca por encima de 150; los primeros 5 min a 11:19 con 110 de pulso y, del 10 al 28, a 9:33-10:06 el km con 129-132, dentro del suave revisado el 2-11 (9:30-10:00, pulso 130-145). Parecido al del sábado 7 (9:45-10:06 con 129-135), pero aquel fue a mediodía con 26 °C y este de noche con 21 °C: no se puede decir que haya mejorado. Cambia el orden de la semana, no la carga: el 6 × 200 pasa al miércoles 11 y es la única sesión a ritmo K antes del control del lunes 23."
     },
     {
       "fecha": "2026-11-08",
@@ -568,7 +613,7 @@
         "nota": "Recorrido de ida y vuelta casi llano (de 8 a 18 m de altura, según el GPS). 26 °C y 64 % de humedad a las 13:00 (dato del tiempo que guarda el reloj).",
         "fuente": "exportación de Salud del Apple Watch (7-11), leída del zip sin extraerla; el archivo no entra en el proyecto"
       },
-      "valoracion": "Hecha y más larga de lo escrito (32 min por 25), como la del domingo 1 (31 min), y a mediodía con 26 °C. Suave de verdad: 128 de media, 143 de máximo y nunca por encima de 150; de los minutos 5 al 25, a 9:45-10:06 el km con 129-135 de pulso, dentro del suave revisado el 2-11 (9:30-10:00, pulso 130-145). No cambia nada del plan: el lunes 9, el 6 × 200."
+      "valoracion": "Rectificado el 29-12: fue andando deprisa, no corriendo (dicho por ella; de este día no hay pasos por minuto apuntados). Cuenta como base suave, no como carrera seguida. Lo que sigue es lo escrito entonces. Hecha y más larga de lo escrito (32 min por 25), como la del domingo 1 (31 min), y a mediodía con 26 °C. Suave de verdad: 128 de media, 143 de máximo y nunca por encima de 150; de los minutos 5 al 25, a 9:45-10:06 el km con 129-135 de pulso, dentro del suave revisado el 2-11 (9:30-10:00, pulso 130-145). No cambia nada del plan: el lunes 9, el 6 × 200."
     },
     {
       "fecha": "2026-11-06",
@@ -632,10 +677,10 @@
         "porEncimaDe150": "0 %",
         "minuto12": "6,2 km/h (9:41 /km) con 129 de pulso: el tramo más rápido",
         "deriva": "Mitades desde el minuto 15, sin la pausa: 9:58 /km a 120 y 10:26 a 119 (Pa:HR) = +3,2 %, por debajo del 5 %. A un pulso tan bajo y con el perro marcando el paso a ratos, dice poco.",
-        "nota": "Corriendo todo el rato: el reloj registra velocidad de carrera durante todo el entreno. Corrió con el perro (dicho por ella el 2-11).",
+        "nota": "Corriendo todo el rato: el reloj registra velocidad de carrera durante todo el entreno. Corrió con el perro (dicho por ella el 2-11). Rectificado el 29-12: el reloj guarda esa velocidad también cuando se anda deprisa; no prueba que corriera.",
         "fuente": "exportación de Salud del Apple Watch (2-11), leída del zip sin extraerla; el archivo no entra en el proyecto"
       },
-      "valoracion": "Hecha entera, un día tarde (domingo en lugar de sábado). A 10:27 el km con 117 de pulso de media y 134 de máximo: el techo de 150 no se tocó, y ella se sintió bastante bien. Con este dato y el del 28-10, el suave estimado (10:00-11:00) le queda corto: a ese ritmo va a 117-123, por debajo incluso de su zona 1. Desde el 2-11, el suave pasa a 9:30-10:00 orientativo, con el pulso entre 130 y 145 como guía y 150 de techo."
+      "valoracion": "Rectificado el 29-12: fue andando deprisa, no corriendo (dicho por ella). Unos 125 pasos por minuto de media; el 19-10, corriendo, iba a 153-166. Cuenta como base suave, no como carrera seguida. Lo que sigue es lo escrito entonces. Hecha entera, un día tarde (domingo en lugar de sábado). A 10:27 el km con 117 de pulso de media y 134 de máximo: el techo de 150 no se tocó, y ella se sintió bastante bien. Con este dato y el del 28-10, el suave estimado (10:00-11:00) le queda corto: a ese ritmo va a 117-123, por debajo incluso de su zona 1. Desde el 2-11, el suave pasa a 9:30-10:00 orientativo, con el pulso entre 130 y 145 como guía y 150 de techo."
     },
     {
       "fecha": "2026-10-28",
@@ -666,10 +711,10 @@
         "fcMax": 133,
         "fcPrimeros10min": 119,
         "porEncimaDe150": "0 %",
-        "nota": "Corriendo todo el rato: el reloj registra velocidad de carrera durante todo el entreno (no hubo tramos andando).",
+        "nota": "Corriendo todo el rato: el reloj registra velocidad de carrera durante todo el entreno (no hubo tramos andando). Rectificado el 29-12: el reloj guarda esa velocidad también cuando se anda deprisa; no prueba que corriera.",
         "fuente": "exportación de Salud del Apple Watch (2-11), leída del zip sin extraerla; el archivo no entra en el proyecto"
       },
-      "valoracion": "Su primer rodaje seguido del plan, entero. A 10:26 el km, dentro del suave estimado (10:00-11:00), con el pulso en 120 de media y 133 de máximo: muy por debajo del techo de 150. Para ella fue muy suave: más de lo que hace falta."
+      "valoracion": "Rectificado el 29-12: fue andando deprisa, no corriendo (dicho por ella). Unos 124 pasos por minuto de media; el 19-10, corriendo, iba a 153-166. Cuenta como base suave, no como carrera seguida. Lo que sigue es lo escrito entonces. Su primer rodaje seguido del plan, entero. A 10:26 el km, dentro del suave estimado (10:00-11:00), con el pulso en 120 de media y 133 de máximo: muy por debajo del techo de 150. Para ella fue muy suave: más de lo que hace falta."
     },
     {
       "fecha": "2026-10-24",
@@ -964,7 +1009,7 @@
         "derivaMitadesDesdeMin15": "+2,6 % (Pa:HR; 8:56 a 163 → 8:42 a 163)",
         "vo2maxApple": "32,7 (estimación del reloj tras este entreno; no se usa para fijar nada)"
       },
-      "valoracion": "Primer dato. Al ritmo de un rodaje suave de Daniel (él, 8:26/km), para ella fue un esfuerzo alto de principio a fin: no era suave. Ritmo irregular (de 7:57 a 9:35 por bloques de 5 min) y unos 2 min andando o parada. Confirma el arranque del plan: correr y andar, más despacio que este día. Los rodajes juntos, al ritmo de ella. Pulso medio 163 (el más alto de la sesión, 175): el 78 % del tiempo por encima de 160. Daniel, en el mismo rodaje, 137 de media. Sin máxima medida, el porcentaje de su máxima no se sabe."
+      "valoracion": "Primer dato. Al ritmo de un rodaje suave de Daniel (él, 8:26/km), para ella fue un esfuerzo alto de principio a fin: no era suave. Ritmo irregular (de 7:57 a 9:35 por bloques de 5 min) y unos 2 min andando o parada. Confirma el arranque del plan: correr y andar, más despacio que este día. Los rodajes juntos, al ritmo de ella. Pulso medio 163 (el más alto de la sesión, 175): el 78 % del tiempo por encima de 160. Daniel, en el mismo rodaje, 137 de media. Sin máxima medida, el porcentaje de su máxima no se sabe. Nota del 30-12: esos 2 min son solo lo que fue por debajo de 4,5 km/h; los pasos por minuto no se guardaron, así que no se sabe si otra parte la hizo andando deprisa. Con 163 de pulso medio, lo más probable es que corriera casi todo."
     }
   ]
 }
