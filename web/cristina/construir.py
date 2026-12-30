@@ -46,7 +46,7 @@ VISTAS = ['hoy', 'plan', 'marcas', 'tecnica']
 MOD_DE = {'hoy': '20_hoy.js', 'plan': '30_plan.js', 'marcas': '40_marcas.js', 'tecnica': '50_tecnica.js'}
 PIEL = ['10_tokens.css', '20_armazon.css', '25_figura.css', '30_cristina.css']   # de web/piel/css, en este orden
 DOW = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
-TECHO = {'suave': None}     # plan.pulso.techoSuave (desde el 26-10): lo pone construir()
+CALENTAMIENTO = []          # plan.calentamiento: cómo son los 15 min de antes de las series, por fechas ({desde, n, anda, corre} o {desde, seguido}): lo pone construir()
 LIMITE_GZIP = 320 * 1024   # 270 → 310 KB el 16-12-2026 («Estudio», pedido por Daniel); 310 → 320 el 17-12 (pedido por Cristina: 310,1 con el test de barra del 14-12)
 
 
@@ -84,7 +84,7 @@ def mmss(s, dec=0):
     if s is None:
         return None
     f = 10 ** dec
-    s = round(s * f) / f
+    s = int(s * f + 0.5) / f      # la mitad, hacia arriba: round() la lleva al par y daba 0:31,2 por 31,25
     m = int(s // 60)
     r = s - m * 60
     if dec:
@@ -235,14 +235,25 @@ def parsear(d, sem):
     if not p:
         raise SystemExit('ERROR: %s · no entiendo la sesión «%s». Añade su forma a parsear() en web/cristina/construir.py' % (d['fecha'], t))
     # lo que dice el detalle
-    if re.search(r'La larga', det) or (d['dia'] == 'Sáb' and p['tipo'] in ('rodaje', 'correrAndar')):
+    if p['tipo'] == 'control1000' and 'Él te marca el primer 200' in (d.get('objetivo') or ''):
+        p['leMarcan'] = True           # Daniel le lleva el primer 200 y apunta los tiempos
+    if re.search(r'La larga', det):
         p['larga'] = True
-    if 'Calentamiento: 15 min suave + movilidad + 4 rectas' in det:
+    if d.get('cinta'):
+        p['kmh'] = d['cinta']          # velocidad única de ese día al correr en la cinta, en km/h; sin ella, el rango de ritmosEstimados
+    if re.search(r'Calentamiento: 15 min (?:suave|de andar y trotar) \+ movilidad \+ 4 rectas', det):
         p['calentamiento'] = {'min': 15, 'rectas': 4}
+        tr = [x for x in CALENTAMIENTO if x['desde'] <= d['fecha']]      # el último que ya ha empezado
+        if tr and tr[-1].get('n'):
+            p['calentamiento']['tramos'] = tr[-1]
+        elif tr:
+            p['calentamiento']['min'] = tr[-1]['seguido']
     elif 'Calentamiento' in det:
         raise SystemExit('ERROR: %s · calentamiento con otra forma: «%s»' % (d['fecha'], det))
-    if 'Después, 10 min muy suave' in det:
+    m = re.search(r'Después, 10 min (muy suave|andando)', det)
+    if m:
         p['calma'] = 10
+        p['calmaAndando'] = m.group(1) == 'andando'
     if '3 × 15 elevaciones de talón a una pierna' in det:
         p['talon'] = True
     if 'Semana de descarga' in det or sem.get('descarga'):
@@ -309,7 +320,7 @@ def ritmos_de_k(k):
         'K+10': {'km': (k400 + 10) * 2.5, '400': k400 + 10, '200': (k400 + 10) / 2},
         'O': {'km': (k400 - 2) * 2.5, '400': k400 - 2, '200': (k400 - 2) / 2},
         'rapidos': {'400': k400 - 6, '200': (k400 - 6) / 2},          # 2 s más rápidos que O cada 200
-        'umbral': {'km': [k * 1.20, k * 1.25]},                       # desde el 28-10, solo el tope: manda el pulso (160-170)
+        'umbral': {'km': [k * 1.20, k * 1.25]},                       # desde el 28-10, solo el tope: mandan las frases cortas
     }
 
 
@@ -345,22 +356,33 @@ def paso_marcas(obj, dist):
 
 
 # ---------------------------------------------------------------------------------------------- pasos de cada día
-def hablar():
-    """'Pulso por debajo de 150 y hablando con frases enteras.' (o solo lo de hablar, sin techo en el plan)."""
-    t = TECHO['suave']
-    return ('Pulso por debajo de %d y hablando con frases enteras.' % t) if t else 'Puedes hablar con frases enteras.'
-
-
 def suave_de(RE, p):
     """Ritmo suave que se enseña: en «correr y andar», el de los tramos (ritmosEstimados.suaveTramos, medido el 12-10) si existe."""
     r = RE.get('suaveTramos') if p.get('tipo') == 'correrAndar' and RE.get('suaveTramos') else RE.get('suave')
     return (r or {}).get('txt')
 
 
+def al_km(kmh):
+    """'7,0' km/h → '8:35' el km (al múltiplo de 5 s más cercano); '7,0-7,5' → '8:00-8:35' (de rápido a lento, como los demás ritmos)."""
+    v = sorted((3600 / float(x.replace(',', '.')) for x in kmh.split('-')))
+    return '-'.join(mmss(5 * round(x / 5)) for x in v)
+
+
+def cinta_de(RE, p):
+    """(corre, anda) en km/h en la cinta, para lo suave: la velocidad única de ese día (d.cinta) o el rango de ritmosEstimados. ('7,0', '5,5'); (None, None) si no hay."""
+    c = (RE.get('suaveTramos') or {}).get('cinta') or {}
+    s = (RE.get('suave') or {}).get('cinta') or {}
+    corre = p.get('kmh') or (((s.get('corre') if p['tipo'] != 'correrAndar' else None) or c.get('corre') or '').replace(' km/h', '') or None)
+    return corre, ((c.get('anda') or '').replace(' km/h', '') or None)
+
+
 def pasos_de(p, R, RE):
     """Pasos de la tarjeta de Hoy y del modo pista: {t, d, seg (temporizador), parte, n/de, ritmo}."""
     P = []
     suave = suave_de(RE, p)
+    kmh, kmhAnda = cinta_de(RE, p)
+    # «7,0 km/h en la cinta (fuera, a 8:35 el km)»; con dos velocidades, «7,0 km/h en la cinta, o 7,5 (fuera, a 8:00-8:35 el km)»
+    vel = ('%s km/h en la cinta%s (fuera, a %s el km)' % (kmh.split('-')[0], ', o ' + kmh.split('-')[1] if '-' in kmh else '', al_km(kmh))) if kmh else ((suave + ' /km') if suave else '')
 
     def paso(t, d='', seg=None, parte='principal', **kw):
         x = {'t': t, 'parte': parte}
@@ -373,11 +395,17 @@ def pasos_de(p, R, RE):
 
     tipo = p['tipo']
     if tipo in ('correrAndar', 'rodaje'):
-        paso('Anda 5 min a paso vivo', '', 300, 'antes', ej='andar')
+        paso('Anda 5 min a paso vivo', ('%s km/h en la cinta.' % kmhAnda) if kmhAnda else '', 300, 'antes', ej='andar')
     if p.get('calentamiento'):
-        c = p['calentamiento']
-        paso('Trote suave %d min' % c['min'], ('A tu ritmo suave (%s /km).' % suave) if suave else '',
-             c['min'] * 60, 'calentamiento', ej='suave')
+        c, tr = p['calentamiento'], p['calentamiento'].get('tramos')
+        if tr:      # andar y trotar, cada tramo con su pitido (desde el 2-1-2027)
+            for i in range(tr['n']):
+                paso('Anda %d min' % tr['anda'], '', tr['anda'] * 60, 'calentamiento', n=i + 1, de=tr['n'], fase='anda', ej='calentamiento')
+                paso('Trota %d min' % tr['corre'], '%d de %d%s' % (i + 1, tr['n'], (' · a %s el km' % suave) if suave else ''), tr['corre'] * 60, 'calentamiento',
+                     n=i + 1, de=tr['n'], fase='corre', ej='calentamiento')
+        else:
+            paso('Trote suave %d min' % c['min'], ('A tu ritmo suave (%s /km).' % suave) if suave else '',
+                 c['min'] * 60, 'calentamiento', ej='suave')
         paso('Movilidad · unos 5 min', '', None, 'calentamiento', ej='movilidad')
         paso('%d rectas de 80 m' % c['rectas'], '', None, 'calentamiento', ej='rectas')
         paso('Pausa de 2-3 min y empiezas', '', 150, 'calentamiento')
@@ -387,9 +415,9 @@ def pasos_de(p, R, RE):
                  'El escalón en el que estés (2:1, 3:1, 4:1, 6:1, 8:1 o seguido). Suave: puedes hablar con frases.', p['min'] * 60, 'principal', ej='correr-andar')
         else:
             for i in range(p['n']):
-                paso('Corre %d min suave' % p['corre'], 'Bloque %d de %d%s' % (i + 1, p['n'], (' · ' + suave + ' /km') if suave else ''),
+                paso('Corre %d min' % p['corre'], 'Bloque %d de %d%s' % (i + 1, p['n'], (' · ' + vel) if vel else ''),
                      p['corre'] * 60, 'principal', n=i + 1, de=p['n'], fase='corre', ej='correr-andar')
-                paso('Anda %d min' % p['anda'], 'Paso vivo, sin pararte.', p['anda'] * 60, 'principal', n=i + 1, de=p['n'], fase='anda', ej='correr-andar')
+                paso('Anda %d min' % p['anda'], ('%s km/h en la cinta.' % kmhAnda) if kmhAnda else 'Paso vivo, sin pararte.', p['anda'] * 60, 'principal', n=i + 1, de=p['n'], fase='anda', ej='correr-andar')
     elif tipo == 'rodaje':
         fk = p.get('fartlek')
         if fk:
@@ -407,7 +435,7 @@ def pasos_de(p, R, RE):
             paso('%d min alegres' % p['alegreFinal'], 'Los últimos: respiras fuerte pero controlas.', p['alegreFinal'] * 60, 'principal', fase='rapido', ej='alegre')
         else:
             paso('%d min suave%s' % (p['min'], ' · la larga' if p.get('larga') else ''),
-                 ('%s /km.' % suave) if suave else '', p['min'] * 60, 'principal',
+                 (vel + '.') if vel else '', p['min'] * 60, 'principal',
                  ej='larga' if p.get('larga') else 'suave')
         if p.get('rectas'):
             for i in range(p['rectas']):
@@ -428,7 +456,7 @@ def pasos_de(p, R, RE):
         for i in range(p['n']):
             obj = None
             if p['ritmo'] == 'umbral':
-                obj = 'pulso 160-170' + ((', no más rápido de %s /km' % mmss(R['umbral']['km'][0])) if R else '')
+                obj = 'frases cortas' + ((', no más rápido de %s /km' % mmss(R['umbral']['km'][0])) if R else '')
             elif R:
                 obj = '%s /km' % mmss(R[p['ritmo']]['km'])
             dist = int(round(p['dur'] / R[p['ritmo']]['km'] * 1000, -1)) if R and p['ritmo'] != 'umbral' else None
@@ -472,11 +500,15 @@ def pasos_de(p, R, RE):
             if i < p['n'] - 1:
                 paso('Recupera %d min' % (p['recSeries'] // 60), 'Entre los dos kilómetros partidos', p['recSeries'], 'principal')
     elif tipo == 'control1000':
-        k200 = R['K']['200'] if R else None      # con la décima, como lo dice el plan de Daniel ese día: le marca él el primer 200
-        if k200:
+        k200 = R['K']['200'] if R else None      # el mismo redondeo que en las series (t_rep) y la misma cifra que lleva Daniel ese día
+        if k200 and p.get('leMarcan'):
+            txt = ('El primer 200 lo marca Daniel, en %s: síguele y no mires el reloj. Los dos siguientes, al mismo ritmo: 400 en %s · 600 en %s. '
+                   'Del 600 al 800 aguantas ese ritmo y los últimos 200, todo lo que te quede. Daniel apunta el tiempo y los cinco parciales de 200.'
+                   % (t_rep(k200, 200), t_rep(2 * k200, 400), t_rep(3 * k200, 600)))
+        elif k200:
             txt = ('Los tres primeros 200 a tu ritmo K, cada uno en %s: a los 100 m, %s (si llevas menos, aflojas); 200 en %s · 400 en %s · 600 en %s. '
                    'Del 600 al 800 aguantas ese ritmo y los últimos 200, todo lo que te quede. Apunta el tiempo y, si puedes, los cinco parciales de 200.'
-                   % (mmss(k200, 1), mmss(k200 / 2, 1), mmss(k200, 1), mmss(2 * k200, 1), mmss(3 * k200, 1)))
+                   % (t_rep(k200, 200), mmss(k200 / 2, 1), t_rep(k200, 200), t_rep(2 * k200, 400), t_rep(3 * k200, 600)))
         else:
             txt = 'El primer 200 al mismo ritmo que los demás, no a sprint. Apunta el tiempo y, si puedes, los cinco parciales de 200.'
         paso('1.000 m a tope', txt, None, 'principal', dist=1000, ej='control')
@@ -486,7 +518,9 @@ def pasos_de(p, R, RE):
         paso('1.000 m a tope', 'Con el reparto de Técnica › 1.000.', None, 'principal', dist=1000, ej='control')
     elif tipo == 'prueba':
         paso('Prueba', 'La fecha la fija la convocatoria de 2027.', None, 'principal')
-    if p.get('calma'):
+    if p.get('calma') and p.get('calmaAndando'):
+        paso('Anda %d min para acabar' % p['calma'], '', p['calma'] * 60, 'calma', ej='vuelta-calma')
+    elif p.get('calma'):
         paso('Vuelta a la calma · %d min' % p['calma'], '', p['calma'] * 60, 'calma', ej='vuelta-calma')
     if tipo in ('correrAndar', 'rodaje'):
         paso('Anda 3-5 min para acabar', '', None, 'calma', ej='vuelta-calma')
@@ -583,6 +617,12 @@ def barra_dia(spec, test):
     return P, N[:3]
 
 
+def num_kmh(kmh, donde):
+    """Cifra grande de la velocidad: la que se pone por defecto; la otra, en la etiqueta con su condición."""
+    v = kmh.split('-')
+    return {'v': v[0], 'l': 'km/h ' + donde if len(v) == 1 else 'km/h %s; %s si la última salió bien' % (donde, v[1])}
+
+
 def numeros_de(p, R, RE):
     """Los tres números grandes del día (como «stats» en la web de Daniel)."""
     suave = suave_de(RE, p)
@@ -593,7 +633,9 @@ def numeros_de(p, R, RE):
             N = [{'v': '%d min' % p['min'], 'l': 'correr y andar'}, {'v': 'tu escalón', 'l': '2:1 → 3:1 → 4:1 → …'}]
         else:
             N = [{'v': '%d × %d min' % (p['n'], p['corre']), 'l': 'corriendo'}, {'v': '%d min' % p['anda'], 'l': 'andando entre medias'}]
-        if suave:
+        if cinta_de(RE, p)[0]:
+            N.append(num_kmh(cinta_de(RE, p)[0], 'al correr'))
+        elif suave:
             N.append({'v': suave, 'l': 'ritmo suave /km', 'est': True})
     elif t == 'rodaje':
         N = [{'v': '%d min' % p['min'], 'l': 'la larga, suave' if p.get('larga') else 'suave'}]
@@ -607,14 +649,14 @@ def numeros_de(p, R, RE):
             N.append({'v': '%d min' % p['alegreFinal'], 'l': 'últimos, alegres'})
         elif p.get('extra'):
             N.append({'v': '%d × %d m' % (p['extra']['n'], p['extra']['dist']), 'l': 'a ritmo K al final'})
-        if TECHO['suave']:
-            N.append({'v': '< %d' % TECHO['suave'], 'l': 'pulso en lo suave'})
-        if suave:
+        if cinta_de(RE, p)[0]:
+            N.append(num_kmh(cinta_de(RE, p)[0], 'en la cinta'))
+        elif suave:
             N.append({'v': suave, 'l': 'ritmo suave /km', 'est': True})
     elif t == 'intervalos':
         N = [{'v': '%d × %d min' % (p['n'], p['dur'] // 60), 'l': {'umbral': 'a umbral', 'K+4': 'a ritmo K + 4', 'K+10': 'a ritmo K + 10'}[p['ritmo']]}]
         if p['ritmo'] == 'umbral':
-            N.append({'v': '160-170', 'l': 'pulso'})
+            N.append({'v': 'frases cortas', 'l': 'cómo hablas'})
             if R:
                 N.append({'v': mmss(R['umbral']['km'][0]), 'l': 'tope por km'})
         elif R:
@@ -651,16 +693,27 @@ def numeros_de(p, R, RE):
     return N[:3]
 
 
-def resumen_hoy(p, R, RE):
-    """«Hoy haces:» en una línea."""
+def resumen_hoy(p, R, RE, objetivo=None):
+    """«Hoy haces» de lo suave, por trozos separados con « · »: qué, a qué velocidad, el objetivo del día y, al final, qué hacer si no puede hablar."""
     suave = suave_de(RE, p)
     t = p['tipo']
+    kmh, anda = cinta_de(RE, p)
+    fin = [objetivo.strip().rstrip('.') + '.'] if objetivo else []
     if t == 'correrAndar':
-        base = ('%d min de correr y andar con tu escalón' % p['min']) if p.get('escalon') else \
-            '%d veces: %d min corriendo suave y %d min andando' % (p['n'], p['corre'], p['anda'])
-        return base + ((' · suave a %s /km' % suave) if suave else '') + ' · 5 min andando antes'
+        if p.get('escalon'):
+            return ' · '.join(['5 min andando antes', '%d min de correr y andar con tu escalón' % p['min']] + (['suave a %s /km' % suave] if suave else []) + fin)
+        que = ['5 min andando; después, %d veces: %d min corriendo y %d min andando' % (p['n'], p['corre'], p['anda'])]
+        if kmh and '-' not in kmh and anda:
+            que.append('En la cinta, corres a %s km/h y andas a %s; fuera, corres a %s el km.' % (kmh, anda, al_km(kmh)))
+        elif kmh and '-' in kmh and anda:
+            lenta, rapida = kmh.split('-')
+            que.append('En la cinta, corres a %s km/h (a %s si la última carrera suave salió entera y hablando) y andas a %s; fuera, corres a %s el km.' % (lenta, rapida, anda, al_km(kmh)))
+        elif suave:
+            que.append('suave a %s /km' % suave)
+        return ' · '.join(que + fin + (['elevaciones de talón'] if p.get('talon') else []) +
+                          (['Si no te sale una frase entera, anda hasta el siguiente pitido de correr y vuelve a la misma velocidad.'] if kmh else []))
     if t == 'rodaje':
-        x = '%d min suave' % p['min']
+        x = '%d min corriendo suave' % p['min']
         if p.get('rectas'):
             x += ' y %d rectas' % p['rectas']
         if p.get('cuestas'):
@@ -671,7 +724,15 @@ def resumen_hoy(p, R, RE):
             x = '%d min: suave y los %d últimos alegres' % (p['min'], p['alegreFinal'])
         if p.get('extra'):
             x += ' y %d × %d m a ritmo K' % (p['extra']['n'], p['extra']['dist'])
-        return x + ((' · suave a %s /km' % suave) if suave else '') + (' · elevaciones de talón' if p.get('talon') else '')
+        que = ['5 min andando; después, ' + x]
+        if kmh and '-' in kmh:
+            que.append('En la cinta, a %s km/h (a %s si la última carrera suave salió entera y hablando); fuera, a %s el km.' % tuple(kmh.split('-') + [al_km(kmh)]))
+        elif kmh:
+            que.append('En la cinta, a %s km/h; fuera, a %s el km.' % (kmh, al_km(kmh)))
+        elif suave:
+            que.append('suave a %s /km' % suave)
+        return ' · '.join(que + fin + (['elevaciones de talón'] if p.get('talon') else []) +
+                          (['Si no te sale una frase entera, anda 1 min y sigue a la misma velocidad.'] if kmh else []))
     return None
 
 
@@ -680,7 +741,7 @@ def construir(plan, hist, hoy):
     errores, avisos = [], []
     T = tramos_mil(plan)
     RE = plan.get('ritmosEstimados') or {}
-    TECHO['suave'] = (plan.get('pulso') or {}).get('techoSuave')
+    CALENTAMIENTO[:] = sorted(plan.get('calentamiento') or [], key=lambda x: x['desde'])
     GUIAS.clear()
     GUIAS.update(plan.get('guias') or {})
     kit = bool((plan.get('circuitoKit') or {}).get('disponible'))
@@ -758,7 +819,7 @@ def construir(plan, hist, hoy):
                 wd = {'plantilla': 'control' if p['tipo'] == 'control1000' else 'cr',
                       'numeros': [{'v': n['v'], 'l': n['l']} for n in numeros_de(p, R, RE)],
                       'pasos': pasos_web(pasos_de(p, R, RE))}
-                rh = resumen_hoy(p, R, RE) or ('%s · %s' % (d['titulo'], d['objetivo']) if d.get('objetivo') else None)
+                rh = resumen_hoy(p, R, RE, None if d.get('barra') else d.get('objetivo')) or d.get('objetivo')      # en series y controles, solo el objetivo: el título ya está arriba
                 if rh:
                     wd['variantes'] = {'verde': rh}
                 if d.get('barra'):
@@ -864,6 +925,7 @@ def construir(plan, hist, hoy):
     # plan público en la forma del núcleo (baremo.mil_metros para PC.baremo)
     pub = {k: v for k, v in plan.items() if k != 'calendario'}
     pub['calendario'] = cal
+    pub['meta'] = {k: v for k, v in (plan.get('meta') or {}).items() if k != 'revision'}      # la historia de versiones se lee en el repositorio; en la página no sale y pesaba 2,5 KB
     pub['baremo'] = {'mil_metros': [{'puntos': t['puntos'], 'desde': t['desde'], 'hasta': t['hasta'], 'elimina': bool(t.get('elimina'))}
                                     for t in plan['baremo1000Mujeres']['tramos']]}
     # circuito y barra de mujeres en la forma del baremo de Daniel («seg» y «reps», de menor a mayor), para su misma pestaña Marcas
@@ -931,7 +993,12 @@ def pasos_web(P):
                 grupo = {'grupo': True, 't': 'Calentamiento', 'meta': '', 'pasos': []}
                 out.append(grupo)
             grupo['pasos'].append(o)
-            cal.append(x['t'])
+            if x.get('fase') in ('corre', 'anda'):      # «3 × (anda 3 min + trota 2 min)» en lugar de los seis tramos
+                par = [y for y in P if y.get('parte') == 'calentamiento' and y.get('fase') in ('corre', 'anda') and y.get('n') == 1]
+                if x is par[0]:
+                    cal.append('%d × (%s)' % (x['de'], ' + '.join(y['t'] for y in par)))
+            else:
+                cal.append(x['t'])
         else:
             out.append(o)
     if grupo:

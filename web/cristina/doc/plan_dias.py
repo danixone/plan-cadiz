@@ -74,7 +74,7 @@ for s in plan['calendario']:
                     elif rec and i != reps[-1]: tot += rec[0]; est = est or rec[1]
                 elif tt.startswith('Recta'): tot += 60; est = True
                 elif tt.startswith('Cuesta'): tot += tm + 60; est = True
-                elif tt.startswith('Anda') and 'para acabar' in tt: tot += 4 * 60; est = True
+                elif tt.startswith('Anda') and 'para acabar' in tt: tot += tm or 4 * 60; est = est or not tm
                 elif tt.startswith('Elevaciones'): tot += 5 * 60; est = True
                 elif re.match(r'[\d.]+ m a tope', tt): tot += K; est = True
                 elif tt in ('Barra', 'Circuito'): tot += 15 * 60; est = True
@@ -90,7 +90,7 @@ for s in plan['calendario']:
                 e.update(tipo='simulacro (circuito, barra y 1.000 m)' if 'SIMULACRO' in t else 'control de 1.000 m', intensidad='dura')
             elif tipo == 'prueba':
                 e.update(tipo='PRUEBAS FÍSICAS (fecha supuesta)', intensidad='dura', duracion='sin fijar')
-            e['notas'] = (d.get('objetivo') or '') if tipo in ('calidad', 'control') and d.get('objetivo') else primera_frase(d.get('detalle') or '')
+            e['notas'] = d.get('objetivo') if d.get('objetivo') and not d.get('barra') else primera_frase(d.get('detalle') or '')
         e['notas'] = re.sub(r'\s+', ' ', e['notas']).strip()
         out.append(e)
 json.dump(out, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

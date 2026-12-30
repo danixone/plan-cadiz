@@ -1,6 +1,6 @@
 /* 60_consejo.js · «Cómo llegas hoy» (solo en la web de Cristina), debajo de la tarjeta del día en Hoy.
    Marca dolor, rigidez, piernas, sueño, estrés, energía, lo de ayer y las alarmas, y aplica la regla
-   plan.reglas[como-llegas] a la sesión del día: tal cual, con frenos, más suave y más corta, sin carrera o al médico.
+   plan.reglas[como-llegas] a la sesión del día: tal cual, con frenos, más corta, sin carrera o al médico.
    · Lo marcado se guarda solo en este móvil (PC.store, prefijo «cr-»): no va a los datos ni al repositorio.
    · Las cifras de ritmo salen de plan.ritmosEstimados; las frases de las reglas, de plan.reglas.
    · Solo para el día de hoy (PC.hoyIso(), que respeta ?hoy=). */
@@ -26,15 +26,27 @@
   function leer(f) { return PC.store.get(clave(f), null); }
   function guardar(f, o) { PC.store.set(clave(f), o); }
   function etq(lista, v) { for (var i = 0; i < lista.length; i++) if (lista[i][0] === v) return lista[i][1]; return ''; }
-  function seg(t) { return PC.fmt.parseT(t); }
-  function mmss(s) { return PC.fmt.t(Math.round(s / 5) * 5); }
 
-  /* «mitad lenta» de un rango de ritmo de plan.ritmosEstimados: 7:20-8:00 → 7:40-8:00 */
-  function mitadLenta(r) {
-    if (!r || !r.porKm || r.porKm.length < 2) return null;
-    var a = seg(r.porKm[0]), b = seg(r.porKm[1]);
-    if (a === null || b === null) return null;
-    return mmss((a + b) / 2) + '–' + PC.fmt.t(b) + ' /km';
+  /* la velocidad de lo suave, por su lado lento: «7,0-7,5 km/h» y 8:00-8:35 el km → 7,0 km/h y 8:35. Más despacio ya es andar */
+  function aQueVelocidad(r) {
+    var c = r && r.cinta && r.cinta.corre, k = r && r.porKm;
+    if (!c || !k || !k.length) return '';
+    return 'A ' + c.split('-')[0].replace(' km/h', '') + ' km/h en la cinta (' + k[k.length - 1] + ' el km fuera) y hablando. Más despacio, no: acabas andando.';
+  }
+
+  /* con dos factores, dos tercios de lo escrito: de los bloques (uno como mínimo) o de los minutos (de 5 en 5, 10 como mínimo) */
+  function dosTercios(c) {
+    if (c.tipo === 'correrAndar' && c.n) return Math.max(1, Math.round(c.n * 2 / 3)) + ' × (' + c.corre + ' min corriendo + ' + c.anda + ' andando)';
+    if (c.tipo === 'rodaje' && c.min) return Math.max(10, Math.round(c.min * 2 / 3 / 5) * 5) + ' min suaves';
+    return '';
+  }
+  /* y la calidad se cambia por dos tercios de la última carrera suave escrita (de los 14 días anteriores) */
+  function enLugarDeCalidad(f) {
+    for (var i = 1; i <= 14; i++) {
+      var d = PC.CR.dia(PC.sumarDias(f, -i)), c = d && d.der && d.der.cr, t = c ? dosTercios(c) : '';
+      if (t) return t;
+    }
+    return '';
   }
 
   /* ---------------------------------------------------------------- tipo del día */
@@ -111,7 +123,7 @@
       else if (pierna || r.rigidez === 'si') {
         if (I.sub === 'barra') {
           out.nivel = sola ? 'sin' : 'suave'; out.titulo = sola ? 'Hoy, sin la agilidad' : pies ? 'Sin ' + (pies === 'agilidad' ? 'la agilidad' : pies) + ': solo la barra' : 'La barra, sin saltos';
-          out.que.push(sola ? 'Descanso: lleva trote y cambios de dirección.' : pies ? 'La barra, normal.' : 'Hoy, sube desde el cajón sin saltar, si puedes. Lo demás, normal.');
+          out.que.push(sola ? 'Descanso: lleva giros y cambios de dirección.' : pies ? 'La barra, normal.' : 'Hoy, sube desde el cajón sin saltar, si puedes. Lo demás, normal.');
         } else { out.nivel = 'suave'; out.titulo = nombre + ': sin saltos, comba ni carrera'; out.que.push('El resto, normal. Díselo a quien te entrene hoy.'); }
       } else if (F === 2) {
         if (I.sub === 'barra') {
@@ -120,12 +132,12 @@
         } else { out.nivel = 'suave'; out.titulo = nombre + ': sin piernas pesadas ni saltos'; out.que.push('Tren superior, core y técnica, sí.'); }
       }
       else { out.nivel = F ? 'freno' : 'verde'; out.titulo = nombre + ', normal'; }
-      if (I.dow === 0 && I.mananaCorre) out.que.push(frase('descanso', /el domingo, si puedes, sin piernas pesadas[^.]*\./) || 'El domingo, sin piernas pesadas: mañana corres.');
-      if (I.mananaControl) out.que.push(frase('descanso', /El día antes de un control[^.]*\./) || 'Mañana hay control: sin piernas ni saltos.');
+      if (I.dow === 0 && I.mananaCorre) out.que.push('El domingo, sin piernas pesadas: mañana corres.');
+      if (I.mananaControl) out.que.push('Mañana hay control: sin piernas ni saltos.');
       return out;
     }
     if (I.control) {
-      if (F >= 3) { out.nivel = 'sin'; out.titulo = 'Hoy no hay control'; out.que.push('Con tres factores o más, el control se mueve: díselo al entrenador.'); }
+      if (F >= 3 || r.rigidez === 'si') { out.nivel = 'sin'; out.titulo = 'Hoy no hay control'; out.que.push((F >= 3 ? 'Con tres factores o más' : 'Con el talón o el Aquiles rígidos') + ', el control se mueve: díselo al entrenador.'); }
       else if (F) { out.nivel = 'freno'; out.titulo = 'Control, con asterisco'; out.que.push(frase('ritmos', /Un control malo con asterisco[^.]*\./) || 'Un control malo con asterisco se apunta, pero no baja nada.'); }
       else { out.nivel = 'verde'; out.titulo = 'Control, tal cual'; }
       return out;
@@ -140,32 +152,29 @@
     else out.nivel = 'verde';
 
     var ses = (I.d && I.d.sesion) || '', cr = I.cr || {};
+    var freno = I.calidad ? frase('dos-rep', /Si dos repeticiones seguidas[^.]*\./) : frase('suave', /Si un día vas ahogada[^.]*\./);   // a ritmo K no se puede hablar
     if (out.nivel === 'sin') {
       out.titulo = 'Hoy sin carrera';
-      out.que.push(out.regla === 'cansancio' ? (frase('cansancio', /Primero se toca el jueves[^.]*\./) || 'El jueves se quita.') : 'Con tres factores o más, la carrera se quita.');
+      out.que.push(out.regla === 'cansancio' ? 'Es jueves, llegas con las piernas cargadas y, además, con mala noche, molestia o rigidez: la carrera de hoy se quita.' : 'Con tres factores o más, la carrera se quita.');
       out.que.push('Si te apetece y no duele, 20–30 min andando. ' + (frase('cansancio', /Lo que se pierde no se recupera\./) || ''));
     } else if (out.nivel === 'suave') {
-      out.titulo = 'Más suave y más corta';
-      var ritmo = mitadLenta(cr.tipo === 'correrAndar' ? (plan.ritmosEstimados || {}).suaveTramos : (plan.ritmosEstimados || {}).suave);
-      if (I.calidad) out.que.push((I.dow === 2 ? (frase('cansancio', /Si hace falta, el martes se queda en 30 min suaves\./) + ' ') : '') + 'Hoy, 30 min suaves en lugar de la calidad.');
-      else if (cr.tipo === 'correrAndar' && cr.n) {
-        var n2 = Math.max(2, Math.round(cr.n * 2 / 3));
-        out.que.push(n2 + ' × (' + cr.corre + ' + ' + cr.anda + ') en lugar de ' + cr.n + ' × (' + cr.corre + ' + ' + cr.anda + ').');
-      } else if (cr.min) out.que.push(Math.max(10, Math.round(cr.min * 2 / 3 / 5) * 5) + ' min en lugar de ' + cr.min + ', con el mismo escalón.');
-      if (ritmo && !I.calidad) out.que.push('A ' + ritmo + ' o más despacio, pudiendo hablar con frases.');
-      out.que.push('Sin rectas ni cuestas.');
+      out.titulo = I.calidad ? 'Suave y más corta, sin series' : 'La misma, más corta';
+      var RE = plan.ritmosEstimados || {}, vel = aQueVelocidad(cr.tipo === 'correrAndar' ? RE.suaveTramos : RE.suave), corta = dosTercios(cr), enLugar = I.calidad ? enLugarDeCalidad(I.f) : '';
+      if (I.calidad) out.que.push(enLugar ? 'Hoy, ' + enLugar + ' en lugar de las series.' : frase('cansancio', /Si hace falta, el martes[^.]*\./));
+      else if (corta) out.que.push(corta + ' en lugar de ' + (cr.n ? cr.n + ' bloques.' : cr.min + ' min.'));
+      if (vel) out.que.push(vel);
+      if (I.calidad || cr.rectas || cr.cuestas) out.que.push('Sin rectas ni cuestas.');
       if (r.rigidez === 'si') out.que.push('Con el talón o el Aquiles rígidos al levantarte, la carrera va suave y más corta (regla «Dolor»).');
     } else if (out.nivel === 'freno') {
       out.titulo = 'La sesión, con los frenos';
       out.que.push(ses + '.');
       if (dolor) out.que.push(frase('dolor', /Se para ese día[^.]*\./) || 'Se para ese día si el dolor va a más o te cambia la forma de correr.');
-      else out.que.push(frase('suave', /Si un día vas ahogada[^.]*\./) || 'Si vas ahogada, anda un minuto.');
+      else out.que.push(freno || (I.calidad ? 'Si dos repeticiones seguidas salen más de 3 s lentas, se acaba la sesión.' : 'Si vas ahogada, anda un minuto.'));
     } else {
       out.titulo = 'La sesión, tal cual';
       out.que.push(ses + '.');
-      out.que.push(frase('suave', /Si un día vas ahogada[^.]*\./) || '');
+      out.que.push(freno);
     }
-    if (cr.tipo === 'correrAndar' && out.nivel !== 'sin') out.que.push(frase('correr-andar', /Se sube de escalón[^.]*\./));
     return out;
   }
 
@@ -225,7 +234,7 @@
     h.push(fila('Sueño de anoche', segHTML('sueno', r.sueno, SUENO, 'Sueño')));
     h.push(fila('Estrés del día', segHTML('estres', r.estres, ESTRES, 'Estrés'), 'Trabajo, casa: lo que te tenga cargada de cabeza'));
     h.push(fila('Energía', segHTML('energia', r.energia, ENERGIA, 'Energía'), 'Floja: comiste poco o es un día malo de regla'));
-    if ((I.correr || I.control) && I.ayerOtro) h.push(fila('Ayer, piernas o saltos', segHTML('ayer', r.ayer, SINO, 'Ayer, piernas o saltos'), 'CrossFit, agilidad o saltos, estuviera en el plan o no'));
+    if ((I.correr || I.control) && I.ayerOtro) h.push(fila('Ayer, piernas o saltos', segHTML('ayer', r.ayer, SINO, 'Ayer, piernas o saltos'), 'CrossFit o saltos, estuviera en el plan o no; la agilidad sin vallas no cuenta'));
     h.push('<div class="cr-cl-q"><span class="cr-cl-t">Alarmas</span><div class="cr-cl-al" role="group" aria-label="Alarmas">' + ALARMAS.map(function (a) {
       var on = !!(r.alarmas || {})[a[0]];
       return '<button type="button" data-cal="' + a[0] + '" aria-pressed="' + on + '">' + PC.icon(on ? 'check' : 'alerta', 'sm') + '<span>' + esc(a[1]) + '</span></button>';

@@ -9,9 +9,9 @@
   /* Carrera */
   pon('tecnica-carrera', 'GvVKL_7PxiQ', 'SIKANA Español', 'No habla de pasos cortos: los tuyos, cortos y ligeros, como pone aquí.');
   pon('correr-andar', 'XfZ5bG0xXqQ', 'Soy Maratonista', 'En el vídeo se anda más de lo que se corre: tú, los minutos de tu sesión.');
-  pon('suave', 'VxfY-WKzDOI', 'Joan Solanas Abadia - ENTRENADOR RUNNING', 'Lo llama «zona 2». Tu techo es el de tu plan, 150 de pulso, no el 70 % que dice.');
+  pon('suave', 'VxfY-WKzDOI', 'Joan Solanas Abadia - ENTRENADOR RUNNING', 'Lo llama «zona 2» y mira el pulso. Tú no: manda que te salga una frase entera.');
   pon('rectas', 'XNhGg4xNAFs', 'Paloma Sala', 'En el vídeo llega casi a tope: tú, rápida pero suelta, y la vuelta, andando.');
-  pon('calentamiento', 'Awd3p-E6qfM', 'Paloma Sala', 'Tú, en este orden: 15 min de trote, movilidad y 4 rectas.', 'rótulos en español');
+  pon('calentamiento', 'Awd3p-E6qfM', 'Paloma Sala', 'Tú, en este orden: 15 min de andar y trotar, movilidad y 4 rectas.', 'rótulos en español');
   pon('movilidad', 'Awd3p-E6qfM', 'Paloma Sala', 'Los tobillos, en el 0:18; el resto, del 1:54 al 3:05. Faltan las zancadas.', 'rótulos en español');
   pon('cuestas', '6gFqaZRgK8k', 'CPpuntocom', 'Tú: baja andando, el cuerpo algo adelante desde los tobillos y la pisada, sin cambiarla.');
   pon('alegre', '_IZ5_ks-tOc', 'RunArnoRun', 'En el vídeo va de una marca a otra: tú, por minutos y a ritmo de frases cortas.', 'inglés, con doblaje automático');
@@ -25,7 +25,7 @@
   pon('bajadas', '-gWX9XacAl0', 'Kranos Calistenia', 'En el vídeo no hay salto. Tú: salto desde el cajón, 2 s arriba y 5 s bajando.');
   pon('remo', 'nUNm1UNIK7Q', 'Vitar Club', 'El vídeo usa una máquina con raíles: te vale una barra fija a la altura de la cintura.');
   pon('colgadaEstirados', 'q8EYTEFs1MQ', 'Calixpert', 'Fíjate desde 0:24: hombros abajo y quieta. En el vídeo adelanta los pies: no hace falta.', 'inglés, con doblaje automático');
-  pon('colgada90', 'a8IrlMO-0wY', 'Calixpert', 'La postura sale en 0:36. En el vídeo se entra sin saltar; tú, con el salto desde el cajón.', 'inglés, con doblaje automático');
+  pon('colgada90', 'a8IrlMO-0wY', 'Calixpert', 'La postura sale en 0:36. Tú, además, apoyas las punteras en el cajón a partir del segundo 2.', 'inglés, con doblaje automático');
   CR.video = function (id) {
     var v = V[id]; if (!v || !/^https:\/\//.test(v.url)) return '';
     return '<div class="te-ej-f cr-vid"><a class="btn sec" href="' + esc(v.url) + '" target="_blank" rel="noopener noreferrer">' + PC.icon('video', 'sm') + 'Ver vídeo</a><small>' + esc(v.canal + ' · ' + (/^(sin|rótulos) /.test(v.idioma) ? '' : 'en ') + v.idioma) + '</small>' + (v.nota ? '<p>' + PC.uds(v.nota) + '</p>' : '') + '</div>';

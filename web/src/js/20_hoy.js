@@ -491,6 +491,7 @@
     color = color || 'verde'; R = R || SES.contexto(dia, color);
     var v = dia.variantes || {}, ws = wsem(), ses = sinHora(dia.sesion), p = [];
     if (color === 'parada') return (ws.cuello || {}).debajo || '';
+    if (perfil() && dia.tipo === 'control' && v.verde) return v.verde;      /* web de Cristina: quién marca el paso y qué se decide, a la vista */
     if (R.tpl === 'control' || /^(control|prueba|examen|descanso)$/.test(dia.tipo || '')) return ses;
     var extras = ws.extras || [];
     if (color === 'verde') {
@@ -694,7 +695,7 @@
     if (!dia) return [];
     if (perfil()) {
       var rj = (plan().reloj || {}).pasos || [], ctl = /^(control|prueba)$/.test(dia.tipo || '') || /series|×.*m a ritmo|intervalo|umbral/i.test(dia.sesion || '');
-      return rj.filter(function (x) { return ctl ? !/^Rodajes/.test(x) : !/^Series/.test(x); });
+      return rj.filter(function (x) { return ctl ? !/^(Rodajes|Carrera):/.test(x) : !/^Series/.test(x); });
     }
     var R = SES.contexto(dia, 'verde'), p = R.principal, L = [], tpl = R.tpl;
     var medir = (der().recortados || {})['plan.reglas[medir-distancias].texto'] || reglaTxt('medir-distancias');
@@ -1091,7 +1092,7 @@
     return m && !/\d$/.test(m[1]) ? { t: m[1], resto: m[2] } : null;
   }
   function cifras(t) {
-    return pegado(esc(t).replace(/(\d+(?:[.,]\d+)?\s*×\s*\d+(?:[.,]\d+)?(?:\s*(?:min|s|m)\b)?|\d{1,2}:\d{2}(?:,\d)?|\d+(?:[.,]\d+)?(?:\s*[-–]\s*\d+(?:[.,]\d+)?)?\s*(?:min|s|m|%)(?![\wáéíóúñ]))/g, '<b>$1</b>'));
+    return pegado(esc(t).replace(/(\d+(?:[.,]\d+)?\s*×\s*\d+(?:[.,]\d+)?(?:\s*(?:min|s|m)\b)?|\d{1,2}:\d{2}(?:,\d)?|\d+(?:[.,]\d+)?(?:\s*[-–]\s*\d+(?:[.,]\d+)?)?\s*(?:min|s|m|%|km\/h)(?![\wáéíóúñ]))/g, '<b>$1</b>'));
   }
   function mayus(t) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
   function htmlHacesLista(txt, etiqueta, qa) {
@@ -1824,7 +1825,7 @@
     var d = FZ.dia, R = FZ.R, p = R.principal || {}, S = ses(FZ.f), h = [];
     SES.pasos(d, FZ.color, R).forEach(function (q, i) {
       var act = i === FZ.paso, mil = /1\.000/.test(q.t);
-      h.push('<section class="hoy-fz-card' + (act ? ' act' : '') + '"><h3>' + esc(q.t) + '</h3>' + (q.d ? '<p>' + esc(q.d) + '</p>' : ''));
+      h.push('<section class="hoy-fz-card' + (act ? ' act' : '') + '"><h3>' + esc(q.t) + '</h3>' + (q.d || q.meta ? '<p>' + esc(q.d || q.meta) + (perfil() && q.grupo ? ' · cada tramo, con su cuenta, en la tarjeta de Hoy' : '') + '</p>' : ''));      /* el calentamiento, con sus tramos */
       if (q.timer) {
         var t = FZ.t && FZ.t.clave === 'hoy-ctl-' + FZ.f ? FZ.t : null;
         h.push('<p class="big num" data-z="big">' + PC.fmt.t(Math.ceil(t ? t.restante() : q.timer)) + '</p>');
